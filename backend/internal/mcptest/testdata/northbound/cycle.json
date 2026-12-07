@@ -1,0 +1,15 @@
+{
+  "tools": [
+    {
+      "name": "unapproved_read",
+      "description": "Deliberately unapproved synthetic read example.",
+      "inputSchema": {
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    }
+  ],
+  "nextCursor": "page-two"
+}

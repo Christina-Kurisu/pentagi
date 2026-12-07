@@ -1,0 +1,25 @@
+{
+  "tools": [
+    {
+      "name": "unapproved_read",
+      "description": "Deliberately unapproved synthetic read example.",
+      "inputSchema": {
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "unapproved_command",
+      "description": "Deliberately unapproved synthetic mutation example; no implementation.",
+      "inputSchema": {
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    }
+  ]
+}

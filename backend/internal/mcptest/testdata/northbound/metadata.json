@@ -1,0 +1,22 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Synthetic fixture metadata; no native target was inspected."
+    }
+  ],
+  "structuredContent": {
+    "origin": "pentagi-mcp-mock",
+    "synthetic": true,
+    "instance": "mock-instance-001",
+    "workspace": "mock-workspace-001",
+    "fixture": {
+      "id": "synthetic-x64-001",
+      "file": "artifact.txt",
+      "bytes": 61,
+      "sha256": "7d26a531a66b8af9dd1e3b30caa2612608410c0e0c0b6c6b158b281ac739f2a6",
+      "architecture": "synthetic-x64",
+      "executable": false
+    }
+  }
+}

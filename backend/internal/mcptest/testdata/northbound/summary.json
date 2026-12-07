@@ -1,0 +1,18 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Synthetic summary: fixture metadata only."
+    }
+  ],
+  "structuredContent": {
+    "origin": "pentagi-mcp-mock",
+    "synthetic": true,
+    "summary": true,
+    "fixture_id": "synthetic-x64-001",
+    "limitations": [
+      "No Windows target",
+      "Not original REA Evidence"
+    ]
+  }
+}

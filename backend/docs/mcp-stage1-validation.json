@@ -1,0 +1,481 @@
+{
+  "milestone": "S1.5",
+  "stage": "Stage 1 / M01",
+  "date": "2026-12-07",
+  "status": "complete for isolated client/catalog/mock component qualification",
+  "source_baseline": {
+    "pentagi": "bfe9bf15a5748c71d265cad6c1ef8eab293ce98b",
+    "rea_reference_only": "e77c419922491173d9566151d8a949d2f3a12a97",
+    "workspace_state": "Uncommitted implementation; exact qualified code/corpus digests below distinguish it from the baseline commit"
+  },
+  "go": "1.26.5",
+  "sdk": {
+    "module": "github.com/modelcontextprotocol/go-sdk",
+    "version": "v1.9.0",
+    "commit": "a6e937f87440453759a4f21604ee9640372d350d",
+    "sum": "h1:XVjBrIMg82x7ff2bqwSPgRThLp4TC1lGTX74Ofaie1g=",
+    "protocol": "2025-11-25"
+  },
+  "mock_identity": {
+    "name": "pentagi-mcp-mock",
+    "version": "1.0.0",
+    "protocol": "2025-11-25",
+    "instance": "mock-instance-001",
+    "workspace": "mock-workspace-001"
+  },
+  "fixture_id": "synthetic-x64-001",
+  "corpus_entries": 19,
+  "fixture_manifest": "../internal/mcptest/testdata/manifest.json",
+  "fixture_manifest_sha256": "66b35280769d86f907967c680e617579ca6f9c1c43ae3eec4f679de46799329a",
+  "plugin_source_format_references": [
+    {
+      "repository": "duty1g/x64dbg-mcp-server",
+      "path": "src/core/mcp_server.zig",
+      "blob": "75ff6d55ea38d6e89c0cfff35de3629df91d26b5"
+    },
+    {
+      "repository": "duty1g/x64dbg-mcp-server",
+      "path": "src/mcp/tools.zig",
+      "blob": "5f10c0399e5dc7f9d23d4fe1f6130dfb1b25f28d"
+    }
+  ],
+  "downstream_qualification": "Nine synthetic content inputs under the qualified 2025-11-25 fixture transport; no actual plugin negotiation, binary, target, normalization or native readiness claim",
+  "scope_audit": "mcp-stage1-qualification.md",
+  "raw_race_report": "mcp-stage1-race.jsonl",
+  "checks": [
+    {
+      "command": "go test -race -json -count=1 -timeout=40s ./pkg/mcp ./internal/mcptest",
+      "result": "passed in identical throwaway baseline/restored controls",
+      "packages": {
+        "pentagi/internal/mcptest": {
+          "top_level": 17,
+          "subtests": 37
+        },
+        "pentagi/pkg/mcp": {
+          "top_level": 45,
+          "subtests": 169
+        }
+      }
+    },
+    {
+      "command": "go test -race -count=1 -timeout=90s ./pkg/mcp ./internal/mcptest ./pkg/server/auth",
+      "result": "passed; final owner-guard client/mock result is also covered by the restored race control"
+    },
+    {
+      "command": "go test -race -count=5 -timeout=90s -run 'TestClient_CallTool_KeepsLate|TestHTTP_RoundTrip_RejectsDetached|TestClient_Close_(DoesNotSettleRemote|SharesOneTeardown)' ./pkg/mcp",
+      "result": "passed"
+    },
+    {
+      "command": "go vet ./pkg/mcp ./internal/mcptest",
+      "result": "passed"
+    },
+    {
+      "command": "go build -trimpath -o /tmp/pentagi-stage1-check ./cmd/pentagi",
+      "result": "passed; application not started"
+    },
+    {
+      "command": "gofmt -l pkg/mcp internal/mcptest",
+      "result": "passed"
+    }
+  ],
+  "mutation_qualification": "17 selected sequential faults in throwaway trees; each process family bounded to 60 seconds / 1 GiB; baseline/restored controls pass; repository source unchanged by mutations; not an exhaustive mutation score",
+  "lifecycle_mutation_evidence": {
+    "baseline": {
+      "name": "baseline",
+      "returncode": 0,
+      "seconds": 9.098,
+      "peak_family_rss_bytes": 319934464,
+      "packages": {
+        "pentagi/internal/mcptest": {
+          "top_level": 17,
+          "subtests": 37
+        },
+        "pentagi/pkg/mcp": {
+          "top_level": 45,
+          "subtests": 169
+        }
+      },
+      "failures": []
+    },
+    "mutants": [
+      {
+        "name": "structured_result",
+        "returncode": 1,
+        "seconds": 2.19,
+        "peak_family_rss_bytes": 387260416,
+        "packages": {},
+        "failures": [
+          "TestClient_CallTool_QualifiesSequentialCatalogAndResultWorkflow/json_metadata",
+          "TestClient_CallTool_QualifiesSequentialCatalogAndResultWorkflow"
+        ],
+        "change": {
+          "file": "backend/pkg/mcp/client.go",
+          "before": "return result, nil\n}\n\nfunc (c *Client) invalidate",
+          "after": "result.StructuredContent = nil; return result, nil\n}\n\nfunc (c *Client) invalidate"
+        }
+      },
+      {
+        "name": "tool_error",
+        "returncode": 1,
+        "seconds": 2.248,
+        "peak_family_rss_bytes": 411918336,
+        "packages": {
+          "pentagi/pkg/mcp": {
+            "top_level": 0,
+            "subtests": 3
+          }
+        },
+        "failures": [
+          "TestClient_CallTool_QualifiesSequentialCatalogAndResultWorkflow/sse_tool-error",
+          "TestClient_CallTool_QualifiesSequentialCatalogAndResultWorkflow"
+        ],
+        "change": {
+          "file": "backend/pkg/mcp/client.go",
+          "before": "if result.IsError {",
+          "after": "if false {"
+        }
+      },
+      {
+        "name": "connection_retirement",
+        "returncode": 1,
+        "seconds": 2.127,
+        "peak_family_rss_bytes": 405581824,
+        "packages": {},
+        "failures": [
+          "TestClient_CallTool_BlocksDependentWorkAfterDispatchedFault/disconnect",
+          "TestClient_CallTool_BlocksDependentWorkAfterDispatchedFault/malformed-json",
+          "TestClient_CallTool_BlocksDependentWorkAfterDispatchedFault/missing-content",
+          "TestClient_CallTool_BlocksDependentWorkAfterDispatchedFault",
+          "TestClient_CallTool_RequiresExplicitReplacementAfterEndpointLoss"
+        ],
+        "change": {
+          "file": "backend/pkg/mcp/client.go",
+          "before": "c.broken = true",
+          "after": "c.broken = false"
+        }
+      },
+      {
+        "name": "unknown_outcome",
+        "returncode": 1,
+        "seconds": 7.262,
+        "peak_family_rss_bytes": 389779456,
+        "packages": {},
+        "failures": [
+          "TestClient_CallTool_KeepsLateCompletionUnknownWithoutReplay/caller_cancellation_false",
+          "TestClient_CallTool_KeepsLateCompletionUnknownWithoutReplay/caller_cancellation_true",
+          "TestClient_CallTool_KeepsLateCompletionUnknownWithoutReplay",
+          "TestClient_Connect_KeepsLateInitializationUnknownAfterLocalClose"
+        ],
+        "change": {
+          "file": "backend/pkg/mcp/client.go",
+          "before": "failure.Outcome = Unknown",
+          "after": "failure.Outcome = ReplyReceived"
+        }
+      },
+      {
+        "name": "initial_cleanup_tracking",
+        "returncode": 1,
+        "seconds": 2.156,
+        "peak_family_rss_bytes": 416055296,
+        "packages": {
+          "pentagi/pkg/mcp": {
+            "top_level": 0,
+            "subtests": 1
+          }
+        },
+        "failures": [
+          "TestClient_Close_PreservesUnknownCleanupAfterInitializationFailure/503",
+          "TestClient_Close_PreservesUnknownCleanupAfterInitializationFailure"
+        ],
+        "change": {
+          "file": "backend/pkg/mcp/http.go",
+          "before": "request.Method == http.MethodDelete && returnedErr != nil",
+          "after": "request.Method == http.MethodGet && returnedErr != nil"
+        }
+      },
+      {
+        "name": "initial_cleanup_visibility",
+        "returncode": 1,
+        "seconds": 2.242,
+        "peak_family_rss_bytes": 404983808,
+        "packages": {
+          "pentagi/pkg/mcp": {
+            "top_level": 0,
+            "subtests": 1
+          }
+        },
+        "failures": [
+          "TestClient_Close_PreservesUnknownCleanupAfterInitializationFailure/503",
+          "TestClient_Close_PreservesUnknownCleanupAfterInitializationFailure"
+        ],
+        "change": {
+          "file": "backend/pkg/mcp/client.go",
+          "before": "failure != nil && c.closeErr == nil",
+          "after": "failure != nil && false"
+        }
+      },
+      {
+        "name": "fresh_delete_connection",
+        "returncode": 1,
+        "seconds": 3.248,
+        "peak_family_rss_bytes": 384782336,
+        "packages": {},
+        "failures": [
+          "TestClient_Close_DoesNotSettleRemoteOperationCleanup"
+        ],
+        "change": {
+          "file": "backend/pkg/mcp/client.go",
+          "before": "if c.transport != nil {\n\t\tc.transport.base.CloseIdleConnections()\n\t}\n\tif c.session != nil {",
+          "after": "if c.session != nil {"
+        }
+      },
+      {
+        "name": "active_close_cancel",
+        "returncode": 1,
+        "seconds": 11.216,
+        "peak_family_rss_bytes": 384098304,
+        "packages": {},
+        "failures": [
+          "TestClient_Close_CancelsQueuedWorkflowWithoutDispatch"
+        ],
+        "change": {
+          "file": "backend/pkg/mcp/client.go",
+          "before": "c.cancel()",
+          "after": "func() {}()"
+        }
+      },
+      {
+        "name": "shared_close_wait",
+        "returncode": 1,
+        "seconds": 3.258,
+        "peak_family_rss_bytes": 408809472,
+        "packages": {},
+        "failures": [
+          "TestClient_Close_SharesOneTeardownAcrossConcurrentWaiters"
+        ],
+        "change": {
+          "file": "backend/pkg/mcp/client.go",
+          "before": "func (c *Client) Close(ctx context.Context) error {\n\tc.mu.Lock()",
+          "after": "func (c *Client) Close(ctx context.Context) error {\n\tc.mu.Lock()\n if c.closing { c.mu.Unlock(); return ErrClosed }"
+        }
+      },
+      {
+        "name": "expired_operation_guard",
+        "returncode": 1,
+        "seconds": 2.228,
+        "peak_family_rss_bytes": 411680768,
+        "packages": {},
+        "failures": [
+          "TestHTTP_RoundTrip_RejectsDetachedRequestsFromExpiredOperation"
+        ],
+        "change": {
+          "file": "backend/pkg/mcp/http.go",
+          "before": "request.Method == http.MethodPost && scope.owner != nil",
+          "after": "request.Method == http.MethodPost && false"
+        }
+      },
+      {
+        "name": "text_content_required",
+        "returncode": 1,
+        "seconds": 2.221,
+        "peak_family_rss_bytes": 384286720,
+        "packages": {
+          "pentagi/pkg/mcp": {
+            "top_level": 0,
+            "subtests": 8
+          }
+        },
+        "failures": [
+          "TestHTTP_CallTool_PreservesSyntheticDownstreamCorpusWithoutNormalization/malformed-content",
+          "TestHTTP_CallTool_PreservesSyntheticDownstreamCorpusWithoutNormalization"
+        ],
+        "change": {
+          "file": "backend/pkg/mcp/http.go",
+          "before": "if !validCallContent(reply.Result) {",
+          "after": "if false {"
+        }
+      },
+      {
+        "name": "appended_blocks",
+        "returncode": 1,
+        "seconds": 2.235,
+        "peak_family_rss_bytes": 384274432,
+        "packages": {
+          "pentagi/pkg/mcp": {
+            "top_level": 0,
+            "subtests": 7
+          }
+        },
+        "failures": [
+          "TestHTTP_CallTool_PreservesSyntheticDownstreamCorpusWithoutNormalization/modules-events-state",
+          "TestHTTP_CallTool_PreservesSyntheticDownstreamCorpusWithoutNormalization/modules-no-target",
+          "TestHTTP_CallTool_PreservesSyntheticDownstreamCorpusWithoutNormalization"
+        ],
+        "change": {
+          "file": "backend/pkg/mcp/client.go",
+          "before": "if result.IsError {",
+          "after": "result.Content = result.Content[:1]; if result.IsError {"
+        }
+      },
+      {
+        "name": "late_work_owner",
+        "returncode": 1,
+        "seconds": 2.337,
+        "peak_family_rss_bytes": 323706880,
+        "packages": {},
+        "failures": [
+          "TestServer_Handle_PreservesLateWorkButRefusesCancelledResponseWrite",
+          "TestClient_CallTool_KeepsLateCompletionUnknownWithoutReplay/caller_cancellation_false",
+          "TestClient_CallTool_KeepsLateCompletionUnknownWithoutReplay/caller_cancellation_true",
+          "TestClient_CallTool_KeepsLateCompletionUnknownWithoutReplay"
+        ],
+        "change": {
+          "file": "backend/internal/mcptest/server.go",
+          "before": "parent = s.lifetime",
+          "after": "parent = r.Context()"
+        }
+      },
+      {
+        "name": "late_write_context",
+        "returncode": 1,
+        "seconds": 2.326,
+        "peak_family_rss_bytes": 330330112,
+        "packages": {},
+        "failures": [
+          "TestServer_Handle_PreservesLateWorkButRefusesCancelledResponseWrite"
+        ],
+        "change": {
+          "file": "backend/internal/mcptest/server.go",
+          "before": "writeCtx = r.Context()",
+          "after": "writeCtx = ctx"
+        }
+      },
+      {
+        "name": "late_request_observation",
+        "returncode": 1,
+        "seconds": 2.34,
+        "peak_family_rss_bytes": 328237056,
+        "packages": {},
+        "failures": [
+          "TestServer_Handle_PreservesLateWorkButRefusesCancelledResponseWrite"
+        ],
+        "change": {
+          "file": "backend/internal/mcptest/server.go",
+          "before": "c.RequestCancelled++",
+          "after": "c.RequestCancelled += 0"
+        }
+      },
+      {
+        "name": "late_response_delivery",
+        "returncode": 1,
+        "seconds": 2.382,
+        "peak_family_rss_bytes": 319864832,
+        "packages": {},
+        "failures": [
+          "TestServer_Handle_PreservesLateWorkButRefusesCancelledResponseWrite",
+          "TestClient_CallTool_KeepsLateCompletionUnknownWithoutReplay/caller_cancellation_false",
+          "TestClient_CallTool_KeepsLateCompletionUnknownWithoutReplay/caller_cancellation_true",
+          "TestClient_CallTool_KeepsLateCompletionUnknownWithoutReplay"
+        ],
+        "change": {
+          "file": "backend/internal/mcptest/server.go",
+          "before": "err = s.reply(writeCtx, w, message.ID, result, 0)",
+          "after": "err = s.reply(writeCtx, w, message.ID, result, 0); if s.options.Fault == \"late-completion\" { err = nil }"
+        }
+      },
+      {
+        "name": "native_cleanup_owner",
+        "returncode": 1,
+        "seconds": 2.278,
+        "peak_family_rss_bytes": 331984896,
+        "packages": {},
+        "failures": [
+          "TestClient_Close_DoesNotSettleRemoteOperationCleanup"
+        ],
+        "change": {
+          "file": "backend/internal/mcptest/server.go",
+          "before": "context.WithTimeout(s.lifetime, 5*time.Second)",
+          "after": "context.WithTimeout(r.Context(), 5*time.Second)"
+        }
+      }
+    ],
+    "restored": {
+      "name": "restored",
+      "returncode": 0,
+      "seconds": 8.292,
+      "peak_family_rss_bytes": 452231168,
+      "packages": {
+        "pentagi/internal/mcptest": {
+          "top_level": 17,
+          "subtests": 37
+        },
+        "pentagi/pkg/mcp": {
+          "top_level": 45,
+          "subtests": 169
+        }
+      },
+      "failures": []
+    },
+    "source_sha256": {
+      "pkg/mcp/errors.go": "e9388abaeeb07d1f301eb493bfd3e69054c71f232acf47b31bf0a7df7da0f1b6",
+      "pkg/mcp/catalog.go": "919bd0c5427bd969fc8070e494d86854222e6ce009abe623b94f3542f52be82c",
+      "pkg/mcp/http_test.go": "4e3109998eb273a3c797957cb1ca62ebebad059f0840badd01890bd910b03bb1",
+      "pkg/mcp/client_test.go": "1fad22b9ca6b19413e0e1f3d0ae7d084d66233b511fe84066021870f3d560c9c",
+      "pkg/mcp/fixtures_test.go": "91439ce4d55ae19f5b3b7b75084beb92f9761c438c4ab93006c5ad72d3e4be64",
+      "pkg/mcp/client.go": "7ab19a2f2c79d909fc23ddff7e79a73d9d72fb683952593b46b4381753c65d05",
+      "pkg/mcp/http.go": "e5c45713ec81600b090a966c82fe2575a5bd9e998f3de2cb53c48c52154bb97e",
+      "pkg/mcp/catalog_test.go": "2edcece0dfa9f6b6c17a0760511c7c2e3de153345ead46e3d491c23e5ddb0089",
+      "pkg/mcp/config.go": "8b6aae37ebde778e25679166e56c41ff55be59e46e5ec2610aba51e976b7aa00",
+      "pkg/mcp/schema.go": "6b82041bb51dbbcca1502fdb8fcda39ea7a4953e90cd33927eebd6ebce522921",
+      "pkg/mcp/config_test.go": "ae5372bc88c3c95dcfff8cd57b49cdaa88b1920ea2a4d0306d620d5687f45291",
+      "pkg/mcp/schema_test.go": "ee07c43dd28215dd59f88888a146130fcd99f09cf0189b86466bc929025e337c",
+      "internal/mcptest/server.go": "6f4594bb1d313fbce032b3e657164ab9870e2bcfa733f4ee7c1d6c73e5016a8b",
+      "internal/mcptest/server_test.go": "dabe6ceced637acb881695473c23dcd4fba4aeec9022680ce1c724029fdace1f",
+      "internal/mcptest/fixtures_test.go": "666718066cf2ea07a166c6f987ae29956f09ed5f527b760b7e17de50b58ff7f2",
+      "internal/mcptest/corpus.go": "474b5db9e6f4e5c9cc204a44023320a459568792dd1fd71c21b1cf73876404aa",
+      "internal/mcptest/gate.go": "32d472eeaab3da0aa5adc2ea525f41f5906d9a2530c986810ccf3fb524709e94",
+      "internal/mcptest/corpus_test.go": "623384bba686a1718729799eb7d36cb25920a45932125d9c53364e599547a759",
+      "internal/mcptest/gate_test.go": "6bca9f7a4a446a5910faeb35c9112a66b4cf2f02d650de2ee663305d51a70236",
+      "internal/mcptest/testdata/manifest.json": "66b35280769d86f907967c680e617579ca6f9c1c43ae3eec4f679de46799329a",
+      "internal/mcptest/testdata/artifact.txt": "7d26a531a66b8af9dd1e3b30caa2612608410c0e0c0b6c6b158b281ac739f2a6",
+      "internal/mcptest/testdata/x64dbg/modules-partial.json": "4c09bb0771160b82451abf497436bfd18de1b9b3ef0dde649ffb65c0f92204eb",
+      "internal/mcptest/testdata/x64dbg/modules-events-state.json": "76778bf0c9c31098a4de4b8a2c044adb5ba3649352481071c1101b80595b2f5a",
+      "internal/mcptest/testdata/x64dbg/status-paused.json": "3831e48007530e1c895e0c467f3f204a2b0e8c83426bf7de6caf603fb4550d18",
+      "internal/mcptest/testdata/x64dbg/status-locked.json": "15f508045be4d7d23d82e1ca943073871b18cbf1624e71a79dbeaa4314e6eb5a",
+      "internal/mcptest/testdata/x64dbg/status-no-target.json": "dd5170a41627f57b717304337f4dd1076c7d216d24a3a18d4914a4b5a10d859f",
+      "internal/mcptest/testdata/x64dbg/malformed-json.json": "6ef6b9252675b41929b24f4f39620026583c05530858c784aa2d2093daa13e57",
+      "internal/mcptest/testdata/x64dbg/modules-no-target.json": "7fb0c8233f01c1df7529542b7c4527efd43840949c444fe0899902e599ac7515",
+      "internal/mcptest/testdata/x64dbg/malformed-content.json": "cc20ccba70af3f58391e984244185989a57304532e80514eea9246f800c69642",
+      "internal/mcptest/testdata/x64dbg/status-running.json": "c34eb82fed86385222b40b954e1a44112919fc209a460f165f0f069dd83ef2df",
+      "internal/mcptest/testdata/northbound/tool-error.json": "ad9e03a3b85e4a33e39b618169e6c4f78036c45547c55fce48dbea0f4acb2ecd",
+      "internal/mcptest/testdata/northbound/page-one.json": "cfff771e726053b1c559b9041f26cd3c90aaabac47f0d35f2e91e8a5a4bdb597",
+      "internal/mcptest/testdata/northbound/duplicate.json": "b75dc282dfdad133eb8258702d304238587b8071d33682c3f2cebe16bf76e40d",
+      "internal/mcptest/testdata/northbound/summary.json": "b7ecd982ee79363c01e671be7221b6485caa3f4b0d9a3d82ee901affd684cfd4",
+      "internal/mcptest/testdata/northbound/catalog.json": "8c9edf4e330c2d8046a936aa24515e681ab90bb2c4038a5f1e6f18a029002431",
+      "internal/mcptest/testdata/northbound/invalid-schema.json": "75752e1679cf5b97f0e1e50888724bfd449596378a50939aba435ad932c3d51d",
+      "internal/mcptest/testdata/northbound/page-two.json": "6c152a8250c5139554e0e52d40b3f4468e45041680ad2e401ce09e51ae9e093d",
+      "internal/mcptest/testdata/northbound/metadata.json": "f4a66ee74c90fbf36ff70fc7990e707831168a6e206202c34c0d212b802dd084",
+      "internal/mcptest/testdata/northbound/cycle.json": "fdd8da9a3aac7ff821413acbd0ca03161cba032879d9b18bc5486707dc68f51d"
+    }
+  },
+  "metadata_sha256": {
+    "backend/go.mod": "2444891be199e234a13f530f6498cc4b929fd5e65ae72293c27b29623e7ce220",
+    "backend/go.sum": "bf16630f0e99cd173f38518ae707c8804b18ab60423471784155520b709ca02b",
+    "licenses/modelcontextprotocol-go-sdk-v1.9.0.LICENSE": "af679003d933f045393a6a029f43da113f9ae364eac651d9ae268392985580f5",
+    "PentAGI_REA_MCP_Integration_Architecture_v0.3-R2_WORKFLOW_REVIEW_CANDIDATE.md": "b168656f50c940dd16847acaf6a5dd5eb2aeba6c44664543191291bc1fc09e34",
+    "PA-REA-X64DBG-001_Target_Profile_v0.1.md": "06a64caee4570dc4625190ca9acc73f585285b53bbc19f5b436f1683f16e5d45"
+  },
+  "acceptance_scope": {
+    "qualified": "M01-owned client/harness portions of T01-T05 and T11-T14; exact boundaries in audit",
+    "remaining": [
+      "M02 production enablement, independent approval, binding/revocation and durable ownership",
+      "M03 native agent/executor, argument-fixer/retry, disclosure and operator visibility",
+      "Actual selected model adapters and live vendor/strict profile conformance",
+      "REA Evidence semantics, provider adapter and standalone/live regressions",
+      "Real x64dbg/Windows targets and X01-X06",
+      "Database/Docker live tiers, frontend and full backend suite",
+      "Deployment/license-packaging and broader Windows kernel/Hyper-V/bounty workflows"
+    ]
+  },
+  "next_stage": "M02 production configuration, approval and exclusive workspace admission"
+}

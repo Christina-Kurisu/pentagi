@@ -1,0 +1,623 @@
+{
+  "milestone": "S1.4",
+  "date": "2026-12-07",
+  "go": "1.26.5",
+  "sdk": "github.com/modelcontextprotocol/go-sdk v1.9.0",
+  "protocol": "2025-11-25",
+  "scope": "Complete inert catalog admission against local JSON/SSE fixtures; explicit conservative non-strict function-parameter DTO profile; no live model provider or REA/x64dbg qualification",
+  "schema_profile": {
+    "name": "portable_object_v1",
+    "dialects": [
+      "https://json-schema.org/draft/2020-12/schema",
+      "http://json-schema.org/draft-07/schema#"
+    ],
+    "default": "https://json-schema.org/draft/2020-12/schema",
+    "keywords": [
+      "type",
+      "properties",
+      "required",
+      "additionalProperties (boolean)",
+      "items",
+      "enum (string)",
+      "title",
+      "description"
+    ],
+    "schema_bytes": 65536,
+    "schema_depth": 16,
+    "schema_nodes": 1024,
+    "wire_json_depth": 32,
+    "wire_json_nodes": 65536,
+    "provider_qualification": "llms.FunctionDefinition Strict=false DTO round trip plus independent Draft 7 intersection validation; no live vendor API claim"
+  },
+  "raw_race_report": "mcp-catalog-race.jsonl",
+  "checks": [
+    {
+      "command": "go test -race -json -count=1 -timeout=30s ./pkg/mcp",
+      "result": "passed; identical throwaway baseline/restored controls",
+      "top_level": 34,
+      "subtests": 149
+    },
+    {
+      "command": "go test -race -count=1 -timeout=60s ./pkg/mcp ./internal/mcptest",
+      "result": "passed; catalog/client and reusable mock regression suites"
+    },
+    {
+      "command": "go vet ./pkg/mcp ./internal/mcptest",
+      "result": "passed"
+    },
+    {
+      "command": "go build ./pkg/mcp ./internal/mcptest",
+      "result": "passed"
+    }
+  ],
+  "mutation_qualification": "31 selected sequential mutations in throwaway trees; 60-second / 1-GiB process-family bounds; baseline/restored controls passed and repository source unchanged; not an exhaustive mutation score",
+  "evidence": {
+    "baseline": {
+      "name": "baseline",
+      "returncode": 0,
+      "seconds": 7.844,
+      "peak_family_rss_bytes": 247480320,
+      "failures": [],
+      "passed_top_level": 34,
+      "passed_subtests": 149
+    },
+    "mutants": [
+      {
+        "name": "cursor_traversal",
+        "returncode": 1,
+        "seconds": 1.072,
+        "peak_family_rss_bytes": 238592000,
+        "failures": [
+          "TestCatalog_RefreshCatalog_CompletesInertMockInventory/paged_json",
+          "TestCatalog_RefreshCatalog_CompletesInertMockInventory/paged_sse",
+          "TestCatalog_RefreshCatalog_CompletesInertMockInventory"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 2,
+        "change": {
+          "file": "backend/pkg/mcp/catalog.go",
+          "before": "cursor = next",
+          "after": "cursor = \"\""
+        }
+      },
+      {
+        "name": "page_limit",
+        "returncode": 1,
+        "seconds": 1.215,
+        "peak_family_rss_bytes": 237846528,
+        "failures": [
+          "TestCatalog_RefreshCatalog_RejectsIncompleteOrIncompatibleInventories/catalog_page_limit",
+          "TestCatalog_RefreshCatalog_RejectsIncompleteOrIncompatibleInventories"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 6,
+        "change": {
+          "file": "backend/pkg/mcp/catalog.go",
+          "before": "candidate.Pages >= c.config.MaxPages",
+          "after": "candidate.Pages > c.config.MaxPages"
+        }
+      },
+      {
+        "name": "aggregate_bytes",
+        "returncode": 1,
+        "seconds": 1.221,
+        "peak_family_rss_bytes": 242413568,
+        "failures": [
+          "TestCatalog_RefreshCatalog_RejectsIncompleteOrIncompatibleInventories/response_budget_exceeded",
+          "TestCatalog_RefreshCatalog_RejectsIncompleteOrIncompatibleInventories"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 6,
+        "change": {
+          "file": "backend/pkg/mcp/catalog.go",
+          "before": "c.config.MaxCatalogBytes - candidate.Bytes",
+          "after": "c.config.MaxCatalogBytes"
+        }
+      },
+      {
+        "name": "total_tool_limit",
+        "returncode": 1,
+        "seconds": 1.216,
+        "peak_family_rss_bytes": 245411840,
+        "failures": [
+          "TestCatalog_RefreshCatalog_RejectsIncompleteOrIncompatibleInventories/catalog_tool_limit#01",
+          "TestCatalog_RefreshCatalog_RejectsIncompleteOrIncompatibleInventories"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 6,
+        "change": {
+          "file": "backend/pkg/mcp/catalog.go",
+          "before": "len(candidate.Tools)+len(rawTools) > c.config.MaxTools",
+          "after": "len(rawTools) > c.config.MaxTools"
+        }
+      },
+      {
+        "name": "cursor_cycle",
+        "returncode": 1,
+        "seconds": 1.145,
+        "peak_family_rss_bytes": 268451840,
+        "failures": [
+          "TestCatalog_RefreshCatalog_RejectsIncompleteOrIncompatibleInventories/cursor_cycle",
+          "TestCatalog_RefreshCatalog_RejectsIncompleteOrIncompatibleInventories"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 6,
+        "change": {
+          "file": "backend/pkg/mcp/catalog.go",
+          "before": "if seenCursors[next] {",
+          "after": "if false {"
+        }
+      },
+      {
+        "name": "duplicate_tools",
+        "returncode": 1,
+        "seconds": 1.208,
+        "peak_family_rss_bytes": 238583808,
+        "failures": [
+          "TestCatalog_RefreshCatalog_RejectsIncompleteOrIncompatibleInventories/duplicate_tool",
+          "TestCatalog_RefreshCatalog_RejectsIncompleteOrIncompatibleInventories",
+          "TestCatalog_RefreshCatalog_HandlesEmptyPagesAndCrossPageDuplicates/duplicate_true",
+          "TestCatalog_RefreshCatalog_HandlesEmptyPagesAndCrossPageDuplicates"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 7,
+        "change": {
+          "file": "backend/pkg/mcp/catalog.go",
+          "before": "if seenRaw[tool.RawName] {",
+          "after": "if false {"
+        }
+      },
+      {
+        "name": "schema_admission",
+        "returncode": 1,
+        "seconds": 1.162,
+        "peak_family_rss_bytes": 243548160,
+        "failures": [
+          "TestCatalog_RefreshCatalog_RejectsIncompleteOrIncompatibleInventories/unsupported_schema",
+          "TestCatalog_RefreshCatalog_RejectsIncompleteOrIncompatibleInventories"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 6,
+        "change": {
+          "file": "backend/pkg/mcp/catalog.go",
+          "before": "projection, dialect, err := ProjectSchema(fields[\"inputSchema\"], profile)",
+          "after": "projection, dialect, err := ProjectSchema(json.RawMessage(`{\"type\":\"object\"}`), profile)"
+        }
+      },
+      {
+        "name": "output_schema",
+        "returncode": 1,
+        "seconds": 1.211,
+        "peak_family_rss_bytes": 269156352,
+        "failures": [
+          "TestHTTP_RoundTrip_RejectsLostOrAmbiguousCatalogWireData/unsupported_output_schema",
+          "TestHTTP_RoundTrip_RejectsLostOrAmbiguousCatalogWireData"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 12,
+        "change": {
+          "file": "backend/pkg/mcp/catalog.go",
+          "before": "ProjectSchema(output, profile)",
+          "after": "ProjectSchema(append(output[:0], []byte(`{\"type\":\"object\"}`)...), profile)"
+        }
+      },
+      {
+        "name": "local_profile",
+        "returncode": 1,
+        "seconds": 1.154,
+        "peak_family_rss_bytes": 246943744,
+        "failures": [
+          "TestCatalog_RefreshCatalog_BoundsCancellationAndLocalAdmission"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/pkg/mcp/catalog.go",
+          "before": "options.Profile != PortableObjectV1",
+          "after": "options.Profile == \"never\""
+        }
+      },
+      {
+        "name": "refresh_deadline",
+        "returncode": 1,
+        "seconds": 2.175,
+        "peak_family_rss_bytes": 242794496,
+        "failures": [
+          "TestCatalog_RefreshCatalog_BoundsCancellationAndLocalAdmission/caller_cancellation_false",
+          "TestCatalog_RefreshCatalog_BoundsCancellationAndLocalAdmission"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 1,
+        "change": {
+          "file": "backend/pkg/mcp/catalog.go",
+          "before": "c.acquire(ctx, \"discover\", c.config.DiscoveryTimeout,",
+          "after": "c.acquire(ctx, \"discover\", c.config.DiscoveryTimeout * 10,"
+        }
+      },
+      {
+        "name": "stale_during_refresh",
+        "returncode": 1,
+        "seconds": 1.161,
+        "peak_family_rss_bytes": 239558656,
+        "failures": [
+          "TestCatalog_RefreshCatalog_RetainsHistoryWithoutPublishingPartialRefresh"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/pkg/mcp/catalog.go",
+          "before": "c.catalogCurrent = false",
+          "after": "c.catalogCurrent = true"
+        }
+      },
+      {
+        "name": "published_copy",
+        "returncode": 1,
+        "seconds": 1.136,
+        "peak_family_rss_bytes": 245260288,
+        "failures": [
+          "TestCatalog_RefreshCatalog_CompletesInertMockInventory/single_json",
+          "TestCatalog_RefreshCatalog_CompletesInertMockInventory/single_sse",
+          "TestCatalog_RefreshCatalog_CompletesInertMockInventory/paged_json",
+          "TestCatalog_RefreshCatalog_CompletesInertMockInventory/paged_sse",
+          "TestCatalog_RefreshCatalog_CompletesInertMockInventory"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/pkg/mcp/catalog.go",
+          "before": "copy.Tools = slices.Clone(snapshot.Tools)",
+          "after": "copy.Tools = slices.Clip(snapshot.Tools)"
+        }
+      },
+      {
+        "name": "native_name_reservation",
+        "returncode": 1,
+        "seconds": 1.178,
+        "peak_family_rss_bytes": 271290368,
+        "failures": [
+          "TestCatalog_RefreshCatalog_MapsNamesWithoutCollisionOrReverseRouting"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/pkg/mcp/catalog.go",
+          "before": "seenModel[tool.ModelName] || reserved[tool.ModelName]",
+          "after": "seenModel[tool.ModelName]"
+        }
+      },
+      {
+        "name": "name_hash_scope",
+        "returncode": 1,
+        "seconds": 1.153,
+        "peak_family_rss_bytes": 272068608,
+        "failures": [
+          "TestCatalog_RefreshCatalog_MapsNamesWithoutCollisionOrReverseRouting"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/pkg/mcp/catalog.go",
+          "before": "catalogDigest(\"pentagi-mcp-name-v1\", server, name)",
+          "after": "catalogDigest(\"pentagi-mcp-name-v1\", server, slug)"
+        }
+      },
+      {
+        "name": "full_server_alias",
+        "returncode": 1,
+        "seconds": 1.134,
+        "peak_family_rss_bytes": 277852160,
+        "failures": [
+          "TestCatalog_RefreshCatalog_MapsNamesWithoutCollisionOrReverseRouting"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/pkg/mcp/catalog.go",
+          "before": "catalogDigest(\"pentagi-mcp-name-v1\", server, name)",
+          "after": "catalogDigest(\"pentagi-mcp-name-v1\", label, name)"
+        }
+      },
+      {
+        "name": "name_length",
+        "returncode": 1,
+        "seconds": 1.219,
+        "peak_family_rss_bytes": 246444032,
+        "failures": [
+          "TestCatalog_RefreshCatalog_MapsNamesWithoutCollisionOrReverseRouting"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/pkg/mcp/catalog.go",
+          "before": "if len(slug) > 12 {",
+          "after": "if len(slug) > 128 {"
+        }
+      },
+      {
+        "name": "contract_metadata",
+        "returncode": 1,
+        "seconds": 1.23,
+        "peak_family_rss_bytes": 274321408,
+        "failures": [
+          "TestCatalog_RefreshCatalog_FingerprintsWholeContractsAndEndpointIdentity"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/pkg/mcp/catalog.go",
+          "before": "string(canonical))",
+          "after": "string(projection))"
+        }
+      },
+      {
+        "name": "endpoint_fingerprint",
+        "returncode": 1,
+        "seconds": 1.176,
+        "peak_family_rss_bytes": 243544064,
+        "failures": [
+          "TestCatalog_RefreshCatalog_FingerprintsWholeContractsAndEndpointIdentity"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/pkg/mcp/catalog.go",
+          "before": "c.config.Name, c.config.URL, info.Name, info.Version, info.ProtocolVersion, string(profile),",
+          "after": "c.config.Name, info.Name, info.Version, info.ProtocolVersion, string(profile),"
+        }
+      },
+      {
+        "name": "sdk_filter_detection",
+        "returncode": 1,
+        "seconds": 1.163,
+        "peak_family_rss_bytes": 273428480,
+        "failures": [
+          "TestHTTP_RoundTrip_RejectsLostOrAmbiguousCatalogWireData/sdk_filtered_catalog",
+          "TestHTTP_RoundTrip_RejectsLostOrAmbiguousCatalogWireData/sdk_filtered_catalog#01",
+          "TestHTTP_RoundTrip_RejectsLostOrAmbiguousCatalogWireData"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 11,
+        "change": {
+          "file": "backend/pkg/mcp/catalog.go",
+          "before": "len(page.Tools) != len(rawTools)",
+          "after": "len(page.Tools) < 0"
+        }
+      },
+      {
+        "name": "page_body_ownership",
+        "returncode": 1,
+        "seconds": 2.067,
+        "peak_family_rss_bytes": 241123328,
+        "failures": [
+          "TestHTTP_RoundTrip_SettlesCatalogStreamAfterMatchingReply"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/pkg/mcp/catalog.go",
+          "before": "\n\t\tcancel()\n",
+          "after": "\n\t\tcontext.AfterFunc(ctx,cancel)\n"
+        }
+      },
+      {
+        "name": "wire_capture",
+        "returncode": 1,
+        "seconds": 1.15,
+        "peak_family_rss_bytes": 243367936,
+        "failures": [
+          "TestCatalog_RefreshCatalog_CompletesInertMockInventory/single_json",
+          "TestCatalog_RefreshCatalog_CompletesInertMockInventory/single_sse",
+          "TestCatalog_RefreshCatalog_CompletesInertMockInventory/paged_json",
+          "TestCatalog_RefreshCatalog_CompletesInertMockInventory/paged_sse",
+          "TestCatalog_RefreshCatalog_CompletesInertMockInventory"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/pkg/mcp/http.go",
+          "before": "result: bytes.Clone(reply.Result)",
+          "after": "result: json.RawMessage(`{\"tools\":[]}`)"
+        }
+      },
+      {
+        "name": "raw_name_validation",
+        "returncode": 1,
+        "seconds": 1.167,
+        "peak_family_rss_bytes": 269803520,
+        "failures": [
+          "TestHTTP_RoundTrip_RejectsLostOrAmbiguousCatalogWireData/invalid_tool_name",
+          "TestHTTP_RoundTrip_RejectsLostOrAmbiguousCatalogWireData"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 12,
+        "change": {
+          "file": "backend/pkg/mcp/catalog.go",
+          "before": "!ok || !rawToolNamePattern.MatchString(name)",
+          "after": "!ok"
+        }
+      },
+      {
+        "name": "cursor_length",
+        "returncode": 1,
+        "seconds": 1.268,
+        "peak_family_rss_bytes": 269864960,
+        "failures": [
+          "TestHTTP_RoundTrip_BoundsCatalogJSONComplexityAndCursors/invalid_cursor",
+          "TestHTTP_RoundTrip_BoundsCatalogJSONComplexityAndCursors"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 2,
+        "change": {
+          "file": "backend/pkg/mcp/catalog.go",
+          "before": "len(next) > 4096",
+          "after": "len(next) > 8192"
+        }
+      },
+      {
+        "name": "input_constraints",
+        "returncode": 1,
+        "seconds": 1.168,
+        "peak_family_rss_bytes": 269434880,
+        "failures": [
+          "TestSchema_ProjectSchema_PreservesPortableConstraints/#00",
+          "TestSchema_ProjectSchema_PreservesPortableConstraints/https://json-schema.org/draft/2020-12/schema",
+          "TestSchema_ProjectSchema_PreservesPortableConstraints/http://json-schema.org/draft-07/schema#",
+          "TestSchema_ProjectSchema_PreservesPortableConstraints"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/pkg/mcp/schema.go",
+          "before": "projection, err := json.Marshal(root)",
+          "after": "delete(root,\"required\"); projection, err := json.Marshal(root)"
+        }
+      },
+      {
+        "name": "unknown_keyword",
+        "returncode": 1,
+        "seconds": 1.159,
+        "peak_family_rss_bytes": 239882240,
+        "failures": [
+          "TestSchema_ProjectSchema_RejectsUnsupportedAndAmbiguousContracts"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/pkg/mcp/schema.go",
+          "before": "default:\n\t\t\treturn false",
+          "after": "default:\n\t\t\tcontinue"
+        }
+      },
+      {
+        "name": "dialect_validation",
+        "returncode": 1,
+        "seconds": 1.106,
+        "peak_family_rss_bytes": 240136192,
+        "failures": [
+          "TestSchema_ProjectSchema_RejectsUnsupportedAndAmbiguousContracts"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/pkg/mcp/schema.go",
+          "before": "!valid || !slices.Contains([]string{\"https://json-schema.org/draft/2020-12/schema\", \"http://json-schema.org/draft-07/schema#\"}, dialect)",
+          "after": "!valid"
+        }
+      },
+      {
+        "name": "schema_depth",
+        "returncode": 1,
+        "seconds": 1.14,
+        "peak_family_rss_bytes": 275705856,
+        "failures": [
+          "TestSchema_ProjectSchema_BoundsStructuralComplexity"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/pkg/mcp/schema.go",
+          "before": "depth > 16",
+          "after": "depth > 32"
+        }
+      },
+      {
+        "name": "schema_nodes",
+        "returncode": 1,
+        "seconds": 1.212,
+        "peak_family_rss_bytes": 270028800,
+        "failures": [
+          "TestSchema_ProjectSchema_BoundsStructuralComplexity"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/pkg/mcp/schema.go",
+          "before": "*nodes > 1024",
+          "after": "*nodes > 4096"
+        }
+      },
+      {
+        "name": "duplicate_json_fields",
+        "returncode": 1,
+        "seconds": 1.094,
+        "peak_family_rss_bytes": 274923520,
+        "failures": [
+          "TestSchema_ProjectSchema_RejectsUnsupportedAndAmbiguousContracts"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/pkg/mcp/schema.go",
+          "before": "if _, duplicate := object[name]; duplicate {",
+          "after": "if _, duplicate := object[name]; duplicate && false {"
+        }
+      },
+      {
+        "name": "json_depth",
+        "returncode": 1,
+        "seconds": 1.26,
+        "peak_family_rss_bytes": 268570624,
+        "failures": [
+          "TestHTTP_RoundTrip_BoundsCatalogJSONComplexityAndCursors/malformed_catalog",
+          "TestHTTP_RoundTrip_BoundsCatalogJSONComplexityAndCursors"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 2,
+        "change": {
+          "file": "backend/pkg/mcp/schema.go",
+          "before": "depth > 32 || *nodes > 65536",
+          "after": "depth > 64 || *nodes > 65536"
+        }
+      },
+      {
+        "name": "json_nodes",
+        "returncode": 1,
+        "seconds": 1.547,
+        "peak_family_rss_bytes": 273154048,
+        "failures": [
+          "TestHTTP_RoundTrip_BoundsCatalogJSONComplexityAndCursors/malformed_catalog#01",
+          "TestHTTP_RoundTrip_BoundsCatalogJSONComplexityAndCursors"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 2,
+        "change": {
+          "file": "backend/pkg/mcp/schema.go",
+          "before": "depth > 32 || *nodes > 65536",
+          "after": "depth > 32 || *nodes > 262144"
+        }
+      }
+    ],
+    "restored": {
+      "name": "restored",
+      "returncode": 0,
+      "seconds": 7.062,
+      "peak_family_rss_bytes": 271765504,
+      "failures": [],
+      "passed_top_level": 34,
+      "passed_subtests": 149
+    },
+    "source_sha256": {
+      "errors.go": "e9388abaeeb07d1f301eb493bfd3e69054c71f232acf47b31bf0a7df7da0f1b6",
+      "catalog.go": "62f9781db0e1ebc54bb411a90f0a617fd3f17e3c11401ac73257c03211d9c202",
+      "http_test.go": "59677285e82f1de5005b824b43e38338acd36d00ac9e9ccd4f497a81b0cb8ffb",
+      "client_test.go": "b0eee8ca479a6c24b9831bb18399aed357e6948c3075524ff377991ad81f73cc",
+      "fixtures_test.go": "aa4d023b117affd8513fadec647eec20e817b380b2097092ae56799d5b11475b",
+      "client.go": "0404ee75c55f0194d4de44066ab715092639f201bb7ff158ed055bc81045f879",
+      "http.go": "0ccb690c06df6740ba5646bf3886580a5c32850372c4dc64ababb27bfc551225",
+      "catalog_test.go": "2edcece0dfa9f6b6c17a0760511c7c2e3de153345ead46e3d491c23e5ddb0089",
+      "config.go": "8b6aae37ebde778e25679166e56c41ff55be59e46e5ec2610aba51e976b7aa00",
+      "schema.go": "6b82041bb51dbbcca1502fdb8fcda39ea7a4953e90cd33927eebd6ebce522921",
+      "config_test.go": "ae5372bc88c3c95dcfff8cd57b49cdaa88b1920ea2a4d0306d620d5687f45291",
+      "schema_test.go": "ee07c43dd28215dd59f88888a146130fcd99f09cf0189b86466bc929025e337c"
+    }
+  },
+  "not_run": [
+    "S1.5 broader failure/lifecycle qualification",
+    "Live vendor/strict provider conformance",
+    "Agent/model registration and dispatch policy",
+    "Actual REA or x64dbg/Windows endpoint",
+    "Full backend suite, database/Docker live tiers",
+    "Deployment/license-packaging rehearsal"
+  ]
+}

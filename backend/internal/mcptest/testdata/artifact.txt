@@ -1,0 +1,3 @@
+PENTAGI-MCP-SYNTHETIC-FIXTURE
+revision=1
+architecture=x86_64

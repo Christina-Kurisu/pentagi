@@ -1,0 +1,10 @@
+{
+  "tools": [
+    {
+      "name": "invalid_schema",
+      "inputSchema": {
+        "type": "unsupported-type"
+      }
+    }
+  ]
+}

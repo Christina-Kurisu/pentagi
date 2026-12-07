@@ -1,0 +1,8 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "isDebugging: true\nisRunning: true\npid: 4242\nstatus: RUNNING"
+    }
+  ]
+}

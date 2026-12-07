@@ -1,0 +1,363 @@
+{
+  "date": "2026-12-07",
+  "scope": "Stage 1 audit remediation",
+  "go": "1.26.5",
+  "sdk": "v1.9.0",
+  "protocol": "2025-11-25",
+  "status": "confirmed audit fixes qualified for isolated Stage 1 client/catalog/mock scope",
+  "mutation_limits": {
+    "seconds": 60,
+    "family_rss_bytes": 1073741824,
+    "sequential": true,
+    "throwaway_tree": true
+  },
+  "baseline": {
+    "name": "mutation-baseline",
+    "returncode": 0,
+    "seconds": 2.537,
+    "peak_family_rss_bytes": 242020352,
+    "limit_exceeded": null,
+    "failures": [],
+    "passed_test_events": 54
+  },
+  "mutants": [
+    {
+      "name": "duplicate_wire_keys",
+      "returncode": 1,
+      "seconds": 1.287,
+      "peak_family_rss_bytes": 282632192,
+      "limit_exceeded": null,
+      "failures": [
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"json\"_duplicate_error_flag",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"json\"_duplicate_nested_observation",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\n\"_duplicate_error_flag",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\n\"_duplicate_nested_observation",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\r\\n\"_duplicate_error_flag",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\r\\n\"_duplicate_nested_observation",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream"
+      ],
+      "passed_test_events": 47,
+      "change": {
+        "file": "pkg/mcp/http.go",
+        "before": "captured, err := parseBoundedJSON(data, o.scope.bodyDone != nil)",
+        "after": "captured, err := func() (any,error) { var value any; err := json.Unmarshal(data, &value); return value, err }()"
+      }
+    },
+    {
+      "name": "null_error_flag",
+      "returncode": 1,
+      "seconds": 1.381,
+      "peak_family_rss_bytes": 246030336,
+      "limit_exceeded": null,
+      "failures": [
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"json\"_null_error_flag",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\n\"_null_error_flag",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\r\\n\"_null_error_flag",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream"
+      ],
+      "passed_test_events": 50,
+      "change": {
+        "file": "pkg/mcp/http.go",
+        "before": "if flag, exists := result[\"isError\"]; exists {",
+        "after": "if flag, exists := result[\"unusedFlag\"]; exists {"
+      }
+    },
+    {
+      "name": "structured_result_contract",
+      "returncode": 1,
+      "seconds": 1.385,
+      "peak_family_rss_bytes": 246607872,
+      "limit_exceeded": null,
+      "failures": [
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"json\"_null_structured_result",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"json\"_array_structured_result",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"json\"_primitive_structured_result",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\n\"_null_structured_result",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\n\"_array_structured_result",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\n\"_primitive_structured_result",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\r\\n\"_null_structured_result",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\r\\n\"_array_structured_result",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\r\\n\"_primitive_structured_result",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream"
+      ],
+      "passed_test_events": 44,
+      "change": {
+        "file": "pkg/mcp/http.go",
+        "before": "if structured, exists := result[\"structuredContent\"]; exists {",
+        "after": "if structured, exists := result[\"unusedStructured\"]; exists {"
+      }
+    },
+    {
+      "name": "unnegotiated_continuation",
+      "returncode": 1,
+      "seconds": 1.398,
+      "peak_family_rss_bytes": 249442304,
+      "limit_exceeded": null,
+      "failures": [
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"json\"_unnegotiated_input_request",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"json\"_standalone_input_requests",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"json\"_standalone_continuation_state",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"json\"_unknown_result_type",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\n\"_unnegotiated_input_request",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\n\"_standalone_input_requests",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\n\"_standalone_continuation_state",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\n\"_unknown_result_type",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\r\\n\"_unnegotiated_input_request",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\r\\n\"_standalone_input_requests",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\r\\n\"_standalone_continuation_state",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\r\\n\"_unknown_result_type",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream"
+      ],
+      "passed_test_events": 41,
+      "change": {
+        "file": "pkg/mcp/http.go",
+        "before": "for _, key := range []string{\"resultType\", \"inputRequests\", \"requestState\"} {",
+        "after": "for _, key := range []string{} {"
+      }
+    },
+    {
+      "name": "case_aliased_control_fields",
+      "returncode": 1,
+      "seconds": 1.277,
+      "peak_family_rss_bytes": 276631552,
+      "limit_exceeded": null,
+      "failures": [
+        "TestHTTP_Connect_RejectsMalformedInitialization/case_aliased_name",
+        "TestHTTP_Connect_RejectsMalformedInitialization",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"json\"_case_aliased_error_flag",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\n\"_case_aliased_error_flag",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\r\\n\"_case_aliased_error_flag",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream"
+      ],
+      "passed_test_events": 48,
+      "change": {
+        "file": "pkg/mcp/http.go",
+        "before": "if key != field && strings.EqualFold(key, field) {",
+        "after": "if false && key != field && strings.EqualFold(key, field) {"
+      }
+    },
+    {
+      "name": "initialization_identity",
+      "returncode": 1,
+      "seconds": 1.279,
+      "peak_family_rss_bytes": 282669056,
+      "limit_exceeded": null,
+      "failures": [
+        "TestHTTP_Connect_RejectsMalformedInitialization/missing_name",
+        "TestHTTP_Connect_RejectsMalformedInitialization/missing_version",
+        "TestHTTP_Connect_RejectsMalformedInitialization/null_name",
+        "TestHTTP_Connect_RejectsMalformedInitialization/null_version",
+        "TestHTTP_Connect_RejectsMalformedInitialization/empty_name",
+        "TestHTTP_Connect_RejectsMalformedInitialization/empty_version",
+        "TestHTTP_Connect_RejectsMalformedInitialization"
+      ],
+      "passed_test_events": 47,
+      "change": {
+        "file": "pkg/mcp/http.go",
+        "before": "return named && versioned && name != \"\" && version != \"\"",
+        "after": "return named || versioned || name != \"\" || version != \"\""
+      }
+    },
+    {
+      "name": "sse_comment_heartbeat",
+      "returncode": 1,
+      "seconds": 1.286,
+      "peak_family_rss_bytes": 251809792,
+      "limit_exceeded": null,
+      "failures": [
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\n\"_empty_content",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\n\"_rpc_error",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\n\"_unicode_observation",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\r\\n\"_empty_content",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\r\\n\"_rpc_error",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\r\\n\"_unicode_observation",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream"
+      ],
+      "passed_test_events": 47,
+      "change": {
+        "file": "pkg/mcp/http.go",
+        "before": "if len(payload) > 0 && (event == \"\" || event == \"message\") {",
+        "after": "if event == \"\" || event == \"message\" {"
+      }
+    },
+    {
+      "name": "valid_unicode_result",
+      "returncode": 1,
+      "seconds": 1.373,
+      "peak_family_rss_bytes": 246304768,
+      "limit_exceeded": null,
+      "failures": [
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"json\"_unicode_observation",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\n\"_unicode_observation",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\r\\n\"_unicode_observation",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream"
+      ],
+      "passed_test_events": 50,
+      "change": {
+        "file": "pkg/mcp/http.go",
+        "before": "captured, err := parseBoundedJSON(data, o.scope.bodyDone != nil)",
+        "after": "captured, err := parseBoundedJSON(data, true)"
+      }
+    },
+    {
+      "name": "empty_content_result",
+      "returncode": 1,
+      "seconds": 1.4,
+      "peak_family_rss_bytes": 253734912,
+      "limit_exceeded": null,
+      "failures": [
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"json\"_empty_content",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\n\"_empty_content",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\r\\n\"_empty_content",
+        "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream"
+      ],
+      "passed_test_events": 50,
+      "change": {
+        "file": "pkg/mcp/http.go",
+        "before": "content, ok := result[\"content\"].([]any)\n\tif !ok {",
+        "after": "content, ok := result[\"content\"].([]any)\n\tif !ok || len(content) == 0 {"
+      }
+    }
+  ],
+  "restored": {
+    "name": "mutation-restored",
+    "returncode": 0,
+    "seconds": 1.612,
+    "peak_family_rss_bytes": 229310464,
+    "limit_exceeded": null,
+    "failures": [],
+    "passed_test_events": 54
+  },
+  "source_sha256": {
+    "pkg/mcp/errors.go": "e9388abaeeb07d1f301eb493bfd3e69054c71f232acf47b31bf0a7df7da0f1b6",
+    "pkg/mcp/catalog.go": "919bd0c5427bd969fc8070e494d86854222e6ce009abe623b94f3542f52be82c",
+    "pkg/mcp/http_test.go": "182b67b8b8618c260cca41b6f39fbb06db63c4fe9ef51e339b35111e7d97cfb3",
+    "pkg/mcp/client_test.go": "1fad22b9ca6b19413e0e1f3d0ae7d084d66233b511fe84066021870f3d560c9c",
+    "pkg/mcp/fixtures_test.go": "91439ce4d55ae19f5b3b7b75084beb92f9761c438c4ab93006c5ad72d3e4be64",
+    "pkg/mcp/client.go": "7ab19a2f2c79d909fc23ddff7e79a73d9d72fb683952593b46b4381753c65d05",
+    "pkg/mcp/http.go": "ab2b307665930a615c38cc397fcf83f48ddc3cffb4a7c20041544dae4a463d3c",
+    "pkg/mcp/catalog_test.go": "2edcece0dfa9f6b6c17a0760511c7c2e3de153345ead46e3d491c23e5ddb0089",
+    "pkg/mcp/config.go": "8b6aae37ebde778e25679166e56c41ff55be59e46e5ec2610aba51e976b7aa00",
+    "pkg/mcp/schema.go": "2907546f1ff501c85d181e23e8ac3a08da89a757bb37efe1c59b5cc860c45d4c",
+    "pkg/mcp/config_test.go": "ae5372bc88c3c95dcfff8cd57b49cdaa88b1920ea2a4d0306d620d5687f45291",
+    "pkg/mcp/schema_test.go": "ee07c43dd28215dd59f88888a146130fcd99f09cf0189b86466bc929025e337c",
+    "internal/mcptest/server.go": "6f4594bb1d313fbce032b3e657164ab9870e2bcfa733f4ee7c1d6c73e5016a8b",
+    "internal/mcptest/server_test.go": "dabe6ceced637acb881695473c23dcd4fba4aeec9022680ce1c724029fdace1f",
+    "internal/mcptest/fixtures_test.go": "666718066cf2ea07a166c6f987ae29956f09ed5f527b760b7e17de50b58ff7f2",
+    "internal/mcptest/corpus.go": "474b5db9e6f4e5c9cc204a44023320a459568792dd1fd71c21b1cf73876404aa",
+    "internal/mcptest/gate.go": "32d472eeaab3da0aa5adc2ea525f41f5906d9a2530c986810ccf3fb524709e94",
+    "internal/mcptest/corpus_test.go": "623384bba686a1718729799eb7d36cb25920a45932125d9c53364e599547a759",
+    "internal/mcptest/gate_test.go": "6bca9f7a4a446a5910faeb35c9112a66b4cf2f02d650de2ee663305d51a70236",
+    "internal/mcptest/testdata/manifest.json": "66b35280769d86f907967c680e617579ca6f9c1c43ae3eec4f679de46799329a",
+    "internal/mcptest/testdata/artifact.txt": "7d26a531a66b8af9dd1e3b30caa2612608410c0e0c0b6c6b158b281ac739f2a6",
+    "internal/mcptest/testdata/x64dbg/modules-partial.json": "4c09bb0771160b82451abf497436bfd18de1b9b3ef0dde649ffb65c0f92204eb",
+    "internal/mcptest/testdata/x64dbg/modules-events-state.json": "76778bf0c9c31098a4de4b8a2c044adb5ba3649352481071c1101b80595b2f5a",
+    "internal/mcptest/testdata/x64dbg/status-paused.json": "3831e48007530e1c895e0c467f3f204a2b0e8c83426bf7de6caf603fb4550d18",
+    "internal/mcptest/testdata/x64dbg/status-locked.json": "15f508045be4d7d23d82e1ca943073871b18cbf1624e71a79dbeaa4314e6eb5a",
+    "internal/mcptest/testdata/x64dbg/status-no-target.json": "dd5170a41627f57b717304337f4dd1076c7d216d24a3a18d4914a4b5a10d859f",
+    "internal/mcptest/testdata/x64dbg/malformed-json.json": "6ef6b9252675b41929b24f4f39620026583c05530858c784aa2d2093daa13e57",
+    "internal/mcptest/testdata/x64dbg/modules-no-target.json": "7fb0c8233f01c1df7529542b7c4527efd43840949c444fe0899902e599ac7515",
+    "internal/mcptest/testdata/x64dbg/malformed-content.json": "cc20ccba70af3f58391e984244185989a57304532e80514eea9246f800c69642",
+    "internal/mcptest/testdata/x64dbg/status-running.json": "c34eb82fed86385222b40b954e1a44112919fc209a460f165f0f069dd83ef2df",
+    "internal/mcptest/testdata/northbound/tool-error.json": "ad9e03a3b85e4a33e39b618169e6c4f78036c45547c55fce48dbea0f4acb2ecd",
+    "internal/mcptest/testdata/northbound/page-one.json": "cfff771e726053b1c559b9041f26cd3c90aaabac47f0d35f2e91e8a5a4bdb597",
+    "internal/mcptest/testdata/northbound/duplicate.json": "b75dc282dfdad133eb8258702d304238587b8071d33682c3f2cebe16bf76e40d",
+    "internal/mcptest/testdata/northbound/summary.json": "b7ecd982ee79363c01e671be7221b6485caa3f4b0d9a3d82ee901affd684cfd4",
+    "internal/mcptest/testdata/northbound/catalog.json": "8c9edf4e330c2d8046a936aa24515e681ab90bb2c4038a5f1e6f18a029002431",
+    "internal/mcptest/testdata/northbound/invalid-schema.json": "75752e1679cf5b97f0e1e50888724bfd449596378a50939aba435ad932c3d51d",
+    "internal/mcptest/testdata/northbound/page-two.json": "6c152a8250c5139554e0e52d40b3f4468e45041680ad2e401ce09e51ae9e093d",
+    "internal/mcptest/testdata/northbound/metadata.json": "f4a66ee74c90fbf36ff70fc7990e707831168a6e206202c34c0d212b802dd084",
+    "internal/mcptest/testdata/northbound/cycle.json": "fdd8da9a3aac7ff821413acbd0ca03161cba032879d9b18bc5486707dc68f51d",
+    "go.mod": "2444891be199e234a13f530f6498cc4b929fd5e65ae72293c27b29623e7ce220",
+    "go.sum": "bf16630f0e99cd173f38518ae707c8804b18ab60423471784155520b709ca02b"
+  },
+  "audit": "mcp-stage1-audit.md",
+  "raw_race_report": "mcp-stage1-audit-race.jsonl",
+  "raw_race_sha256": "8caea8ab310f04b7803ea681d973290888e514a45551b1260a8347d156b78b97",
+  "packages": {
+    "pentagi/internal/mcptest": {
+      "top_level": 17,
+      "subtests": 37
+    },
+    "pentagi/pkg/mcp": {
+      "top_level": 46,
+      "subtests": 215
+    }
+  },
+  "checks": [
+    {
+      "command": "go test -race -json -count=1 -timeout=90s ./pkg/mcp ./internal/mcptest",
+      "result": "passed"
+    },
+    {
+      "command": "go vet ./pkg/mcp ./internal/mcptest",
+      "result": "passed"
+    },
+    {
+      "command": "gofmt -l pkg/mcp internal/mcptest",
+      "result": "passed"
+    },
+    {
+      "command": "git diff --check and explicit changed-file whitespace/link checks",
+      "result": "passed"
+    }
+  ],
+  "mutation_command": "go test -race -json -count=1 -timeout=40s -run 'TestHTTP_CallTool_ReadsBounded|TestHTTP_Connect_RejectsMalformed' ./pkg/mcp",
+  "mutation_reproduction": "Copy backend/go.mod, go.sum, pkg/mcp and internal/mcptest into an isolated directory. Apply each recorded exact single replacement, run the command sequentially under the recorded process-family bounds, require test assertion failures rather than compilation failures, restore before the next mutation and verify passing baseline/restored controls.",
+  "workspace_source_unchanged_by_mutations": true,
+  "before_fix_reproductions": {
+    "reproduced": [
+      "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"json\"_duplicate_error_flag",
+      "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"json\"_null_error_flag",
+      "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"json\"_case_aliased_error_flag",
+      "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"json\"_duplicate_nested_observation",
+      "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"json\"_null_structured_result",
+      "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"json\"_array_structured_result",
+      "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"json\"_primitive_structured_result",
+      "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"json\"_unnegotiated_input_request",
+      "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"json\"_unknown_result_type",
+      "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\n\"_duplicate_error_flag",
+      "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\n\"_null_error_flag",
+      "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\n\"_case_aliased_error_flag",
+      "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\n\"_duplicate_nested_observation",
+      "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\n\"_null_structured_result",
+      "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\n\"_array_structured_result",
+      "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\n\"_primitive_structured_result",
+      "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\n\"_unnegotiated_input_request",
+      "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\n\"_unknown_result_type",
+      "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\r\\n\"_duplicate_error_flag",
+      "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\r\\n\"_null_error_flag",
+      "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\r\\n\"_case_aliased_error_flag",
+      "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\r\\n\"_duplicate_nested_observation",
+      "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\r\\n\"_null_structured_result",
+      "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\r\\n\"_array_structured_result",
+      "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\r\\n\"_primitive_structured_result",
+      "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\r\\n\"_unnegotiated_input_request",
+      "TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream/\"\\r\\n\"_unknown_result_type"
+    ],
+    "identity-reproduced": [
+      "TestHTTP_Connect_RejectsMalformedInitialization/missing_name",
+      "TestHTTP_Connect_RejectsMalformedInitialization/missing_version",
+      "TestHTTP_Connect_RejectsMalformedInitialization/null_name",
+      "TestHTTP_Connect_RejectsMalformedInitialization/null_version",
+      "TestHTTP_Connect_RejectsMalformedInitialization/empty_name",
+      "TestHTTP_Connect_RejectsMalformedInitialization/case_aliased_name"
+    ]
+  },
+  "toolchain_archive_sha256": "5c2c3b16caefa1d968a94c1daca04a7ca301a496d9b086e17ad77bb81393f053",
+  "unchanged_metadata_sha256": {
+    "backend/go.mod": "2444891be199e234a13f530f6498cc4b929fd5e65ae72293c27b29623e7ce220",
+    "backend/go.sum": "bf16630f0e99cd173f38518ae707c8804b18ab60423471784155520b709ca02b",
+    "licenses/modelcontextprotocol-go-sdk-v1.9.0.LICENSE": "af679003d933f045393a6a029f43da113f9ae364eac651d9ae268392985580f5",
+    "PentAGI_REA_MCP_Integration_Architecture_v0.3-R2_WORKFLOW_REVIEW_CANDIDATE.md": "b168656f50c940dd16847acaf6a5dd5eb2aeba6c44664543191291bc1fc09e34",
+    "PA-REA-X64DBG-001_Target_Profile_v0.1.md": "06a64caee4570dc4625190ca9acc73f585285b53bbc19f5b436f1683f16e5d45"
+  },
+  "not_run": [
+    "full backend suite",
+    "authentication suite rerun (unchanged ownership boundary)",
+    "application build rerun (isolated library, no startup wiring change)",
+    "PostgreSQL/Docker/frontend tiers",
+    "live providers",
+    "real REA/x64dbg/Windows/kernel/Hyper-V/IDA/WinDbg workflows"
+  ]
+}

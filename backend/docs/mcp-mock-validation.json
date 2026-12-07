@@ -1,0 +1,524 @@
+{
+  "milestone": "S1.3",
+  "date": "2026-12-07",
+  "go": "1.26.5",
+  "sdk": "github.com/modelcontextprotocol/go-sdk v1.9.0",
+  "protocol": "2025-11-25",
+  "scope": "Synthetic loopback mock harness only; Stage 1 S1.4/S1.5 and real endpoints remain pending",
+  "fixture_manifest": "../internal/mcptest/testdata/manifest.json",
+  "fixture_manifest_sha256": "66b35280769d86f907967c680e617579ca6f9c1c43ae3eec4f679de46799329a",
+  "raw_race_report": "mcp-mock-race.jsonl",
+  "checks": [
+    {
+      "command": "go test -race -json -count=1 -timeout=30s ./internal/mcptest",
+      "result": "passed; identical throwaway baseline and restored controls"
+    },
+    {
+      "command": "go test -race -count=1 -timeout=60s ./internal/mcptest ./pkg/mcp",
+      "result": "passed; mock harness plus existing client regression suite"
+    },
+    {
+      "command": "go vet ./internal/mcptest ./pkg/mcp",
+      "result": "passed"
+    },
+    {
+      "command": "go build ./internal/mcptest",
+      "result": "passed"
+    }
+  ],
+  "mutation_qualification": "26 selected sequential faults, each in its own 60-second/1-GiB process family; not an exhaustive mutation score; repository source hashes unchanged",
+  "mutation_results": {
+    "baseline": {
+      "name": "baseline",
+      "returncode": 0,
+      "seconds": 1.972,
+      "peak_family_rss_bytes": 203862016,
+      "failures": [],
+      "passed_top_level": 16,
+      "passed_subtests": 37
+    },
+    "mutants": [
+      {
+        "name": "manifest_version",
+        "returncode": 1,
+        "seconds": 0.748,
+        "peak_family_rss_bytes": 211820544,
+        "failures": [
+          "TestCorpus_LoadCorpus_RefusesChangedOrAmbiguousFixtures/unsupported_version",
+          "TestCorpus_LoadCorpus_RefusesChangedOrAmbiguousFixtures",
+          "TestCorpus_DefaultCorpus_PreservesIndependentIdentityAndCopies"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 13,
+        "change": {
+          "file": "backend/internal/mcptest/corpus.go",
+          "before": "manifest.Version != 1",
+          "after": "manifest.Version != 2"
+        }
+      },
+      {
+        "name": "manifest_hash",
+        "returncode": 1,
+        "seconds": 0.737,
+        "peak_family_rss_bytes": 208482304,
+        "failures": [
+          "TestCorpus_LoadCorpus_RefusesChangedOrAmbiguousFixtures/changed_bytes",
+          "TestCorpus_LoadCorpus_RefusesChangedOrAmbiguousFixtures/wrong_recorded_digest",
+          "TestCorpus_LoadCorpus_RefusesChangedOrAmbiguousFixtures"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 12,
+        "change": {
+          "file": "backend/internal/mcptest/corpus.go",
+          "before": "hex.EncodeToString(digest[:]) != fixture.SHA256",
+          "after": "hex.EncodeToString(digest[:]) == \"never\""
+        }
+      },
+      {
+        "name": "manifest_size",
+        "returncode": 1,
+        "seconds": 0.741,
+        "peak_family_rss_bytes": 215343104,
+        "failures": [
+          "TestCorpus_LoadCorpus_RefusesChangedOrAmbiguousFixtures/recorded_size_exceeds_data",
+          "TestCorpus_LoadCorpus_RefusesChangedOrAmbiguousFixtures"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 13,
+        "change": {
+          "file": "backend/internal/mcptest/corpus.go",
+          "before": "len(data) != fixture.Bytes",
+          "after": "len(data) == -1"
+        }
+      },
+      {
+        "name": "manifest_approval",
+        "returncode": 1,
+        "seconds": 0.741,
+        "peak_family_rss_bytes": 212590592,
+        "failures": [
+          "TestCorpus_LoadCorpus_RefusesChangedOrAmbiguousFixtures/expanded_approval",
+          "TestCorpus_LoadCorpus_RefusesChangedOrAmbiguousFixtures"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 13,
+        "change": {
+          "file": "backend/internal/mcptest/corpus.go",
+          "before": "!slices.Equal(manifest.ApprovedTools, []string{\"fixture_metadata\"})",
+          "after": "false"
+        }
+      },
+      {
+        "name": "manifest_copy",
+        "returncode": 1,
+        "seconds": 0.743,
+        "peak_family_rss_bytes": 208228352,
+        "failures": [
+          "TestCorpus_DefaultCorpus_PreservesIndependentIdentityAndCopies"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/internal/mcptest/corpus.go",
+          "before": "manifest.ApprovedTools = slices.Clone(manifest.ApprovedTools)",
+          "after": "manifest.ApprovedTools = c.manifest.ApprovedTools"
+        }
+      },
+      {
+        "name": "fixture_copy",
+        "returncode": 1,
+        "seconds": 0.672,
+        "peak_family_rss_bytes": 208990208,
+        "failures": [
+          "TestCorpus_DefaultCorpus_PreservesIndependentIdentityAndCopies"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/internal/mcptest/corpus.go",
+          "before": "return bytes.Clone(data), nil",
+          "after": "return data, nil"
+        }
+      },
+      {
+        "name": "downstream_payload",
+        "returncode": 1,
+        "seconds": 0.736,
+        "peak_family_rss_bytes": 209440768,
+        "failures": [
+          "TestCorpus_Read_KeepsDownstreamShapesSeparateFromNorthboundResults/status-paused",
+          "TestCorpus_Read_KeepsDownstreamShapesSeparateFromNorthboundResults"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 6,
+        "change": {
+          "file": "backend/internal/mcptest/testdata/x64dbg/status-paused.json",
+          "before": "status: PAUSED",
+          "after": "status: RUNNING"
+        },
+        "fixture_manifest_note": "The throwaway manifest digest/size was updated with the changed fixture; independent known-answer assertions still failed."
+      },
+      {
+        "name": "option_scope",
+        "returncode": 1,
+        "seconds": 0.682,
+        "peak_family_rss_bytes": 208781312,
+        "failures": [
+          "TestServer_Start_RestrictsOptionsAndLoopbackBinding"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/internal/mcptest/server.go",
+          "before": "if !slices.Contains(option.allowed, *option.value) {",
+          "after": "if false {"
+        }
+      },
+      {
+        "name": "mock_identity",
+        "returncode": 1,
+        "seconds": 0.683,
+        "peak_family_rss_bytes": 207405056,
+        "failures": [
+          "TestServer_Handle_RoundTripsIndependentKnownAnswer/json",
+          "TestServer_Handle_RoundTripsIndependentKnownAnswer/sse",
+          "TestServer_Handle_RoundTripsIndependentKnownAnswer"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/internal/mcptest/server.go",
+          "before": "\"name\": identity.Name",
+          "after": "\"name\": \"not-a-mock\""
+        }
+      },
+      {
+        "name": "synthetic_digest",
+        "returncode": 1,
+        "seconds": 0.733,
+        "peak_family_rss_bytes": 211750912,
+        "failures": [
+          "TestServer_Handle_RoundTripsIndependentKnownAnswer/json",
+          "TestServer_Handle_RoundTripsIndependentKnownAnswer/sse",
+          "TestServer_Handle_RoundTripsIndependentKnownAnswer"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/internal/mcptest/testdata/northbound/metadata.json",
+          "before": "7d26a531a66b8af9dd1e3b30caa2612608410c0e0c0b6c6b158b281ac739f2a6",
+          "after": "0d26a531a66b8af9dd1e3b30caa2612608410c0e0c0b6c6b158b281ac739f2a6"
+        },
+        "fixture_manifest_note": "The throwaway manifest digest/size was updated with the changed fixture; independent known-answer assertions still failed."
+      },
+      {
+        "name": "tool_approval",
+        "returncode": 1,
+        "seconds": 0.682,
+        "peak_family_rss_bytes": 231096320,
+        "failures": [
+          "TestServer_Handle_DeniesUnapprovedToolsAndWrongFixtureBeforeStart"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/internal/mcptest/server.go",
+          "before": "params.Name != \"fixture_metadata\"",
+          "after": "false"
+        }
+      },
+      {
+        "name": "fixture_binding",
+        "returncode": 1,
+        "seconds": 0.737,
+        "peak_family_rss_bytes": 212013056,
+        "failures": [
+          "TestServer_Handle_DeniesUnapprovedToolsAndWrongFixtureBeforeStart"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/internal/mcptest/server.go",
+          "before": "fixtureID != s.corpus.manifest.FixtureID",
+          "after": "fixtureID == \"never\""
+        }
+      },
+      {
+        "name": "page_routing",
+        "returncode": 1,
+        "seconds": 0.743,
+        "peak_family_rss_bytes": 209264640,
+        "failures": [
+          "TestServer_Handle_ServesCatalogScenariosWithoutAutomaticAdmission/paged",
+          "TestServer_Handle_ServesCatalogScenariosWithoutAutomaticAdmission"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 4,
+        "change": {
+          "file": "backend/internal/mcptest/server.go",
+          "before": "id = \"page-two\"",
+          "after": "id = \"page-one\""
+        }
+      },
+      {
+        "name": "fault_selection",
+        "returncode": 1,
+        "seconds": 0.745,
+        "peak_family_rss_bytes": 209031168,
+        "failures": [
+          "TestServer_Handle_ExposesDeterministicRepliesAndFaults/rpc_error",
+          "TestServer_Handle_ExposesDeterministicRepliesAndFaults/malformed_json",
+          "TestServer_Handle_ExposesDeterministicRepliesAndFaults/missing_content",
+          "TestServer_Handle_ExposesDeterministicRepliesAndFaults/disconnect",
+          "TestServer_Handle_ExposesDeterministicRepliesAndFaults"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 2,
+        "change": {
+          "file": "backend/internal/mcptest/server.go",
+          "before": "switch s.options.Fault {",
+          "after": "switch \"none\" {"
+        }
+      },
+      {
+        "name": "cancel_at_result",
+        "returncode": 1,
+        "seconds": 5.769,
+        "peak_family_rss_bytes": 209641472,
+        "failures": [
+          "TestServer_Handle_ObservesCancellationAtControlledPhases/before_result",
+          "TestServer_Handle_ObservesCancellationAtControlledPhases"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/internal/mcptest/server.go",
+          "before": "s.options.BeforeResult.wait(ctx)",
+          "after": "s.options.BeforeResult.wait(s.lifetime)"
+        }
+      },
+      {
+        "name": "cancelled_write",
+        "returncode": 1,
+        "seconds": 5.728,
+        "peak_family_rss_bytes": 209465344,
+        "failures": [
+          "TestServer_Handle_ObservesCancellationAtControlledPhases/before_write",
+          "TestServer_Handle_ObservesCancellationAtControlledPhases"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/internal/mcptest/server.go",
+          "before": "s.options.BeforeWrite.wait(ctx)",
+          "after": "s.options.BeforeWrite.wait(s.lifetime)"
+        }
+      },
+      {
+        "name": "bearer_gate",
+        "returncode": 1,
+        "seconds": 0.685,
+        "peak_family_rss_bytes": 234020864,
+        "failures": [
+          "TestServer_Handle_AuthenticatesEveryRouteAndRefusesSessionReplacement"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/internal/mcptest/server.go",
+          "before": "subtle.ConstantTimeCompare([]byte(r.Header.Get(\"Authorization\")), []byte(\"Bearer \"+s.options.Token)) != 1",
+          "after": "subtle.ConstantTimeCompare([]byte(r.Header.Get(\"Authorization\")), []byte(\"Bearer \"+s.options.Token)) < 0"
+        }
+      },
+      {
+        "name": "single_session",
+        "returncode": 1,
+        "seconds": 0.742,
+        "peak_family_rss_bytes": 210939904,
+        "failures": [
+          "TestServer_Handle_AuthenticatesEveryRouteAndRefusesSessionReplacement"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/internal/mcptest/server.go",
+          "before": "if s.session {",
+          "after": "if false {"
+        }
+      },
+      {
+        "name": "harness_cancel",
+        "returncode": 1,
+        "seconds": 5.72,
+        "peak_family_rss_bytes": 209076224,
+        "failures": [
+          "TestServer_Close_SettlesOwnedRequestsAndReportsInterruptedCleanup"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/internal/mcptest/server.go",
+          "before": "s.cancel()",
+          "after": "func() {}()"
+        }
+      },
+      {
+        "name": "reply_length",
+        "returncode": 1,
+        "seconds": 5.756,
+        "peak_family_rss_bytes": 235241472,
+        "failures": [
+          "TestServer_Close_SettlesOwnedRequestsAndReportsInterruptedCleanup"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/internal/mcptest/server.go",
+          "before": "w.Header().Set(\"Content-Length\", strconv.Itoa(len(data)))",
+          "after": "w.Header().Set(\"X-Mock-Length\", strconv.Itoa(len(data)))"
+        }
+      },
+      {
+        "name": "reply_flush",
+        "returncode": 1,
+        "seconds": 5.692,
+        "peak_family_rss_bytes": 216334336,
+        "failures": [
+          "TestServer_Close_SettlesOwnedRequestsAndReportsInterruptedCleanup"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/internal/mcptest/server.go",
+          "before": "err = http.NewResponseController(w).Flush()",
+          "after": "err = nil"
+        }
+      },
+      {
+        "name": "capability_negotiation",
+        "returncode": 1,
+        "seconds": 0.688,
+        "peak_family_rss_bytes": 228274176,
+        "failures": [
+          "TestServer_Handle_RejectsUnavailableCapabilitiesAndProtocols"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/internal/mcptest/server.go",
+          "before": "if !s.options.WithoutTools {",
+          "after": "if true {"
+        }
+      },
+      {
+        "name": "notification_cancel",
+        "returncode": 1,
+        "seconds": 5.678,
+        "peak_family_rss_bytes": 211173376,
+        "failures": [
+          "TestServer_Handle_SeparatesExplicitCancellationFromSocketCancellation"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/internal/mcptest/server.go",
+          "before": "cancel := s.ops[string(params.RequestID)]",
+          "after": "cancel := s.ops[\"nonexistent\"]"
+        }
+      },
+      {
+        "name": "request_size",
+        "returncode": 1,
+        "seconds": 0.682,
+        "peak_family_rss_bytes": 233271296,
+        "failures": [
+          "TestServer_Handle_RejectsMalformedAndOversizeRequests"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/internal/mcptest/server.go",
+          "before": "len(data) > 16384",
+          "after": "len(data) > 20000"
+        }
+      },
+      {
+        "name": "gate_release",
+        "returncode": 1,
+        "seconds": 0.748,
+        "peak_family_rss_bytes": 210513920,
+        "failures": [
+          "TestGate_Release_UnblocksControlledOperationIdempotently"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/internal/mcptest/gate.go",
+          "before": "close(g.release)",
+          "after": "close(g.entered)"
+        }
+      },
+      {
+        "name": "gate_wait_cancel",
+        "returncode": 1,
+        "seconds": 0.735,
+        "peak_family_rss_bytes": 206483456,
+        "failures": [
+          "TestGate_WaitEntered_HonorsCancelledWait"
+        ],
+        "passed_top_level": 0,
+        "passed_subtests": 0,
+        "change": {
+          "file": "backend/internal/mcptest/gate.go",
+          "before": "return ctx.Err()",
+          "after": "return nil"
+        }
+      }
+    ],
+    "restored": {
+      "name": "restored",
+      "returncode": 0,
+      "seconds": 1.531,
+      "peak_family_rss_bytes": 203292672,
+      "failures": [],
+      "passed_top_level": 16,
+      "passed_subtests": 37
+    },
+    "source_sha256": {
+      "server.go": "ec265cc12063f09d803d6a7f41b3412348bd234c6e0adb5c281e938948887caa",
+      "server_test.go": "a0d93f7e489eaf20f01ca0a733688b50f2702dd440872ca7592d3ccd3cb7845f",
+      "fixtures_test.go": "666718066cf2ea07a166c6f987ae29956f09ed5f527b760b7e17de50b58ff7f2",
+      "corpus.go": "474b5db9e6f4e5c9cc204a44023320a459568792dd1fd71c21b1cf73876404aa",
+      "gate.go": "32d472eeaab3da0aa5adc2ea525f41f5906d9a2530c986810ccf3fb524709e94",
+      "corpus_test.go": "623384bba686a1718729799eb7d36cb25920a45932125d9c53364e599547a759",
+      "gate_test.go": "6bca9f7a4a446a5910faeb35c9112a66b4cf2f02d650de2ee663305d51a70236",
+      "testdata/manifest.json": "66b35280769d86f907967c680e617579ca6f9c1c43ae3eec4f679de46799329a",
+      "testdata/artifact.txt": "7d26a531a66b8af9dd1e3b30caa2612608410c0e0c0b6c6b158b281ac739f2a6",
+      "testdata/x64dbg/modules-partial.json": "4c09bb0771160b82451abf497436bfd18de1b9b3ef0dde649ffb65c0f92204eb",
+      "testdata/x64dbg/modules-events-state.json": "76778bf0c9c31098a4de4b8a2c044adb5ba3649352481071c1101b80595b2f5a",
+      "testdata/x64dbg/status-paused.json": "3831e48007530e1c895e0c467f3f204a2b0e8c83426bf7de6caf603fb4550d18",
+      "testdata/x64dbg/status-locked.json": "15f508045be4d7d23d82e1ca943073871b18cbf1624e71a79dbeaa4314e6eb5a",
+      "testdata/x64dbg/status-no-target.json": "dd5170a41627f57b717304337f4dd1076c7d216d24a3a18d4914a4b5a10d859f",
+      "testdata/x64dbg/malformed-json.json": "6ef6b9252675b41929b24f4f39620026583c05530858c784aa2d2093daa13e57",
+      "testdata/x64dbg/modules-no-target.json": "7fb0c8233f01c1df7529542b7c4527efd43840949c444fe0899902e599ac7515",
+      "testdata/x64dbg/malformed-content.json": "cc20ccba70af3f58391e984244185989a57304532e80514eea9246f800c69642",
+      "testdata/x64dbg/status-running.json": "c34eb82fed86385222b40b954e1a44112919fc209a460f165f0f069dd83ef2df",
+      "testdata/northbound/tool-error.json": "ad9e03a3b85e4a33e39b618169e6c4f78036c45547c55fce48dbea0f4acb2ecd",
+      "testdata/northbound/page-one.json": "cfff771e726053b1c559b9041f26cd3c90aaabac47f0d35f2e91e8a5a4bdb597",
+      "testdata/northbound/duplicate.json": "b75dc282dfdad133eb8258702d304238587b8071d33682c3f2cebe16bf76e40d",
+      "testdata/northbound/summary.json": "b7ecd982ee79363c01e671be7221b6485caa3f4b0d9a3d82ee901affd684cfd4",
+      "testdata/northbound/catalog.json": "8c9edf4e330c2d8046a936aa24515e681ab90bb2c4038a5f1e6f18a029002431",
+      "testdata/northbound/invalid-schema.json": "75752e1679cf5b97f0e1e50888724bfd449596378a50939aba435ad932c3d51d",
+      "testdata/northbound/page-two.json": "6c152a8250c5139554e0e52d40b3f4468e45041680ad2e401ce09e51ae9e093d",
+      "testdata/northbound/metadata.json": "f4a66ee74c90fbf36ff70fc7990e707831168a6e206202c34c0d212b802dd084",
+      "testdata/northbound/cycle.json": "fdd8da9a3aac7ff821413acbd0ca03161cba032879d9b18bc5486707dc68f51d"
+    }
+  },
+  "not_run": [
+    "Complete paginated discovery/schema admission",
+    "Broader S1.5 lifecycle qualification",
+    "Agent/model integration",
+    "Real REA/x64dbg/Windows endpoint",
+    "Full backend suite and Docker/PostgreSQL live tiers"
+  ]
+}

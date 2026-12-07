@@ -1,0 +1,28 @@
+{
+  "tools": [
+    {
+      "name": "fixture_metadata",
+      "description": "Synthetic fixture metadata only. No native debugger access.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fixture_id": {
+            "type": "string",
+            "enum": [
+              "synthetic-x64-001"
+            ]
+          }
+        },
+        "required": [
+          "fixture_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    }
+  ],
+  "nextCursor": "page-two"
+}

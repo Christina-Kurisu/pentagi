@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "servers": [
+    {
+      "name": "rea_lab",
+      "url": "https://rea.example.invalid/mcp",
+      "token_file": "/run/secrets/rea_mcp_token",
+      "connect_timeout_seconds": 10,
+      "discovery_timeout_seconds": 30,
+      "call_timeout_seconds": 60,
+      "max_catalog_bytes": 1048576,
+      "max_result_bytes": 1048576,
+      "max_tools": 128,
+      "max_pages": 32
+    }
+  ]
+}

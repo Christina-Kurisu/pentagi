@@ -1,0 +1,1026 @@
+{
+  "milestone": "S1.2",
+  "date": "2026-12-07",
+  "scope": "Isolated client library and loopback controlled endpoints; no agent, real REA or x64dbg acceptance",
+  "go": "1.26.5",
+  "sdk": {
+    "module": "github.com/modelcontextprotocol/go-sdk",
+    "version": "v1.9.0",
+    "commit": "a6e937f87440453759a4f21604ee9640372d350d",
+    "sum": "h1:XVjBrIMg82x7ff2bqwSPgRThLp4TC1lGTX74Ofaie1g=",
+    "protocol": "2025-11-25",
+    "license_file": "licenses/modelcontextprotocol-go-sdk-v1.9.0.LICENSE"
+  },
+  "checks": [
+    {
+      "command": "go test -race -json -count=1 -timeout=45s ./pkg/mcp",
+      "result": "passed",
+      "location": "throwaway copy with identical source; baseline and restored controls"
+    },
+    {
+      "command": "go vet ./pkg/mcp",
+      "result": "passed"
+    },
+    {
+      "command": "go test -race -count=1 -timeout=120s ./pkg/server/auth",
+      "result": "passed"
+    },
+    {
+      "command": "go build -trimpath -o /tmp/pentagi-mcp-check ./cmd/pentagi",
+      "result": "passed"
+    }
+  ],
+  "top_level_tests": 21,
+  "subtests": 115,
+  "passing_tests": [
+    {
+      "test": "TestClient_NewClient_ValidatesWithoutReadingCredentials",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestClient_Connect_AuthenticatesAndPinsProtocol",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestClient_Connect_RejectsUnsupportedNegotiation/{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{\"tools\":{}},\"serverInfo\":{\"name\":\"fixture\",\"version\":\"1\"}}",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestClient_Connect_RejectsUnsupportedNegotiation/{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{},\"serverInfo\":{\"name\":\"fixture\",\"version\":\"1\"}}",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestClient_Connect_RejectsUnsupportedNegotiation",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestClient_Connect_RejectsInvalidTokensBeforeDispatch/length_0",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestClient_Connect_RejectsInvalidTokensBeforeDispatch/length_10",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestClient_Connect_RejectsInvalidTokensBeforeDispatch/length_10#01",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestClient_Connect_RejectsInvalidTokensBeforeDispatch/length_7",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestClient_Connect_RejectsInvalidTokensBeforeDispatch/length_12",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestClient_Connect_RejectsInvalidTokensBeforeDispatch/length_8193",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestClient_Connect_RejectsInvalidTokensBeforeDispatch",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestClient_CallTool_PreservesResultsAndTypedFailures/success",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestClient_CallTool_PreservesResultsAndTypedFailures/tool_failure",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestClient_CallTool_PreservesResultsAndTypedFailures/rpc_failure",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestClient_CallTool_PreservesResultsAndTypedFailures",
+      "elapsed_seconds": 0.01
+    },
+    {
+      "test": "TestClient_CallTool_RejectsLocalWorkBeforeDispatch",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestClient_ListToolsPage_PreservesCursorWithoutAdmittingCatalog",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestClient_CallTool_InteroperatesWithPinnedSDKServer",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestClient_Close_CancelsActiveWorkAndSealsAdmission",
+      "elapsed_seconds": 0.1
+    },
+    {
+      "test": "TestClient_Close_RetainsOwnershipWhenWaitIsCancelled",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestClient_Close_BoundsRemoteDelete",
+      "elapsed_seconds": 1
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/omitted_limits_receive_bounded_defaults",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/explicit_limits_replace_defaults",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/empty_input",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/malformed_document",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/null_document",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/unsupported_version",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/missing_version",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/empty_server_list",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/unknown_root_field",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/inline_credentials",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/wrong_field_type",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/null_limit",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/null_server",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/duplicate_names",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/invalid_name",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/long_name",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/relative_credential_reference",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/missing_credential_reference",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/nul_credential_reference",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/multiple_documents",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/trailing_garbage",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/duplicate_root_field",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/duplicate_escaped_field",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/duplicate_valid_server_field",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/oversized_valid_document",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/excessive_nesting",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/too_many_servers",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/literal_loopback_http://127.0.0.1:9094/mcp",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/literal_loopback_http://[::1]:9094/mcp",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/literal_loopback_http://[::ffff:127.0.0.1]:9094/mcp",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_endpoint_/mcp",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_endpoint_http://localhost:9094/mcp",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_endpoint_http://192.0.2.1/mcp",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_endpoint_http://0.0.0.0:9094/mcp",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_endpoint_ftp://example.invalid/mcp",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_endpoint_https://user:do-not-disclose@example.invalid/mcp",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_endpoint_https://example.invalid/mcp?token=do-not-disclose",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_endpoint_https://example.invalid/mcp?",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_endpoint_https://example.invalid/mcp#do-not-disclose",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_endpoint_https://example.invalid/mcp#",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_endpoint_https://example.invalid:0/mcp",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_endpoint_https://example.invalid:65536/mcp",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_endpoint_https://example.invalid:/mcp",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_endpoint_https://example.invalid:do-not-disclose/mcp",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_endpoint__https://example.invalid/mcp",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_connect_timeout_seconds_at_-1",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_connect_timeout_seconds_at_0",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_connect_timeout_seconds_at_3601",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_discovery_timeout_seconds_at_-1",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_discovery_timeout_seconds_at_0",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_discovery_timeout_seconds_at_3601",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_call_timeout_seconds_at_-1",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_call_timeout_seconds_at_0",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_call_timeout_seconds_at_3601",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_max_catalog_bytes_at_-1",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_max_catalog_bytes_at_0",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_max_catalog_bytes_at_16777217",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_max_result_bytes_at_-1",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_max_result_bytes_at_0",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_max_result_bytes_at_16777217",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_max_tools_at_-1",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_max_tools_at_0",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_max_tools_at_1025",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_max_pages_at_-1",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_max_pages_at_0",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers/refuse_max_pages_at_1025",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_ParseConfig_ValidatesAndNormalizesServers",
+      "elapsed_seconds": 0.01
+    },
+    {
+      "test": "TestConfig_LoadConfig_ControlsFileAccess/disabled_ignores_missing_path",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_LoadConfig_ControlsFileAccess/disabled_ignores_invalid_document",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_LoadConfig_ControlsFileAccess/disabled_ignores_empty_path",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_LoadConfig_ControlsFileAccess/enabled_reads_metadata_without_requiring_credentials",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_LoadConfig_ControlsFileAccess/enabled_requires_absolute_path",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_LoadConfig_ControlsFileAccess/enabled_requires_a_path",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_LoadConfig_ControlsFileAccess/enabled_refuses_directory",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_LoadConfig_ControlsFileAccess/enabled_validates_document",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_LoadConfig_ControlsFileAccess/enabled_bounds_file_read",
+      "elapsed_seconds": 0.01
+    },
+    {
+      "test": "TestConfig_LoadConfig_ControlsFileAccess/enabled_reports_missing_file",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestConfig_LoadConfig_ControlsFileAccess",
+      "elapsed_seconds": 0.01
+    },
+    {
+      "test": "TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay/unauthorized",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay/forbidden",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay/expired_session",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay/unavailable",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay/malformed",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay/disconnect",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay/missing_content",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay",
+      "elapsed_seconds": 0.02
+    },
+    {
+      "test": "TestHTTP_Connect_DoesNotFollowRedirectsOrRetryAuthentication/301",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestHTTP_Connect_DoesNotFollowRedirectsOrRetryAuthentication/307",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestHTTP_Connect_DoesNotFollowRedirectsOrRetryAuthentication/401",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestHTTP_Connect_DoesNotFollowRedirectsOrRetryAuthentication",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestHTTP_RoundTrip_RejectsUnownedAndOffEndpointRequests",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestHTTP_RoundTrip_EnforcesResponseBudgetAtEveryOperation/initialize_declared_length",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestHTTP_RoundTrip_EnforcesResponseBudgetAtEveryOperation/initialize_chunked",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestHTTP_RoundTrip_EnforcesResponseBudgetAtEveryOperation/initialize_sse",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestHTTP_RoundTrip_EnforcesResponseBudgetAtEveryOperation/tools/list_declared_length",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestHTTP_RoundTrip_EnforcesResponseBudgetAtEveryOperation/tools/list_chunked",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestHTTP_RoundTrip_EnforcesResponseBudgetAtEveryOperation/tools/list_sse",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestHTTP_RoundTrip_EnforcesResponseBudgetAtEveryOperation/tools/call_declared_length",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestHTTP_RoundTrip_EnforcesResponseBudgetAtEveryOperation/tools/call_chunked",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestHTTP_RoundTrip_EnforcesResponseBudgetAtEveryOperation/tools/call_sse",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestHTTP_RoundTrip_EnforcesResponseBudgetAtEveryOperation",
+      "elapsed_seconds": 0.02
+    },
+    {
+      "test": "TestHTTP_RoundTrip_RejectsOversizeRequestBeforeDispatch",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestHTTP_CallTool_ReadsSSEWithoutStandaloneStream/\"\\n\"_empty_content",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestHTTP_CallTool_ReadsSSEWithoutStandaloneStream/\"\\n\"_missing_content",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestHTTP_CallTool_ReadsSSEWithoutStandaloneStream/\"\\n\"_rpc_error",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestHTTP_CallTool_ReadsSSEWithoutStandaloneStream/\"\\r\\n\"_empty_content",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestHTTP_CallTool_ReadsSSEWithoutStandaloneStream/\"\\r\\n\"_missing_content",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestHTTP_CallTool_ReadsSSEWithoutStandaloneStream/\"\\r\\n\"_rpc_error",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestHTTP_CallTool_ReadsSSEWithoutStandaloneStream",
+      "elapsed_seconds": 0.02
+    },
+    {
+      "test": "TestHTTP_CallTool_RejectsSSEResumeAfterPartialResponse",
+      "elapsed_seconds": 0
+    },
+    {
+      "test": "TestHTTP_RoundTrip_EnforcesConfiguredDeadlines/initialize",
+      "elapsed_seconds": 1
+    },
+    {
+      "test": "TestHTTP_RoundTrip_EnforcesConfiguredDeadlines/tools/list",
+      "elapsed_seconds": 1
+    },
+    {
+      "test": "TestHTTP_RoundTrip_EnforcesConfiguredDeadlines/tools/call",
+      "elapsed_seconds": 1
+    },
+    {
+      "test": "TestHTTP_RoundTrip_EnforcesConfiguredDeadlines",
+      "elapsed_seconds": 3.01
+    }
+  ],
+  "mutations": {
+    "selected": 22,
+    "killed": 22,
+    "mode": "Sequential throwaway tree; 60-second / 1 GiB process-family bounds; production hashes unchanged",
+    "qualification": "Targeted behavior proofs, not an exhaustive mutation score. Resume policy proof changes two independent guards together.",
+    "baseline": {
+      "name": "baseline",
+      "returncode": 0,
+      "seconds": 6.018,
+      "peak_family_rss_bytes": 207745024,
+      "failures": [],
+      "passed_top_level": 21,
+      "passed_subtests": 115
+    },
+    "restored": {
+      "name": "restored",
+      "returncode": 0,
+      "seconds": 5.562,
+      "peak_family_rss_bytes": 218099712,
+      "failures": [],
+      "passed_top_level": 21,
+      "passed_subtests": 115
+    },
+    "results": [
+      {
+        "name": "constructor_endpoint",
+        "returncode": 1,
+        "failures": [
+          "TestClient_NewClient_ValidatesWithoutReadingCredentials"
+        ],
+        "seconds": 0.9,
+        "peak_family_rss_bytes": 204697600,
+        "changes": [
+          {
+            "file": "backend/pkg/mcp/client.go",
+            "before": "validateEndpoint(config.URL) != nil",
+            "after": "false"
+          }
+        ]
+      },
+      {
+        "name": "bearer_header",
+        "returncode": 1,
+        "failures": [
+          "TestClient_Connect_AuthenticatesAndPinsProtocol"
+        ],
+        "seconds": 0.847,
+        "peak_family_rss_bytes": 211476480,
+        "changes": [
+          {
+            "file": "backend/pkg/mcp/http.go",
+            "before": "\"Bearer \"+t.token",
+            "after": "\"Bearer altered-token\""
+          }
+        ]
+      },
+      {
+        "name": "requested_protocol",
+        "returncode": 1,
+        "failures": [
+          "TestClient_Connect_AuthenticatesAndPinsProtocol"
+        ],
+        "seconds": 0.863,
+        "peak_family_rss_bytes": 216039424,
+        "changes": [
+          {
+            "file": "backend/pkg/mcp/client.go",
+            "before": "const protocolVersion = \"2025-11-25\"",
+            "after": "const protocolVersion = \"2025-06-18\""
+          }
+        ]
+      },
+      {
+        "name": "negotiated_protocol",
+        "returncode": 1,
+        "failures": [
+          "TestClient_Connect_RejectsUnsupportedNegotiation/{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{\"tools\":{}},\"serverInfo\":{\"name\":\"fixture\",\"version\":\"1\"}}",
+          "TestClient_Connect_RejectsUnsupportedNegotiation"
+        ],
+        "seconds": 0.849,
+        "peak_family_rss_bytes": 231960576,
+        "changes": [
+          {
+            "file": "backend/pkg/mcp/client.go",
+            "before": "result.ProtocolVersion != protocolVersion || ",
+            "after": ""
+          }
+        ]
+      },
+      {
+        "name": "credential_ascii",
+        "returncode": 1,
+        "failures": [
+          "TestClient_Connect_RejectsInvalidTokensBeforeDispatch/length_7",
+          "TestClient_Connect_RejectsInvalidTokensBeforeDispatch/length_12",
+          "TestClient_Connect_RejectsInvalidTokensBeforeDispatch"
+        ],
+        "seconds": 0.84,
+        "peak_family_rss_bytes": 235786240,
+        "changes": [
+          {
+            "file": "backend/pkg/mcp/client.go",
+            "before": "if ch < 0x21 || ch > 0x7e {",
+            "after": "if ch < 0 {"
+          }
+        ]
+      },
+      {
+        "name": "tool_error",
+        "returncode": 1,
+        "failures": [
+          "TestClient_CallTool_PreservesResultsAndTypedFailures/tool_failure",
+          "TestClient_CallTool_PreservesResultsAndTypedFailures"
+        ],
+        "seconds": 0.856,
+        "peak_family_rss_bytes": 205721600,
+        "changes": [
+          {
+            "file": "backend/pkg/mcp/client.go",
+            "before": "if result.IsError {",
+            "after": "if false {"
+          }
+        ]
+      },
+      {
+        "name": "wire_rpc_code",
+        "returncode": 1,
+        "failures": [
+          "TestClient_CallTool_PreservesResultsAndTypedFailures/rpc_failure",
+          "TestClient_CallTool_PreservesResultsAndTypedFailures"
+        ],
+        "seconds": 0.839,
+        "peak_family_rss_bytes": 218910720,
+        "changes": [
+          {
+            "file": "backend/pkg/mcp/http.go",
+            "before": "code: *reply.Error.Code",
+            "after": "code: -1"
+          }
+        ]
+      },
+      {
+        "name": "tool_dispatch_name",
+        "returncode": 1,
+        "failures": [
+          "TestClient_CallTool_PreservesResultsAndTypedFailures/success",
+          "TestClient_CallTool_PreservesResultsAndTypedFailures/tool_failure",
+          "TestClient_CallTool_PreservesResultsAndTypedFailures/rpc_failure",
+          "TestClient_CallTool_PreservesResultsAndTypedFailures",
+          "TestClient_CallTool_InteroperatesWithPinnedSDKServer"
+        ],
+        "seconds": 0.908,
+        "peak_family_rss_bytes": 207085568,
+        "changes": [
+          {
+            "file": "backend/pkg/mcp/client.go",
+            "before": "Name: name, Arguments: arguments",
+            "after": "Name: \"absent\", Arguments: arguments"
+          }
+        ]
+      },
+      {
+        "name": "argument_object",
+        "returncode": 1,
+        "failures": [
+          "TestClient_CallTool_RejectsLocalWorkBeforeDispatch"
+        ],
+        "seconds": 0.847,
+        "peak_family_rss_bytes": 209162240,
+        "changes": [
+          {
+            "file": "backend/pkg/mcp/client.go",
+            "before": "err != nil || object == nil",
+            "after": "err != nil"
+          }
+        ]
+      },
+      {
+        "name": "discovery_cursor",
+        "returncode": 1,
+        "failures": [
+          "TestClient_ListToolsPage_PreservesCursorWithoutAdmittingCatalog"
+        ],
+        "seconds": 0.844,
+        "peak_family_rss_bytes": 226349056,
+        "changes": [
+          {
+            "file": "backend/pkg/mcp/client.go",
+            "before": "Cursor: cursor",
+            "after": "Cursor: \"\""
+          }
+        ]
+      },
+      {
+        "name": "serialization",
+        "returncode": 1,
+        "failures": [
+          "TestClient_Close_CancelsActiveWorkAndSealsAdmission"
+        ],
+        "seconds": 0.854,
+        "peak_family_rss_bytes": 206745600,
+        "changes": [
+          {
+            "file": "backend/pkg/mcp/client.go",
+            "before": "gate: make(chan struct{}, 1)",
+            "after": "gate: make(chan struct{}, 2)"
+          }
+        ]
+      },
+      {
+        "name": "close_cancellation",
+        "returncode": 1,
+        "failures": [
+          "TestClient_Close_CancelsActiveWorkAndSealsAdmission"
+        ],
+        "seconds": 5.85,
+        "peak_family_rss_bytes": 231641088,
+        "changes": [
+          {
+            "file": "backend/pkg/mcp/client.go",
+            "before": "c.cancel()",
+            "after": "func() {}()"
+          }
+        ]
+      },
+      {
+        "name": "close_wait_outcome",
+        "returncode": 1,
+        "failures": [
+          "TestClient_Close_RetainsOwnershipWhenWaitIsCancelled"
+        ],
+        "seconds": 2.851,
+        "peak_family_rss_bytes": 199041024,
+        "changes": [
+          {
+            "file": "backend/pkg/mcp/client.go",
+            "before": "&RequestError{Operation: \"close\", Kind: \"cleanup_pending\", Outcome: Unknown, cause: ctx.Err()}",
+            "after": "nil"
+          }
+        ]
+      },
+      {
+        "name": "remote_delete_timeout",
+        "returncode": 1,
+        "failures": [
+          "TestClient_Close_BoundsRemoteDelete"
+        ],
+        "seconds": 5.866,
+        "peak_family_rss_bytes": 231903232,
+        "changes": [
+          {
+            "file": "backend/pkg/mcp/http.go",
+            "before": "timeout = t.config.ConnectTimeout",
+            "after": "timeout = t.config.ConnectTimeout * 10"
+          }
+        ]
+      },
+      {
+        "name": "uncertain_connection",
+        "returncode": 1,
+        "failures": [
+          "TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay/unauthorized",
+          "TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay/forbidden",
+          "TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay/expired_session",
+          "TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay/unavailable",
+          "TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay/malformed",
+          "TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay/disconnect",
+          "TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay/missing_content",
+          "TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay"
+        ],
+        "seconds": 0.85,
+        "peak_family_rss_bytes": 213520384,
+        "changes": [
+          {
+            "file": "backend/pkg/mcp/client.go",
+            "before": "c.broken = true",
+            "after": "c.broken = false"
+          }
+        ]
+      },
+      {
+        "name": "message_budget",
+        "returncode": 1,
+        "failures": [
+          "TestHTTP_RoundTrip_EnforcesResponseBudgetAtEveryOperation/initialize_declared_length",
+          "TestHTTP_RoundTrip_EnforcesResponseBudgetAtEveryOperation/initialize_chunked",
+          "TestHTTP_RoundTrip_EnforcesResponseBudgetAtEveryOperation/initialize_sse",
+          "TestHTTP_RoundTrip_EnforcesResponseBudgetAtEveryOperation/tools/list_declared_length",
+          "TestHTTP_RoundTrip_EnforcesResponseBudgetAtEveryOperation/tools/list_chunked",
+          "TestHTTP_RoundTrip_EnforcesResponseBudgetAtEveryOperation/tools/list_sse",
+          "TestHTTP_RoundTrip_EnforcesResponseBudgetAtEveryOperation/tools/call_declared_length",
+          "TestHTTP_RoundTrip_EnforcesResponseBudgetAtEveryOperation/tools/call_chunked",
+          "TestHTTP_RoundTrip_EnforcesResponseBudgetAtEveryOperation/tools/call_sse",
+          "TestHTTP_RoundTrip_EnforcesResponseBudgetAtEveryOperation",
+          "TestHTTP_RoundTrip_RejectsOversizeRequestBeforeDispatch"
+        ],
+        "seconds": 0.964,
+        "peak_family_rss_bytes": 229896192,
+        "changes": [
+          {
+            "file": "backend/pkg/mcp/client.go",
+            "before": "operation: operation, budget: budget",
+            "after": "operation: operation, budget: 16777216"
+          }
+        ]
+      },
+      {
+        "name": "sse_wire_observation",
+        "returncode": 1,
+        "failures": [
+          "TestHTTP_CallTool_ReadsSSEWithoutStandaloneStream/\"\\n\"_missing_content",
+          "TestHTTP_CallTool_ReadsSSEWithoutStandaloneStream/\"\\n\"_rpc_error",
+          "TestHTTP_CallTool_ReadsSSEWithoutStandaloneStream/\"\\r\\n\"_missing_content",
+          "TestHTTP_CallTool_ReadsSSEWithoutStandaloneStream/\"\\r\\n\"_rpc_error",
+          "TestHTTP_CallTool_ReadsSSEWithoutStandaloneStream"
+        ],
+        "seconds": 0.896,
+        "peak_family_rss_bytes": 213012480,
+        "changes": [
+          {
+            "file": "backend/pkg/mcp/http.go",
+            "before": "\"text/event-stream\"), scope: scope",
+            "after": "\"disabled-event-stream\"), scope: scope"
+          }
+        ]
+      },
+      {
+        "name": "transport_admission",
+        "returncode": 1,
+        "failures": [
+          "TestHTTP_RoundTrip_RejectsUnownedAndOffEndpointRequests"
+        ],
+        "seconds": 0.86,
+        "peak_family_rss_bytes": 239951872,
+        "changes": [
+          {
+            "file": "backend/pkg/mcp/http.go",
+            "before": "if request.URL.String() != t.config.URL || (request.Method != http.MethodPost && request.Method != http.MethodDelete) || (!owned && request.Method != http.MethodDelete) {",
+            "after": "if false {"
+          }
+        ]
+      },
+      {
+        "name": "resume_policy_both_guards",
+        "returncode": 1,
+        "failures": [
+          "TestHTTP_CallTool_RejectsSSEResumeAfterPartialResponse"
+        ],
+        "seconds": 2.033,
+        "peak_family_rss_bytes": 212901888,
+        "changes": [
+          {
+            "file": "backend/pkg/mcp/http.go",
+            "before": "if request.URL.String() != t.config.URL || (request.Method != http.MethodPost && request.Method != http.MethodDelete) || (!owned && request.Method != http.MethodDelete) {",
+            "after": "if false {"
+          },
+          {
+            "file": "backend/pkg/mcp/client.go",
+            "before": "MaxRetries: -1",
+            "after": "MaxRetries: 1"
+          }
+        ]
+      },
+      {
+        "name": "operation_deadline",
+        "returncode": 1,
+        "failures": [
+          "TestHTTP_RoundTrip_EnforcesConfiguredDeadlines/initialize",
+          "TestHTTP_RoundTrip_EnforcesConfiguredDeadlines/tools/list",
+          "TestHTTP_RoundTrip_EnforcesConfiguredDeadlines/tools/call",
+          "TestHTTP_RoundTrip_EnforcesConfiguredDeadlines"
+        ],
+        "seconds": 3.855,
+        "peak_family_rss_bytes": 209248256,
+        "changes": [
+          {
+            "file": "backend/pkg/mcp/client.go",
+            "before": "context.WithTimeout(ctx, timeout)",
+            "after": "context.WithTimeout(ctx, timeout * 10)"
+          }
+        ]
+      },
+      {
+        "name": "unknown_outcome",
+        "returncode": 1,
+        "failures": [
+          "TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay/unauthorized",
+          "TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay/forbidden",
+          "TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay/expired_session",
+          "TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay/unavailable",
+          "TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay/malformed",
+          "TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay/disconnect",
+          "TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay/missing_content",
+          "TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay"
+        ],
+        "seconds": 0.847,
+        "peak_family_rss_bytes": 209883136,
+        "changes": [
+          {
+            "file": "backend/pkg/mcp/client.go",
+            "before": "failure.Outcome = Unknown",
+            "after": "failure.Outcome = ReplyReceived"
+          }
+        ]
+      },
+      {
+        "name": "http_status_classification",
+        "returncode": 1,
+        "failures": [
+          "TestHTTP_Connect_DoesNotFollowRedirectsOrRetryAuthentication/301",
+          "TestHTTP_Connect_DoesNotFollowRedirectsOrRetryAuthentication/307",
+          "TestHTTP_Connect_DoesNotFollowRedirectsOrRetryAuthentication/401",
+          "TestHTTP_Connect_DoesNotFollowRedirectsOrRetryAuthentication"
+        ],
+        "seconds": 0.901,
+        "peak_family_rss_bytes": 213848064,
+        "changes": [
+          {
+            "file": "backend/pkg/mcp/http.go",
+            "before": "if response.StatusCode < 200 || response.StatusCode >= 300 {",
+            "after": "if false {"
+          }
+        ]
+      }
+    ]
+  },
+  "source_sha256": {
+    "errors.go": "e9388abaeeb07d1f301eb493bfd3e69054c71f232acf47b31bf0a7df7da0f1b6",
+    "http_test.go": "e4b29a01bed9b0229b231a7f280480149af6d7c190e7e990d97ad5e231fb7502",
+    "client_test.go": "b0eee8ca479a6c24b9831bb18399aed357e6948c3075524ff377991ad81f73cc",
+    "fixtures_test.go": "e5b74db8a1a23a6f662e60526f83a9575622753b7ff8eb5083f96f0d33665541",
+    "client.go": "7433ead1601bf0ef968e09f9ab0a665e8665911ea329b0ee5a3f2ff100c07ad8",
+    "http.go": "4b81e2910663ed0ee639aa5114803e4a339cbf121b2157db84440928e8f42b29",
+    "config.go": "8b6aae37ebde778e25679166e56c41ff55be59e46e5ec2610aba51e976b7aa00",
+    "config_test.go": "ae5372bc88c3c95dcfff8cd57b49cdaa88b1920ea2a4d0306d620d5687f45291"
+  },
+  "not_run": [
+    "Full backend test suite",
+    "PostgreSQL/live Docker tiers",
+    "Reusable S1.3 manifest and downstream plugin corpus",
+    "Complete paginated discovery/schema admission",
+    "Agent/model integration",
+    "Real REA or Windows debugger endpoint",
+    "Deployment/license packaging rehearsal"
+  ]
+}

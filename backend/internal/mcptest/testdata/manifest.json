@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "mock": {
+    "name": "pentagi-mcp-mock",
+    "version": "1.0.0",
+    "protocol": "2025-11-25",
+    "instance": "mock-instance-001",
+    "workspace": "mock-workspace-001"
+  },
+  "fixture_id": "synthetic-x64-001",
+  "approved_tools": [
+    "fixture_metadata"
+  ],
+  "unapproved_tools": [
+    "unapproved_read",
+    "unapproved_command"
+  ],
+  "sources": [
+    {
+      "repository": "duty1g/x64dbg-mcp-server",
+      "path": "src/core/mcp_server.zig",
+      "blob": "75ff6d55ea38d6e89c0cfff35de3629df91d26b5"
+    },
+    {
+      "repository": "duty1g/x64dbg-mcp-server",
+      "path": "src/mcp/tools.zig",
+      "blob": "5f10c0399e5dc7f9d23d4fe1f6130dfb1b25f28d"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "artifact",
+      "path": "artifact.txt",
+      "kind": "artifact",
+      "bytes": 61,
+      "sha256": "7d26a531a66b8af9dd1e3b30caa2612608410c0e0c0b6c6b158b281ac739f2a6",
+      "expectation": "Synthetic text, not an executable or a Windows target",
+      "native_tool": ""
+    },
+    {
+      "id": "metadata",
+      "path": "northbound/metadata.json",
+      "kind": "northbound_result",
+      "bytes": 550,
+      "sha256": "f4a66ee74c90fbf36ff70fc7990e707831168a6e206202c34c0d212b802dd084",
+      "expectation": "Exact synthetic metadata known answer",
+      "native_tool": ""
+    },
+    {
+      "id": "summary",
+      "path": "northbound/summary.json",
+      "kind": "northbound_result",
+      "bytes": 350,
+      "sha256": "b7ecd982ee79363c01e671be7221b6485caa3f4b0d9a3d82ee901affd684cfd4",
+      "expectation": "Labeled synthetic summary; does not replace the metadata original",
+      "native_tool": ""
+    },
+    {
+      "id": "tool-error",
+      "path": "northbound/tool-error.json",
+      "kind": "northbound_result",
+      "bytes": 126,
+      "sha256": "ad9e03a3b85e4a33e39b618169e6c4f78036c45547c55fce48dbea0f4acb2ecd",
+      "expectation": "Typed tool error, not a successful observation",
+      "native_tool": ""
+    },
+    {
+      "id": "catalog",
+      "path": "northbound/catalog.json",
+      "kind": "catalog",
+      "bytes": 1100,
+      "sha256": "8c9edf4e330c2d8046a936aa24515e681ab90bb2c4038a5f1e6f18a029002431",
+      "expectation": "Only fixture_metadata may dispatch in this harness",
+      "native_tool": ""
+    },
+    {
+      "id": "page-one",
+      "path": "northbound/page-one.json",
+      "kind": "catalog",
+      "bytes": 598,
+      "sha256": "cfff771e726053b1c559b9041f26cd3c90aaabac47f0d35f2e91e8a5a4bdb597",
+      "expectation": "First page; requires an explicit next-page request",
+      "native_tool": ""
+    },
+    {
+      "id": "page-two",
+      "path": "northbound/page-two.json",
+      "kind": "catalog",
+      "bytes": 550,
+      "sha256": "6c152a8250c5139554e0e52d40b3f4468e45041680ad2e401ce09e51ae9e093d",
+      "expectation": "Last page; both tools remain unapproved",
+      "native_tool": ""
+    },
+    {
+      "id": "cycle",
+      "path": "northbound/cycle.json",
+      "kind": "catalog",
+      "bytes": 283,
+      "sha256": "fdd8da9a3aac7ff821413acbd0ca03161cba032879d9b18bc5486707dc68f51d",
+      "expectation": "Deliberate cursor cycle for future catalog admission tests",
+      "native_tool": ""
+    },
+    {
+      "id": "duplicate",
+      "path": "northbound/duplicate.json",
+      "kind": "catalog",
+      "bytes": 1120,
+      "sha256": "b75dc282dfdad133eb8258702d304238587b8071d33682c3f2cebe16bf76e40d",
+      "expectation": "Deliberate duplicate names for future catalog admission tests",
+      "native_tool": ""
+    },
+    {
+      "id": "invalid-schema",
+      "path": "northbound/invalid-schema.json",
+      "kind": "catalog",
+      "bytes": 131,
+      "sha256": "75752e1679cf5b97f0e1e50888724bfd449596378a50939aba435ad932c3d51d",
+      "expectation": "Deliberate schema error; SDK-decoded pages are not completeness proof",
+      "native_tool": ""
+    },
+    {
+      "id": "status-paused",
+      "path": "x64dbg/status-paused.json",
+      "kind": "downstream_result",
+      "bytes": 219,
+      "sha256": "3831e48007530e1c895e0c467f3f204a2b0e8c83426bf7de6caf603fb4550d18",
+      "expectation": "Synthetic paused observation; native identity remains unverified",
+      "native_tool": "GetDebugState"
+    },
+    {
+      "id": "status-running",
+      "path": "x64dbg/status-running.json",
+      "kind": "downstream_result",
+      "bytes": 136,
+      "sha256": "c34eb82fed86385222b40b954e1a44112919fc209a460f165f0f069dd83ef2df",
+      "expectation": "Running state blocks the initial inspection slice; no automatic pause",
+      "native_tool": "GetDebugState"
+    },
+    {
+      "id": "status-locked",
+      "path": "x64dbg/status-locked.json",
+      "kind": "downstream_result",
+      "bytes": 219,
+      "sha256": "15f508045be4d7d23d82e1ca943073871b18cbf1624e71a79dbeaa4314e6eb5a",
+      "expectation": "Locked state is unsuitable; not inferred ready from isRunning=false",
+      "native_tool": "GetDebugState"
+    },
+    {
+      "id": "status-no-target",
+      "path": "x64dbg/status-no-target.json",
+      "kind": "downstream_result",
+      "bytes": 162,
+      "sha256": "dd5170a41627f57b717304337f4dd1076c7d216d24a3a18d4914a4b5a10d859f",
+      "expectation": "No target in a normal result is blocked; the hint does not authorize loading",
+      "native_tool": "GetDebugState"
+    },
+    {
+      "id": "modules-events-state",
+      "path": "x64dbg/modules-events-state.json",
+      "kind": "downstream_result",
+      "bytes": 372,
+      "sha256": "76778bf0c9c31098a4de4b8a2c044adb5ba3649352481071c1101b80595b2f5a",
+      "expectation": "Keep primary text, appended event and state blocks separate; coverage remains unknown",
+      "native_tool": "ListModules"
+    },
+    {
+      "id": "modules-partial",
+      "path": "x64dbg/modules-partial.json",
+      "kind": "downstream_result",
+      "bytes": 125,
+      "sha256": "4c09bb0771160b82451abf497436bfd18de1b9b3ef0dde649ffb65c0f92204eb",
+      "expectation": "Unmarked partial inventory; absence of more lines is not completeness proof",
+      "native_tool": "ListModules"
+    },
+    {
+      "id": "modules-no-target",
+      "path": "x64dbg/modules-no-target.json",
+      "kind": "downstream_result",
+      "bytes": 193,
+      "sha256": "7fb0c8233f01c1df7529542b7c4527efd43840949c444fe0899902e599ac7515",
+      "expectation": "Plugin tool error; no target and remote execution are separate concerns",
+      "native_tool": "ListModules"
+    },
+    {
+      "id": "malformed-json",
+      "path": "x64dbg/malformed-json.json",
+      "kind": "downstream_invalid",
+      "bytes": 66,
+      "sha256": "6ef6b9252675b41929b24f4f39620026583c05530858c784aa2d2093daa13e57",
+      "expectation": "Intentionally invalid JSON, including trailing-comma formatter risk",
+      "native_tool": "GetDebugState"
+    },
+    {
+      "id": "malformed-content",
+      "path": "x64dbg/malformed-content.json",
+      "kind": "downstream_invalid",
+      "bytes": 56,
+      "sha256": "cc20ccba70af3f58391e984244185989a57304532e80514eea9246f800c69642",
+      "expectation": "Missing text payload; normalization must refuse unsupported content",
+      "native_tool": "ListModules"
+    }
+  ]
+}

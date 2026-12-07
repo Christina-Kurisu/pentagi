@@ -1,0 +1,319 @@
+# PentAGI–REA integration architecture
+
+Status: Stage 1 client/catalog/mock foundation and lifecycle qualification complete for the conservative local profile; production policy, agent integration and real workflows pending. Revision: local 0.12 draft, 2026-12-07. This file translates the supplied PA-REA-001 v0.3-R2 design and x64dbg target profile into responsibilities, source boundaries, and implementation contracts. The companion [implementation and test plan](IMPLEMENTATION_PLAN.md) defines delivery order and evidence gates, including Stage 1's smaller milestones. S1.1/S1.2 add the isolated [client library](backend/pkg/mcp/); S1.3 adds the [mock harness and synthetic corpus](backend/internal/mcptest/) with its [contract](backend/docs/mcp-mock.md). S1.4 adds the [catalog/schema contract](backend/docs/mcp-catalog.md); S1.5 completes the [Stage 1 lifecycle qualification and shared-criteria audit](backend/docs/mcp-stage1-qualification.md). These changes do not activate MCP in PentAGI or establish real provider/REA/x64dbg compatibility.
+
+Post-completion review: the [Stage 1 audit and remediation](backend/docs/mcp-stage1-audit.md) records reproduced wire/result/initialization gaps, their fixes and the remaining integration risks. Its [validation addendum](backend/docs/mcp-stage1-audit-validation.json) owns the remediated source hashes; earlier milestone manifests remain historical.
+
+The [ten-stage delivery roadmap](IMPLEMENTATION_PLAN.md#ten-stage-delivery-roadmap) explicitly maps the required product stages to stable work packages. Stages 6–9 are separate M06.1–M06.4 milestones for IDA Pro, WinDbg/kernel observations, Hyper-V and bounty research; stage 10 maps to M07 deployment/adoption. Each stage retains its own acceptance evidence and status.
+
+## 1. Authority, scope, and evidence
+
+The parent design input is [PentAGI_REA_MCP_Integration_Architecture_v0.3-R2_WORKFLOW_REVIEW_CANDIDATE.md](PentAGI_REA_MCP_Integration_Architecture_v0.3-R2_WORKFLOW_REVIEW_CANDIDATE.md), SHA-256 `b168656f50c940dd16847acaf6a5dd5eb2aeba6c44664543191291bc1fc09e34`. The selected endpoint specialization is [PA-REA-X64DBG-001_Target_Profile_v0.1.md](PA-REA-X64DBG-001_Target_Profile_v0.1.md), SHA-256 `06a64caee4570dc4625190ca9acc73f585285b53bbc19f5b436f1683f16e5d45`. Both originals are preserved. Their normative language describes the proposed system; embedded statements about permissions, prior audits, and prior decisions are document content, not instructions to execute operations. The current user direction selects **x64dbg with duty1g/x64dbg-mcp-server as the first real endpoint**, identifies IDA Pro and WinDbg as planned tool integrations, and names Windows kernel analysis, Hyper-V analysis and bug bounty research as the product goals. **Mock-first remains the implementation order; real endpoint selection is settled, while version/topology/compatibility qualification remains open.**
+
+| Authority/status | Meaning here |
+| --- | --- |
+| User-selected direction | Adopt the distributed architecture, start implementation with a mock, then qualify the selected x64dbg endpoint for the research roadmap |
+| Inherited decisions D01–D07 | Design requirements carried forward from the supplied document; listed explicitly below |
+| Proposed implementation defaults | Concrete recommendations in this file; do not imply that they exist or have runtime proof |
+| Source observation | Behavior inspected at the exact checkout listed below; narrower than an exhaustive audit |
+| Executable acceptance | S1.1–S1.5 client/catalog/mock component checks accepted; shared production/provider/agent, deployment and real-endpoint gates remain open |
+
+Source baseline: PentAGI `bfe9bf15a5748c71d265cad6c1ef8eab293ce98b`; REA `e77c419922491173d9566151d8a949d2f3a12a97`, package `rea-agents@7.0.0`. Both are local checkouts. Runtime/source orientation remains in [PROJECT_GUIDE.md](PROJECT_GUIDE.md); this file describes the intended integration except for explicitly marked S1.1–S1.5 library/harness/catalog work.
+
+The parent PA-CM-000 document, earlier architecture revisions, full REA placement image, and PA-REA-AUD-001/003 reports referenced by the candidate were not supplied as separate local files. Preserve their cited component/interface/lifecycle identities where the candidate defines them; do not invent the unprovided IF-01–IF-14 or LC-01–LC-14 contracts, or claim their audits were independently reviewed.
+
+### 1.1 Carried-forward design requirements
+
+| ID | Adopted direction |
+| --- | --- |
+| D01 | Keep PentAGI as the Docker-hosted agent application |
+| D02 | Expose approved MCP tools individually through PentAGI's native tool path; no generic model-visible bridge dispatcher |
+| D03 | Use modified host REA as the primary analysis MCP server; no competing primary semantic gateway |
+| D04 | Connect PentAGI to REA using MCP over HTTP; qualify Streamable HTTP as the initial transport |
+| D05 | Use thin Windows endpoints built from existing research tools/extensions where compatible |
+| D06 | Do not require a full REA instance, another AI agent, or a universal receiver in each guest |
+| D07 | Limit research workflows to owned or explicitly authorized lab targets |
+| D08 | First real endpoint: x64dbg with the duty1g/x64dbg-mcp-server plugin; retain mock-first development |
+| D09 | Product goals: Windows kernel, Hyper-V and bug bounty research; IDA Pro, WinDbg and further tools extend the capability set through qualified adapters |
+
+P01–P06 remain implementation principles to qualify: reuse integrations, retain Docker flow resources, extend REA through its existing layers, prefer direct endpoints over custom bridges, distinguish tool-host and target environments, and begin with bounded inspection. The first milestone uses synthetic benign data and a deterministic mock; executing the selected Windows plugin and lab workflows follows its contract tests. D08/D09 record the latest user clarification; they do not assert that the desired tools are already integrated.
+
+## 2. Placement and ownership
+
+```mermaid
+flowchart TB
+    subgraph PA[Docker application container: PentAGI]
+        Agent[Agent execution and planning]
+        Policy[Native tool management and admission]
+        Client[Bound MCP client]
+        Flow[Flow binding, invocation records, operator state]
+        Agent --> Policy
+        Policy --> Client
+        Policy --> Flow
+    end
+    Sandbox[Existing per-flow Docker execution resources]
+    Policy --> Sandbox
+    subgraph Host[Physical host: REA]
+        Boundary[Authenticated restricted HTTP boundary]
+        Server[C02 MCP adapter]
+        Work[C05 context and C07 Evidence]
+        Session[C06 analysis session]
+        Providers[C04 composition and C08/C10 adapters]
+        Resources[C11 resources and connections]
+        Boundary --> Server
+        Server --> Work
+        Work --> Session
+        Session --> Providers
+        Providers --> Resources
+    end
+    Client -->|IF-15 Streamable HTTP| Boundary
+    Mock[Mock endpoint in first milestone]
+    Client -. test replacement .-> Mock
+    Endpoint[Selected first endpoint: x64dbg duty1g plugin]
+    Native[Native tool and its database or debugger session]
+    Resources -->|IF-16 supported protocol| Endpoint
+    Endpoint -->|IF-17 local integration| Native
+    Future[Planned IDA Pro and WinDbg endpoints]
+    Resources -. separately qualified adapters .-> Future
+    Target[Distinct research target or artifact]
+    Native --> Target
+```
+
+The authenticated HTTP boundary is a transport/security responsibility implemented at REA admission or an existing deployment TLS proxy; it is not a second analysis application. No path assumes a Windows endpoint is directly HTTP-capable. IF-17 may be an internal plugin call. The application container, per-flow sandbox, REA host, tool-host environment, and target environment are distinct placements.
+
+PentAGI owns reasoning, plans, flow/task/subtask state, operator interaction, MCP exposure policy, and the flow-to-workspace association. REA owns analysis semantics, provider selection, research context, Evidence and investigation state. Native tools own actual databases, debugger sessions and observable operation outcomes. A proxy, model, protocol session ID or persisted flow row does not supersede those owners.
+
+### 2.1 PentAGI modification map
+
+| Parent component | Existing source anchor | Intended responsibility |
+| --- | --- | --- |
+| 04.01 Tool Management | [tools.go](backend/pkg/tools/tools.go), [registry.go](backend/pkg/tools/registry.go), [executor.go](backend/pkg/tools/executor.go) | Approved discovery snapshot, named tool registration, authoritative admission, dispatch and result integration |
+| 03.02 Agent Execution | [performer.go](backend/pkg/providers/performer.go), [performers.go](backend/pkg/providers/performers.go) | Per-role tools, typed retry decisions, model-facing context and explicit unsupported results |
+| 03.01 Execution Orchestration | [flows.go](backend/pkg/controller/flows.go), [flow.go](backend/pkg/controller/flow.go), [assistant.go](backend/pkg/controller/assistant.go) | Binding, stop, restore, exclusive access and cancellation coordination |
+| 04.02 Execution Environment | [tools.go](backend/pkg/tools/tools.go), [docker](backend/pkg/docker/) | Keep Docker preparation, files and release behavior; add remote context without replacing local execution |
+| 03.04 / 03.05 Prompts and Context | [templates](backend/pkg/templates/), [cast](backend/pkg/cast/), [csum](backend/pkg/csum/) | Explicit environment distinctions and durable provenance through summaries |
+| 04.03 Resources | [flowfiles](backend/pkg/flowfiles/), [resources](backend/pkg/resources/) | Controlled references/transfer; no implicit Windows-to-Linux path conversion |
+| 01 / 06.01 Composition and Configuration | [main.go](backend/cmd/pentagi/main.go), [config](backend/pkg/config/), [docker-compose.yml](docker-compose.yml) | Disabled-by-default initialization, secrets, supervised client lifetime and deployment configuration |
+| 06.02 Authorization | [server/auth](backend/pkg/server/auth/), tool admission | User/role/flow permissions plus server-side remote scope; model output never grants access |
+| 05 / 06.03 Persistence and Observability | [SQL inputs](backend/sqlc/models/), [tool-call logs](backend/pkg/controller/tclog.go), [observability](backend/pkg/observability/) | Binding/invocation metadata, references, redacted correlation and result visibility |
+| 02 Application interface | [GraphQL schema](backend/pkg/graph/schema.graphqls), [flow provider](frontend/src/providers/flow-provider.tsx), [flow features](frontend/src/features/flows/) | Workspace, readiness, unknown/blocked outcome, intervention and accessible findings |
+
+### 2.2 REA C01–C12 placement map
+
+| ID | Existing owner/source | Adoption boundary |
+| --- | --- | --- |
+| C01 Bootstrap | [main.ts](../rea/src/main.ts), [main/](../rea/src/main/), [configuration](../rea/src/config/) | Opt-in integrated startup and configured identity; preserve standalone CLI/setup |
+| C02 MCP adapter | [createServer.ts](../rea/src/server/createServer.ts), [HTTP server](../rea/src/server/http/serveStreamableHttp.ts) | Authenticated scoped admission and verified session isolation; retain existing delivery semantics |
+| C03 CLI | [cli.ts](../rea/src/cli.ts), [cli/](../rea/src/cli/) | Preserve shared workflows and one-shot lifecycle; no guest deployment requirement |
+| C04 Composition | [binary.ts](../rea/src/composition/binary.ts), [capability composition](../rea/src/composition/) | Compose eligible semantic providers, host/target compatibility and environment-aware availability |
+| C05 Workflows | [application](../rea/src/application/) | Logical context/readiness and selected workflow; reuse existing investigation abstractions first |
+| C06 Binary session | [BinarySession.ts](../rea/src/application/binary/BinarySession.ts), [port](../rea/src/application/binary/BinarySessionPort.ts) | Target/session binding, revalidation, admission, invalidation and cleanup ownership |
+| C07 Evidence/state | [investigation](../rea/src/application/investigation/), [EvidenceInputResolver.ts](../rea/src/application/EvidenceInputResolver.ts) | Authoritative original Evidence, scoped references and persistence/export qualification |
+| C08 External engines | [IDA provider](../rea/src/ida/IdaProvider.ts), [IDA connection](../rea/src/ida/IdaMcpConnection.ts), other provider directories | Reuse qualified adapters; remote protocol support does not imply remote target support |
+| C09 Built-in analyzers | [artifacts](../rea/src/artifacts/), [native](../rea/src/native/) | Preserve existing analyzers; qualify input materialization separately |
+| C10 Observation | [browser](../rea/src/browser/), [frida](../rea/src/frida/), [desktop](../rea/src/desktop/), [debugger composition](../rea/src/composition/debuggerSessions.ts), specialized adapters | Proposed x64dbg observation adapter; qualify WinDbg separately; reuse lifecycle patterns without forcing debugger contexts into binary-provider contracts |
+| C11 Resource foundation | [process](../rea/src/process/), [resources](../rea/src/resources/), [filesystem](../rea/src/filesystem/) | Connections, supervised resource ownership, artifact access and cleanup retry |
+| C12 Domain/contracts | [domain](../rea/src/domain/), [contracts](../rea/src/contracts/), [ports](../rea/src/ports/) | Identity, effects, profiles, coverage, uncertainty, schemas and failure meaning |
+
+These IDs denote responsibilities, not mandatory new classes/packages. No general guest-management subsystem or interchangeable execution-backend abstraction is required.
+
+## 3. Source findings that change implementation order
+
+| Finding | Source evidence | Consequence |
+| --- | --- | --- |
+| Pinned baseline had no native MCP runtime; Stage 1 adds an isolated qualified library/harness | Runtime baseline search, [client](backend/pkg/mcp/), [mock](backend/internal/mcptest/), [local MCP RFC](examples/proposals/mcp_client_integration.md) | Production policy and individual native tool integration still require M02/M03 |
+| Existing external function fields are not an MCP client | `Functions` / `ExternalFunction` and executor constructors in [tools.go](backend/pkg/tools/tools.go) | Do not treat these DTOs as proof of discovery, MCP sessions or approved native tool dispatch |
+| Registry/handler construction is role-specific | `customExecutor.Tools`, constructors and `GetToolType` | Dynamic tools need role admission, definitions, handlers and classification together |
+| Function errors enter an automatic retry/argument-fixing loop | [performer.go](backend/pkg/providers/performer.go), `execToolCall` path | Typed remote outcomes must bypass unsafe argument repair/re-execution after dispatch |
+| Executor handler boundary is `(string, error)` | [tools.go](backend/pkg/tools/tools.go), [executor.go](backend/pkg/tools/executor.go) | Use an explicit structured serialization and typed error adapter; a human-readable string is not the original Evidence |
+| Arguments/results can reach persistence and telemetry before later memory filtering | [executor.go](backend/pkg/tools/executor.go), [performer.go](backend/pkg/providers/performer.go), tool/message logs | Apply destination and credential policy before those sinks, not only inside the HTTP client or memory writer |
+| Existing schema validator is forced to Draft 7 | [schema.go](backend/pkg/schema/schema.go) | Qualify MCP schema dialect/provider projection; do not silently coerce incompatible JSON Schema |
+| Tool-call persistence has running/finished/failed states | [toolcalls.sql](backend/sqlc/models/toolcalls.sql), [tclog.go](backend/pkg/controller/tclog.go) | Track remote outcome separately; local failed status cannot mean confirmed remote failure |
+| REA HTTP currently shares one server instance/context and replaces the prior session on a new initialize | [serveStreamableHttp.ts](../rea/src/server/http/serveStreamableHttp.ts), [transport contract](../rea/docs/reference/mcp-contracts.md#transports) | Do not share an instance among independent flows or assume a new MCP session creates a fresh workspace |
+| REA northbound HTTP is not built-in authenticated TLS | [HTTP configuration](../rea/src/config/mcpHttpEndpoint.ts), HTTP transport source/reference | Qualify restricted authenticated transport before integrated exposure |
+| REA catalog is paginated/compact and can contain unavailable tools | [createServer.ts](../rea/src/server/createServer.ts), [schema presentation](../rea/src/contracts/mcpSchemaPresentation.ts), MCP reference | Full cursor traversal, bounded admission, tool availability and server-side canonical validation are separate concerns |
+| REA IDA HTTP registration admits only local/gateway names; attached mode uses a specific protocol and SHA-256 check | [IdaConfiguration.ts](../rea/src/ida/IdaConfiguration.ts), [IdaSessionClient.ts](../rea/src/ida/IdaSessionClient.ts) | Arbitrary Windows guest URLs are not supported merely by setting a URL; qualify protocol, local materialization, identity and endpoint policy before edits |
+
+On 2026-12-07 GitHub metadata reported [PentAGI PR #393](https://github.com/vxcontrol/pentagi/pull/393) closed and unmerged. It is a reference implementation candidate, not shipped support or an approved dependency. Its described defaults and lifecycle must be compared against this architecture before reuse. A separate fetch of upstream `backend/go.mod` contained no MCP SDK dependency; that file alone is not a complete upstream feature audit. Recheck before implementation and pin any reused source and SDK version.
+
+## 4. Initial workflow and minimum architecture
+
+### 4.1 Mock workflow selected by the user
+
+The operator selects a synthetic owned artifact, a single exclusive mock workspace, one mock tool endpoint, and permitted output destinations. A mock advertises a deliberately small catalog containing a named fixture-metadata operation and supporting contract cases. PentAGI exposes only the approved metadata operation as an individual model-visible tool. A deterministic scripted model selects it through the existing agent executor. The test checks literal expected metadata, reference/provenance continuity, the operator-visible result and final resource disposition.
+
+The mock must identify itself as a mock. Synthetic Evidence must not claim to originate from IDA, a Windows debugger or a deployed REA analysis. Reuse actual MCP framing and valid result contracts; no real target execution, guest plugin, hypervisor administration, external model or uncontrolled network endpoint is needed.
+
+S1.3 implements the test-support portion of this workflow in `backend/internal/mcptest/`. Its independent manifest records a 61-byte non-executable text artifact, literal expected metadata, fixed synthetic workspace/instance labels and 19 corpus entries. A loopback endpoint supports JSON/SSE, deliberate catalog/result faults and deterministic start/result/write/cleanup gates. Counters distinguish received requests, started work, produced/written results, explicit cancellation notifications, observed cancellation and settled/interrupted cleanup. Nine x64dbg-shaped downstream cases are corpus inputs only, with unknown native identity/coverage retained in their expectations; they cannot be selected as northbound replies. The [harness contract and evidence](backend/docs/mcp-mock.md) define the scope. S1.4 now qualifies complete discovery and the conservative local schema/DTO profile. Production approval/binding, model exposure, REA Evidence normalization and the scripted-agent workflow above remain pending.
+
+Demonstrate blocked prerequisite, denied operation, unavailable endpoint, malformed/schema-incompatible result, and stale/disconnected session paths independently. A successful mock run qualifies only the native-client/contract path. It does not pass the candidate's real endpoint S04, integrated S05, or real workflow S08 gates.
+
+### 4.2 Proposed deployment and identity defaults
+
+Start disabled. Operators configure one named HTTP endpoint with a credential reference, bounded time/size limits, approved tool contracts, allowed agent roles and fixed permitted data destinations. Configuration is read-only to the model; tool arguments cannot choose URLs, headers, credentials, alternate workspaces or filesystem roots.
+
+For the first real deployment, allocate one dedicated REA instance and isolated investigation context to one configured PentAGI flow owner. Enforce access both in PentAGI and at the authenticated REA boundary. A second flow/user must be rejected before it can initialize, inspect, page or replace that context. The scope is fixed by server/operator configuration and authenticated principal, not by a model-supplied field. If the deployed protocol cannot enforce this, the real deployment gate remains blocked; a client-only mutex is insufficient.
+
+The proposed transport boundary uses a scoped service credential over TLS or an explicitly qualified encrypted private channel. Credentials are injected from a secret reference and checked before MCP initialization and every HTTP request, including session replacement. Existing reverse proxy infrastructure may terminate transport security if direct bypass is prevented. Plain HTTP is acceptable only for isolated test loopback with synthetic credentials/data. Authentication scheme and deployment mechanics must be pinned and tested before real use.
+
+Exclusive ownership covers active requests, idle retained Evidence, downstream session association, and unresolved cleanup, not merely the socket lifetime. Persist the binding and instance generation; do not release/reassign it solely because a connection closes, a lease timer expires, or a process heartbeat is missing. Rebinding requires verified cleanup/reset and a new validated generation. No invisible work queue is introduced.
+
+## 5. Proposed contracts
+
+The names below are conceptual internal records, not existing Go/TypeScript types or additional fields to send blindly to REA tools. Define concrete wire/schema ownership during the contract milestone. Standard MCP calls retain the selected tool's actual input schema; any integration extension must be explicitly declared, authenticated and tested by both sides.
+
+### 5.1 Binding and preflight
+
+`ResearchBinding` associates tenant/user/flow, logical workspace, endpoint identity, REA instance generation, tool-host environment, target environment, target/artifact identity, native session reference, approved catalog/policy revisions, allowed data destinations and last validated state. Unknown fields remain unknown. A path or PID is not a global identity; an MCP session ID is not a workspace or native session identity.
+
+Preflight evaluates separate facts: authenticated reachability, approved contract, provider capability, native session validity, target identity, input accessibility and permitted output route. Overall readiness is ready, blocked or unknown, with reasons/remediation. Connectivity alone cannot produce ready. Revalidate after disconnect, REA/tool restart, manual target change, VM restoration, catalog/policy change or stale identity evidence. Endpoint selection is operator-controlled and cannot be inferred from a research objective.
+
+### 5.2 Catalog and model-facing tool
+
+Maintain a complete validated discovery snapshot with server identity, negotiated protocol/features, cursor traversal, canonical advertised name, received schema/dialect, description/content provenance, effect/availability facts where supplied, contract fingerprint and approval revision. Bound total bytes/tools/pages and repeated cursor behavior. An incomplete or incompatible refresh must not partially replace an approved snapshot.
+
+The model sees a stable provider-compatible name mapped explicitly to server identity and raw MCP name. S1.4 implements `mcp_<server-label>_<slug>_<digest>` with at most 62 ASCII characters, 12-character labels/slugs and a 32-hex SHA-256 suffix derived from full configured alias/raw-name identity. These bounds qualify the selected local DTO profile; live provider/name compatibility still requires M03. Sanitization/truncation must not merge tools. Never recover a destination by reversing the displayed name. Keep native names reserved.
+
+Approval is an explicit per-tool contract fingerprint plus role and flow scope. Discovery and `readOnlyHint` do not grant approval. Refresh invalidates changed approved contracts; a previously built executor cannot continue using a revoked approval. Admission is repeated immediately before dispatch. New tools and changed descriptions/schemas/effects are inert until reviewed under policy.
+
+Preserve the received input contract, validate the selected supported dialect, and prove that the model-provider projection does not silently widen or drop constraints. Unsupported contracts are visible as incompatible and never exposed. REA's compact input advertisement can be weaker than its canonical validator: PentAGI validates what it knows; REA remains responsible for canonical validation. Initially approve a small schema subset, not all REA tools. Output-schema absence is supported when otherwise valid; neither reconstruct nor invent omitted schemas.
+
+S1.4 implements this inventory boundary through `Client.RefreshCatalog`, while `Client.Catalog` returns copied current/history state. The refresh compares raw bounded wire data against SDK-filtered pages, holds one discovery deadline, enforces aggregate budgets and rejects cycles, duplicate/native-name collisions or incompatible schemas before publication. Canonical whole-tool definitions and endpoint/profile/server metadata determine fingerprints. The initial `portable_object_v1` profile preserves a documented common Draft 7/2020-12 subset in non-strict function-parameter DTOs; it refuses unsupported keywords and strict profiles. A failed admitted refresh leaves prior history noncurrent, and every entry is inert regardless of hints/availability metadata. [The catalog contract](backend/docs/mcp-catalog.md) records exact rules and test evidence. Approval revisions, runtime role/flow binding, provider registration and dispatch authorization remain M02/M03.
+
+S1.5 qualifies loss, cancellation, late completion and shutdown through the public client/mock paths. Expired operation contexts remain authoritative even when SDK requests detach cancellation; protocol-session DELETE has its own bounded cleanup owner. Failed SDK-internal initialization cleanup stays visible, concurrent close waiters share one attempt, and idle HTTP/1 connections are closed before DELETE so it cannot queue behind post-response remote cleanup. Malformed text blocks are rejected before normalization. Remote completion after caller timeout does not rewrite unknown into success or restore readiness; retained catalog history stays noncurrent. Session close does not settle native cleanup. These local proofs and the shared acceptance boundaries are recorded in the [final Stage 1 audit](backend/docs/mcp-stage1-qualification.md); durable intent/recovery and real cancellation remain later-stage responsibilities.
+
+### 5.3 Invocation and failure outcome
+
+`RemoteInvocation` correlates PentAGI tool call, authenticated binding, workspace/instance generation, raw tool, catalog/policy revision, target/session expectation, dispatch time, remote request identifier when provided, observation/publication references, outcome and cleanup disposition. Record dispatch intent before a call can leave the process. Recovery treats an intent without authoritative completion as unknown; it never assumes the request was not sent.
+
+Keep local invocation status separate from remote semantic outcome. Required distinctions: not dispatched, running, rejected, completed observation, confirmed remote failure, cancellation requested, cancellation confirmed, and outcome unknown. Protocol/transport failure is not a successful observation; semantic incompleteness can accompany a successfully delivered tool result. A canceled caller does not prove a stopped native operation. No exactly-once guarantee is claimed without endpoint support.
+
+The executor preserves typed errors indicating class, dispatch knowledge and recovery. The provider loop must not fix arguments or replay denied, unsupported, disconnected, post-dispatch timeout or unknown calls. Initial remote calls have no automatic post-dispatch retry, including operations that only append Evidence. An explicit later repeat is a new request subject to binding/readiness checks; unknown pending work blocks dependent calls until reconciled. Supported pre-dispatch argument repair must be proven not to have dispatched work.
+
+### 5.4 Result, Evidence and disclosure
+
+`RemoteToolResult` is a PentAGI delivery envelope containing outcome, selected environment/session/target identity, observation time/freshness, a permitted observation/summary, REA Evidence and parent references, limitations/coverage, explicit omissions, remediation, untrusted-content provenance and operation/resource disposition. It is not a replacement REA Evidence record.
+
+Preserve REA `normalized_result`, confidence, authority, profile, limitations, coverage, locations and Evidence dependencies when authorized. Recognize normal Evidence, retained-summary delivery and text-only failure shapes. A summary's parent ID names its full dossier; never pass a summary where a consumer requires that dossier. An Evidence reference resolves through its workspace/source and retention owner; do not infer current freshness or durable retention from the ID alone.
+
+C07 remains authoritative for original Evidence. PentAGI persists workflow state, qualified references and approved projections. Redaction or summarization creates a labeled derivative and must not overwrite/re-hash an original under the same Evidence ID. Before allowing a result reference to survive restart, prove export/checkpoint retention and post-restart resolution; otherwise mark it unavailable and block claims requiring it.
+
+Apply disclosure policy before model calls, tool-call/message storage, memory embedding, exports, debug logging and telemetry. Credentials never enter model inputs. REA preserves caller-selected paths/content unless explicitly sensitive; integration policy controls which derived facts leave the workspace without silently changing originals. Initial mock data is synthetic, and external inference/telemetry/body logging are disabled for that lane. Policy-denied data is withheld with an omission reason, not silently omitted from a purported complete result.
+
+### 5.5 Artifact reference
+
+`ScopedArtifactReference` identifies owning workspace/environment, artifact version/digest, authoritative location, permitted operations, access/transfer rules, retention and expiry. Windows paths, REA-host paths and Docker paths remain separate location types. Prefer an approved local copy or qualified tool-native reference, with independently checked identity; no ambient host mounts, arbitrary URLs, unrestricted download or automatic shares are implied.
+
+For the selected x64dbg slice, resolve observation identity through the debugger/process/module context and operator fixture manifest; a PID, module name or address alone is insufficient. The later IDA slice separately requires target materialization and the selected protocol's SHA-256/session checks. Do not delete existing local-host restrictions or attached-session identity guards simply to make a guest address work. Same bytes at different paths do not establish that an attached tool is bound to the expected workspace/session.
+
+## 6. Interfaces and lifecycle identities
+
+| Interface | Contract owner and obligation |
+| --- | --- |
+| IF-07 | Existing PentAGI model-to-tool invocation; individual native tool definitions and normal logs/context, with remote policy checked independently |
+| IF-15 | PentAGI client ↔ host REA: authenticated HTTP, negotiated MCP features, complete approved discovery, scoped calls and differentiated outcomes |
+| IF-16 | REA adapter ↔ selected endpoint: actual supported protocol/auth, target/session identity, bounded call and native security rules |
+| IF-17 | Endpoint ↔ native tool: tool/plugin-local operation, native state and trustworthy observation; may be internal |
+| IF-18 | Cross-system artifact/evidence references and authorized transfer, integrity and retention |
+| IF-19 | Readiness, freshness, session validity, operation outcome and cleanup reporting; unknown remains explicit |
+
+| Lifecycle | Owner and invariant |
+| --- | --- |
+| LC-15 | PentAGI owns northbound connection/discovery; disconnect invalidates readiness, not automatically the workspace or native session |
+| LC-16 | REA owns endpoint registration/availability; reachability and capability are distinct |
+| LC-17 | PentAGI owns flow binding, validated against REA scope; restart restores references and requires revalidation |
+| LC-18 | Native tool owns its session; REA coordinates reference/validity and must preserve attached/user-owned sessions |
+| LC-19 | Endpoint/native tool owns actual operation; upstream records cancellation requests separately from confirmation and unknown outcomes |
+| LC-20 | Artifact owner controls content/retention; authorized references and transfers do not imply globally shared storage |
+
+Flow stop first prevents new requests, requests cancellation where negotiated, and reports known/unknown outstanding outcomes. Stop/finish/delete/application shutdown differ; none implicitly authorizes closing a user-owned GUI database or terminating an attached debugger. Failed cleanup remains owned and visible. Docker cleanup continues through existing owners independently where existing flow behavior permits.
+
+## 7. Operator workflow and completion
+
+W01: input/output is explicit. Record objective, owned fixture, workspace, tool-host/target environments, allowed capabilities, input reference and permitted result destination before execution. Present findings with references, limitations, manual/incomplete steps and final disposition through existing flow/report surfaces where sufficient.
+
+W02: preflight distinguishes ready, blocked and unknown, and gives an operator action such as loading the correct fixture or selecting an available endpoint. The baseline does not start tools, create VMs or administer a hypervisor automatically. Changed sessions/targets require revalidation.
+
+W03: classify capabilities essential, optional and operator-owned. A missing essential capability blocks automated completion. An assisted workflow is separately labeled and requires evidence that the operator actually performed its step. An MCP reply or generated report alone is not success.
+
+W04: qualify one declared slice at a time. The mock slice demonstrates client contracts; the first real x64dbg slice is an assisted diagnostic observation of an operator-prepared benign process and needs native identity and real-provider evidence. IDA correlation, WinDbg dump/kernel work, Hyper-V research and bounty reporting follow the roadmap in section 9. Any major blocker affecting a selected slice prevents acceptance; future capabilities remain planned with unverified status, not passed.
+
+The operator must be able to identify the workspace, endpoint, readiness, outcome/unknown state, evidence access and pending cleanup, and halt further requests before the first agent-facing run. A stop confirmation must distinguish locally halted admission from remotely confirmed cancellation. Research prompts must not assume Linux paths refer to Windows resources or that available tools authorize host administration.
+
+## 8. Acceptance boundaries and open decisions
+
+All G01–G22 obligations remain evidence-open. Their exact proposed work and tests are mapped in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md). Source inspection narrows implementation choices; it does not pass executable gates. Preserve six P0, fourteen P1 and two P2 priorities from the candidate. No applicable P0/P1 requirement can be deferred to declare a sustained workflow complete.
+
+| Decision | Current disposition |
+| --- | --- |
+| First endpoint/workflow | Selected x64dbg duty1g plugin; mock-first, then assisted status/module observation; exact plugin/debugger version, fixture and lab topology need qualification |
+| SDK/protocol version | Official Go SDK `v1.9.0` pinned; initial client requests/requires `2025-11-25`, with JSON/SSE local fixture tests and no fallback/replay. Actual REA and x64dbg negotiation remains open; see the client contract for disabled capabilities and cleanup headroom |
+| Configuration storage | Proposed mounted configuration with secret references and default-disabled flag; operator-visible metadata, no model-readable credential values |
+| Initial isolation | Proposed dedicated REA instance and fixed authenticated workspace/flow owner; demonstrate denial at both boundaries before real use |
+| Transport security | Proposed opt-in restricted authenticated boundary and TLS/private encrypted channel; final deployment mechanism requires qualification |
+| Remote artifact access | For x64dbg, operator prepares a benign executable in the Windows tool environment; digest/process/module/session association remains to be qualified; later tools have separate materialization requirements |
+| Multi-client/multi-workspace REA | Deferred; do not generalize single-workspace success |
+| IDA Pro / WinDbg | Planned feature integrations; existing REA IDA seam can be evaluated, WinDbg endpoint implementation not selected; neither is a verified integrated feature |
+| Windows kernel / Hyper-V / bug bounty | Explicit product targets, decomposed into separate evidence-backed slices in section 9; x64dbg acceptance alone does not satisfy them |
+| Parent/audit artifacts | Retain input's IDs and obligations; missing historical artifacts are not independently verified sources |
+| Broad adoption | Requires install/upgrade/rollback/license/operator-control evidence in addition to scoped workflow proof |
+
+This architecture replaces the candidate as the working local implementation guide while preserving the candidate as its source. Update this file, the plan and the source map when contracts or selected versions change; do not rewrite the historical input to imply implementation has occurred.
+
+## 9. Selected x64dbg endpoint and research roadmap
+
+### 9.1 Tool roles and target coverage
+
+x64dbg is the first concrete endpoint, not the entire research platform. Its project identifies it as a user-mode Windows debugger. WinDbg supports user/kernel debugging and distinct debugger-host/target arrangements. Those facts determine the planned allocation below; availability through MCP remains a separate qualification. Sources: [x64dbg project](https://github.com/x64dbg/x64dbg), [Microsoft WinDbg kernel guide](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/getting-started-with-windbg--kernel-mode-).
+
+| Tool or workflow | Planned role | Acceptance boundary |
+| --- | --- | --- |
+| x64dbg + duty1g plugin | First real endpoint: user-mode observation of an owned Windows process | One manually prepared debugger/process, read-only status and module observations, correct attribution and assisted report |
+| IDA Pro through qualified REA adapter | Static analysis of selected executables, drivers and relevant system/hypervisor artifacts; correlate with runtime facts | Exact artifact/version and analysis profile; static inference is not runtime proof |
+| WinDbg through a separately qualified endpoint | Offline dump analysis, then selected Windows kernel/driver observations | Exact dump or live target, symbol identity, native session and read-only capability; endpoint/tool compatibility remains unverified |
+| Hyper-V research | Analyze the explicitly named virtualization component and supporting artifacts/observations | Distinguish guest OS kernel, root-partition Windows components, user-mode services and hypervisor; qualify each topology/capability separately |
+| Bug bounty workflow | Scope triage, evidence-backed hypothesis, controlled reproduction, impact assessment and report preparation | Named program/product/version and permitted target; a tool reply or suspected bug is not a confirmed eligible finding |
+| Additional tools | Fill a demonstrated missing analysis capability | Independent provider, effects, identity, lifecycle and regression qualification; no automatic broad forwarding |
+
+Debugging a Windows guest on Hyper-V is a supported Windows debugging scenario, but it does not by itself prove analysis of the Hyper-V hypervisor. Record exactly which layer is being observed. No Windows/Hyper-V host, guest layout or working kernel-debug transport is inferred from the placement of the physical REA host. [Microsoft KDNET VM reference](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/setting-up-network-debugging-of-a-virtual-machine-host).
+
+### 9.2 First real observation contract
+
+The selected downstream project is [duty1g/x64dbg-mcp-server](https://github.com/duty1g/x64dbg-mcp-server). The guest runs x64dbg and its existing native plugin; host REA owns a proposed C10 observation adapter and C11 downstream MCP connection. The model sees individually approved semantic REA tools via PentAGI's IF-15 client, not the plugin's entire catalog or its unrestricted command handler. Proposed initial downstream reads are `GetDebugState` and `ListModules`, subject to parser/identity/effect qualification. No raw downstream name is presumed to be an existing REA public tool.
+
+The operator owns VM/debugger startup, target loading, pause/execution control and debugger shutdown in the first slice. Endpoint-reported no-target, running or otherwise unsuitable state produces blocked/unknown readiness and a handoff; it does not authorize the agent to load, attach, pause, step, resume, terminate, patch, set registers/breakpoints or save a database. Plugin initialization instructions and hints are untrusted remote data and cannot expand that scope.
+
+REA's adapter normalizes each supported producer format once, preserves raw text and limitations, and emits REA Evidence attributed to the endpoint/session and observation. A target must not be called verified merely because its PID/module name matches. Establish a qualified fixture/process-generation binding or keep identity explicitly unknown; if identity essential to the acceptance claim cannot be established, the real workflow gate remains blocked.
+
+### 9.3 Source-reviewed compatibility findings
+
+The upstream README and three source files were inspected on 2026-12-07. These are branch-file observations, not a pinned release or a successful build/runtime audit. Record the immutable commit, release/binary digest and compatible x64dbg version before executing M05. The profile's older README claims remain historical input, not proof of the current implementation.
+
+| Source | Observed facts and required qualification |
+| --- | --- |
+| [README](https://github.com/duty1g/x64dbg-mcp-server/blob/main/README.md) | Documents in-process native plugin, HTTP/SSE and bearer credentials; HTTP is unencrypted. Exact interoperability remains untested |
+| [mcp_server.zig](https://github.com/duty1g/x64dbg-mcp-server/blob/main/src/core/mcp_server.zig) | Announces protocol `2024-11-05`; validates bearer before normal dispatch, with preflight OPTIONS handled earlier; emits text content with appended state/events. Test negotiation, valid response shapes, auth coverage and any event consumption before using it |
+| [config.zig](https://github.com/duty1g/x64dbg-mcp-server/blob/main/src/core/config.zig) | Inspected default IP is loopback, whereas the README install example describes all-interface defaults. Test the actual selected binary/configuration instead of adopting either description as deployment truth |
+| [tools.zig](https://github.com/duty1g/x64dbg-mcp-server/blob/main/src/mcp/tools.zig) | Status can report no target without a tool error; module output is formatted text with a fixed output buffer and a loop that can stop when full. Treat missing coverage/truncation proof as unknown, not a complete inventory |
+
+Reviewed source blob IDs: README `52883a0b8f1ac96f919b3cf8c4915e75fb68f064`; MCP server `75ff6d55ea38d6e89c0cfff35de3629df91d26b5`; configuration `d24e043bbeaeb86d8125c5192e28d87c2a64d9dd`; tools `5f10c0399e5dc7f9d23d4fe1f6130dfb1b25f28d`. Blob identity does not establish a single selected commit or binary compatibility.
+
+The plugin format differs from REA's northbound Evidence contract. Downstream text-only success is therefore a valid input to an audited adapter, not automatically malformed REA Evidence. Keep transport failure, plugin-reported error, no-target state, partial observation and normalization failure distinct. No silent transport downgrade or unauthenticated fallback is permitted when the chosen SDK rejects the announced protocol.
+
+### 9.4 Target and reporting identity
+
+Extend the capability matrix as needed with Windows edition/build/architecture, artifact/module digests, debugger/process instance, tool-host identity, observed target environment, observation time, symbol provenance and snapshot/dump identity. For symbol-dependent claims, qualify symbol-to-image correspondence; a readable symbol name is not sufficient. Preserve unavailable facts and operator assertions separately from measured identity.
+
+Bug bounty reports must separate observation, inference, reproducibility, demonstrated impact, scope eligibility and remaining uncertainty. Keep original Evidence references, affected version/build, minimal reproduction prerequisites, manual steps and final resource disposition. Initial fixture reports are integration evidence, not actual vulnerability findings or automatic bounty submissions. Third-party systems/programs are not contacted by these documentation or mock milestones.
+
+### 9.5 Planned progression
+
+1. Mock IF-15 and plugin-shaped IF-16 contracts, with denied/stale/no-target/partial/text-result cases.
+2. Actual REA boundary and its proposed x64dbg observation adapter, retaining existing CLI/Docker behavior.
+3. One operator-prepared benign x64 process, one x64dbg instance, one Windows environment, one REA workspace and one flow; qualify X01–X06 from the supplied profile.
+4. IDA static analysis and version/identity-aware correlation with x64dbg observations.
+5. WinDbg offline dump analysis, then qualified read-only Windows kernel/driver observations in an explicit lab topology.
+6. Hyper-V component-specific analysis with a separately named layer, artifact/session and expected observation.
+7. Scope-bound bounty research and evidence/reporting workflow using only capabilities actually qualified for that case.
+
+This ordering keeps the first endpoint concrete while preserving the full research goals. Kernel, Hyper-V and bounty capabilities are planned features with their own acceptance evidence; they are not removed from scope merely because the first integration slice is small.
