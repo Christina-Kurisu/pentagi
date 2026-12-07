@@ -217,6 +217,7 @@ COPY --from=api-builder /ftester /opt/pentagi/bin/ftester
 COPY --from=api-builder /etester /opt/pentagi/bin/etester
 COPY --from=frontend-compiler /app/ui/dist /opt/pentagi/fe
 COPY --from=api-builder /licenses/backend /opt/pentagi/licenses/backend
+COPY licenses/modelcontextprotocol-go-sdk-v1.9.0.LICENSE /opt/pentagi/licenses/backend/modelcontextprotocol-go-sdk-v1.9.0.LICENSE
 COPY --from=frontend-compiler /licenses/frontend /opt/pentagi/licenses/frontend
 
 # Copy provider configuration files

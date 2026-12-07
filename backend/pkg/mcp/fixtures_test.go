@@ -86,6 +86,20 @@ func writeWireResult(w http.ResponseWriter, request wireRequest, result string) 
 
 func newTestClient(t *testing.T, endpoint string, change func(*ServerConfig)) *Client {
 	t.Helper()
+	client, err := NewClient(testServerConfig(t, endpoint, change))
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() {
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		_ = client.Close(ctx)
+	})
+	return client
+}
+
+func testServerConfig(t *testing.T, endpoint string, change func(*ServerConfig)) ServerConfig {
+	t.Helper()
 	token := filepath.Join(t.TempDir(), "token")
 	if err := os.WriteFile(token, []byte("fixture-secret-token\n"), 0600); err != nil {
 		t.Fatal(err)
@@ -96,16 +110,7 @@ func newTestClient(t *testing.T, endpoint string, change func(*ServerConfig)) *C
 	if change != nil {
 		change(&config)
 	}
-	client, err := NewClient(config)
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() {
-		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-		defer cancel()
-		_ = client.Close(ctx)
-	})
-	return client
+	return config
 }
 
 func connectTestClient(t *testing.T, client *Client) {
@@ -185,4 +190,150 @@ func awaitCatalog(t *testing.T, done <-chan catalogRefreshResult) catalogRefresh
 		t.Fatal("catalog refresh did not settle")
 		return catalogRefreshResult{}
 	}
+}
+
+type authorizedFixture struct {
+	client    *Client
+	server    *mcptest.Server
+	authority *PolicyAuthority
+	caller    AuthorizationContext
+	modelName string
+	config    AuthorizationPolicy
+}
+
+func newAuthorizedMock(t *testing.T, options mcptest.Options) authorizedFixture {
+	t.Helper()
+	client, server := newCatalogMock(t, options, func(c *ServerConfig) { c.CallTimeout = 5 * time.Second })
+	catalog, err := client.RefreshCatalog(context.Background(), CatalogOptions{Profile: PortableObjectV1})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tool := range catalog.Tools {
+		if tool.RawName != "fixture_metadata" {
+			continue
+		}
+		principal := Principal{TenantID: "lab", UserID: 7, AgentRole: "pentester"}
+		config := AuthorizationPolicy{Enabled: true, Approvals: []ScopedToolApproval{{
+			ToolApproval: ToolApproval{Server: "fixture", RawName: "fixture_metadata", ContractSHA256: tool.ContractSHA256},
+			Principals:   []Principal{principal, {TenantID: "lab", UserID: 8, AgentRole: "coder"}},
+		}}}
+		authority, err := NewPolicyAuthority(config)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return authorizedFixture{client: client, server: server, authority: authority,
+			caller: AuthorizationContext{Principal: principal, PolicyRevision: 1}, modelName: tool.ModelName, config: config}
+	}
+	t.Fatal("fixture metadata tool missing")
+	return authorizedFixture{}
+}
+
+type boundFixture struct {
+	registry  *WorkspaceRegistry
+	binding   *BoundWorkspace
+	server    *mcptest.Server
+	authority *PolicyAuthority
+	config    ServerConfig
+	identity  WorkspaceIdentity
+	owner     WorkspaceOwner
+	caller    WorkspaceCaller
+	modelName string
+}
+
+func newBoundMock(t *testing.T, options mcptest.Options) boundFixture {
+	t.Helper()
+	options.Token = "fixture-secret-token"
+	options.Access = &mcptest.WorkspaceAccess{
+		Owner: mcptest.AccessPrincipal{TenantID: "lab", UserID: 7, FlowID: 41}, WorkspaceID: "mock-workspace-001", InstanceID: "mock-instance-001", Generation: 1,
+		OtherCredentials: []mcptest.AccessCredential{{Token: "other-flow-token", Principal: mcptest.AccessPrincipal{TenantID: "lab", UserID: 7, FlowID: 42}}},
+	}
+	server, err := mcptest.Start(options)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() {
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		if err := server.Close(ctx); err != nil {
+			t.Error(err)
+		}
+	})
+	authority, err := NewPolicyAuthority(AuthorizationPolicy{Enabled: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	config := testServerConfig(t, server.URL(), func(c *ServerConfig) { c.CallTimeout = 5 * time.Second })
+	identity := WorkspaceIdentity{WorkspaceID: "mock-workspace-001", InstanceID: "mock-instance-001", Generation: 1}
+	owner := WorkspaceOwner{TenantID: "lab", UserID: 7, FlowID: 41}
+	registry := NewWorkspaceRegistry()
+	binding, err := registry.Bind(config, identity, owner, authority)
+	if err != nil {
+		t.Fatal(err)
+	}
+	caller := WorkspaceCaller{AuthorizationContext: AuthorizationContext{Principal: Principal{TenantID: "lab", UserID: 7, AgentRole: "pentester"}, PolicyRevision: 1}, FlowID: 41, InstanceGeneration: 1}
+	t.Cleanup(func() {
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		_ = binding.Close(ctx, caller)
+	})
+	return boundFixture{registry: registry, binding: binding, server: server, authority: authority, config: config, identity: identity, owner: owner, caller: caller}
+}
+
+func prepareBoundMock(t *testing.T, fixture *boundFixture) {
+	t.Helper()
+	if err := fixture.binding.Connect(context.Background(), fixture.caller); err != nil {
+		t.Fatal(err)
+	}
+	catalog, err := fixture.binding.RefreshCatalog(context.Background(), fixture.caller, CatalogOptions{Profile: PortableObjectV1})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tool := range catalog.Tools {
+		if tool.RawName != "fixture_metadata" {
+			continue
+		}
+		policy := AuthorizationPolicy{Enabled: true, Approvals: []ScopedToolApproval{{ToolApproval: ToolApproval{Server: "fixture", RawName: "fixture_metadata", ContractSHA256: tool.ContractSHA256},
+			Principals: []Principal{fixture.caller.Principal, {TenantID: "lab", UserID: 8, AgentRole: "coder"}}}}}
+		if revision, err := fixture.authority.Replace(1, policy); revision != 2 || err != nil {
+			t.Fatalf("bound contract review = %d, %v", revision, err)
+		}
+		fixture.caller.PolicyRevision, fixture.modelName = 2, tool.ModelName
+		return
+	}
+	t.Fatal("bound fixture metadata tool missing")
+}
+
+func newDurableBoundMock(t *testing.T, options mcptest.Options) (boundFixture, string) {
+	t.Helper()
+	fixture := newBoundMock(t, options)
+	path := filepath.Join(t.TempDir(), "journal")
+	registry, err := CreateDurableWorkspaceRegistry(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	binding, err := registry.Bind(fixture.config, fixture.identity, fixture.owner, fixture.authority)
+	if err != nil {
+		t.Fatal(err)
+	}
+	fixture.registry, fixture.binding = registry, binding
+	t.Cleanup(func() {
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		_ = registry.Shutdown(ctx)
+	})
+	return fixture, path
+}
+
+type recoveryVerifierFunc func(context.Context, RecoveryRequest) (RecoveryProof, error)
+
+func (f recoveryVerifierFunc) Verify(ctx context.Context, request RecoveryRequest) (RecoveryProof, error) {
+	return f(ctx, request)
+}
+
+func verifiedRecovery(ctx context.Context, request RecoveryRequest) (RecoveryProof, error) {
+	if err := ctx.Err(); err != nil {
+		return RecoveryProof{}, err
+	}
+	return RecoveryProof{Action: request.Action, ReplacementConfig: request.ReplacementConfig, RecordID: request.RecordID, RecordVersion: request.RecordVersion, Owner: request.Owner, PreviousIdentity: request.Identity, NextGeneration: request.Identity.Generation + 1,
+		WorkResolved: true, CleanupConfirmed: true, EvidenceResolved: true, EvidenceReference: "synthetic:verified-recovery"}, nil
 }

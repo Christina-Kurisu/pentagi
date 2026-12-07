@@ -63,6 +63,8 @@ func TestConfig_ParseConfig_ValidatesAndNormalizesServers(t *testing.T) {
 		{name: "missing version", raw: document(func(root, _ map[string]any) { delete(root, "version") }), err: "version must be 1"},
 		{name: "empty server list", raw: document(func(root, _ map[string]any) { root["servers"] = []any{} }), err: "between 1 and 16"},
 		{name: "unknown root field", raw: document(func(root, _ map[string]any) { root["do-not-disclose"] = true }), err: "unknown field"},
+		{name: "case aliased root", raw: document(func(root, _ map[string]any) { root["Version"] = 1 }), err: "unknown field"},
+		{name: "case aliased server", raw: document(func(_, server map[string]any) { server["URL"] = "https://other.example.invalid/mcp" }), err: "unknown field"},
 		{name: "inline credentials", raw: document(func(_, server map[string]any) { server["token"] = "do-not-disclose" }), err: "unknown field"},
 		{name: "wrong field type", raw: document(func(_, server map[string]any) { server["call_timeout_seconds"] = "do-not-disclose" }), err: "invalid field type"},
 		{name: "null limit", raw: document(func(_, server map[string]any) { server["max_tools"] = nil }), err: "without nulls"},

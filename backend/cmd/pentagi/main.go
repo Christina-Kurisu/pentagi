@@ -37,6 +37,9 @@ import (
 )
 
 func main() {
+	if len(os.Args) > 1 && os.Args[1] == "--mcp-init-state" {
+		os.Exit(runMCPState(os.Args[1:], os.Stdout))
+	}
 	// Setup graceful shutdown context with signal handling
 	ctx, cancelOnSignal := signal.NotifyContext(
 		context.Background(),
@@ -61,6 +64,21 @@ func main() {
 		// panic anyway, and an invalid TENANT_ID must never boot into a namespace
 		// it did not intend to own.
 		logrus.WithError(err).Fatal("Unable to load config")
+	}
+
+	mcpDeployment, err := startMCP(cfg)
+	if err != nil {
+		logrus.Fatal("MCP admission startup refused; verify operator configuration and existing state")
+	}
+	defer func() {
+		drainCtx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+		defer cancel()
+		if err := mcpDeployment.Shutdown(drainCtx); err != nil {
+			logrus.Warn("MCP local drain incomplete; ownership remains reserved")
+		}
+	}()
+	if mcpDeployment != nil {
+		logrus.Info("MCP admission configured; remote agent tools are not registered")
 	}
 
 	// Configure logrus log level based on DEBUG env variable

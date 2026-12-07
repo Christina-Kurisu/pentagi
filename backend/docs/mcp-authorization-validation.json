@@ -1,0 +1,792 @@
+{
+  "date": "2026-12-07",
+  "scope": "S2.2 scoped live policy authority and revocation",
+  "go": "1.26.5",
+  "sdk": "v1.9.0",
+  "protocol": "2025-11-25",
+  "status": "complete for isolated scoped in-memory policy authority/revocation; full Stage 2 remains pending",
+  "mutation_limits": {
+    "seconds": 60,
+    "family_rss_bytes": 1073741824,
+    "sequential": true,
+    "throwaway_tree": true
+  },
+  "baseline": {
+    "name": "mutation-baseline",
+    "returncode": 0,
+    "seconds": 3.366,
+    "peak_family_rss_bytes": 254918656,
+    "limit_exceeded": null,
+    "failures": [],
+    "passed_test_events": 75
+  },
+  "mutants": [
+    {
+      "name": "constructor_validation",
+      "returncode": 1,
+      "seconds": 2.25,
+      "peak_family_rss_bytes": 237129728,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAuthorization_NewPolicyAuthority_ValidatesBoundedExactScopes/invalid_contract",
+        "TestAuthorization_NewPolicyAuthority_ValidatesBoundedExactScopes/duplicate_tool",
+        "TestAuthorization_NewPolicyAuthority_ValidatesBoundedExactScopes/missing_scopes",
+        "TestAuthorization_NewPolicyAuthority_ValidatesBoundedExactScopes/duplicate_scope",
+        "TestAuthorization_NewPolicyAuthority_ValidatesBoundedExactScopes/zero_user",
+        "TestAuthorization_NewPolicyAuthority_ValidatesBoundedExactScopes/negative_user",
+        "TestAuthorization_NewPolicyAuthority_ValidatesBoundedExactScopes/invalid_tenant",
+        "TestAuthorization_NewPolicyAuthority_ValidatesBoundedExactScopes/missing_role",
+        "TestAuthorization_NewPolicyAuthority_ValidatesBoundedExactScopes/wildcard_role",
+        "TestAuthorization_NewPolicyAuthority_ValidatesBoundedExactScopes/long_role",
+        "TestAuthorization_NewPolicyAuthority_ValidatesBoundedExactScopes/scope_limit",
+        "TestAuthorization_NewPolicyAuthority_ValidatesBoundedExactScopes"
+      ],
+      "passed_test_events": 63,
+      "change": {
+        "file": "pkg/mcp/authorization.go",
+        "before": "if err != nil {\n\t\treturn nil, err\n\t}\n\treturn &PolicyAuthority",
+        "after": "if false && err != nil {\n\t\treturn nil, err\n\t}\n\treturn &PolicyAuthority"
+      }
+    },
+    {
+      "name": "scope_count",
+      "returncode": 1,
+      "seconds": 2.371,
+      "peak_family_rss_bytes": 249798656,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAuthorization_NewPolicyAuthority_ValidatesBoundedExactScopes/scope_limit",
+        "TestAuthorization_NewPolicyAuthority_ValidatesBoundedExactScopes"
+      ],
+      "passed_test_events": 73,
+      "change": {
+        "file": "pkg/mcp/authorization.go",
+        "before": "len(approval.Principals) > 64",
+        "after": "false"
+      }
+    },
+    {
+      "name": "total_scopes",
+      "returncode": 1,
+      "seconds": 2.36,
+      "peak_family_rss_bytes": 238211072,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAuthorization_NewPolicyAuthority_ValidatesBoundedExactScopes"
+      ],
+      "passed_test_events": 74,
+      "change": {
+        "file": "pkg/mcp/authorization.go",
+        "before": "total > 65536",
+        "after": "false"
+      }
+    },
+    {
+      "name": "duplicate_scopes",
+      "returncode": 1,
+      "seconds": 2.24,
+      "peak_family_rss_bytes": 222801920,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAuthorization_NewPolicyAuthority_ValidatesBoundedExactScopes/duplicate_scope",
+        "TestAuthorization_NewPolicyAuthority_ValidatesBoundedExactScopes"
+      ],
+      "passed_test_events": 73,
+      "change": {
+        "file": "pkg/mcp/authorization.go",
+        "before": "if _, duplicate := allowed[principal]; duplicate {",
+        "after": "if _, duplicate := allowed[principal]; false && duplicate {"
+      }
+    },
+    {
+      "name": "user_validation",
+      "returncode": 1,
+      "seconds": 2.235,
+      "peak_family_rss_bytes": 250281984,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAuthorization_NewPolicyAuthority_ValidatesBoundedExactScopes/zero_user",
+        "TestAuthorization_NewPolicyAuthority_ValidatesBoundedExactScopes",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/invalid_user",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch"
+      ],
+      "passed_test_events": 71,
+      "change": {
+        "file": "pkg/mcp/authorization.go",
+        "before": "principal.UserID > 0",
+        "after": "principal.UserID >= 0"
+      }
+    },
+    {
+      "name": "tenant_validation",
+      "returncode": 1,
+      "seconds": 2.361,
+      "peak_family_rss_bytes": 250871808,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAuthorization_NewPolicyAuthority_ValidatesBoundedExactScopes/invalid_tenant",
+        "TestAuthorization_NewPolicyAuthority_ValidatesBoundedExactScopes"
+      ],
+      "passed_test_events": 73,
+      "change": {
+        "file": "pkg/mcp/authorization.go",
+        "before": "(principal.TenantID == \"\" || serverNamePattern.MatchString(principal.TenantID))",
+        "after": "true"
+      }
+    },
+    {
+      "name": "role_validation",
+      "returncode": 1,
+      "seconds": 1.919,
+      "peak_family_rss_bytes": 247181312,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAuthorization_NewPolicyAuthority_ValidatesBoundedExactScopes/missing_role",
+        "TestAuthorization_NewPolicyAuthority_ValidatesBoundedExactScopes/wildcard_role",
+        "TestAuthorization_NewPolicyAuthority_ValidatesBoundedExactScopes/long_role",
+        "TestAuthorization_NewPolicyAuthority_ValidatesBoundedExactScopes",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/invalid_role",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch"
+      ],
+      "passed_test_events": 69,
+      "change": {
+        "file": "pkg/mcp/authorization.go",
+        "before": "agentRolePattern.MatchString(principal.AgentRole)",
+        "after": "true"
+      }
+    },
+    {
+      "name": "replacement_validation",
+      "returncode": 1,
+      "seconds": 2.378,
+      "peak_family_rss_bytes": 258220032,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAuthorization_Replace_PreservesStateOnRejectedUpdates"
+      ],
+      "passed_test_events": 74,
+      "change": {
+        "file": "pkg/mcp/authorization.go",
+        "before": "if err != nil {\n\t\treturn 0, err\n\t}\n\ta.mu.Lock()",
+        "after": "if false && err != nil {\n\t\treturn 0, err\n\t}\n\ta.mu.Lock()"
+      }
+    },
+    {
+      "name": "replacement_compare_swap",
+      "returncode": 1,
+      "seconds": 2.238,
+      "peak_family_rss_bytes": 238997504,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAuthorization_Replace_PreservesStateOnRejectedUpdates",
+        "TestAuthorization_Replace_AllowsOneConcurrentWriterPerRevision"
+      ],
+      "passed_test_events": 73,
+      "change": {
+        "file": "pkg/mcp/authorization.go",
+        "before": "a.revision != expectedRevision",
+        "after": "false"
+      }
+    },
+    {
+      "name": "revision_advance",
+      "returncode": 1,
+      "seconds": 2.245,
+      "peak_family_rss_bytes": 226013184,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/disabled",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/empty_grants",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/wrong_server",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/wrong_contract",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch",
+        "TestAuthorization_CallAuthorizedTool_CopiesScopesAndPreservesOutcomes/single_instance",
+        "TestAuthorization_CallAuthorizedTool_CopiesScopesAndPreservesOutcomes",
+        "TestAuthorization_CallAuthorizedTool_RechecksCachedCallersAfterRevocation",
+        "TestAuthorization_Replace_AllowsOneConcurrentWriterPerRevision",
+        "TestAuthorization_CallAuthorizedTool_RevokesQueuedWorkWithoutClaimingRemoteCancellation",
+        "TestHTTP_RoundTrip_EnforcesLiveAuthorizationAtAttemptBoundary/revoked_before_send",
+        "TestHTTP_RoundTrip_EnforcesLiveAuthorizationAtAttemptBoundary"
+      ],
+      "passed_test_events": 63,
+      "change": {
+        "file": "pkg/mcp/authorization.go",
+        "before": "a.revision++",
+        "after": "a.revision += 0"
+      }
+    },
+    {
+      "name": "policy_publication",
+      "returncode": 1,
+      "seconds": 2.248,
+      "peak_family_rss_bytes": 244813824,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/disabled",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/empty_grants",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/wrong_server",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/wrong_contract",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch",
+        "TestAuthorization_CallAuthorizedTool_CopiesScopesAndPreservesOutcomes/single_instance",
+        "TestAuthorization_CallAuthorizedTool_CopiesScopesAndPreservesOutcomes",
+        "TestAuthorization_CallAuthorizedTool_RechecksCachedCallersAfterRevocation",
+        "TestAuthorization_CallAuthorizedTool_RevokesQueuedWorkWithoutClaimingRemoteCancellation"
+      ],
+      "passed_test_events": 66,
+      "change": {
+        "file": "pkg/mcp/authorization.go",
+        "before": "a.policy = policy",
+        "after": "_ = policy"
+      }
+    },
+    {
+      "name": "replacement_mutex",
+      "returncode": 1,
+      "seconds": 2.373,
+      "peak_family_rss_bytes": 250286080,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAuthorization_Replace_AllowsOneConcurrentWriterPerRevision"
+      ],
+      "passed_test_events": 74,
+      "change": {
+        "file": "pkg/mcp/authorization.go",
+        "before": "a.mu.Lock()\n\tdefer a.mu.Unlock()\n\tif a.revision == 0",
+        "after": "if a.revision == 0"
+      }
+    },
+    {
+      "name": "nil_authority",
+      "returncode": 1,
+      "seconds": 2.366,
+      "peak_family_rss_bytes": 251420672,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/nil_authority",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch"
+      ],
+      "passed_test_events": 73,
+      "change": {
+        "file": "pkg/mcp/authorization.go",
+        "before": "if a == nil {\n\t\treturn denyApproval(\"policy_authority_required\")\n\t}",
+        "after": "if a == nil { scope.dispatched.Store(true); return nil }"
+      }
+    },
+    {
+      "name": "caller_revision",
+      "returncode": 1,
+      "seconds": 2.363,
+      "peak_family_rss_bytes": 256819200,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/zero_revision",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/future_revision",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch",
+        "TestAuthorization_CallAuthorizedTool_RechecksCachedCallersAfterRevocation",
+        "TestAuthorization_CallAuthorizedTool_RevokesQueuedWorkWithoutClaimingRemoteCancellation",
+        "TestHTTP_RoundTrip_EnforcesLiveAuthorizationAtAttemptBoundary/revoked_before_send",
+        "TestHTTP_RoundTrip_EnforcesLiveAuthorizationAtAttemptBoundary"
+      ],
+      "passed_test_events": 68,
+      "change": {
+        "file": "pkg/mcp/authorization.go",
+        "before": "caller.PolicyRevision == 0 || caller.PolicyRevision != a.revision",
+        "after": "false"
+      }
+    },
+    {
+      "name": "enabled_policy",
+      "returncode": 1,
+      "seconds": 2.251,
+      "peak_family_rss_bytes": 245432320,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/disabled",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch"
+      ],
+      "passed_test_events": 73,
+      "change": {
+        "file": "pkg/mcp/authorization.go",
+        "before": "if !a.policy.contracts.enabled {",
+        "after": "if false && !a.policy.contracts.enabled {"
+      }
+    },
+    {
+      "name": "contract_fingerprint",
+      "returncode": 1,
+      "seconds": 2.242,
+      "peak_family_rss_bytes": 253259776,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/wrong_contract",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch"
+      ],
+      "passed_test_events": 73,
+      "change": {
+        "file": "pkg/mcp/authorization.go",
+        "before": "if expected != digest {",
+        "after": "if false && expected != digest {"
+      }
+    },
+    {
+      "name": "principal_tuple",
+      "returncode": 1,
+      "seconds": 2.363,
+      "peak_family_rss_bytes": 246988800,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/wrong_tenant",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/default_tenant",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/wrong_user",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/crossed_user_role",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/wrong_role",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch"
+      ],
+      "passed_test_events": 69,
+      "change": {
+        "file": "pkg/mcp/authorization.go",
+        "before": "if _, permitted := a.policy.principals[key][caller.Principal]; !permitted {",
+        "after": "if _, permitted := a.policy.principals[key][caller.Principal]; false && !permitted {"
+      }
+    },
+    {
+      "name": "repeat_attempt",
+      "returncode": 1,
+      "seconds": 2.236,
+      "peak_family_rss_bytes": 245092352,
+      "limit_exceeded": null,
+      "failures": [
+        "TestHTTP_RoundTrip_EnforcesLiveAuthorizationAtAttemptBoundary/repeated_attempt",
+        "TestHTTP_RoundTrip_EnforcesLiveAuthorizationAtAttemptBoundary"
+      ],
+      "passed_test_events": 73,
+      "change": {
+        "file": "pkg/mcp/authorization.go",
+        "before": "if scope.dispatched.Load() {",
+        "after": "if false && scope.dispatched.Load() {"
+      }
+    },
+    {
+      "name": "attempt_knowledge",
+      "returncode": 1,
+      "seconds": 2.243,
+      "peak_family_rss_bytes": 241983488,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAuthorization_CallAuthorizedTool_CopiesScopesAndPreservesOutcomes/lost_response",
+        "TestAuthorization_CallAuthorizedTool_CopiesScopesAndPreservesOutcomes",
+        "TestHTTP_RoundTrip_EnforcesLiveAuthorizationAtAttemptBoundary/repeated_attempt",
+        "TestHTTP_RoundTrip_EnforcesLiveAuthorizationAtAttemptBoundary"
+      ],
+      "passed_test_events": 71,
+      "change": {
+        "file": "pkg/mcp/authorization.go",
+        "before": "scope.dispatched.Store(true)",
+        "after": "scope.dispatched.Store(false)"
+      }
+    },
+    {
+      "name": "transport_callback",
+      "returncode": 1,
+      "seconds": 2.357,
+      "peak_family_rss_bytes": 246456320,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/nil_authority",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/zero_authority",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/zero_revision",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/future_revision",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/wrong_tenant",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/default_tenant",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/wrong_user",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/crossed_user_role",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/wrong_role",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/invalid_user",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/invalid_role",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/disabled",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/empty_grants",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/wrong_server",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/wrong_contract",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch",
+        "TestAuthorization_CallAuthorizedTool_RechecksCachedCallersAfterRevocation",
+        "TestAuthorization_CallAuthorizedTool_RevokesQueuedWorkWithoutClaimingRemoteCancellation",
+        "TestHTTP_RoundTrip_EnforcesLiveAuthorizationAtAttemptBoundary/revoked_before_send",
+        "TestHTTP_RoundTrip_EnforcesLiveAuthorizationAtAttemptBoundary/notification",
+        "TestHTTP_RoundTrip_EnforcesLiveAuthorizationAtAttemptBoundary/missing_id",
+        "TestHTTP_RoundTrip_EnforcesLiveAuthorizationAtAttemptBoundary/different_wire_tool",
+        "TestHTTP_RoundTrip_EnforcesLiveAuthorizationAtAttemptBoundary/repeated_attempt",
+        "TestHTTP_RoundTrip_EnforcesLiveAuthorizationAtAttemptBoundary"
+      ],
+      "passed_test_events": 51,
+      "change": {
+        "file": "pkg/mcp/http.go",
+        "before": "if scope.admit != nil {",
+        "after": "if false && scope.admit != nil {"
+      }
+    },
+    {
+      "name": "wire_tool_binding",
+      "returncode": 1,
+      "seconds": 2.237,
+      "peak_family_rss_bytes": 247283712,
+      "limit_exceeded": null,
+      "failures": [
+        "TestHTTP_RoundTrip_EnforcesLiveAuthorizationAtAttemptBoundary/different_wire_tool",
+        "TestHTTP_RoundTrip_EnforcesLiveAuthorizationAtAttemptBoundary"
+      ],
+      "passed_test_events": 73,
+      "change": {
+        "file": "pkg/mcp/http.go",
+        "before": "sent.Params.Name != scope.authorizedTool",
+        "after": "false"
+      }
+    },
+    {
+      "name": "rpc_call_shape",
+      "returncode": 1,
+      "seconds": 2.357,
+      "peak_family_rss_bytes": 225882112,
+      "limit_exceeded": null,
+      "failures": [
+        "TestHTTP_RoundTrip_EnforcesLiveAuthorizationAtAttemptBoundary/missing_id",
+        "TestHTTP_RoundTrip_EnforcesLiveAuthorizationAtAttemptBoundary"
+      ],
+      "passed_test_events": 73,
+      "change": {
+        "file": "pkg/mcp/http.go",
+        "before": "sent.Method != \"tools/call\" || len(sent.ID) == 0 || scope.authorizedTool == \"\"",
+        "after": "false"
+      }
+    },
+    {
+      "name": "transport_denial_state",
+      "returncode": 1,
+      "seconds": 2.251,
+      "peak_family_rss_bytes": 250290176,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/nil_authority",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/zero_authority",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/zero_revision",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/future_revision",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/wrong_tenant",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/default_tenant",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/wrong_user",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/crossed_user_role",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/wrong_role",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/invalid_user",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/invalid_role",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/disabled",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/empty_grants",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/wrong_server",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/wrong_contract",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch",
+        "TestAuthorization_CallAuthorizedTool_RechecksCachedCallersAfterRevocation",
+        "TestAuthorization_CallAuthorizedTool_RevokesQueuedWorkWithoutClaimingRemoteCancellation"
+      ],
+      "passed_test_events": 57,
+      "change": {
+        "file": "pkg/mcp/http.go",
+        "before": "if fault != nil {\n\t\t\tfinish()\n\t\t\tscope.fault.Store(fault)",
+        "after": "if fault != nil {\n\t\t\tfinish()"
+      }
+    },
+    {
+      "name": "entry_callback",
+      "returncode": 1,
+      "seconds": 2.242,
+      "peak_family_rss_bytes": 234729472,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/nil_authority",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/zero_authority",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/zero_revision",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/future_revision",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/wrong_tenant",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/default_tenant",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/wrong_user",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/crossed_user_role",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/wrong_role",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/invalid_user",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/invalid_role",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/disabled",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/empty_grants",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/wrong_server",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/wrong_contract",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch",
+        "TestAuthorization_CallAuthorizedTool_RechecksCachedCallersAfterRevocation",
+        "TestAuthorization_CallAuthorizedTool_RevokesQueuedWorkWithoutClaimingRemoteCancellation"
+      ],
+      "passed_test_events": 57,
+      "change": {
+        "file": "pkg/mcp/authorization.go",
+        "before": "scope.admit = func() *RequestError {\n\t\t\treturn authority.admit(scope, caller, c.config.Name, tool.RawName, tool.ContractSHA256)\n\t\t}",
+        "after": "scope.admit = nil"
+      }
+    },
+    {
+      "name": "denial_preserves_client",
+      "returncode": 1,
+      "seconds": 2.233,
+      "peak_family_rss_bytes": 248299520,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/wrong_role",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch",
+        "TestAuthorization_CallAuthorizedTool_RechecksCachedCallersAfterRevocation",
+        "TestAuthorization_CallAuthorizedTool_RevokesQueuedWorkWithoutClaimingRemoteCancellation"
+      ],
+      "passed_test_events": 71,
+      "change": {
+        "file": "pkg/mcp/client.go",
+        "before": "!scope.dispatched.Load() && fault != nil && errors.Is(fault, ErrNotApproved)",
+        "after": "false && !scope.dispatched.Load() && fault != nil && errors.Is(fault, ErrNotApproved)"
+      }
+    },
+    {
+      "name": "mapped_lookup",
+      "returncode": 1,
+      "seconds": 2.36,
+      "peak_family_rss_bytes": 256565248,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/raw_name",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/unknown_name",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/unapproved_read_hint",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/unapproved_command",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/unknown_model_name",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/raw_name",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch"
+      ],
+      "passed_test_events": 67,
+      "change": {
+        "file": "pkg/mcp/policy.go",
+        "before": "if tool.ModelName == modelName {",
+        "after": "if true {"
+      }
+    },
+    {
+      "name": "denial_outcome",
+      "returncode": 1,
+      "seconds": 2.356,
+      "peak_family_rss_bytes": 244961280,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/raw_name",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/unknown_name",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/nil_policy",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/zero_policy",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/disabled_policy",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/empty_approvals",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/unapproved_read_hint",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/unapproved_command",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/unknown_model_name",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/raw_name",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/wrong_server",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/wrong_contract",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/no_catalog",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch",
+        "TestPolicy_CallApprovedTool_RejectsNoncurrentAndChangedContracts"
+      ],
+      "passed_test_events": 59,
+      "change": {
+        "file": "pkg/mcp/policy.go",
+        "before": "Kind: kind, Outcome: NotDispatched",
+        "after": "Kind: kind, Outcome: Unknown"
+      }
+    },
+    {
+      "name": "revision_observation",
+      "returncode": 1,
+      "seconds": 2.148,
+      "peak_family_rss_bytes": 251617280,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAuthorization_NewPolicyAuthority_ValidatesBoundedExactScopes",
+        "TestAuthorization_Replace_PreservesStateOnRejectedUpdates",
+        "TestAuthorization_Replace_AllowsOneConcurrentWriterPerRevision"
+      ],
+      "passed_test_events": 72,
+      "change": {
+        "file": "pkg/mcp/authorization.go",
+        "before": "return a.revision\n}",
+        "after": "return uint64(0)\n}"
+      }
+    },
+    {
+      "name": "canonical_raw_name",
+      "returncode": 1,
+      "seconds": 7.243,
+      "peak_family_rss_bytes": 244981760,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/nil_authority",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/zero_authority",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/zero_revision",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/future_revision",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/wrong_tenant",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/default_tenant",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/wrong_user",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/crossed_user_role",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/wrong_role",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/invalid_user",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/invalid_role",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/disabled",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/empty_grants",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/wrong_server",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch/wrong_contract",
+        "TestAuthorization_CallAuthorizedTool_RejectsWrongScopesWithoutDispatch",
+        "TestAuthorization_CallAuthorizedTool_CopiesScopesAndPreservesOutcomes/json_metadata",
+        "TestAuthorization_CallAuthorizedTool_CopiesScopesAndPreservesOutcomes/sse_peer_role",
+        "TestAuthorization_CallAuthorizedTool_CopiesScopesAndPreservesOutcomes/single_instance",
+        "TestAuthorization_CallAuthorizedTool_CopiesScopesAndPreservesOutcomes/tool_error",
+        "TestAuthorization_CallAuthorizedTool_CopiesScopesAndPreservesOutcomes/lost_response",
+        "TestAuthorization_CallAuthorizedTool_CopiesScopesAndPreservesOutcomes",
+        "TestAuthorization_Replace_PreservesStateOnRejectedUpdates",
+        "TestAuthorization_CallAuthorizedTool_RechecksCachedCallersAfterRevocation",
+        "TestAuthorization_CallAuthorizedTool_RevokesQueuedWorkWithoutClaimingRemoteCancellation"
+      ],
+      "passed_test_events": 50,
+      "change": {
+        "file": "pkg/mcp/authorization.go",
+        "before": "return tool.RawName, nil",
+        "after": "return tool.ModelName, nil"
+      }
+    }
+  ],
+  "restored": {
+    "name": "mutation-restored",
+    "returncode": 0,
+    "seconds": 2.497,
+    "peak_family_rss_bytes": 227213312,
+    "limit_exceeded": null,
+    "failures": [],
+    "passed_test_events": 75
+  },
+  "source_sha256": {
+    "pkg/mcp/errors.go": "e9388abaeeb07d1f301eb493bfd3e69054c71f232acf47b31bf0a7df7da0f1b6",
+    "pkg/mcp/catalog.go": "919bd0c5427bd969fc8070e494d86854222e6ce009abe623b94f3542f52be82c",
+    "pkg/mcp/http_test.go": "39b184ebc82c13eeb1270ed72d1795e3417f99b6681e218cf203707172fc7646",
+    "pkg/mcp/authorization_test.go": "e36c5359f3139b04f5e02a4e13964ffb657907431eec04c50968975a27058da7",
+    "pkg/mcp/authorization.go": "caabf34e4a072ddadf69423e5e2900766ded1a54bbfe134fe5fa2a3dac22ac68",
+    "pkg/mcp/client_test.go": "1fad22b9ca6b19413e0e1f3d0ae7d084d66233b511fe84066021870f3d560c9c",
+    "pkg/mcp/fixtures_test.go": "6d1ab4565ec53eeb1cf14b3493d1352353aad435dd6db56249acb56b7e67d812",
+    "pkg/mcp/policy.go": "cc611de88406978ffcd6828bc11c5cbc81fd93f2a332965f4576582e082e4cee",
+    "pkg/mcp/client.go": "0256117e1042a37a729a75c6eeffb55afa6bfe76bb954b53a159cbeec12c34f0",
+    "pkg/mcp/http.go": "5ba751049e15d05fe0d9333d72975186e44d1f0edfbd9024f7d39f20ad5b0e2f",
+    "pkg/mcp/catalog_test.go": "2edcece0dfa9f6b6c17a0760511c7c2e3de153345ead46e3d491c23e5ddb0089",
+    "pkg/mcp/policy_test.go": "e9f2c4cfaa8d88d932017f4cdf7ff2cbb78a3097161b80732df45f7f71465584",
+    "pkg/mcp/config.go": "8b6aae37ebde778e25679166e56c41ff55be59e46e5ec2610aba51e976b7aa00",
+    "pkg/mcp/schema.go": "2907546f1ff501c85d181e23e8ac3a08da89a757bb37efe1c59b5cc860c45d4c",
+    "pkg/mcp/config_test.go": "ae5372bc88c3c95dcfff8cd57b49cdaa88b1920ea2a4d0306d620d5687f45291",
+    "pkg/mcp/schema_test.go": "ee07c43dd28215dd59f88888a146130fcd99f09cf0189b86466bc929025e337c",
+    "internal/mcptest/server.go": "6f4594bb1d313fbce032b3e657164ab9870e2bcfa733f4ee7c1d6c73e5016a8b",
+    "internal/mcptest/server_test.go": "dabe6ceced637acb881695473c23dcd4fba4aeec9022680ce1c724029fdace1f",
+    "internal/mcptest/fixtures_test.go": "666718066cf2ea07a166c6f987ae29956f09ed5f527b760b7e17de50b58ff7f2",
+    "internal/mcptest/corpus.go": "474b5db9e6f4e5c9cc204a44023320a459568792dd1fd71c21b1cf73876404aa",
+    "internal/mcptest/gate.go": "32d472eeaab3da0aa5adc2ea525f41f5906d9a2530c986810ccf3fb524709e94",
+    "internal/mcptest/corpus_test.go": "623384bba686a1718729799eb7d36cb25920a45932125d9c53364e599547a759",
+    "internal/mcptest/gate_test.go": "6bca9f7a4a446a5910faeb35c9112a66b4cf2f02d650de2ee663305d51a70236",
+    "internal/mcptest/testdata/manifest.json": "66b35280769d86f907967c680e617579ca6f9c1c43ae3eec4f679de46799329a",
+    "internal/mcptest/testdata/artifact.txt": "7d26a531a66b8af9dd1e3b30caa2612608410c0e0c0b6c6b158b281ac739f2a6",
+    "internal/mcptest/testdata/x64dbg/modules-partial.json": "4c09bb0771160b82451abf497436bfd18de1b9b3ef0dde649ffb65c0f92204eb",
+    "internal/mcptest/testdata/x64dbg/modules-events-state.json": "76778bf0c9c31098a4de4b8a2c044adb5ba3649352481071c1101b80595b2f5a",
+    "internal/mcptest/testdata/x64dbg/status-paused.json": "3831e48007530e1c895e0c467f3f204a2b0e8c83426bf7de6caf603fb4550d18",
+    "internal/mcptest/testdata/x64dbg/status-locked.json": "15f508045be4d7d23d82e1ca943073871b18cbf1624e71a79dbeaa4314e6eb5a",
+    "internal/mcptest/testdata/x64dbg/status-no-target.json": "dd5170a41627f57b717304337f4dd1076c7d216d24a3a18d4914a4b5a10d859f",
+    "internal/mcptest/testdata/x64dbg/malformed-json.json": "6ef6b9252675b41929b24f4f39620026583c05530858c784aa2d2093daa13e57",
+    "internal/mcptest/testdata/x64dbg/modules-no-target.json": "7fb0c8233f01c1df7529542b7c4527efd43840949c444fe0899902e599ac7515",
+    "internal/mcptest/testdata/x64dbg/malformed-content.json": "cc20ccba70af3f58391e984244185989a57304532e80514eea9246f800c69642",
+    "internal/mcptest/testdata/x64dbg/status-running.json": "c34eb82fed86385222b40b954e1a44112919fc209a460f165f0f069dd83ef2df",
+    "internal/mcptest/testdata/northbound/tool-error.json": "ad9e03a3b85e4a33e39b618169e6c4f78036c45547c55fce48dbea0f4acb2ecd",
+    "internal/mcptest/testdata/northbound/page-one.json": "cfff771e726053b1c559b9041f26cd3c90aaabac47f0d35f2e91e8a5a4bdb597",
+    "internal/mcptest/testdata/northbound/duplicate.json": "b75dc282dfdad133eb8258702d304238587b8071d33682c3f2cebe16bf76e40d",
+    "internal/mcptest/testdata/northbound/summary.json": "b7ecd982ee79363c01e671be7221b6485caa3f4b0d9a3d82ee901affd684cfd4",
+    "internal/mcptest/testdata/northbound/catalog.json": "8c9edf4e330c2d8046a936aa24515e681ab90bb2c4038a5f1e6f18a029002431",
+    "internal/mcptest/testdata/northbound/invalid-schema.json": "75752e1679cf5b97f0e1e50888724bfd449596378a50939aba435ad932c3d51d",
+    "internal/mcptest/testdata/northbound/page-two.json": "6c152a8250c5139554e0e52d40b3f4468e45041680ad2e401ce09e51ae9e093d",
+    "internal/mcptest/testdata/northbound/metadata.json": "f4a66ee74c90fbf36ff70fc7990e707831168a6e206202c34c0d212b802dd084",
+    "internal/mcptest/testdata/northbound/cycle.json": "fdd8da9a3aac7ff821413acbd0ca03161cba032879d9b18bc5486707dc68f51d",
+    "go.mod": "2444891be199e234a13f530f6498cc4b929fd5e65ae72293c27b29623e7ce220",
+    "go.sum": "bf16630f0e99cd173f38518ae707c8804b18ab60423471784155520b709ca02b"
+  },
+  "milestone": "S2.2",
+  "stage": "Stage 2 / M02",
+  "contract": "mcp-authorization.md",
+  "raw_race_report": "mcp-authorization-race.jsonl",
+  "raw_race_sha256": "0f6e93e87305ab39fc195bda5b9177abbf2587f0ae4fdbf9cf28e3adabbcca3f",
+  "packages": {
+    "pentagi/internal/mcptest": {
+      "top_level": 17,
+      "subtests": 37
+    },
+    "pentagi/pkg/mcp": {
+      "top_level": 59,
+      "subtests": 277
+    }
+  },
+  "new_tests": {
+    "top_level": 8,
+    "subtests": 38
+  },
+  "checks": [
+    {
+      "command": "go test -race -json -count=1 -timeout=90s ./pkg/mcp ./internal/mcptest",
+      "result": "passed"
+    },
+    {
+      "command": "go vet ./pkg/mcp ./internal/mcptest",
+      "result": "passed"
+    },
+    {
+      "command": "go build ./pkg/mcp ./internal/mcptest",
+      "result": "passed"
+    },
+    {
+      "command": "gofmt -l pkg/mcp internal/mcptest and changed-document/link checks",
+      "result": "passed"
+    }
+  ],
+  "mutation_command": "go test -race -json -count=1 -timeout=40s -run 'TestAuthorization_|TestHTTP_RoundTrip_EnforcesLiveAuthorization|TestPolicy_' ./pkg/mcp",
+  "mutation_reproduction": "Copy go.mod, go.sum, pkg/mcp and internal/mcptest into an isolated throwaway module. Apply each recorded exact replacement individually, run the selected tests sequentially under recorded process-family limits, require failing tests rather than compilation errors, restore before the next mutation and require passing baseline/restored controls.",
+  "workspace_source_unchanged_by_mutations": true,
+  "dispatch_contract": "Policy replacement and the local attempt record share the authority mutex. Calls not yet admitted recheck the live policy at HTTP attempt time. Calls admitted first may write/complete after replacement; no remote cancellation guarantee.",
+  "acceptance_scope": {
+    "qualified": [
+      "copied bounded exact tenant/user/agent-role tuples and contract grants",
+      "nil/zero/disabled/stale/wrong-principal denial with zero HTTP requests",
+      "atomic expected-revision policy replacement and cached-caller invalidation",
+      "revocation/regrant and default single-instance tenant",
+      "live boundary checks of outgoing method/ID/raw name and one attempt per scope",
+      "honest outcomes for already attempted work with concurrent queued revocation",
+      "Stage 1 and S2.1 component regressions"
+    ],
+    "pending": [
+      "authenticated production principal/configuration routing and serialized loader/wiring",
+      "exclusive tenant/user/flow/workspace and instance generation binding",
+      "durable restart/stale/cleanup ownership",
+      "native agent/provider/invocation/disclosure/operator path",
+      "real REA/x64dbg and other Windows workflows"
+    ]
+  },
+  "metadata_sha256": {
+    "backend/go.mod": "2444891be199e234a13f530f6498cc4b929fd5e65ae72293c27b29623e7ce220",
+    "backend/go.sum": "bf16630f0e99cd173f38518ae707c8804b18ab60423471784155520b709ca02b",
+    "licenses/modelcontextprotocol-go-sdk-v1.9.0.LICENSE": "af679003d933f045393a6a029f43da113f9ae364eac651d9ae268392985580f5",
+    "PentAGI_REA_MCP_Integration_Architecture_v0.3-R2_WORKFLOW_REVIEW_CANDIDATE.md": "b168656f50c940dd16847acaf6a5dd5eb2aeba6c44664543191291bc1fc09e34",
+    "PA-REA-X64DBG-001_Target_Profile_v0.1.md": "06a64caee4570dc4625190ca9acc73f585285b53bbc19f5b436f1683f16e5d45"
+  },
+  "not_run": [
+    "full backend suite",
+    "full application build/startup (affected packages built)",
+    "PostgreSQL/Docker/frontend tiers",
+    "live providers",
+    "actual REA/x64dbg/Windows endpoints"
+  ],
+  "source_baseline": {
+    "git_head_at_final_review": "9696d01ba68ee7f0cb92022ef6a05abb7a016dc2",
+    "worktree": "S2.1/S2.2 implementation is uncommitted; source_sha256 identifies the qualified S2.2 snapshot"
+  }
+}

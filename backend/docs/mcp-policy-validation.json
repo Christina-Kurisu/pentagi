@@ -1,0 +1,523 @@
+{
+  "date": "2026-12-07",
+  "scope": "S2.1 contract approval and authorization gate",
+  "go": "1.26.5",
+  "sdk": "v1.9.0",
+  "protocol": "2025-11-25",
+  "status": "complete for isolated contract approval gate; full Stage 2 authorization/workspace binding remains pending",
+  "mutation_limits": {
+    "seconds": 60,
+    "family_rss_bytes": 1073741824,
+    "sequential": true,
+    "throwaway_tree": true
+  },
+  "baseline": {
+    "name": "mutation-baseline",
+    "returncode": 0,
+    "seconds": 2.742,
+    "peak_family_rss_bytes": 236974080,
+    "limit_exceeded": null,
+    "failures": [],
+    "passed_test_events": 29
+  },
+  "mutants": [
+    {
+      "name": "policy_budget",
+      "returncode": 1,
+      "seconds": 2.162,
+      "peak_family_rss_bytes": 231362560,
+      "limit_exceeded": null,
+      "failures": [
+        "TestPolicy_NewApprovalPolicy_ValidatesBoundedOperatorGrants"
+      ],
+      "passed_test_events": 28,
+      "change": {
+        "file": "pkg/mcp/policy.go",
+        "before": "if len(approvals) > 16384 {",
+        "after": "if false && len(approvals) > 16384 {"
+      }
+    },
+    {
+      "name": "server_validation",
+      "returncode": 1,
+      "seconds": 1.605,
+      "peak_family_rss_bytes": 234278912,
+      "limit_exceeded": null,
+      "failures": [
+        "TestPolicy_NewApprovalPolicy_ValidatesBoundedOperatorGrants/missing_server",
+        "TestPolicy_NewApprovalPolicy_ValidatesBoundedOperatorGrants/invalid_server",
+        "TestPolicy_NewApprovalPolicy_ValidatesBoundedOperatorGrants"
+      ],
+      "passed_test_events": 26,
+      "change": {
+        "file": "pkg/mcp/policy.go",
+        "before": "!serverNamePattern.MatchString(approval.Server)",
+        "after": "false"
+      }
+    },
+    {
+      "name": "tool_validation",
+      "returncode": 1,
+      "seconds": 1.608,
+      "peak_family_rss_bytes": 267976704,
+      "limit_exceeded": null,
+      "failures": [
+        "TestPolicy_NewApprovalPolicy_ValidatesBoundedOperatorGrants/missing_tool",
+        "TestPolicy_NewApprovalPolicy_ValidatesBoundedOperatorGrants/invalid_tool",
+        "TestPolicy_NewApprovalPolicy_ValidatesBoundedOperatorGrants/long_tool",
+        "TestPolicy_NewApprovalPolicy_ValidatesBoundedOperatorGrants"
+      ],
+      "passed_test_events": 25,
+      "change": {
+        "file": "pkg/mcp/policy.go",
+        "before": "!rawToolNamePattern.MatchString(approval.RawName)",
+        "after": "false"
+      }
+    },
+    {
+      "name": "digest_validation",
+      "returncode": 1,
+      "seconds": 1.5,
+      "peak_family_rss_bytes": 222474240,
+      "limit_exceeded": null,
+      "failures": [
+        "TestPolicy_NewApprovalPolicy_ValidatesBoundedOperatorGrants/missing_digest",
+        "TestPolicy_NewApprovalPolicy_ValidatesBoundedOperatorGrants/short_digest",
+        "TestPolicy_NewApprovalPolicy_ValidatesBoundedOperatorGrants/nonhex_digest",
+        "TestPolicy_NewApprovalPolicy_ValidatesBoundedOperatorGrants/uppercase_digest",
+        "TestPolicy_NewApprovalPolicy_ValidatesBoundedOperatorGrants"
+      ],
+      "passed_test_events": 24,
+      "change": {
+        "file": "pkg/mcp/policy.go",
+        "before": "!approvalDigestPattern.MatchString(approval.ContractSHA256)",
+        "after": "false"
+      }
+    },
+    {
+      "name": "duplicate_grants",
+      "returncode": 1,
+      "seconds": 1.395,
+      "peak_family_rss_bytes": 229212160,
+      "limit_exceeded": null,
+      "failures": [
+        "TestPolicy_NewApprovalPolicy_ValidatesBoundedOperatorGrants"
+      ],
+      "passed_test_events": 28,
+      "change": {
+        "file": "pkg/mcp/policy.go",
+        "before": "if _, exists := policy.approvals[key]; exists {",
+        "after": "if _, exists := policy.approvals[key]; false && exists {"
+      }
+    },
+    {
+      "name": "nil_policy_bypass",
+      "returncode": 1,
+      "seconds": 1.61,
+      "peak_family_rss_bytes": 222265344,
+      "limit_exceeded": null,
+      "failures": [
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/nil_policy",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch"
+      ],
+      "passed_test_events": 27,
+      "change": {
+        "file": "pkg/mcp/policy.go",
+        "before": "return \"\", denyApproval(\"approval_policy_required\")",
+        "after": "return \"fixture_metadata\", nil"
+      }
+    },
+    {
+      "name": "disabled_policy",
+      "returncode": 1,
+      "seconds": 1.713,
+      "peak_family_rss_bytes": 221650944,
+      "limit_exceeded": null,
+      "failures": [
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/zero_policy",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/disabled_policy",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch"
+      ],
+      "passed_test_events": 26,
+      "change": {
+        "file": "pkg/mcp/policy.go",
+        "before": "if !policy.enabled {",
+        "after": "if false && !policy.enabled {"
+      }
+    },
+    {
+      "name": "allowlist_membership",
+      "returncode": 1,
+      "seconds": 1.613,
+      "peak_family_rss_bytes": 231964672,
+      "limit_exceeded": null,
+      "failures": [
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/empty_approvals",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/unapproved_read_hint",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/unapproved_command",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/wrong_server",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/wrong_contract",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch",
+        "TestPolicy_CallApprovedTool_RejectsNoncurrentAndChangedContracts",
+        "TestPolicy_CallApprovedTool_RespectsOperationSlotAndRefresh"
+      ],
+      "passed_test_events": 21,
+      "change": {
+        "file": "pkg/mcp/policy.go",
+        "before": "digest, approved := policy.approvals[approvalKey{server: c.config.Name, tool: tool.RawName}]",
+        "after": "digest, approved := tool.ContractSHA256, true"
+      }
+    },
+    {
+      "name": "server_scope",
+      "returncode": 1,
+      "seconds": 1.728,
+      "peak_family_rss_bytes": 277065728,
+      "limit_exceeded": null,
+      "failures": [
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/wrong_server",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/wrong_contract",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch",
+        "TestPolicy_CallApprovedTool_DispatchesReviewedMappingsWithOwnedOutcomes/json_metadata",
+        "TestPolicy_CallApprovedTool_DispatchesReviewedMappingsWithOwnedOutcomes/sse_metadata",
+        "TestPolicy_CallApprovedTool_DispatchesReviewedMappingsWithOwnedOutcomes/tool_error",
+        "TestPolicy_CallApprovedTool_DispatchesReviewedMappingsWithOwnedOutcomes/lost_response",
+        "TestPolicy_CallApprovedTool_DispatchesReviewedMappingsWithOwnedOutcomes",
+        "TestPolicy_CallApprovedTool_RejectsNoncurrentAndChangedContracts",
+        "TestPolicy_CallApprovedTool_RespectsOperationSlotAndRefresh"
+      ],
+      "passed_test_events": 19,
+      "change": {
+        "file": "pkg/mcp/policy.go",
+        "before": "approvalKey{server: c.config.Name, tool: tool.RawName}",
+        "after": "approvalKey{server: \"other\", tool: tool.RawName}"
+      }
+    },
+    {
+      "name": "contract_match",
+      "returncode": 1,
+      "seconds": 1.609,
+      "peak_family_rss_bytes": 223010816,
+      "limit_exceeded": null,
+      "failures": [
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/wrong_contract",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch",
+        "TestPolicy_CallApprovedTool_RejectsNoncurrentAndChangedContracts",
+        "TestPolicy_CallApprovedTool_RespectsOperationSlotAndRefresh"
+      ],
+      "passed_test_events": 25,
+      "change": {
+        "file": "pkg/mcp/policy.go",
+        "before": "if digest != tool.ContractSHA256 {",
+        "after": "if false && digest != tool.ContractSHA256 {"
+      }
+    },
+    {
+      "name": "current_catalog",
+      "returncode": 1,
+      "seconds": 1.612,
+      "peak_family_rss_bytes": 229613568,
+      "limit_exceeded": null,
+      "failures": [
+        "TestPolicy_CallApprovedTool_RejectsNoncurrentAndChangedContracts"
+      ],
+      "passed_test_events": 28,
+      "change": {
+        "file": "pkg/mcp/policy.go",
+        "before": "c.catalog == nil || !c.catalogCurrent || c.broken || c.closing",
+        "after": "c.catalog == nil || false || c.broken || c.closing"
+      }
+    },
+    {
+      "name": "model_mapping_match",
+      "returncode": 1,
+      "seconds": 1.61,
+      "peak_family_rss_bytes": 224542720,
+      "limit_exceeded": null,
+      "failures": [
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/unapproved_read_hint",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/unapproved_command",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/unknown_model_name",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/raw_name",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch"
+      ],
+      "passed_test_events": 24,
+      "change": {
+        "file": "pkg/mcp/policy.go",
+        "before": "if tool.ModelName != modelName {",
+        "after": "if false && tool.ModelName != modelName {"
+      }
+    },
+    {
+      "name": "raw_mapping_dispatch",
+      "returncode": 1,
+      "seconds": 1.615,
+      "peak_family_rss_bytes": 226902016,
+      "limit_exceeded": null,
+      "failures": [
+        "TestPolicy_CallApprovedTool_DispatchesReviewedMappingsWithOwnedOutcomes/json_metadata",
+        "TestPolicy_CallApprovedTool_DispatchesReviewedMappingsWithOwnedOutcomes/sse_metadata",
+        "TestPolicy_CallApprovedTool_DispatchesReviewedMappingsWithOwnedOutcomes/tool_error",
+        "TestPolicy_CallApprovedTool_DispatchesReviewedMappingsWithOwnedOutcomes/lost_response",
+        "TestPolicy_CallApprovedTool_DispatchesReviewedMappingsWithOwnedOutcomes"
+      ],
+      "passed_test_events": 24,
+      "change": {
+        "file": "pkg/mcp/policy.go",
+        "before": "return tool.RawName, nil",
+        "after": "return tool.ModelName, nil"
+      }
+    },
+    {
+      "name": "denied_outcome",
+      "returncode": 1,
+      "seconds": 1.609,
+      "peak_family_rss_bytes": 225357824,
+      "limit_exceeded": null,
+      "failures": [
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/nil_policy",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/zero_policy",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/disabled_policy",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/empty_approvals",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/unapproved_read_hint",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/unapproved_command",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/unknown_model_name",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/raw_name",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/wrong_server",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/wrong_contract",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/no_catalog",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch",
+        "TestPolicy_CallApprovedTool_RejectsNoncurrentAndChangedContracts"
+      ],
+      "passed_test_events": 16,
+      "change": {
+        "file": "pkg/mcp/policy.go",
+        "before": "Kind: kind, Outcome: NotDispatched",
+        "after": "Kind: kind, Outcome: Unknown"
+      }
+    },
+    {
+      "name": "entry_gate_bypass",
+      "returncode": 1,
+      "seconds": 1.617,
+      "peak_family_rss_bytes": 221614080,
+      "limit_exceeded": null,
+      "failures": [
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/nil_policy",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/zero_policy",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/disabled_policy",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/empty_approvals",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/unapproved_read_hint",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/unapproved_command",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/unknown_model_name",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/raw_name",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/wrong_server",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/wrong_contract",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/no_catalog",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch",
+        "TestPolicy_CallApprovedTool_DispatchesReviewedMappingsWithOwnedOutcomes/json_metadata",
+        "TestPolicy_CallApprovedTool_DispatchesReviewedMappingsWithOwnedOutcomes/sse_metadata",
+        "TestPolicy_CallApprovedTool_DispatchesReviewedMappingsWithOwnedOutcomes/tool_error",
+        "TestPolicy_CallApprovedTool_DispatchesReviewedMappingsWithOwnedOutcomes/lost_response",
+        "TestPolicy_CallApprovedTool_DispatchesReviewedMappingsWithOwnedOutcomes",
+        "TestPolicy_CallApprovedTool_RejectsNoncurrentAndChangedContracts",
+        "TestPolicy_CallApprovedTool_RespectsOperationSlotAndRefresh"
+      ],
+      "passed_test_events": 10,
+      "change": {
+        "file": "pkg/mcp/client.go",
+        "before": "if authorize != nil {",
+        "after": "if false && authorize != nil {"
+      }
+    },
+    {
+      "name": "post_dispatch_outcome",
+      "returncode": 1,
+      "seconds": 1.613,
+      "peak_family_rss_bytes": 221204480,
+      "limit_exceeded": null,
+      "failures": [
+        "TestPolicy_CallApprovedTool_DispatchesReviewedMappingsWithOwnedOutcomes/lost_response",
+        "TestPolicy_CallApprovedTool_DispatchesReviewedMappingsWithOwnedOutcomes"
+      ],
+      "passed_test_events": 27,
+      "change": {
+        "file": "pkg/mcp/client.go",
+        "before": "failure.Outcome = Unknown",
+        "after": "failure.Outcome = ReplyReceived"
+      }
+    },
+    {
+      "name": "denial_retires_connection",
+      "returncode": 1,
+      "seconds": 1.729,
+      "peak_family_rss_bytes": 278351872,
+      "limit_exceeded": null,
+      "failures": [
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/nil_policy",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/zero_policy",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/disabled_policy",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/empty_approvals",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/unapproved_read_hint",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/unapproved_command",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/unknown_model_name",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/raw_name",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/wrong_server",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/wrong_contract",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch/no_catalog",
+        "TestPolicy_CallApprovedTool_RejectsUnapprovedCallsWithoutDispatch",
+        "TestPolicy_CallApprovedTool_RejectsNoncurrentAndChangedContracts"
+      ],
+      "passed_test_events": 16,
+      "change": {
+        "file": "pkg/mcp/client.go",
+        "before": "name, err = authorize()\n\t\tif err != nil {\n\t\t\treturn nil, err",
+        "after": "name, err = authorize()\n\t\tif err != nil {\n\t\t\tc.invalidate()\n\t\t\treturn nil, err"
+      }
+    },
+    {
+      "name": "authorization_before_slot",
+      "returncode": 1,
+      "seconds": 1.608,
+      "peak_family_rss_bytes": 222109696,
+      "limit_exceeded": null,
+      "failures": [
+        "TestPolicy_CallApprovedTool_DispatchesReviewedMappingsWithOwnedOutcomes/lost_response",
+        "TestPolicy_CallApprovedTool_DispatchesReviewedMappingsWithOwnedOutcomes",
+        "TestPolicy_CallApprovedTool_RespectsOperationSlotAndRefresh"
+      ],
+      "passed_test_events": 26,
+      "change": {
+        "file": "pkg/mcp/client.go",
+        "before": "ctx, scope, release, err := c.acquire(ctx, \"call_tool\", c.config.CallTimeout, c.config.MaxResultBytes)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tdefer release()\n\tif authorize != nil {\n\t\tname, err = authorize()\n\t\tif err != nil {\n\t\t\treturn nil, err\n\t\t}\n\t}",
+        "after": "if authorize != nil {\n\t\tvar err error\n\t\tname, err = authorize()\n\t\tif err != nil { return nil, err }\n\t}\n\tctx, scope, release, err := c.acquire(ctx, \"call_tool\", c.config.CallTimeout, c.config.MaxResultBytes)\n\tif err != nil { return nil, err }\n\tdefer release()"
+      }
+    }
+  ],
+  "restored": {
+    "name": "mutation-restored",
+    "returncode": 0,
+    "seconds": 1.9,
+    "peak_family_rss_bytes": 225697792,
+    "limit_exceeded": null,
+    "failures": [],
+    "passed_test_events": 29
+  },
+  "source_sha256": {
+    "pkg/mcp/errors.go": "e9388abaeeb07d1f301eb493bfd3e69054c71f232acf47b31bf0a7df7da0f1b6",
+    "pkg/mcp/catalog.go": "919bd0c5427bd969fc8070e494d86854222e6ce009abe623b94f3542f52be82c",
+    "pkg/mcp/http_test.go": "182b67b8b8618c260cca41b6f39fbb06db63c4fe9ef51e339b35111e7d97cfb3",
+    "pkg/mcp/client_test.go": "1fad22b9ca6b19413e0e1f3d0ae7d084d66233b511fe84066021870f3d560c9c",
+    "pkg/mcp/fixtures_test.go": "91439ce4d55ae19f5b3b7b75084beb92f9761c438c4ab93006c5ad72d3e4be64",
+    "pkg/mcp/policy.go": "65f852bffc645a23fa6246a444f488f9224da9bf519f26509fd6fdecb14fe993",
+    "pkg/mcp/client.go": "4d75dc1e6340b4c4b1f21d9a7ae80a45d8333f581b38d28ed6e270a90bae1bd0",
+    "pkg/mcp/http.go": "ab2b307665930a615c38cc397fcf83f48ddc3cffb4a7c20041544dae4a463d3c",
+    "pkg/mcp/catalog_test.go": "2edcece0dfa9f6b6c17a0760511c7c2e3de153345ead46e3d491c23e5ddb0089",
+    "pkg/mcp/policy_test.go": "e9f2c4cfaa8d88d932017f4cdf7ff2cbb78a3097161b80732df45f7f71465584",
+    "pkg/mcp/config.go": "8b6aae37ebde778e25679166e56c41ff55be59e46e5ec2610aba51e976b7aa00",
+    "pkg/mcp/schema.go": "2907546f1ff501c85d181e23e8ac3a08da89a757bb37efe1c59b5cc860c45d4c",
+    "pkg/mcp/config_test.go": "ae5372bc88c3c95dcfff8cd57b49cdaa88b1920ea2a4d0306d620d5687f45291",
+    "pkg/mcp/schema_test.go": "ee07c43dd28215dd59f88888a146130fcd99f09cf0189b86466bc929025e337c",
+    "internal/mcptest/server.go": "6f4594bb1d313fbce032b3e657164ab9870e2bcfa733f4ee7c1d6c73e5016a8b",
+    "internal/mcptest/server_test.go": "dabe6ceced637acb881695473c23dcd4fba4aeec9022680ce1c724029fdace1f",
+    "internal/mcptest/fixtures_test.go": "666718066cf2ea07a166c6f987ae29956f09ed5f527b760b7e17de50b58ff7f2",
+    "internal/mcptest/corpus.go": "474b5db9e6f4e5c9cc204a44023320a459568792dd1fd71c21b1cf73876404aa",
+    "internal/mcptest/gate.go": "32d472eeaab3da0aa5adc2ea525f41f5906d9a2530c986810ccf3fb524709e94",
+    "internal/mcptest/corpus_test.go": "623384bba686a1718729799eb7d36cb25920a45932125d9c53364e599547a759",
+    "internal/mcptest/gate_test.go": "6bca9f7a4a446a5910faeb35c9112a66b4cf2f02d650de2ee663305d51a70236",
+    "internal/mcptest/testdata/manifest.json": "66b35280769d86f907967c680e617579ca6f9c1c43ae3eec4f679de46799329a",
+    "internal/mcptest/testdata/artifact.txt": "7d26a531a66b8af9dd1e3b30caa2612608410c0e0c0b6c6b158b281ac739f2a6",
+    "internal/mcptest/testdata/x64dbg/modules-partial.json": "4c09bb0771160b82451abf497436bfd18de1b9b3ef0dde649ffb65c0f92204eb",
+    "internal/mcptest/testdata/x64dbg/modules-events-state.json": "76778bf0c9c31098a4de4b8a2c044adb5ba3649352481071c1101b80595b2f5a",
+    "internal/mcptest/testdata/x64dbg/status-paused.json": "3831e48007530e1c895e0c467f3f204a2b0e8c83426bf7de6caf603fb4550d18",
+    "internal/mcptest/testdata/x64dbg/status-locked.json": "15f508045be4d7d23d82e1ca943073871b18cbf1624e71a79dbeaa4314e6eb5a",
+    "internal/mcptest/testdata/x64dbg/status-no-target.json": "dd5170a41627f57b717304337f4dd1076c7d216d24a3a18d4914a4b5a10d859f",
+    "internal/mcptest/testdata/x64dbg/malformed-json.json": "6ef6b9252675b41929b24f4f39620026583c05530858c784aa2d2093daa13e57",
+    "internal/mcptest/testdata/x64dbg/modules-no-target.json": "7fb0c8233f01c1df7529542b7c4527efd43840949c444fe0899902e599ac7515",
+    "internal/mcptest/testdata/x64dbg/malformed-content.json": "cc20ccba70af3f58391e984244185989a57304532e80514eea9246f800c69642",
+    "internal/mcptest/testdata/x64dbg/status-running.json": "c34eb82fed86385222b40b954e1a44112919fc209a460f165f0f069dd83ef2df",
+    "internal/mcptest/testdata/northbound/tool-error.json": "ad9e03a3b85e4a33e39b618169e6c4f78036c45547c55fce48dbea0f4acb2ecd",
+    "internal/mcptest/testdata/northbound/page-one.json": "cfff771e726053b1c559b9041f26cd3c90aaabac47f0d35f2e91e8a5a4bdb597",
+    "internal/mcptest/testdata/northbound/duplicate.json": "b75dc282dfdad133eb8258702d304238587b8071d33682c3f2cebe16bf76e40d",
+    "internal/mcptest/testdata/northbound/summary.json": "b7ecd982ee79363c01e671be7221b6485caa3f4b0d9a3d82ee901affd684cfd4",
+    "internal/mcptest/testdata/northbound/catalog.json": "8c9edf4e330c2d8046a936aa24515e681ab90bb2c4038a5f1e6f18a029002431",
+    "internal/mcptest/testdata/northbound/invalid-schema.json": "75752e1679cf5b97f0e1e50888724bfd449596378a50939aba435ad932c3d51d",
+    "internal/mcptest/testdata/northbound/page-two.json": "6c152a8250c5139554e0e52d40b3f4468e45041680ad2e401ce09e51ae9e093d",
+    "internal/mcptest/testdata/northbound/metadata.json": "f4a66ee74c90fbf36ff70fc7990e707831168a6e206202c34c0d212b802dd084",
+    "internal/mcptest/testdata/northbound/cycle.json": "fdd8da9a3aac7ff821413acbd0ca03161cba032879d9b18bc5486707dc68f51d",
+    "go.mod": "2444891be199e234a13f530f6498cc4b929fd5e65ae72293c27b29623e7ce220",
+    "go.sum": "bf16630f0e99cd173f38518ae707c8804b18ab60423471784155520b709ca02b"
+  },
+  "milestone": "S2.1",
+  "stage": "Stage 2 / M02",
+  "contract": "mcp-policy.md",
+  "raw_race_report": "mcp-policy-race.jsonl",
+  "raw_race_sha256": "ff380ad0599bbc9fe2e1ce3f02920d959bd43b0788c785a767d09b0d8daf85c1",
+  "packages": {
+    "pentagi/internal/mcptest": {
+      "top_level": 17,
+      "subtests": 37
+    },
+    "pentagi/pkg/mcp": {
+      "top_level": 51,
+      "subtests": 239
+    }
+  },
+  "checks": [
+    {
+      "command": "go test -race -json -count=1 -timeout=90s ./pkg/mcp ./internal/mcptest",
+      "result": "passed"
+    },
+    {
+      "command": "go vet ./pkg/mcp ./internal/mcptest",
+      "result": "passed"
+    },
+    {
+      "command": "go build ./pkg/mcp ./internal/mcptest",
+      "result": "passed"
+    },
+    {
+      "command": "gofmt -l pkg/mcp internal/mcptest and changed-file whitespace/link checks",
+      "result": "passed"
+    }
+  ],
+  "mutation_command": "go test -race -json -count=1 -timeout=40s -run 'TestPolicy_' ./pkg/mcp",
+  "mutation_reproduction": "Copy go.mod, go.sum, pkg/mcp and internal/mcptest into a throwaway module. Apply each recorded single replacement sequentially, run the selected tests under the process-family time/RSS bounds, require assertion failures instead of build failures, restore between mutations and require passing baseline/restored controls.",
+  "workspace_source_unchanged_by_mutations": true,
+  "metadata_sha256": {
+    "backend/go.mod": "2444891be199e234a13f530f6498cc4b929fd5e65ae72293c27b29623e7ce220",
+    "backend/go.sum": "bf16630f0e99cd173f38518ae707c8804b18ab60423471784155520b709ca02b",
+    "licenses/modelcontextprotocol-go-sdk-v1.9.0.LICENSE": "af679003d933f045393a6a029f43da113f9ae364eac651d9ae268392985580f5",
+    "PentAGI_REA_MCP_Integration_Architecture_v0.3-R2_WORKFLOW_REVIEW_CANDIDATE.md": "b168656f50c940dd16847acaf6a5dd5eb2aeba6c44664543191291bc1fc09e34",
+    "PA-REA-X64DBG-001_Target_Profile_v0.1.md": "06a64caee4570dc4625190ca9acc73f585285b53bbc19f5b436f1683f16e5d45"
+  },
+  "acceptance_scope": {
+    "qualified": [
+      "bounded immutable exact operator approval grants",
+      "nil/zero/disabled/empty policy denial",
+      "zero outbound requests/operations for unapproved mapped/raw/unknown/server/contract cases",
+      "current internal catalog check under the shared operation slot",
+      "failed/changed catalog rejection without auto-approval",
+      "known synthetic JSON/SSE observation and honest dispatched failures",
+      "Stage 1 component regressions"
+    ],
+    "pending": [
+      "production role/user/flow authority and live revocation",
+      "exclusive workspace/instance binding and durable restart/cleanup ownership",
+      "production environment/Compose/installer/configuration wiring",
+      "full M02 acceptance and M03 provider/agent/disclosure integration",
+      "real REA/x64dbg and additional Windows research workflows"
+    ]
+  },
+  "not_run": [
+    "full backend suite",
+    "application build/startup (isolated packages only)",
+    "PostgreSQL/Docker/frontend tiers",
+    "live providers",
+    "real REA/x64dbg/Windows endpoints"
+  ],
+  "source_baseline": {
+    "git_head_at_final_review": "9696d01ba68ee7f0cb92022ef6a05abb7a016dc2",
+    "worktree": "S2.1 changes are uncommitted; source_sha256 identifies the qualified implementation"
+  }
+}

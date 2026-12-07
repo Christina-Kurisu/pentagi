@@ -74,7 +74,7 @@ func (c *Client) RefreshCatalog(ctx context.Context, options CatalogOptions) (*C
 		}
 		reserved[name] = true
 	}
-	ctx, _, release, err := c.acquire(ctx, "discover", c.config.DiscoveryTimeout, c.config.MaxCatalogBytes)
+	ctx, discovery, release, err := c.acquire(ctx, "discover", c.config.DiscoveryTimeout, c.config.MaxCatalogBytes)
 	if err != nil {
 		return nil, err
 	}
@@ -99,7 +99,7 @@ func (c *Client) RefreshCatalog(ctx context.Context, options CatalogOptions) (*C
 			return nil, rejectCatalog("catalog_byte_limit", ErrBudgetExceeded)
 		}
 		pageCtx, cancel := context.WithCancel(ctx)
-		scope := &requestScope{operation: "discover", budget: remaining, owner: pageCtx, bodyDone: make(chan struct{})}
+		scope := &requestScope{operation: "discover", budget: remaining, owner: pageCtx, workspace: discovery.workspace, bodyDone: make(chan struct{})}
 		pageCtx = context.WithValue(pageCtx, requestScopeKey{}, scope)
 		page, err := c.session.ListTools(pageCtx, &protocol.ListToolsParams{Cursor: cursor})
 		cancel()

@@ -41,6 +41,7 @@ type Client struct {
 	closeErr       error
 	catalog        *CatalogSnapshot
 	catalogCurrent bool
+	workspace      *BoundWorkspace
 }
 
 // NewClient validates metadata without reading credentials or opening a connection.
@@ -94,6 +95,20 @@ func (c *Client) acquire(ctx context.Context, operation string, timeout time.Dur
 		return nil, nil, nil, &RequestError{Operation: operation, Kind: "unavailable", Outcome: NotDispatched, cause: cause}
 	}
 	scope := &requestScope{operation: operation, budget: budget, owner: ctx}
+	if c.workspace != nil {
+		permit, _ := ctx.Value(workspacePermitKey{}).(*workspacePermit)
+		if permit == nil || permit.binding != c.workspace {
+			<-c.gate
+			release()
+			return nil, nil, nil, denyWorkspace("workspace_context_required")
+		}
+		if err := c.workspace.check(permit.caller, false); err != nil {
+			<-c.gate
+			release()
+			return nil, nil, nil, err
+		}
+		scope.workspace = permit
+	}
 	return context.WithValue(ctx, requestScopeKey{}, scope), scope, func() { release(); <-c.gate }, nil
 }
 
@@ -127,6 +142,7 @@ func (c *Client) Connect(ctx context.Context) error {
 		return &RequestError{Operation: "connect", Kind: "credential_unavailable", Outcome: NotDispatched}
 	}
 	c.transport = newHTTPTransport(c.config, token, c.lifetime)
+	c.transport.workspace = c.workspace
 	client := protocol.NewClient(&protocol.Implementation{Name: "pentagi-mcp", Version: "0.1"}, &protocol.ClientOptions{
 		Capabilities: &protocol.ClientCapabilities{}, Logger: slog.New(slog.NewTextHandler(io.Discard, nil)),
 	})
@@ -181,9 +197,14 @@ func (c *Client) ListToolsPage(ctx context.Context, cursor string) (*protocol.Li
 	return result, nil
 }
 
-// CallTool preserves content and structured data without interpreting Evidence.
+// CallTool is a low-level transport API without approval or Evidence validation.
+// Integration consumers need CallAuthorizedTool plus workspace admission.
 // A returned result alongside a tool_error is untrusted failure content.
 func (c *Client) CallTool(ctx context.Context, name string, arguments json.RawMessage) (*protocol.CallToolResult, error) {
+	return c.callTool(ctx, name, arguments, nil)
+}
+
+func (c *Client) callTool(ctx context.Context, name string, arguments json.RawMessage, authorize func(*requestScope) (string, error)) (*protocol.CallToolResult, error) {
 	if name == "" || len(arguments) > int(c.config.MaxResultBytes) {
 		return nil, &RequestError{Operation: "call_tool", Kind: "invalid_arguments", Outcome: NotDispatched}
 	}
@@ -196,11 +217,20 @@ func (c *Client) CallTool(ctx context.Context, name string, arguments json.RawMe
 		return nil, err
 	}
 	defer release()
+	if authorize != nil {
+		name, err = authorize(scope)
+		if err != nil {
+			return nil, err
+		}
+	}
 	if c.session == nil {
 		return nil, &RequestError{Operation: "call_tool", Kind: "not_connected", Outcome: NotDispatched, cause: ErrNotConnected}
 	}
 	result, err := c.session.CallTool(ctx, &protocol.CallToolParams{Name: name, Arguments: arguments})
 	if err != nil || ctx.Err() != nil || scope.failure() != nil {
+		if fault := scope.failure(); !scope.dispatched.Load() && fault != nil && errors.Is(fault, ErrNotApproved) {
+			return nil, c.failure(ctx, scope)
+		}
 		if scope.peerError.Load() == nil || scope.failure() != nil || ctx.Err() != nil {
 			c.invalidate()
 		}

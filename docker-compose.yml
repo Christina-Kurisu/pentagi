@@ -48,6 +48,9 @@ services:
       - UPDATE_SERVER_HOST=${UPDATE_SERVER_HOST:-}
       - SUPPORT_SERVER_HOST=${SUPPORT_SERVER_HOST:-}
       - ASK_USER=${ASK_USER:-false}
+      - MCP_ENABLED=${MCP_ENABLED:-false}
+      - MCP_CONFIG_PATH=${MCP_CONFIG_PATH:-/opt/pentagi/mcp/deployment.json}
+      - MCP_STATE_DIR=${MCP_STATE_DIR:-/opt/pentagi/mcp-state}
       - TENANT_ID=${TENANT_ID:-}
       - PPROF_ADDR=${PPROF_ADDR:-}
       - DOCKER_PORTS_BASE=${DOCKER_PORTS_BASE:-}

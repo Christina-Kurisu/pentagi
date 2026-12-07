@@ -2231,3 +2231,7 @@ These settings enable:
 - Tracing of requests through the system
 - Centralized logging for troubleshooting
 - Performance optimization based on collected metrics
+
+## MCP admission
+
+`MCP_ENABLED=false` keeps MCP admission off without reading operator configuration, state or credentials. `MCP_CONFIG_PATH` defaults to `/opt/pentagi/mcp/deployment.json`; `MCP_STATE_DIR` defaults to `/opt/pentagi/mcp-state` and must already contain a private explicitly provisioned Linux journal when enabled. Startup does not connect or register agent tools. Installer Server Settings preserves these options; the optional `docker-compose-mcp.yml` mounts explicit `PENTAGI_MCP_CONFIG_DIR` and `PENTAGI_MCP_STATE_DIR` host directories without creating missing paths. Read the [deployment contract](mcp-deployment.md) before enabling admission; real endpoint and Stage 3 agent integration remain separate qualification gates.

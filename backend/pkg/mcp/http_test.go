@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"strconv"
@@ -307,8 +308,21 @@ func TestHTTP_CallTool_ReadsBoundedRepliesWithoutStandaloneStream(t *testing.T) 
 						t.Fatalf("malformed reply allowed dependent work: %v", err)
 					}
 				}
-				if len(fixture.snapshot()) != 3 {
-					t.Fatalf("unexpected standalone/recovery request: %+v", fixture.snapshot())
+				requests := fixture.snapshot()
+				var methods []string
+				deletes := 0
+				for _, request := range requests {
+					if request.Verb == "DELETE" {
+						deletes++
+						continue
+					}
+					if request.Verb != "POST" {
+						t.Fatalf("unexpected standalone request: %+v", request)
+					}
+					methods = append(methods, request.Method)
+				}
+				if len(methods) != 3 || methods[0] != "initialize" || methods[1] != "notifications/initialized" || methods[2] != "tools/call" || deletes > 1 {
+					t.Fatalf("unexpected recovery/replay request: %+v", requests)
 				}
 			})
 		}
@@ -566,5 +580,135 @@ func TestHTTP_RoundTrip_RejectsDetachedRequestsFromExpiredOperation(t *testing.T
 	}
 	if response != nil || !errors.Is(err, context.Canceled) || len(fixture.snapshot()) != 0 {
 		t.Fatalf("detached work escaped operation lifetime=%v", err)
+	}
+}
+
+func TestHTTP_RoundTrip_EnforcesLiveAuthorizationAtAttemptBoundary(t *testing.T) {
+	for _, test := range []struct{ name, body, kind string }{
+		{"revoked before send", `{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"inspect","arguments":{}}}`, "stale_policy_revision"},
+		{"notification", `{"jsonrpc":"2.0","method":"notifications/cancelled","params":{"requestId":2}}`, "unsupported_authorized_request"},
+		{"missing id", `{"jsonrpc":"2.0","method":"tools/call","params":{"name":"inspect","arguments":{}}}`, "unsupported_authorized_request"},
+		{"different wire tool", `{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"unapproved_command","arguments":{}}}`, "unsupported_authorized_request"},
+		{"repeated attempt", `{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"inspect","arguments":{}}}`, "dispatch_already_attempted"},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			fixture := newWireFixture(t, nil)
+			client := newTestClient(t, fixture.server.URL, nil)
+			transport := newHTTPTransport(client.config, "fixture-secret-token", context.Background())
+			t.Cleanup(transport.base.CloseIdleConnections)
+			principal := Principal{TenantID: "lab", UserID: 7, AgentRole: "pentester"}
+			digest := strings.Repeat("a", 64)
+			authority, err := NewPolicyAuthority(AuthorizationPolicy{Enabled: true, Approvals: []ScopedToolApproval{{
+				ToolApproval: ToolApproval{Server: "fixture", RawName: "inspect", ContractSHA256: digest}, Principals: []Principal{principal},
+			}}})
+			if err != nil {
+				t.Fatal(err)
+			}
+			scope := &requestScope{operation: "call_tool", budget: 4096, owner: context.Background(), authorizedTool: "inspect"}
+			scope.admit = func() *RequestError {
+				return authority.admit(scope, AuthorizationContext{Principal: principal, PolicyRevision: 1}, "fixture", "inspect", digest)
+			}
+			ctx := context.WithValue(scope.owner, requestScopeKey{}, scope)
+			send := func() (*http.Response, error) {
+				request, err := http.NewRequestWithContext(ctx, http.MethodPost, fixture.server.URL, strings.NewReader(test.body))
+				if err != nil {
+					t.Fatal(err)
+				}
+				return transport.RoundTrip(request)
+			}
+			if test.name == "revoked before send" {
+				if revision, err := authority.Replace(1, AuthorizationPolicy{Enabled: true}); err != nil || revision != 2 {
+					t.Fatalf("replacement before send = %d, %v", revision, err)
+				}
+			}
+			if test.name == "repeated attempt" {
+				response, err := send()
+				if err != nil || response == nil {
+					t.Fatalf("first attempt = %+v, %v", response, err)
+				}
+				_, readErr := io.ReadAll(response.Body)
+				response.Body.Close()
+				if readErr != nil || !scope.dispatched.Load() || len(fixture.snapshot()) != 1 {
+					t.Fatalf("first attempt not recorded: %v", readErr)
+				}
+			}
+			before := len(fixture.snapshot())
+			response, err := send()
+			if response != nil {
+				response.Body.Close()
+			}
+			var failure *RequestError
+			if response != nil || !errors.Is(err, ErrNotApproved) || !errors.As(err, &failure) || failure.Kind != test.kind || len(fixture.snapshot()) != before || scope.dispatched.Load() != (test.name == "repeated attempt") {
+				t.Fatalf("attempt guard failed: %+v, %v, requests %d", response, err, len(fixture.snapshot()))
+			}
+		})
+	}
+}
+
+func TestHTTP_RoundTrip_EnforcesBindingAtAttemptBoundary(t *testing.T) {
+	for _, test := range []struct{ name, kind string }{
+		{"missing permit", "workspace_context_required"}, {"foreign permit", "workspace_context_required"},
+		{"wrong flow", "workspace_owner_mismatch"}, {"wrong generation", "workspace_generation_mismatch"},
+		{"closed binding", "workspace_closed"}, {"raw tool", "workspace_tool_authorization_required"},
+		{"unknown method", "unsupported_workspace_request"}, {"foreign policy", "workspace_policy_mismatch"},
+		{"changed caller", "workspace_policy_mismatch"}, {"revoked context", "stale_policy_revision"},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			fixture := newBoundMock(t, mcptest.Options{})
+			transport := newHTTPTransport(fixture.config, "fixture-secret-token", context.Background())
+			transport.workspace = fixture.binding
+			t.Cleanup(transport.base.CloseIdleConnections)
+			scope := &requestScope{operation: "connect", budget: 4096, owner: context.Background(), workspace: &workspacePermit{binding: fixture.binding, caller: fixture.caller}}
+			body := `{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}`
+			callback := false
+			switch test.name {
+			case "missing permit":
+				scope.workspace = nil
+			case "foreign permit":
+				scope.workspace.binding = new(BoundWorkspace)
+			case "wrong flow":
+				scope.workspace.caller.FlowID = 42
+			case "wrong generation":
+				scope.workspace.caller.InstanceGeneration = 2
+			case "closed binding":
+				if err := fixture.binding.Close(context.Background(), fixture.caller); err != nil {
+					t.Fatal(err)
+				}
+			case "raw tool":
+				body = `{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"fixture_metadata","arguments":{"fixture_id":"synthetic-x64-001"}}}`
+			case "unknown method":
+				body = `{"jsonrpc":"2.0","id":1,"method":"resources/read","params":{"uri":"known-owner-id"}}`
+			case "foreign policy", "changed caller":
+				body = `{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"fixture_metadata","arguments":{"fixture_id":"synthetic-x64-001"}}}`
+				scope.authorizedTool, scope.authority, scope.authorizationCaller = "fixture_metadata", fixture.authority, fixture.caller.AuthorizationContext
+				scope.admit = func() *RequestError { callback = true; scope.dispatched.Store(true); return nil }
+				if test.name == "foreign policy" {
+					authority, err := NewPolicyAuthority(AuthorizationPolicy{Enabled: true})
+					if err != nil {
+						t.Fatal(err)
+					}
+					scope.authority = authority
+				} else {
+					scope.authorizationCaller.Principal.UserID = 8
+				}
+			case "revoked context":
+				if revision, err := fixture.authority.Replace(1, AuthorizationPolicy{Enabled: true}); err != nil || revision != 2 {
+					t.Fatalf("replace = %d, %v", revision, err)
+				}
+			}
+			ctx := context.WithValue(scope.owner, requestScopeKey{}, scope)
+			request, err := http.NewRequestWithContext(ctx, http.MethodPost, fixture.config.URL, strings.NewReader(body))
+			if err != nil {
+				t.Fatal(err)
+			}
+			response, err := transport.RoundTrip(request)
+			if response != nil {
+				response.Body.Close()
+			}
+			var failure *RequestError
+			if response != nil || !errors.Is(err, ErrNotApproved) || !errors.As(err, &failure) || failure.Kind != test.kind || failure.Outcome != "not_dispatched" || scope.dispatched.Load() || callback || fixture.server.Snapshot().Counters.Received != 0 {
+				t.Fatalf("workspace attempt guard failed: response %+v, error %v, requests %+v", response, err, fixture.server.Snapshot().Counters)
+			}
+		})
 	}
 }

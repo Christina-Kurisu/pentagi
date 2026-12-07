@@ -32,6 +32,7 @@ type Options struct {
 	BeforeResult  *Gate
 	BeforeWrite   *Gate
 	BeforeCleanup *Gate
+	Access        *WorkspaceAccess
 }
 
 type Counters struct {
@@ -80,6 +81,9 @@ type Server struct {
 	state     Snapshot
 	changed   chan struct{}
 	session   bool
+	sessionID string
+	sessions  uint64
+	access    *workspaceAccess
 	ops       map[string]context.CancelFunc
 }
 
@@ -110,12 +114,17 @@ func Start(options Options) (*Server, error) {
 	if err != nil {
 		return nil, err
 	}
+	access, err := compileWorkspaceAccess(options.Access, options.Token, corpus.manifest.Mock)
+	if err != nil {
+		return nil, err
+	}
+	options.Access = nil
 	listener, err := net.Listen("tcp4", "127.0.0.1:0")
 	if err != nil {
 		return nil, err
 	}
 	lifetime, cancel := context.WithCancel(context.Background())
-	s := &Server{options: options, corpus: corpus, url: "http://" + listener.Addr().String() + "/mcp", lifetime: lifetime, cancel: cancel,
+	s := &Server{options: options, corpus: corpus, access: access, url: "http://" + listener.Addr().String() + "/mcp", lifetime: lifetime, cancel: cancel,
 		serveDone: make(chan struct{}), closeDone: make(chan struct{}), changed: make(chan struct{}), ops: make(map[string]context.CancelFunc)}
 	s.http = &http.Server{Handler: http.HandlerFunc(s.handle), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 10 * time.Second,
 		WriteTimeout: 15 * time.Second, MaxHeaderBytes: 16384, ErrorLog: log.New(io.Discard, "", 0),
@@ -225,7 +234,13 @@ func (s *Server) handle(w http.ResponseWriter, r *http.Request) {
 		s.active.Done()
 	}()
 	reject := func(status int) { s.record(request, "rejected"); w.WriteHeader(status) }
-	if subtle.ConstantTimeCompare([]byte(r.Header.Get("Authorization")), []byte("Bearer "+s.options.Token)) != 1 {
+	if s.access != nil {
+		if status := s.access.authorize(r); status != 0 {
+			reject(status)
+			return
+		}
+		s.access.acknowledge(w.Header())
+	} else if subtle.ConstantTimeCompare([]byte(r.Header.Get("Authorization")), []byte("Bearer "+s.options.Token)) != 1 {
 		reject(http.StatusUnauthorized)
 		return
 	}
@@ -242,11 +257,13 @@ func (s *Server) handle(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if r.Method == http.MethodDelete {
-		if !s.validSession(r) {
+		// Stale cleanup must not clear a replacement between lookup and mutation.
+		s.mu.Lock()
+		if !s.session || r.Header.Get("Mcp-Session-Id") != s.sessionID {
+			s.mu.Unlock()
 			reject(http.StatusNotFound)
 			return
 		}
-		s.mu.Lock()
 		s.session = false
 		s.recordLocked(request, "session_deleted")
 		s.mu.Unlock()
@@ -271,8 +288,14 @@ func (s *Server) handle(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		s.session = true
+		s.sessionID = "mock-session-001"
+		if s.access != nil {
+			s.sessions++
+			s.sessionID = fmt.Sprintf("bound-session-%d", s.sessions)
+		}
+		sessionID := s.sessionID
 		s.mu.Unlock()
-		w.Header().Set("Mcp-Session-Id", "mock-session-001")
+		w.Header().Set("Mcp-Session-Id", sessionID)
 		capabilities := map[string]any{}
 		if !s.options.WithoutTools {
 			capabilities["tools"] = map[string]any{}
@@ -380,7 +403,7 @@ func validID(raw json.RawMessage) bool {
 func (s *Server) validSession(r *http.Request) bool {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	return s.session && r.Header.Get("Mcp-Session-Id") == "mock-session-001"
+	return s.session && r.Header.Get("Mcp-Session-Id") == s.sessionID
 }
 
 func (s *Server) call(w http.ResponseWriter, r *http.Request, request int, message rpcRequest) {

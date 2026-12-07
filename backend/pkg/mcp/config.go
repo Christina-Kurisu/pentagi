@@ -11,10 +11,12 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"reflect"
 	"regexp"
 	"strconv"
 	"strings"
 	"time"
+	"unicode/utf8"
 )
 
 const maxConfigBytes = 1 << 20
@@ -103,6 +105,9 @@ func ParseConfig(raw []byte) (*Config, error) {
 	}
 	if err := decoder.Decode(new(any)); err != io.EOF {
 		return nil, errors.New("MCP configuration must contain exactly one JSON document")
+	}
+	if !exactJSONFields(raw, reflect.TypeOf(document)) {
+		return nil, errors.New("MCP configuration has an unknown field or invalid field type")
 	}
 	if document.Version != 1 {
 		return nil, errors.New("MCP configuration version must be 1")
@@ -227,4 +232,57 @@ func checkJSONValue(decoder *json.Decoder, depth int) error {
 	}
 	_, err = decoder.Token()
 	return err
+}
+
+// Struct decoding accepts case aliases; operator documents and durable records
+// must match their serialized contract exactly before any state is published.
+func exactJSONFields(raw []byte, typ reflect.Type) bool {
+	if !utf8.Valid(raw) {
+		return false
+	}
+	for typ.Kind() == reflect.Pointer {
+		typ = typ.Elem()
+	}
+	if typ == reflect.TypeOf(json.RawMessage{}) {
+		return true
+	}
+	switch typ.Kind() {
+	case reflect.Struct:
+		var object map[string]json.RawMessage
+		if json.Unmarshal(raw, &object) != nil {
+			return false
+		}
+		fields := make(map[string]reflect.Type, typ.NumField())
+		for i := 0; i < typ.NumField(); i++ {
+			field := typ.Field(i)
+			if field.PkgPath != "" {
+				continue
+			}
+			name := strings.Split(field.Tag.Get("json"), ",")[0]
+			if name == "-" {
+				continue
+			}
+			if name == "" {
+				name = field.Name
+			}
+			fields[name] = field.Type
+		}
+		for name, value := range object {
+			field, exists := fields[name]
+			if !exists || !exactJSONFields(value, field) {
+				return false
+			}
+		}
+	case reflect.Slice, reflect.Array:
+		var array []json.RawMessage
+		if json.Unmarshal(raw, &array) != nil {
+			return false
+		}
+		for _, value := range array {
+			if !exactJSONFields(value, typ.Elem()) {
+				return false
+			}
+		}
+	}
+	return true
 }

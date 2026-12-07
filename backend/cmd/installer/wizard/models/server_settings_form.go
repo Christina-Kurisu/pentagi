@@ -3,6 +3,7 @@ package models
 import (
 	"fmt"
 	"net"
+	"path"
 	"regexp"
 	"strconv"
 	"strings"
@@ -159,6 +160,12 @@ func (m *ServerSettingsFormModel) BuildForm() tea.Cmd {
 		config.TerminalToolTimeout,
 		false,
 	))
+
+	fields = append(fields,
+		m.createTextField("mcp_enabled", "MCP admission enabled", "false by default; requires the opt-in Compose file and pre-provisioned state; agent tools remain unavailable", config.MCPEnabled, false),
+		m.createTextField("mcp_config_path", "MCP configuration path", "Absolute path inside the server container to the read-only operator deployment JSON", config.MCPConfigPath, false),
+		m.createTextField("mcp_state_dir", "MCP state directory", "Absolute private container path, separate from agent data; preserve it across restarts", config.MCPStateDir, false),
+	)
 
 	// external ssl settings
 	fields = append(fields, m.createTextField("external_ssl_ca_path",
@@ -434,6 +441,7 @@ func (m *ServerSettingsFormModel) GetCurrentConfiguration() string {
 		sections = append(sections, fmt.Sprintf("• %s: %s", locale.ServerSettingsDataDirHint, dataDir))
 	}
 
+	sections = append(sections, "• MCP admission enabled: "+cfg.MCPEnabled.Value, "• MCP configuration path: "+cfg.MCPConfigPath.Value, "• MCP state directory: "+cfg.MCPStateDir.Value)
 	return strings.Join(sections, "\n")
 }
 
@@ -507,6 +515,7 @@ func (m *ServerSettingsFormModel) HandleSave() error {
 	fields := m.GetFormFields()
 
 	newCfg := &controller.ServerSettingsConfig{
+		MCPEnabled: cfg.MCPEnabled, MCPConfigPath: cfg.MCPConfigPath, MCPStateDir: cfg.MCPStateDir,
 		TenantID:                 cfg.TenantID,
 		LicenseKey:               cfg.LicenseKey,
 		UpdateStrategy:           cfg.UpdateStrategy,
@@ -534,6 +543,20 @@ func (m *ServerSettingsFormModel) HandleSave() error {
 		value := strings.TrimSpace(field.Input.Value())
 
 		switch field.Key {
+		case "mcp_enabled":
+			if value != "" && value != "true" && value != "false" {
+				return fmt.Errorf("MCP enabled must be true or false")
+			}
+			newCfg.MCPEnabled.Value = value
+		case "mcp_config_path", "mcp_state_dir":
+			if value != "" && (!path.IsAbs(value) || path.Clean(value) != value || strings.ContainsRune(value, 0) || len(value) > 4096) {
+				return fmt.Errorf("MCP paths must be absolute and clean")
+			}
+			if field.Key == "mcp_config_path" {
+				newCfg.MCPConfigPath.Value = value
+			} else {
+				newCfg.MCPStateDir.Value = value
+			}
 		case "pentagi_license_key":
 			value = loader.Unquote(value)
 			if value != "" {
@@ -638,6 +661,9 @@ func (m *ServerSettingsFormModel) HandleSave() error {
 		}
 	}
 
+	if newCfg.MCPEnabled.Value == "true" && (newCfg.MCPConfigPath.Value == "" && newCfg.MCPConfigPath.Default == "" || newCfg.MCPStateDir.Value == "" && newCfg.MCPStateDir.Default == "") {
+		return fmt.Errorf("MCP admission requires configuration and state paths")
+	}
 	if err := m.GetController().UpdateServerSettingsConfig(newCfg); err != nil {
 		logger.Errorf("[ServerSettingsFormModel] SAVE: error updating server settings: %v", err)
 		return err

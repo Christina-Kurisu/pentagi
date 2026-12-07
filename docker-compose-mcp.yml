@@ -1,0 +1,14 @@
+services:
+  pentagi:
+    volumes:
+      - type: bind
+        source: ${PENTAGI_MCP_CONFIG_DIR:?Set a private existing MCP configuration directory}
+        target: /opt/pentagi/mcp
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${PENTAGI_MCP_STATE_DIR:?Set a separately provisioned private MCP state directory}
+        target: /opt/pentagi/mcp-state
+        bind:
+          create_host_path: false

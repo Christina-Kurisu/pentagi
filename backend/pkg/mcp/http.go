@@ -16,15 +16,20 @@ import (
 type requestScopeKey struct{}
 
 type requestScope struct {
-	operation    string
-	budget       int64
-	owner        context.Context
-	dispatched   atomic.Bool
-	fault        atomic.Pointer[RequestError]
-	peerError    atomic.Pointer[peerRPCError]
-	bytesRead    atomic.Int64
-	catalogReply atomic.Pointer[wireCatalogReply]
-	bodyDone     chan struct{}
+	operation           string
+	budget              int64
+	owner               context.Context
+	admit               func() *RequestError
+	authorizedTool      string
+	workspace           *workspacePermit
+	authority           *PolicyAuthority
+	authorizationCaller AuthorizationContext
+	dispatched          atomic.Bool
+	fault               atomic.Pointer[RequestError]
+	peerError           atomic.Pointer[peerRPCError]
+	bytesRead           atomic.Int64
+	catalogReply        atomic.Pointer[wireCatalogReply]
+	bodyDone            chan struct{}
 }
 
 type peerRPCError struct{ code int64 }
@@ -37,6 +42,7 @@ type httpTransport struct {
 	lifetime       context.Context
 	base           *http.Transport
 	cleanupFailure atomic.Pointer[RequestError]
+	workspace      *BoundWorkspace
 }
 
 func newHTTPTransport(config ServerConfig, token string, lifetime context.Context) *httpTransport {
@@ -92,9 +98,15 @@ func (t *httpTransport) RoundTrip(request *http.Request) (_ *http.Response, retu
 	}
 	clone := request.Clone(ctx)
 	clone.Header.Set("Authorization", "Bearer "+t.token)
+	if t.workspace != nil {
+		t.workspace.headers(clone.Header)
+	}
 	var sent struct {
 		ID     json.RawMessage `json:"id"`
 		Method string          `json:"method"`
+		Params struct {
+			Name string `json:"name"`
+		} `json:"params"`
 	}
 	if request.GetBody != nil {
 		body, err := request.GetBody()
@@ -111,7 +123,27 @@ func (t *httpTransport) RoundTrip(request *http.Request) (_ *http.Response, retu
 		}
 		_ = json.Unmarshal(data, &sent)
 	}
-	scope.dispatched.Store(true)
+	var admissionFault *RequestError
+	if scope.admit != nil && (sent.Method != "tools/call" || len(sent.ID) == 0 || scope.authorizedTool == "" || sent.Params.Name != scope.authorizedTool) {
+		admissionFault = denyApproval("unsupported_authorized_request")
+	} else if t.workspace != nil && request.Method != http.MethodDelete {
+		if sent.Method == "tools/call" && scope.admit == nil {
+			admissionFault = denyWorkspace("workspace_tool_authorization_required")
+		} else if sent.Method != "initialize" && sent.Method != "notifications/initialized" && sent.Method != "tools/list" && sent.Method != "tools/call" {
+			admissionFault = denyWorkspace("unsupported_workspace_request")
+		} else {
+			admissionFault = t.workspace.admit(scope)
+		}
+	} else if scope.admit != nil {
+		admissionFault = scope.admit()
+	} else {
+		scope.dispatched.Store(true)
+	}
+	if admissionFault != nil {
+		finish()
+		scope.fault.Store(admissionFault)
+		return nil, admissionFault
+	}
 	response, err := t.base.RoundTrip(clone)
 	if err != nil {
 		finish()
@@ -121,6 +153,13 @@ func (t *httpTransport) RoundTrip(request *http.Request) (_ *http.Response, retu
 		response.Body.Close()
 		finish()
 		fault := &RequestError{Kind: "http_error", HTTPStatus: response.StatusCode}
+		scope.fault.Store(fault)
+		return nil, fault
+	}
+	if t.workspace != nil && !t.workspace.verified(response.Header) {
+		response.Body.Close()
+		finish()
+		fault := denyWorkspace("workspace_profile_unverified")
 		scope.fault.Store(fault)
 		return nil, fault
 	}

@@ -1,0 +1,18 @@
+{"Time":"2026-12-07T20:50:41.895673518+07:00","Action":"start","Package":"pentagi/pkg/mcp"}
+{"Time":"2026-12-07T20:50:41.917753475+07:00","Action":"run","Package":"pentagi/pkg/mcp","Test":"TestRecovery_Recover_RequiresCompleteCurrentVerification"}
+{"Time":"2026-12-07T20:50:41.917769887+07:00","Action":"output","Package":"pentagi/pkg/mcp","Test":"TestRecovery_Recover_RequiresCompleteCurrentVerification","Output":"=== RUN   TestRecovery_Recover_RequiresCompleteCurrentVerification\n"}
+{"Time":"2026-12-07T20:50:41.917801372+07:00","Action":"run","Package":"pentagi/pkg/mcp","Test":"TestRecovery_Recover_RequiresCompleteCurrentVerification/wrong_action"}
+{"Time":"2026-12-07T20:50:41.917803131+07:00","Action":"output","Package":"pentagi/pkg/mcp","Test":"TestRecovery_Recover_RequiresCompleteCurrentVerification/wrong_action","Output":"=== RUN   TestRecovery_Recover_RequiresCompleteCurrentVerification/wrong_action\n"}
+{"Time":"2026-12-07T20:50:41.92543049+07:00","Action":"output","Package":"pentagi/pkg/mcp","Test":"TestRecovery_Recover_RequiresCompleteCurrentVerification/wrong_action","Output":"    recovery_linux_test.go:55: incomplete verification accepted: \u003cnil\u003e\n"}
+{"Time":"2026-12-07T20:50:41.92559922+07:00","Action":"output","Package":"pentagi/pkg/mcp","Test":"TestRecovery_Recover_RequiresCompleteCurrentVerification/wrong_action","Output":"--- FAIL: TestRecovery_Recover_RequiresCompleteCurrentVerification/wrong_action (0.01s)\n"}
+{"Time":"2026-12-07T20:50:41.925609402+07:00","Action":"fail","Package":"pentagi/pkg/mcp","Test":"TestRecovery_Recover_RequiresCompleteCurrentVerification/wrong_action","Elapsed":0.01}
+{"Time":"2026-12-07T20:50:41.925854121+07:00","Action":"run","Package":"pentagi/pkg/mcp","Test":"TestRecovery_Recover_RequiresCompleteCurrentVerification/wrong_replacement"}
+{"Time":"2026-12-07T20:50:41.925857014+07:00","Action":"output","Package":"pentagi/pkg/mcp","Test":"TestRecovery_Recover_RequiresCompleteCurrentVerification/wrong_replacement","Output":"=== RUN   TestRecovery_Recover_RequiresCompleteCurrentVerification/wrong_replacement\n"}
+{"Time":"2026-12-07T20:50:41.93231899+07:00","Action":"output","Package":"pentagi/pkg/mcp","Test":"TestRecovery_Recover_RequiresCompleteCurrentVerification/wrong_replacement","Output":"    recovery_linux_test.go:55: incomplete verification accepted: \u003cnil\u003e\n"}
+{"Time":"2026-12-07T20:50:41.932450901+07:00","Action":"output","Package":"pentagi/pkg/mcp","Test":"TestRecovery_Recover_RequiresCompleteCurrentVerification/wrong_replacement","Output":"--- FAIL: TestRecovery_Recover_RequiresCompleteCurrentVerification/wrong_replacement (0.01s)\n"}
+{"Time":"2026-12-07T20:50:41.932461728+07:00","Action":"fail","Package":"pentagi/pkg/mcp","Test":"TestRecovery_Recover_RequiresCompleteCurrentVerification/wrong_replacement","Elapsed":0.01}
+{"Time":"2026-12-07T20:50:41.93341043+07:00","Action":"output","Package":"pentagi/pkg/mcp","Test":"TestRecovery_Recover_RequiresCompleteCurrentVerification","Output":"--- FAIL: TestRecovery_Recover_RequiresCompleteCurrentVerification (0.02s)\n"}
+{"Time":"2026-12-07T20:50:41.933426175+07:00","Action":"fail","Package":"pentagi/pkg/mcp","Test":"TestRecovery_Recover_RequiresCompleteCurrentVerification","Elapsed":0.02}
+{"Time":"2026-12-07T20:50:41.933523187+07:00","Action":"output","Package":"pentagi/pkg/mcp","Output":"FAIL\n"}
+{"Time":"2026-12-07T20:50:41.933665056+07:00","Action":"output","Package":"pentagi/pkg/mcp","Output":"FAIL\tpentagi/pkg/mcp\t0.038s\n"}
+{"Time":"2026-12-07T20:50:41.933675584+07:00","Action":"fail","Package":"pentagi/pkg/mcp","Elapsed":0.038}

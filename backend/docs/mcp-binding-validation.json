@@ -1,0 +1,1166 @@
+{
+  "date": "2026-12-07",
+  "scope": "S2.3 exclusive flow/workspace binding and synthetic authenticated endpoint",
+  "go": "1.26.5",
+  "sdk": "v1.9.0",
+  "protocol": "2025-11-25",
+  "status": "complete for fixed-owner in-memory client/authenticated-mock binding; full Stage 2 remains pending",
+  "mutation_limits": {
+    "seconds": 60,
+    "family_rss_bytes": 1073741824,
+    "sequential": true,
+    "throwaway_tree": true
+  },
+  "baseline": {
+    "name": "mutation-baseline",
+    "returncode": 0,
+    "seconds": 2.755,
+    "peak_family_rss_bytes": 324911104,
+    "limit_exceeded": null,
+    "failures": [],
+    "passed_test_events": 84
+  },
+  "mutants": [
+    {
+      "name": "binding_authority_validation",
+      "returncode": 1,
+      "seconds": 2.566,
+      "peak_family_rss_bytes": 331587584,
+      "limit_exceeded": null,
+      "failures": [
+        "TestBinding_Bind_ValidatesBeforeReservationOrIO/missing_authority",
+        "TestBinding_Bind_ValidatesBeforeReservationOrIO/zero_authority",
+        "TestBinding_Bind_ValidatesBeforeReservationOrIO"
+      ],
+      "passed_test_events": 81,
+      "change": {
+        "file": "pkg/mcp/binding.go",
+        "before": "authority == nil || authority.Revision() == 0",
+        "after": "false"
+      }
+    },
+    {
+      "name": "binding_owner_validation",
+      "returncode": 1,
+      "seconds": 2.598,
+      "peak_family_rss_bytes": 328433664,
+      "limit_exceeded": null,
+      "failures": [
+        "TestBinding_Bind_ValidatesBeforeReservationOrIO/missing_user",
+        "TestBinding_Bind_ValidatesBeforeReservationOrIO/missing_flow",
+        "TestBinding_Bind_ValidatesBeforeReservationOrIO"
+      ],
+      "passed_test_events": 81,
+      "change": {
+        "file": "pkg/mcp/binding.go",
+        "before": "owner.UserID <= 0 || owner.FlowID <= 0",
+        "after": "false"
+      }
+    },
+    {
+      "name": "binding_generation_validation",
+      "returncode": 1,
+      "seconds": 2.545,
+      "peak_family_rss_bytes": 322502656,
+      "limit_exceeded": null,
+      "failures": [
+        "TestBinding_Bind_ValidatesBeforeReservationOrIO/missing_generation",
+        "TestBinding_Bind_ValidatesBeforeReservationOrIO"
+      ],
+      "passed_test_events": 82,
+      "change": {
+        "file": "pkg/mcp/binding.go",
+        "before": "identity.Generation == 0",
+        "after": "false"
+      }
+    },
+    {
+      "name": "binding_workspace_validation",
+      "returncode": 1,
+      "seconds": 2.538,
+      "peak_family_rss_bytes": 306499584,
+      "limit_exceeded": null,
+      "failures": [
+        "TestBinding_Bind_ValidatesBeforeReservationOrIO/missing_workspace",
+        "TestBinding_Bind_ValidatesBeforeReservationOrIO"
+      ],
+      "passed_test_events": 82,
+      "change": {
+        "file": "pkg/mcp/binding.go",
+        "before": "!workspaceIDPattern.MatchString(identity.WorkspaceID)",
+        "after": "false"
+      }
+    },
+    {
+      "name": "binding_instance_validation",
+      "returncode": 1,
+      "seconds": 2.514,
+      "peak_family_rss_bytes": 307953664,
+      "limit_exceeded": null,
+      "failures": [
+        "TestBinding_Bind_ValidatesBeforeReservationOrIO/invalid_instance",
+        "TestBinding_Bind_ValidatesBeforeReservationOrIO/long_instance",
+        "TestBinding_Bind_ValidatesBeforeReservationOrIO"
+      ],
+      "passed_test_events": 81,
+      "change": {
+        "file": "pkg/mcp/binding.go",
+        "before": "!workspaceIDPattern.MatchString(identity.InstanceID)",
+        "after": "false"
+      }
+    },
+    {
+      "name": "reservation_limit",
+      "returncode": 1,
+      "seconds": 2.425,
+      "peak_family_rss_bytes": 335646720,
+      "limit_exceeded": null,
+      "failures": [
+        "TestBinding_Bind_BoundsRetainedReservations"
+      ],
+      "passed_test_events": 83,
+      "change": {
+        "file": "pkg/mcp/binding.go",
+        "before": "if len(r.instances) >= 16 {",
+        "after": "if false && len(r.instances) >= 16 {"
+      }
+    },
+    {
+      "name": "exclusive_claim",
+      "returncode": 1,
+      "seconds": 2.544,
+      "peak_family_rss_bytes": 327684096,
+      "limit_exceeded": null,
+      "failures": [
+        "TestBinding_Bind_ValidatesBeforeReservationOrIO",
+        "TestBinding_Bind_RejectsConflictingOwnersAndIdentityAliases/other_flow",
+        "TestBinding_Bind_RejectsConflictingOwnersAndIdentityAliases/other_user",
+        "TestBinding_Bind_RejectsConflictingOwnersAndIdentityAliases/other_tenant",
+        "TestBinding_Bind_RejectsConflictingOwnersAndIdentityAliases/other_workspace",
+        "TestBinding_Bind_RejectsConflictingOwnersAndIdentityAliases/other_generation",
+        "TestBinding_Bind_RejectsConflictingOwnersAndIdentityAliases/server_alias",
+        "TestBinding_Bind_RejectsConflictingOwnersAndIdentityAliases/endpoint_alias",
+        "TestBinding_Bind_RejectsConflictingOwnersAndIdentityAliases/instance_alias",
+        "TestBinding_Bind_RejectsConflictingOwnersAndIdentityAliases/flow_rebind",
+        "TestBinding_Bind_RejectsConflictingOwnersAndIdentityAliases/credential_replacement",
+        "TestBinding_Bind_RejectsConflictingOwnersAndIdentityAliases",
+        "TestBinding_CallTool_ComposesScopeContractAndRevocation/json",
+        "TestBinding_CallTool_ComposesScopeContractAndRevocation/sse",
+        "TestBinding_CallTool_ComposesScopeContractAndRevocation",
+        "TestBinding_Close_RetainsHistoryAndUnsettledCleanupOwnership",
+        "TestBinding_CallTool_RetainsReservationAfterUnknownOutcome",
+        "TestBinding_Bind_SerializesConcurrentFlowClaims",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile/missing_profile",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile/generation",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile/flow",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile/workspace",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile/instance",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile/user",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile/tenant",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile"
+      ],
+      "passed_test_events": 58,
+      "change": {
+        "file": "pkg/mcp/binding.go",
+        "before": "if existing == nil {",
+        "after": "if true {"
+      }
+    },
+    {
+      "name": "instance_fence",
+      "returncode": 1,
+      "seconds": 2.531,
+      "peak_family_rss_bytes": 314826752,
+      "limit_exceeded": null,
+      "failures": [
+        "TestBinding_Bind_RejectsConflictingOwnersAndIdentityAliases/endpoint_alias",
+        "TestBinding_Bind_RejectsConflictingOwnersAndIdentityAliases"
+      ],
+      "passed_test_events": 82,
+      "change": {
+        "file": "pkg/mcp/binding.go",
+        "before": "[]*BoundWorkspace{r.instances[identity.InstanceID], r.endpoints[config.URL], r.flows[flow]}",
+        "after": "[]*BoundWorkspace{nil, r.endpoints[config.URL], r.flows[flow]}"
+      }
+    },
+    {
+      "name": "endpoint_fence",
+      "returncode": 1,
+      "seconds": 2.521,
+      "peak_family_rss_bytes": 312856576,
+      "limit_exceeded": null,
+      "failures": [
+        "TestBinding_Bind_RejectsConflictingOwnersAndIdentityAliases/instance_alias",
+        "TestBinding_Bind_RejectsConflictingOwnersAndIdentityAliases"
+      ],
+      "passed_test_events": 82,
+      "change": {
+        "file": "pkg/mcp/binding.go",
+        "before": "[]*BoundWorkspace{r.instances[identity.InstanceID], r.endpoints[config.URL], r.flows[flow]}",
+        "after": "[]*BoundWorkspace{r.instances[identity.InstanceID], nil, r.flows[flow]}"
+      }
+    },
+    {
+      "name": "flow_fence",
+      "returncode": 1,
+      "seconds": 2.546,
+      "peak_family_rss_bytes": 305610752,
+      "limit_exceeded": null,
+      "failures": [
+        "TestBinding_Bind_RejectsConflictingOwnersAndIdentityAliases/flow_rebind",
+        "TestBinding_Bind_RejectsConflictingOwnersAndIdentityAliases"
+      ],
+      "passed_test_events": 82,
+      "change": {
+        "file": "pkg/mcp/binding.go",
+        "before": "[]*BoundWorkspace{r.instances[identity.InstanceID], r.endpoints[config.URL], r.flows[flow]}",
+        "after": "[]*BoundWorkspace{r.instances[identity.InstanceID], r.endpoints[config.URL], nil}"
+      }
+    },
+    {
+      "name": "immutable_owner",
+      "returncode": 1,
+      "seconds": 2.549,
+      "peak_family_rss_bytes": 320065536,
+      "limit_exceeded": null,
+      "failures": [
+        "TestBinding_Bind_RejectsConflictingOwnersAndIdentityAliases/other_flow",
+        "TestBinding_Bind_RejectsConflictingOwnersAndIdentityAliases/other_user",
+        "TestBinding_Bind_RejectsConflictingOwnersAndIdentityAliases/other_tenant",
+        "TestBinding_Bind_RejectsConflictingOwnersAndIdentityAliases",
+        "TestBinding_CallTool_RetainsReservationAfterUnknownOutcome",
+        "TestBinding_Bind_SerializesConcurrentFlowClaims",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile/missing_profile",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile/generation",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile/flow",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile/workspace",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile/instance",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile/user",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile/tenant",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile"
+      ],
+      "passed_test_events": 70,
+      "change": {
+        "file": "pkg/mcp/binding.go",
+        "before": "existing.owner == owner",
+        "after": "true"
+      }
+    },
+    {
+      "name": "immutable_config",
+      "returncode": 1,
+      "seconds": 2.549,
+      "peak_family_rss_bytes": 322805760,
+      "limit_exceeded": null,
+      "failures": [
+        "TestBinding_Bind_RejectsConflictingOwnersAndIdentityAliases/server_alias",
+        "TestBinding_Bind_RejectsConflictingOwnersAndIdentityAliases/credential_replacement",
+        "TestBinding_Bind_RejectsConflictingOwnersAndIdentityAliases"
+      ],
+      "passed_test_events": 81,
+      "change": {
+        "file": "pkg/mcp/binding.go",
+        "before": "existing.config == config",
+        "after": "true"
+      }
+    },
+    {
+      "name": "immutable_authority",
+      "returncode": 1,
+      "seconds": 2.549,
+      "peak_family_rss_bytes": 341069824,
+      "limit_exceeded": null,
+      "failures": [
+        "TestBinding_Bind_RejectsConflictingOwnersAndIdentityAliases"
+      ],
+      "passed_test_events": 83,
+      "change": {
+        "file": "pkg/mcp/binding.go",
+        "before": "existing.authority == authority",
+        "after": "true"
+      }
+    },
+    {
+      "name": "closed_claim",
+      "returncode": 1,
+      "seconds": 2.556,
+      "peak_family_rss_bytes": 333537280,
+      "limit_exceeded": null,
+      "failures": [
+        "TestBinding_CallTool_ComposesScopeContractAndRevocation/json",
+        "TestBinding_CallTool_ComposesScopeContractAndRevocation/sse",
+        "TestBinding_CallTool_ComposesScopeContractAndRevocation"
+      ],
+      "passed_test_events": 81,
+      "change": {
+        "file": "pkg/mcp/binding.go",
+        "before": "!existing.closed && existing.owner",
+        "after": "true && existing.owner"
+      }
+    },
+    {
+      "name": "client_binding_install",
+      "returncode": 1,
+      "seconds": 2.558,
+      "peak_family_rss_bytes": 322719744,
+      "limit_exceeded": null,
+      "failures": [
+        "TestBinding_Bind_RejectsConflictingOwnersAndIdentityAliases",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/other_flow",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/other_user_with_approved_role",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/other_tenant",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/missing_flow",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/missing_generation",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/other_generation",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/invalid_role",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle",
+        "TestBinding_CallTool_ComposesScopeContractAndRevocation/json",
+        "TestBinding_CallTool_ComposesScopeContractAndRevocation/sse",
+        "TestBinding_CallTool_ComposesScopeContractAndRevocation",
+        "TestBinding_Close_RetainsHistoryAndUnsettledCleanupOwnership",
+        "TestBinding_CallTool_RetainsReservationAfterUnknownOutcome",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile"
+      ],
+      "passed_test_events": 62,
+      "change": {
+        "file": "pkg/mcp/binding.go",
+        "before": "client.workspace = binding",
+        "after": "client.workspace = nil"
+      }
+    },
+    {
+      "name": "acquire_owner_context",
+      "returncode": 1,
+      "seconds": 2.551,
+      "peak_family_rss_bytes": 304529408,
+      "limit_exceeded": null,
+      "failures": [
+        "TestBinding_Bind_RejectsConflictingOwnersAndIdentityAliases",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/other_flow",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/other_user_with_approved_role",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/other_tenant",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/missing_flow",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/missing_generation",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/other_generation",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/invalid_role",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle",
+        "TestBinding_CallTool_ComposesScopeContractAndRevocation/json",
+        "TestBinding_CallTool_ComposesScopeContractAndRevocation/sse",
+        "TestBinding_CallTool_ComposesScopeContractAndRevocation",
+        "TestBinding_Close_RetainsHistoryAndUnsettledCleanupOwnership",
+        "TestBinding_CallTool_RetainsReservationAfterUnknownOutcome",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile"
+      ],
+      "passed_test_events": 62,
+      "change": {
+        "file": "pkg/mcp/client.go",
+        "before": "if c.workspace != nil {",
+        "after": "if false && c.workspace != nil {"
+      }
+    },
+    {
+      "name": "catalog_page_scope",
+      "returncode": 1,
+      "seconds": 2.509,
+      "peak_family_rss_bytes": 325513216,
+      "limit_exceeded": null,
+      "failures": [
+        "TestBinding_Bind_RejectsConflictingOwnersAndIdentityAliases",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/other_flow",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/other_user_with_approved_role",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/other_tenant",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/missing_flow",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/missing_generation",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/other_generation",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/invalid_role",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle",
+        "TestBinding_CallTool_ComposesScopeContractAndRevocation/json",
+        "TestBinding_CallTool_ComposesScopeContractAndRevocation/sse",
+        "TestBinding_CallTool_ComposesScopeContractAndRevocation",
+        "TestBinding_Close_RetainsHistoryAndUnsettledCleanupOwnership",
+        "TestBinding_CallTool_RetainsReservationAfterUnknownOutcome"
+      ],
+      "passed_test_events": 70,
+      "change": {
+        "file": "pkg/mcp/catalog.go",
+        "before": "workspace: discovery.workspace",
+        "after": "workspace: func() *workspacePermit { _ = discovery; return nil }()"
+      }
+    },
+    {
+      "name": "flow_owner_check",
+      "returncode": 1,
+      "seconds": 2.541,
+      "peak_family_rss_bytes": 324050944,
+      "limit_exceeded": null,
+      "failures": [
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/other_flow",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle",
+        "TestHTTP_RoundTrip_EnforcesBindingAtAttemptBoundary/wrong_flow",
+        "TestHTTP_RoundTrip_EnforcesBindingAtAttemptBoundary"
+      ],
+      "passed_test_events": 80,
+      "change": {
+        "file": "pkg/mcp/binding.go",
+        "before": "caller.FlowID != b.owner.FlowID",
+        "after": "false"
+      }
+    },
+    {
+      "name": "user_owner_check",
+      "returncode": 1,
+      "seconds": 2.538,
+      "peak_family_rss_bytes": 334938112,
+      "limit_exceeded": null,
+      "failures": [
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/other_user_with_approved_role",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle"
+      ],
+      "passed_test_events": 82,
+      "change": {
+        "file": "pkg/mcp/binding.go",
+        "before": "principal.UserID != b.owner.UserID",
+        "after": "false"
+      }
+    },
+    {
+      "name": "tenant_owner_check",
+      "returncode": 1,
+      "seconds": 2.525,
+      "peak_family_rss_bytes": 336273408,
+      "limit_exceeded": null,
+      "failures": [
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/other_tenant",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle"
+      ],
+      "passed_test_events": 82,
+      "change": {
+        "file": "pkg/mcp/binding.go",
+        "before": "principal.TenantID != b.owner.TenantID",
+        "after": "false"
+      }
+    },
+    {
+      "name": "caller_generation",
+      "returncode": 1,
+      "seconds": 2.563,
+      "peak_family_rss_bytes": 340434944,
+      "limit_exceeded": null,
+      "failures": [
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/other_generation",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle",
+        "TestHTTP_RoundTrip_EnforcesBindingAtAttemptBoundary/wrong_generation",
+        "TestHTTP_RoundTrip_EnforcesBindingAtAttemptBoundary"
+      ],
+      "passed_test_events": 80,
+      "change": {
+        "file": "pkg/mcp/binding.go",
+        "before": "caller.InstanceGeneration != b.identity.Generation",
+        "after": "false"
+      }
+    },
+    {
+      "name": "closed_admission",
+      "returncode": 1,
+      "seconds": 2.476,
+      "peak_family_rss_bytes": 313892864,
+      "limit_exceeded": null,
+      "failures": [
+        "TestHTTP_RoundTrip_EnforcesBindingAtAttemptBoundary/closed_binding",
+        "TestHTTP_RoundTrip_EnforcesBindingAtAttemptBoundary"
+      ],
+      "passed_test_events": 82,
+      "change": {
+        "file": "pkg/mcp/binding.go",
+        "before": "if b.closed && !allowClosed {",
+        "after": "if false && b.closed && !allowClosed {"
+      }
+    },
+    {
+      "name": "history_owner",
+      "returncode": 1,
+      "seconds": 2.536,
+      "peak_family_rss_bytes": 328454144,
+      "limit_exceeded": null,
+      "failures": [
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/other_flow",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/other_user_with_approved_role",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/other_tenant",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/missing_flow",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/missing_generation",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/other_generation",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/invalid_role",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle"
+      ],
+      "passed_test_events": 76,
+      "change": {
+        "file": "pkg/mcp/binding.go",
+        "before": "if err := b.check(caller, true); err != nil {",
+        "after": "if err := b.check(caller, true); false && err != nil {"
+      }
+    },
+    {
+      "name": "cleanup_owner",
+      "returncode": 1,
+      "seconds": 2.544,
+      "peak_family_rss_bytes": 323825664,
+      "limit_exceeded": null,
+      "failures": [
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/other_flow",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/other_user_with_approved_role",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/other_tenant",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/missing_flow",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/missing_generation",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/other_generation",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/invalid_role",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle"
+      ],
+      "passed_test_events": 76,
+      "change": {
+        "file": "pkg/mcp/binding.go",
+        "before": "err := b.ownerFaultLocked(caller, true)",
+        "after": "var err *RequestError"
+      }
+    },
+    {
+      "name": "wire_owner",
+      "returncode": 1,
+      "seconds": 2.539,
+      "peak_family_rss_bytes": 338161664,
+      "limit_exceeded": null,
+      "failures": [
+        "TestHTTP_RoundTrip_EnforcesBindingAtAttemptBoundary/wrong_flow",
+        "TestHTTP_RoundTrip_EnforcesBindingAtAttemptBoundary/wrong_generation",
+        "TestHTTP_RoundTrip_EnforcesBindingAtAttemptBoundary/closed_binding",
+        "TestHTTP_RoundTrip_EnforcesBindingAtAttemptBoundary"
+      ],
+      "passed_test_events": 80,
+      "change": {
+        "file": "pkg/mcp/binding.go",
+        "before": "if fault := b.ownerFaultLocked(permit.caller, false); fault != nil {",
+        "after": "if fault := b.ownerFaultLocked(permit.caller, false); false && fault != nil {"
+      }
+    },
+    {
+      "name": "wire_authority",
+      "returncode": 1,
+      "seconds": 2.537,
+      "peak_family_rss_bytes": 311484416,
+      "limit_exceeded": null,
+      "failures": [
+        "TestHTTP_RoundTrip_EnforcesBindingAtAttemptBoundary/foreign_policy",
+        "TestHTTP_RoundTrip_EnforcesBindingAtAttemptBoundary"
+      ],
+      "passed_test_events": 82,
+      "change": {
+        "file": "pkg/mcp/binding.go",
+        "before": "scope.authority != b.authority",
+        "after": "false"
+      }
+    },
+    {
+      "name": "wire_caller",
+      "returncode": 1,
+      "seconds": 2.486,
+      "peak_family_rss_bytes": 323874816,
+      "limit_exceeded": null,
+      "failures": [
+        "TestHTTP_RoundTrip_EnforcesBindingAtAttemptBoundary/changed_caller",
+        "TestHTTP_RoundTrip_EnforcesBindingAtAttemptBoundary"
+      ],
+      "passed_test_events": 82,
+      "change": {
+        "file": "pkg/mcp/binding.go",
+        "before": "scope.authorizationCaller != permit.caller.AuthorizationContext",
+        "after": "false"
+      }
+    },
+    {
+      "name": "wire_binding_entry",
+      "returncode": 1,
+      "seconds": 2.405,
+      "peak_family_rss_bytes": 310218752,
+      "limit_exceeded": null,
+      "failures": [
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile",
+        "TestHTTP_RoundTrip_EnforcesBindingAtAttemptBoundary/missing_permit",
+        "TestHTTP_RoundTrip_EnforcesBindingAtAttemptBoundary/foreign_permit",
+        "TestHTTP_RoundTrip_EnforcesBindingAtAttemptBoundary/wrong_flow",
+        "TestHTTP_RoundTrip_EnforcesBindingAtAttemptBoundary/wrong_generation",
+        "TestHTTP_RoundTrip_EnforcesBindingAtAttemptBoundary/closed_binding",
+        "TestHTTP_RoundTrip_EnforcesBindingAtAttemptBoundary/raw_tool",
+        "TestHTTP_RoundTrip_EnforcesBindingAtAttemptBoundary/unknown_method",
+        "TestHTTP_RoundTrip_EnforcesBindingAtAttemptBoundary/foreign_policy",
+        "TestHTTP_RoundTrip_EnforcesBindingAtAttemptBoundary/changed_caller",
+        "TestHTTP_RoundTrip_EnforcesBindingAtAttemptBoundary/revoked_context",
+        "TestHTTP_RoundTrip_EnforcesBindingAtAttemptBoundary"
+      ],
+      "passed_test_events": 65,
+      "change": {
+        "file": "pkg/mcp/http.go",
+        "before": "t.workspace != nil && request.Method != http.MethodDelete",
+        "after": "false && t.workspace != nil && request.Method != http.MethodDelete"
+      }
+    },
+    {
+      "name": "wire_requires_live_tool_auth",
+      "returncode": 1,
+      "seconds": 2.524,
+      "peak_family_rss_bytes": 335699968,
+      "limit_exceeded": null,
+      "failures": [
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile",
+        "TestHTTP_RoundTrip_EnforcesBindingAtAttemptBoundary/raw_tool",
+        "TestHTTP_RoundTrip_EnforcesBindingAtAttemptBoundary"
+      ],
+      "passed_test_events": 74,
+      "change": {
+        "file": "pkg/mcp/http.go",
+        "before": "if sent.Method == \"tools/call\" && scope.admit == nil {",
+        "after": "if false && sent.Method == \"tools/call\" && scope.admit == nil {"
+      }
+    },
+    {
+      "name": "wire_metadata_methods",
+      "returncode": 1,
+      "seconds": 2.53,
+      "peak_family_rss_bytes": 312991744,
+      "limit_exceeded": null,
+      "failures": [
+        "TestHTTP_RoundTrip_EnforcesBindingAtAttemptBoundary/unknown_method",
+        "TestHTTP_RoundTrip_EnforcesBindingAtAttemptBoundary"
+      ],
+      "passed_test_events": 82,
+      "change": {
+        "file": "pkg/mcp/http.go",
+        "before": "sent.Method != \"initialize\" && sent.Method != \"notifications/initialized\" && sent.Method != \"tools/list\" && sent.Method != \"tools/call\"",
+        "after": "false"
+      }
+    },
+    {
+      "name": "response_profile",
+      "returncode": 1,
+      "seconds": 2.487,
+      "peak_family_rss_bytes": 335159296,
+      "limit_exceeded": null,
+      "failures": [
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile/missing_profile",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile/generation",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile/flow",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile/workspace",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile/instance",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile/user",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile/tenant",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile"
+      ],
+      "passed_test_events": 76,
+      "change": {
+        "file": "pkg/mcp/http.go",
+        "before": "t.workspace != nil && !t.workspace.verified(response.Header)",
+        "after": "false && t.workspace != nil && !t.workspace.verified(response.Header)"
+      }
+    },
+    {
+      "name": "request_profile",
+      "returncode": 1,
+      "seconds": 2.53,
+      "peak_family_rss_bytes": 312958976,
+      "limit_exceeded": null,
+      "failures": [
+        "TestBinding_Bind_RejectsConflictingOwnersAndIdentityAliases",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/other_flow",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/other_user_with_approved_role",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/other_tenant",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/missing_flow",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/missing_generation",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/other_generation",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/invalid_role",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle",
+        "TestBinding_CallTool_ComposesScopeContractAndRevocation/json",
+        "TestBinding_CallTool_ComposesScopeContractAndRevocation/sse",
+        "TestBinding_CallTool_ComposesScopeContractAndRevocation",
+        "TestBinding_Close_RetainsHistoryAndUnsettledCleanupOwnership",
+        "TestBinding_CallTool_RetainsReservationAfterUnknownOutcome",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile"
+      ],
+      "passed_test_events": 62,
+      "change": {
+        "file": "pkg/mcp/http.go",
+        "before": "if t.workspace != nil {\n\t\tt.workspace.headers(clone.Header)",
+        "after": "if false && t.workspace != nil {\n\t\tt.workspace.headers(clone.Header)"
+      }
+    },
+    {
+      "name": "metadata_attempt_knowledge",
+      "returncode": 1,
+      "seconds": 2.615,
+      "peak_family_rss_bytes": 350494720,
+      "limit_exceeded": null,
+      "failures": [
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile/missing_profile",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile/generation",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile/flow",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile/workspace",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile/instance",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile/user",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile/tenant",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile"
+      ],
+      "passed_test_events": 76,
+      "change": {
+        "file": "pkg/mcp/binding.go",
+        "before": "scope.dispatched.Store(true)",
+        "after": "scope.dispatched.Store(false)"
+      }
+    },
+    {
+      "name": "metadata_policy_before_credentials",
+      "returncode": 1,
+      "seconds": 2.49,
+      "peak_family_rss_bytes": 314249216,
+      "limit_exceeded": null,
+      "failures": [
+        "TestBinding_Bind_ValidatesBeforeReservationOrIO",
+        "TestBinding_CallTool_ComposesScopeContractAndRevocation/json",
+        "TestBinding_CallTool_ComposesScopeContractAndRevocation/sse",
+        "TestBinding_CallTool_ComposesScopeContractAndRevocation"
+      ],
+      "passed_test_events": 80,
+      "change": {
+        "file": "pkg/mcp/binding.go",
+        "before": "return b.authority.callerFaultLocked(caller.AuthorizationContext)",
+        "after": "return nil"
+      }
+    },
+    {
+      "name": "mock_owner_validation",
+      "returncode": 1,
+      "seconds": 2.8,
+      "peak_family_rss_bytes": 295047168,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAccess_Start_RejectsInvalidWorkspacePolicies/missing_user",
+        "TestAccess_Start_RejectsInvalidWorkspacePolicies/missing_flow",
+        "TestAccess_Start_RejectsInvalidWorkspacePolicies/invalid_tenant",
+        "TestAccess_Start_RejectsInvalidWorkspacePolicies"
+      ],
+      "passed_test_events": 80,
+      "change": {
+        "file": "internal/mcptest/access.go",
+        "before": "!validAccessPrincipal(config.Owner)",
+        "after": "false"
+      }
+    },
+    {
+      "name": "mock_generation_validation",
+      "returncode": 1,
+      "seconds": 2.831,
+      "peak_family_rss_bytes": 348676096,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAccess_Start_RejectsInvalidWorkspacePolicies/missing_generation",
+        "TestAccess_Start_RejectsInvalidWorkspacePolicies"
+      ],
+      "passed_test_events": 82,
+      "change": {
+        "file": "internal/mcptest/access.go",
+        "before": "config.Generation == 0",
+        "after": "false"
+      }
+    },
+    {
+      "name": "mock_credential_limit",
+      "returncode": 1,
+      "seconds": 2.825,
+      "peak_family_rss_bytes": 305623040,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAccess_Start_RejectsInvalidWorkspacePolicies/credential_limit",
+        "TestAccess_Start_RejectsInvalidWorkspacePolicies"
+      ],
+      "passed_test_events": 82,
+      "change": {
+        "file": "internal/mcptest/access.go",
+        "before": "len(config.OtherCredentials) > 16",
+        "after": "false"
+      }
+    },
+    {
+      "name": "mock_credential_copy",
+      "returncode": 1,
+      "seconds": 2.719,
+      "peak_family_rss_bytes": 334213120,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute/initialize_replacement",
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute/initialized_notification",
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute/catalog_page",
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute/call",
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute/evidence_id",
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute/plain_route",
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute/session_delete",
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute"
+      ],
+      "passed_test_events": 76,
+      "change": {
+        "file": "internal/mcptest/access.go",
+        "before": "copy.OtherCredentials = append([]AccessCredential(nil), config.OtherCredentials...)",
+        "after": "copy.OtherCredentials = config.OtherCredentials"
+      }
+    },
+    {
+      "name": "mock_unknown_credential",
+      "returncode": 1,
+      "seconds": 2.821,
+      "peak_family_rss_bytes": 307945472,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute/initialize_replacement",
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute/initialized_notification",
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute/catalog_page",
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute/call",
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute/evidence_id",
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute/plain_route",
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute/session_delete",
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute"
+      ],
+      "passed_test_events": 76,
+      "change": {
+        "file": "internal/mcptest/access.go",
+        "before": "if !known {",
+        "after": "if false && !known {"
+      }
+    },
+    {
+      "name": "mock_credential_owner",
+      "returncode": 1,
+      "seconds": 2.783,
+      "peak_family_rss_bytes": 353763328,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute/initialize_replacement",
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute/initialized_notification",
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute/catalog_page",
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute/call",
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute/evidence_id",
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute/plain_route",
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute/session_delete",
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute"
+      ],
+      "passed_test_events": 76,
+      "change": {
+        "file": "internal/mcptest/access.go",
+        "before": "if principal != a.config.Owner {",
+        "after": "if false && principal != a.config.Owner {"
+      }
+    },
+    {
+      "name": "mock_scope_headers",
+      "returncode": 1,
+      "seconds": 2.845,
+      "peak_family_rss_bytes": 353132544,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAccess_Handle_RejectsForgedScopeAndStaleSessions/X-Pentagi-Tenant",
+        "TestAccess_Handle_RejectsForgedScopeAndStaleSessions/X-Pentagi-User",
+        "TestAccess_Handle_RejectsForgedScopeAndStaleSessions/X-Pentagi-Flow",
+        "TestAccess_Handle_RejectsForgedScopeAndStaleSessions/X-Pentagi-Workspace",
+        "TestAccess_Handle_RejectsForgedScopeAndStaleSessions/X-Pentagi-Instance",
+        "TestAccess_Handle_RejectsForgedScopeAndStaleSessions/X-Pentagi-Generation",
+        "TestAccess_Handle_RejectsForgedScopeAndStaleSessions"
+      ],
+      "passed_test_events": 77,
+      "change": {
+        "file": "internal/mcptest/access.go",
+        "before": "if request.Header.Get(name) != expected {",
+        "after": "if false && request.Header.Get(name) != expected {"
+      }
+    },
+    {
+      "name": "mock_all_route_guard",
+      "returncode": 1,
+      "seconds": 2.743,
+      "peak_family_rss_bytes": 308936704,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute/initialize_replacement",
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute/initialized_notification",
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute/catalog_page",
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute/call",
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute/evidence_id",
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute/plain_route",
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute/session_delete",
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute",
+        "TestAccess_Handle_RejectsForgedScopeAndStaleSessions/X-Pentagi-Tenant",
+        "TestAccess_Handle_RejectsForgedScopeAndStaleSessions/X-Pentagi-User",
+        "TestAccess_Handle_RejectsForgedScopeAndStaleSessions/X-Pentagi-Flow",
+        "TestAccess_Handle_RejectsForgedScopeAndStaleSessions/X-Pentagi-Workspace",
+        "TestAccess_Handle_RejectsForgedScopeAndStaleSessions/X-Pentagi-Instance",
+        "TestAccess_Handle_RejectsForgedScopeAndStaleSessions/X-Pentagi-Generation",
+        "TestAccess_Handle_RejectsForgedScopeAndStaleSessions"
+      ],
+      "passed_test_events": 69,
+      "change": {
+        "file": "internal/mcptest/server.go",
+        "before": "if status := s.access.authorize(r); status != 0 {",
+        "after": "if status := s.access.authorize(r); false && status != 0 {"
+      }
+    },
+    {
+      "name": "mock_session_generation",
+      "returncode": 1,
+      "seconds": 2.784,
+      "peak_family_rss_bytes": 356081664,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute",
+        "TestAccess_Handle_RejectsForgedScopeAndStaleSessions"
+      ],
+      "passed_test_events": 75,
+      "change": {
+        "file": "internal/mcptest/server.go",
+        "before": "s.sessions++",
+        "after": "s.sessions += 0"
+      }
+    },
+    {
+      "name": "mock_stale_session",
+      "returncode": 1,
+      "seconds": 2.732,
+      "peak_family_rss_bytes": 298487808,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAccess_Handle_RejectsForgedScopeAndStaleSessions"
+      ],
+      "passed_test_events": 83,
+      "change": {
+        "file": "internal/mcptest/server.go",
+        "before": "return s.session && r.Header.Get(\"Mcp-Session-Id\") == s.sessionID",
+        "after": "return s.session"
+      }
+    },
+    {
+      "name": "mock_profile_ack",
+      "returncode": 1,
+      "seconds": 1.625,
+      "peak_family_rss_bytes": 310161408,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAccess_Handle_RejectsOtherCredentialsBeforeEveryRoute",
+        "TestBinding_Bind_RejectsConflictingOwnersAndIdentityAliases",
+        "TestAccess_Handle_RejectsForgedScopeAndStaleSessions",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/other_flow",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/other_user_with_approved_role",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/other_tenant",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/missing_flow",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/missing_generation",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/other_generation",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle/invalid_role",
+        "TestBinding_CallTool_RejectsNonownersAcrossSessionLifecycle",
+        "TestBinding_CallTool_ComposesScopeContractAndRevocation/json",
+        "TestBinding_CallTool_ComposesScopeContractAndRevocation/sse",
+        "TestBinding_CallTool_ComposesScopeContractAndRevocation",
+        "TestBinding_Close_RetainsHistoryAndUnsettledCleanupOwnership",
+        "TestBinding_CallTool_RetainsReservationAfterUnknownOutcome",
+        "TestBinding_Connect_RequiresOwnedContextAndVerifiedProfile"
+      ],
+      "passed_test_events": 53,
+      "change": {
+        "file": "internal/mcptest/access.go",
+        "before": "headers.Set(\"X-Pentagi-Workspace-Profile\", \"fixed-owner-v1\")",
+        "after": "headers.Set(\"X-Pentagi-Workspace-Profile\", \"wrong\")"
+      }
+    },
+    {
+      "name": "mock_credential_validation",
+      "returncode": 1,
+      "seconds": 2.758,
+      "peak_family_rss_bytes": 299241472,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAccess_Start_RejectsInvalidWorkspacePolicies/duplicate_owner_token",
+        "TestAccess_Start_RejectsInvalidWorkspacePolicies/duplicate_principal_owner",
+        "TestAccess_Start_RejectsInvalidWorkspacePolicies/invalid_other_principal",
+        "TestAccess_Start_RejectsInvalidWorkspacePolicies/empty_token",
+        "TestAccess_Start_RejectsInvalidWorkspacePolicies/invalid_token",
+        "TestAccess_Start_RejectsInvalidWorkspacePolicies/long_token",
+        "TestAccess_Start_RejectsInvalidWorkspacePolicies"
+      ],
+      "passed_test_events": 77,
+      "change": {
+        "file": "internal/mcptest/access.go",
+        "before": "\t\tif credential.Token == \"\" || len(credential.Token) > 8192 || strings.IndexFunc(credential.Token, func(ch rune) bool { return ch < 0x21 || ch > 0x7e }) >= 0 || seen[credential.Token] || !validAccessPrincipal(credential.Principal) || credential.Principal == copy.Owner {",
+        "after": "\t\tif false && (credential.Token == \"\" || len(credential.Token) > 8192 || strings.IndexFunc(credential.Token, func(ch rune) bool { return ch < 0x21 || ch > 0x7e }) >= 0 || seen[credential.Token] || !validAccessPrincipal(credential.Principal) || credential.Principal == copy.Owner) {"
+      }
+    },
+    {
+      "name": "mock_cleanup_session_fence",
+      "returncode": 1,
+      "seconds": 2.778,
+      "peak_family_rss_bytes": 299540480,
+      "limit_exceeded": null,
+      "failures": [
+        "TestAccess_Handle_RejectsForgedScopeAndStaleSessions"
+      ],
+      "passed_test_events": 83,
+      "change": {
+        "file": "internal/mcptest/server.go",
+        "before": "if !s.session || r.Header.Get(\"Mcp-Session-Id\") != s.sessionID {",
+        "after": "if !s.session {"
+      }
+    }
+  ],
+  "restored": {
+    "name": "mutation-restored",
+    "returncode": 0,
+    "seconds": 1.697,
+    "peak_family_rss_bytes": 422584320,
+    "limit_exceeded": null,
+    "failures": [],
+    "passed_test_events": 84
+  },
+  "source_sha256": {
+    "pkg/mcp/binding_test.go": "1f8746ab00d5beb57b0b6a814e995de3afbb04f7a922a89eb89a0d0893c2d5d1",
+    "pkg/mcp/errors.go": "e9388abaeeb07d1f301eb493bfd3e69054c71f232acf47b31bf0a7df7da0f1b6",
+    "pkg/mcp/catalog.go": "f22fa9234615a4509431abbb28c3817db139cf2146d08d7bd1c459ed468216f2",
+    "pkg/mcp/http_test.go": "57ba4ac7b9b67bf0b694c2f5a765826ea9fbe3e130f6ced178c9f5736d738698",
+    "pkg/mcp/authorization_test.go": "e36c5359f3139b04f5e02a4e13964ffb657907431eec04c50968975a27058da7",
+    "pkg/mcp/authorization.go": "1caa87e39ce1acabf0265454eb1c67a11fa7e993d4924cefca9abe8e0c7e629e",
+    "pkg/mcp/client_test.go": "1fad22b9ca6b19413e0e1f3d0ae7d084d66233b511fe84066021870f3d560c9c",
+    "pkg/mcp/fixtures_test.go": "0c0039000295e817608ab973482e7bc3953b7f5fe3cf0ae8099c24d4fbb52979",
+    "pkg/mcp/policy.go": "cc611de88406978ffcd6828bc11c5cbc81fd93f2a332965f4576582e082e4cee",
+    "pkg/mcp/client.go": "ff30048d2f78605cbb2ed337228fa0b57a0e43ad7ee252e63dc9f4a9242b4589",
+    "pkg/mcp/http.go": "53cb57cf6636ae382afdbf26cc794d1c0f832e64d20bb158058afe09abcd0342",
+    "pkg/mcp/binding.go": "a31ff88360dca85c00b27f9b4ceea50dc7e572a142d2a6f82f660864ad506a67",
+    "pkg/mcp/catalog_test.go": "2edcece0dfa9f6b6c17a0760511c7c2e3de153345ead46e3d491c23e5ddb0089",
+    "pkg/mcp/policy_test.go": "e9f2c4cfaa8d88d932017f4cdf7ff2cbb78a3097161b80732df45f7f71465584",
+    "pkg/mcp/config.go": "8b6aae37ebde778e25679166e56c41ff55be59e46e5ec2610aba51e976b7aa00",
+    "pkg/mcp/schema.go": "2907546f1ff501c85d181e23e8ac3a08da89a757bb37efe1c59b5cc860c45d4c",
+    "pkg/mcp/config_test.go": "ae5372bc88c3c95dcfff8cd57b49cdaa88b1920ea2a4d0306d620d5687f45291",
+    "pkg/mcp/schema_test.go": "ee07c43dd28215dd59f88888a146130fcd99f09cf0189b86466bc929025e337c",
+    "internal/mcptest/server.go": "fae53deb5e06739091622a1544d74028ec61aed57b4791e63cdde25654287751",
+    "internal/mcptest/server_test.go": "dabe6ceced637acb881695473c23dcd4fba4aeec9022680ce1c724029fdace1f",
+    "internal/mcptest/access_test.go": "6b2d55ebfc090b1e86e21127017d0946867945da1e094c73d5eff24d04600822",
+    "internal/mcptest/fixtures_test.go": "666718066cf2ea07a166c6f987ae29956f09ed5f527b760b7e17de50b58ff7f2",
+    "internal/mcptest/corpus.go": "474b5db9e6f4e5c9cc204a44023320a459568792dd1fd71c21b1cf73876404aa",
+    "internal/mcptest/gate.go": "32d472eeaab3da0aa5adc2ea525f41f5906d9a2530c986810ccf3fb524709e94",
+    "internal/mcptest/access.go": "672c198accd7d1359906fb991e150338fa404dad0134534eecb48f89f5e5d05e",
+    "internal/mcptest/corpus_test.go": "623384bba686a1718729799eb7d36cb25920a45932125d9c53364e599547a759",
+    "internal/mcptest/gate_test.go": "6bca9f7a4a446a5910faeb35c9112a66b4cf2f02d650de2ee663305d51a70236",
+    "internal/mcptest/testdata/manifest.json": "66b35280769d86f907967c680e617579ca6f9c1c43ae3eec4f679de46799329a",
+    "internal/mcptest/testdata/artifact.txt": "7d26a531a66b8af9dd1e3b30caa2612608410c0e0c0b6c6b158b281ac739f2a6",
+    "internal/mcptest/testdata/x64dbg/modules-partial.json": "4c09bb0771160b82451abf497436bfd18de1b9b3ef0dde649ffb65c0f92204eb",
+    "internal/mcptest/testdata/x64dbg/modules-events-state.json": "76778bf0c9c31098a4de4b8a2c044adb5ba3649352481071c1101b80595b2f5a",
+    "internal/mcptest/testdata/x64dbg/status-paused.json": "3831e48007530e1c895e0c467f3f204a2b0e8c83426bf7de6caf603fb4550d18",
+    "internal/mcptest/testdata/x64dbg/status-locked.json": "15f508045be4d7d23d82e1ca943073871b18cbf1624e71a79dbeaa4314e6eb5a",
+    "internal/mcptest/testdata/x64dbg/status-no-target.json": "dd5170a41627f57b717304337f4dd1076c7d216d24a3a18d4914a4b5a10d859f",
+    "internal/mcptest/testdata/x64dbg/malformed-json.json": "6ef6b9252675b41929b24f4f39620026583c05530858c784aa2d2093daa13e57",
+    "internal/mcptest/testdata/x64dbg/modules-no-target.json": "7fb0c8233f01c1df7529542b7c4527efd43840949c444fe0899902e599ac7515",
+    "internal/mcptest/testdata/x64dbg/malformed-content.json": "cc20ccba70af3f58391e984244185989a57304532e80514eea9246f800c69642",
+    "internal/mcptest/testdata/x64dbg/status-running.json": "c34eb82fed86385222b40b954e1a44112919fc209a460f165f0f069dd83ef2df",
+    "internal/mcptest/testdata/northbound/tool-error.json": "ad9e03a3b85e4a33e39b618169e6c4f78036c45547c55fce48dbea0f4acb2ecd",
+    "internal/mcptest/testdata/northbound/page-one.json": "cfff771e726053b1c559b9041f26cd3c90aaabac47f0d35f2e91e8a5a4bdb597",
+    "internal/mcptest/testdata/northbound/duplicate.json": "b75dc282dfdad133eb8258702d304238587b8071d33682c3f2cebe16bf76e40d",
+    "internal/mcptest/testdata/northbound/summary.json": "b7ecd982ee79363c01e671be7221b6485caa3f4b0d9a3d82ee901affd684cfd4",
+    "internal/mcptest/testdata/northbound/catalog.json": "8c9edf4e330c2d8046a936aa24515e681ab90bb2c4038a5f1e6f18a029002431",
+    "internal/mcptest/testdata/northbound/invalid-schema.json": "75752e1679cf5b97f0e1e50888724bfd449596378a50939aba435ad932c3d51d",
+    "internal/mcptest/testdata/northbound/page-two.json": "6c152a8250c5139554e0e52d40b3f4468e45041680ad2e401ce09e51ae9e093d",
+    "internal/mcptest/testdata/northbound/metadata.json": "f4a66ee74c90fbf36ff70fc7990e707831168a6e206202c34c0d212b802dd084",
+    "internal/mcptest/testdata/northbound/cycle.json": "fdd8da9a3aac7ff821413acbd0ca03161cba032879d9b18bc5486707dc68f51d",
+    "go.mod": "2444891be199e234a13f530f6498cc4b929fd5e65ae72293c27b29623e7ce220",
+    "go.sum": "bf16630f0e99cd173f38518ae707c8804b18ab60423471784155520b709ca02b"
+  },
+  "milestone": "S2.3",
+  "stage": "Stage 2 / M02",
+  "contract": "mcp-binding.md",
+  "raw_race_report": "mcp-binding-race.jsonl",
+  "raw_race_sha256": "60006dd1d54e827d230b426b4f2e545feb37dbcd98c60361140623ade80eb9c3",
+  "packages": {
+    "pentagi/internal/mcptest": {
+      "top_level": 20,
+      "subtests": 63
+    },
+    "pentagi/pkg/mcp": {
+      "top_level": 69,
+      "subtests": 322
+    }
+  },
+  "new_tests": {
+    "pentagi/internal/mcptest": {
+      "top_level": 3,
+      "subtests": 26
+    },
+    "pentagi/pkg/mcp": {
+      "top_level": 10,
+      "subtests": 45
+    }
+  },
+  "checks": [
+    {
+      "command": "go test -race -json -count=1 -timeout=90s ./pkg/mcp ./internal/mcptest",
+      "result": "passed"
+    },
+    {
+      "command": "go vet ./pkg/mcp ./internal/mcptest",
+      "result": "passed"
+    },
+    {
+      "command": "go build ./pkg/mcp ./internal/mcptest",
+      "result": "passed"
+    },
+    {
+      "command": "gofmt -l pkg/mcp internal/mcptest and changed-document/link checks",
+      "result": "passed"
+    }
+  ],
+  "mutation_command": "go test -race -json -count=1 -timeout=40s -run 'TestBinding_|TestHTTP_RoundTrip_EnforcesBinding|TestAccess_' ./pkg/mcp ./internal/mcptest",
+  "mutation_reproduction": "Copy go.mod, go.sum, pkg/mcp and internal/mcptest into an isolated throwaway module. Apply each recorded exact replacement individually, run selected tests sequentially under recorded process-family limits, require failing tests instead of build failures, restore between mutants, and require passing baseline/restored controls.",
+  "workspace_source_unchanged_by_mutations": true,
+  "profile": {
+    "name": "fixed-owner-v1",
+    "scope": "opt-in authenticated synthetic mock HTTP extension; not standard MCP or qualified REA/x64dbg support",
+    "identity": "mock-workspace-001 / mock-instance-001 / configured generation 1",
+    "capacity": {
+      "retained_bindings": 16,
+      "other_registered_mock_credentials": 16
+    },
+    "credential_mapping": "main token authenticates configured owner; known other principals receive 403; unknown credentials receive 401"
+  },
+  "acceptance_scope": {
+    "qualified": [
+      "metadata-only bounded reservation with independent instance/exact-endpoint/tenant-flow fences",
+      "owner/generation/current-policy checks before credentials, after slot acquisition and at HTTP boundary",
+      "private-client bound connect, paginated discovery, live-authorized tools, owner history and owned close",
+      "strict synthetic credential-to-owner and scope-header checks before all MCP/plain routes",
+      "verified successful response profile acknowledgement",
+      "protocol session generations and atomic stale DELETE compare/clear",
+      "retained reservations/history through close, unknown call and unsettled native cleanup",
+      "all earlier client/policy/authority/mock regressions"
+    ],
+    "pending": [
+      "durable binding persistence and restart/stale-instance recovery",
+      "verified cleanup/reset and explicit safe release/reassignment",
+      "production identity/configuration/API/installer/authenticated deployment routing",
+      "actual native agent/executor/disclosure/operator/Evidence path",
+      "real REA/x64dbg protocol/profile and native target attestation"
+    ]
+  },
+  "not_run": [
+    "full backend suite",
+    "full application build/startup (affected packages built)",
+    "PostgreSQL/Docker/frontend tiers",
+    "live providers",
+    "real REA/x64dbg/Windows endpoints"
+  ],
+  "metadata_sha256": {
+    "backend/go.mod": "2444891be199e234a13f530f6498cc4b929fd5e65ae72293c27b29623e7ce220",
+    "backend/go.sum": "bf16630f0e99cd173f38518ae707c8804b18ab60423471784155520b709ca02b",
+    "licenses/modelcontextprotocol-go-sdk-v1.9.0.LICENSE": "af679003d933f045393a6a029f43da113f9ae364eac651d9ae268392985580f5",
+    "PentAGI_REA_MCP_Integration_Architecture_v0.3-R2_WORKFLOW_REVIEW_CANDIDATE.md": "b168656f50c940dd16847acaf6a5dd5eb2aeba6c44664543191291bc1fc09e34",
+    "PA-REA-X64DBG-001_Target_Profile_v0.1.md": "06a64caee4570dc4625190ca9acc73f585285b53bbc19f5b436f1683f16e5d45"
+  },
+  "source_baseline": {
+    "git_head_at_final_review": "9696d01ba68ee7f0cb92022ef6a05abb7a016dc2",
+    "worktree": "S2.1\u2013S2.3 implementation remains uncommitted; source_sha256 identifies the qualified S2.3 snapshot"
+  }
+}

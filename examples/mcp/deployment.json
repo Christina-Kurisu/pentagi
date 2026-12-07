@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "profile": "fixed-owner-v1",
+  "servers": [
+    {
+      "name": "rea_lab",
+      "url": "https://rea.example.invalid/mcp",
+      "token_file": "/opt/pentagi/mcp/rea.token"
+    }
+  ],
+  "workspaces": [
+    {
+      "server": "rea_lab",
+      "tenant_id": "",
+      "user_id": 7,
+      "flow_id": 41,
+      "workspace_id": "operator-verified-workspace",
+      "instance_id": "dedicated-rea-lab",
+      "generation": 1,
+      "roles": ["pentester"],
+      "disclosure": "operator_only",
+      "approvals": []
+    }
+  ]
+}

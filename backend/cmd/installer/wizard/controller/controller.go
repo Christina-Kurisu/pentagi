@@ -241,6 +241,9 @@ func GetEmbeddedLLMConfigsPath(files files.Files) []string {
 	mountPaths := slices.Collect(maps.Values(llmConfigMountPaths))
 	if confFiles, err := files.List(EmbeddedLLMConfigsPath); err == nil {
 		for _, confFile := range confFiles {
+			if !strings.HasSuffix(confFile, ".provider.yml") {
+				continue
+			}
 			confPath := DefaultLLMConfigsPath + strings.TrimPrefix(confFile, EmbeddedLLMConfigsPath+"/")
 			if slices.Contains(mountPaths, confPath) {
 				continue
@@ -2169,6 +2172,9 @@ func (c *controller) ResetDockerConfig() *DockerConfig {
 // ServerSettingsConfig represents PentAGI server settings configuration
 type ServerSettingsConfig struct {
 	// direct form field mappings using loader.EnvVar
+	MCPEnabled               loader.EnvVar
+	MCPConfigPath            loader.EnvVar
+	MCPStateDir              loader.EnvVar
 	TenantID                 loader.EnvVar // TENANT_ID
 	LicenseKey               loader.EnvVar // LICENSE_KEY
 	UpdateStrategy           loader.EnvVar // UPDATE_STRATEGY
@@ -2199,6 +2205,7 @@ type ServerSettingsConfig struct {
 // GetServerSettingsConfig returns current server settings
 func (c *controller) GetServerSettingsConfig() *ServerSettingsConfig {
 	vars, _ := c.GetVars([]string{
+		"MCP_ENABLED", "MCP_CONFIG_PATH", "MCP_STATE_DIR",
 		"TENANT_ID",
 		"LICENSE_KEY",
 		"UPDATE_STRATEGY",
@@ -2249,6 +2256,7 @@ func (c *controller) GetServerSettingsConfig() *ServerSettingsConfig {
 	}
 
 	cfg := &ServerSettingsConfig{
+		MCPEnabled: vars["MCP_ENABLED"], MCPConfigPath: vars["MCP_CONFIG_PATH"], MCPStateDir: vars["MCP_STATE_DIR"],
 		TenantID:                 vars["TENANT_ID"],
 		LicenseKey:               vars["LICENSE_KEY"],
 		UpdateStrategy:           vars["UPDATE_STRATEGY"],
@@ -2297,6 +2305,7 @@ func (c *controller) UpdateServerSettingsConfig(config *ServerSettingsConfig) er
 	}
 
 	updates := map[string]string{
+		"MCP_ENABLED": config.MCPEnabled.Value, "MCP_CONFIG_PATH": config.MCPConfigPath.Value, "MCP_STATE_DIR": config.MCPStateDir.Value,
 		"TENANT_ID":                        config.TenantID.Value,
 		"LICENSE_KEY":                      config.LicenseKey.Value,
 		"UPDATE_STRATEGY":                  config.UpdateStrategy.Value,
@@ -2330,6 +2339,7 @@ func (c *controller) UpdateServerSettingsConfig(config *ServerSettingsConfig) er
 // ResetServerSettingsConfig resets server settings to defaults
 func (c *controller) ResetServerSettingsConfig() *ServerSettingsConfig {
 	vars := []string{
+		"MCP_ENABLED", "MCP_CONFIG_PATH", "MCP_STATE_DIR",
 		"TENANT_ID",
 		"LICENSE_KEY",
 		"UPDATE_STRATEGY",
@@ -2750,6 +2760,7 @@ func (c *controller) isVariableMasked(varName string) bool {
 
 // criticalVariables contains environment variable names that require service restart
 var criticalVariables = map[string]bool{
+	"MCP_ENABLED": true, "MCP_CONFIG_PATH": true, "MCP_STATE_DIR": true, "PENTAGI_MCP_CONFIG_DIR": true, "PENTAGI_MCP_STATE_DIR": true,
 	// LLM Provider changes
 	"OPEN_AI_KEY":                       true,
 	"OPEN_AI_SERVER_URL":                true,
