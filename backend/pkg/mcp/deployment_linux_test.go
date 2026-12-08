@@ -214,27 +214,6 @@ func TestDeployment_OpenDeployment_EnforcesConfiguredScopeAndBlocksRestart(t *te
 	}
 }
 
-func deploymentDocumentJSON(url, token string) map[string]any {
-	return map[string]any{"version": 1, "profile": "fixed-owner-v1", "servers": []any{map[string]any{"name": "fixture", "url": url, "token_file": token}}, "workspaces": []any{map[string]any{"server": "fixture", "tenant_id": "lab", "user_id": 7, "flow_id": 41, "workspace_id": "mock-workspace-001", "instance_id": "mock-instance-001", "generation": 1, "roles": []any{"pentester"}, "disclosure": "operator_only", "approvals": []any{}}}}
-}
-
-func deploymentScope(document map[string]any) map[string]any {
-	return document["workspaces"].([]any)[0].(map[string]any)
-}
-
-func writeDeployment(t *testing.T, document map[string]any) string {
-	t.Helper()
-	raw, err := json.Marshal(document)
-	if err != nil {
-		t.Fatal(err)
-	}
-	path := filepath.Join(t.TempDir(), "deployment.json")
-	if err := os.WriteFile(path, raw, 0600); err != nil {
-		t.Fatal(err)
-	}
-	return path
-}
-
 func TestDeployment_Connect_DeniesUnavailableCredentialsAndRetainsOwnership(t *testing.T) {
 	for _, tc := range []struct {
 		name, value, outcome string

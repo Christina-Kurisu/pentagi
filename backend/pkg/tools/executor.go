@@ -14,6 +14,7 @@ import (
 
 	"pentagi/pkg/cast"
 	"pentagi/pkg/database"
+	"pentagi/pkg/mcp/disclosure"
 	obs "pentagi/pkg/observability"
 	"pentagi/pkg/observability/langfuse"
 	"pentagi/pkg/schema"
@@ -151,6 +152,9 @@ type customExecutor struct {
 	store    *pgvector.Store
 	vslp     VectorStoreLogProvider
 
+	mcpTools    map[string]MCPToolMetadata
+	mcpConfig   *MCPPreviewConfig
+	mcpPolicy   disclosure.Policy
 	definitions []llms.FunctionDefinition
 	handlers    map[string]ExecutorHandler
 	barriers    map[string]struct{}
@@ -160,10 +164,11 @@ type customExecutor struct {
 func (ce *customExecutor) Tools() []llms.Tool {
 	tools := make([]llms.Tool, 0, len(ce.definitions))
 	for idx := range ce.definitions {
-		tools = append(tools, llms.Tool{
-			Type:     "function",
-			Function: &ce.definitions[idx],
-		})
+		definition := ce.definitions[idx]
+		if _, remote := ce.mcpTools[definition.Name]; remote {
+			definition.Parameters = append(json.RawMessage(nil), definition.Parameters.(json.RawMessage)...)
+		}
+		tools = append(tools, llms.Tool{Type: "function", Function: &definition})
 	}
 
 	return tools
@@ -286,6 +291,16 @@ func (ce *customExecutor) Execute(
 	id, name, obsName, thinking string,
 	args json.RawMessage,
 ) (string, error) {
+	if metadata, remote := ce.mcpTools[name]; remote {
+		ctx = disclosure.Restrict(ctx, ce.mcpPolicy, false)
+		if ce.mcpConfig != nil && ce.mcpConfig.MockExecution {
+			return ce.executeMCP(ctx, id, name, args, metadata)
+		}
+		return mcpPreviewBlocked, nil
+	}
+	if !disclosure.Allows(ctx, disclosure.NativeTool) {
+		return `{"status":"blocked","outcome":"not_dispatched","reason":"mcp_disclosure_native_tool_denied"}`, nil
+	}
 	startTime := time.Now()
 
 	handler, ok := ce.handlers[name]

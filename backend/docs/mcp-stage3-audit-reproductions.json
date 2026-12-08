@@ -1,0 +1,36 @@
+{
+  "reproductions": {
+    "raw_sha256": "c3ddf467b32520aae3b9c477bb05f7557eeed793c828f242155315fd5016c5b5",
+    "failing_tests": [
+      "pentagi/pkg/providers/TestMCPInvestigation_RunMCPInvestigation_RefusesAlteredSchemasEnvelopesAndInheritedDenials/inherited_results_denial",
+      "pentagi/pkg/providers/TestMCPInvestigation_RunMCPInvestigation_RefusesAlteredSchemasEnvelopesAndInheritedDenials",
+      "pentagi/pkg/providers/TestMCPInvestigation_RunMCPInvestigation_RefusesIncompleteProducerClaims/omissions",
+      "pentagi/pkg/providers/TestMCPInvestigation_RunMCPInvestigation_RefusesIncompleteProducerClaims/limitations",
+      "pentagi/pkg/providers/TestMCPInvestigation_RunMCPInvestigation_RefusesIncompleteProducerClaims/unknown_profile",
+      "pentagi/pkg/providers/TestMCPInvestigation_RunMCPInvestigation_RefusesIncompleteProducerClaims/null_partial",
+      "pentagi/pkg/providers/TestMCPInvestigation_RunMCPInvestigation_RefusesIncompleteProducerClaims/null_summary",
+      "pentagi/pkg/providers/TestMCPInvestigation_RunMCPInvestigation_RefusesIncompleteProducerClaims",
+      "pentagi/pkg/controller/TestMCP_Run_RefusesKnownUnavailableArtifactStorageBeforeDispatch/insecure",
+      "pentagi/pkg/controller/TestMCP_Run_RefusesKnownUnavailableArtifactStorageBeforeDispatch/unwritable",
+      "pentagi/pkg/controller/TestMCP_Run_RefusesKnownUnavailableArtifactStorageBeforeDispatch/entry_capacity",
+      "pentagi/pkg/controller/TestMCP_Run_RefusesKnownUnavailableArtifactStorageBeforeDispatch/byte_capacity",
+      "pentagi/pkg/controller/TestMCP_Run_RefusesKnownUnavailableArtifactStorageBeforeDispatch/unexpected_entry",
+      "pentagi/pkg/controller/TestMCP_Run_RefusesKnownUnavailableArtifactStorageBeforeDispatch",
+      "pentagi/pkg/mcp/TestOperator_OperatorState_ExposesUnboundMetadataWithoutControlAuthority"
+    ]
+  },
+  "retention-red": {
+    "raw_sha256": "6a44c240b0e11b5e5d2d3225e7b1672214ae959e5c7a09b4bbb307330622ff17",
+    "failing_tests": [
+      "pentagi/pkg/mcp/TestResults_StoreOperatorResult_RetainsOwnedImmutableResultsAcrossRestart/refuse_altered_raw_name",
+      "pentagi/pkg/mcp/TestResults_StoreOperatorResult_RetainsOwnedImmutableResultsAcrossRestart"
+    ]
+  },
+  "frontend": {
+    "passing_tests": 4,
+    "failing_tests": [
+      "retains delivery identity and uncertainty through refresh until an action is acknowledged",
+      "keeps the newest selected result and discards pending reads after an access failure"
+    ]
+  }
+}

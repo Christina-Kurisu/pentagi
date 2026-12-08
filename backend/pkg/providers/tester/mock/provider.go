@@ -520,3 +520,5 @@ func reasoningApplied(resp *llms.ContentResponse, want *llms.ReasoningConfig) *l
 	}
 	return out
 }
+
+func (p *Provider) MCPMockProvider() bool { return true }

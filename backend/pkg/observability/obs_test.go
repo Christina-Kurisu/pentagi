@@ -5,6 +5,7 @@ import (
 	"errors"
 	"io"
 	"net"
+	"pentagi/pkg/mcp/disclosure"
 	"sync"
 	"sync/atomic"
 	"testing"
@@ -321,4 +322,50 @@ func jsonValues(values []attribute.Value) string {
 		out += string(b)
 	}
 	return out
+}
+
+type privateObservationRecorder struct {
+	langfuse.Observer
+	calls int
+}
+
+func (r *privateObservationRecorder) NewObservation(ctx context.Context, opts ...langfuse.ObservationContextOption) (context.Context, langfuse.Observation) {
+	r.calls++
+	return r.Observer.NewObservation(ctx, opts...)
+}
+
+func TestObs_NewObservation_QuarantinesPrivateMCPObservationsSpansAndLogs(t *testing.T) {
+	records := &privateObservationRecorder{Observer: langfuse.NewNoopObserver()}
+	spans := tracetest.NewSpanRecorder()
+	traces := sdktrace.NewTracerProvider(sdktrace.WithSpanProcessor(spans))
+	t.Cleanup(func() { _ = traces.Shutdown(context.Background()) })
+	logs := &recordingLogExporter{}
+	logging := sdklog.NewLoggerProvider(sdklog.WithProcessor(sdklog.NewSimpleProcessor(logs)))
+	t.Cleanup(func() { _ = logging.Shutdown(context.Background()) })
+	observer := &observer{observer: records, tracer: traces.Tracer("test"), logger: logging.Logger("test")}
+	parentCtx, parent := observer.NewSpan(context.Background(), oteltrace.SpanKindInternal, "parent")
+	policy, err := disclosure.NewPolicy("local_mock", true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx := disclosure.Restrict(parentCtx, policy, true)
+	_, observation := observer.NewObservation(ctx)
+	observation.Event(langfuse.WithEventInput("MCP_PRIVATE_TRACE_22"))
+	_, child := observer.NewSpan(ctx, oteltrace.SpanKindInternal, "MCP_PRIVATE_COMPONENT", oteltrace.WithAttributes(attribute.String("private", "MCP_PRIVATE_TRACE_22")))
+	child.AddEvent("MCP_PRIVATE_TRACE_22")
+	child.End()
+	_, linked := observer.NewSpanWithParent(ctx, oteltrace.SpanKindInternal, "MCP_PRIVATE_COMPONENT", parent.SpanContext().TraceID().String(), parent.SpanContext().SpanID().String())
+	linked.End()
+	if err := observer.Fire(&logrus.Entry{Context: context.WithoutCancel(ctx), Message: "MCP_PRIVATE_LOG_22", Data: logrus.Fields{"private": "MCP_PRIVATE_LOG_22"}, Level: logrus.ErrorLevel}); err != nil {
+		t.Fatal(err)
+	}
+	parent.End()
+	if records.calls != 0 || len(spans.Ended()) != 1 || len(spans.Ended()[0].Events()) != 0 || len(logs.records) != 0 {
+		t.Fatalf("MCP telemetry escaped: observations=%d spans=%d logs=%d", records.calls, len(spans.Ended()), len(logs.records))
+	}
+	_, ordinary := observer.NewObservation(context.Background())
+	ordinary.Event(langfuse.WithEventInput("native"))
+	if records.calls != 1 {
+		t.Fatal("native observation was suppressed")
+	}
 }

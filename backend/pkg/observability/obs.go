@@ -6,7 +6,9 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"path/filepath"
+	"pentagi/pkg/mcp/disclosure"
 	"pentagi/pkg/observability/langfuse"
 	"pentagi/pkg/version"
 	"reflect"
@@ -401,12 +403,18 @@ func (obs *observer) NewFloat64ObservableGauge(
 func (obs *observer) NewObservation(
 	ctx context.Context, options ...langfuse.ObservationContextOption,
 ) (context.Context, langfuse.Observation) {
+	if !disclosure.Allows(ctx, disclosure.Telemetry) {
+		return langfuse.NewNoopObserver().NewObservation(ctx)
+	}
 	return obs.observer.NewObservation(ctx, options...)
 }
 
 func (obs *observer) NewSpan(ctx context.Context, kind oteltrace.SpanKind,
 	component string, opts ...oteltrace.SpanStartOption,
 ) (context.Context, oteltrace.Span) {
+	if !disclosure.Allows(ctx, disclosure.Telemetry) {
+		return oteltracenoop.NewTracerProvider().Tracer("mcp-private").Start(ctx, "mcp-private")
+	}
 	if ctx == nil {
 		// TODO: here should use default context
 		ctx = context.TODO()
@@ -423,6 +431,9 @@ func (obs *observer) NewSpan(ctx context.Context, kind oteltrace.SpanKind,
 func (obs *observer) NewSpanWithParent(ctx context.Context, kind oteltrace.SpanKind,
 	component, traceID, pspanID string, opts ...oteltrace.SpanStartOption,
 ) (context.Context, oteltrace.Span) {
+	if !disclosure.Allows(ctx, disclosure.Telemetry) {
+		return oteltracenoop.NewTracerProvider().Tracer("mcp-private").Start(ctx, "mcp-private")
+	}
 	if ctx == nil {
 		// TODO: here should use default context
 		ctx = context.TODO()
@@ -574,6 +585,9 @@ func (obs *observer) Fire(entry *logrus.Entry) error {
 	}
 
 	ctx := entry.Context
+	if !disclosure.Allows(ctx, disclosure.Telemetry) {
+		return nil
+	}
 	if ctx == nil {
 		ctx = context.Background()
 	}
@@ -807,4 +821,14 @@ func LogErrorOrCancel(entry *logrus.Entry, err error, msg string) {
 	}
 
 	entry.WithError(err).Error(msg)
+}
+
+// Logger prevents restricted fields from reaching any process-wide log hook.
+func Logger(ctx context.Context) *logrus.Entry {
+	if !disclosure.Allows(ctx, disclosure.Logs) {
+		logger := logrus.New()
+		logger.SetOutput(io.Discard)
+		return logger.WithContext(ctx)
+	}
+	return logrus.WithContext(ctx)
 }

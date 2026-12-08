@@ -198,6 +198,15 @@
       "sha256": "cc20ccba70af3f58391e984244185989a57304532e80514eea9246f800c69642",
       "expectation": "Missing text payload; normalization must refuse unsupported content",
       "native_tool": "ListModules"
+    },
+    {
+      "id": "disclosure",
+      "path": "northbound/disclosure.json",
+      "kind": "northbound_result",
+      "bytes": 510,
+      "sha256": "c5219c900e905df98e1d4ccdd6bcd842fbfcbc05b5a3c62c88cb575a21f7184d",
+      "expectation": "Synthetic disclosure sentinel, partial result and opaque original evidence identifiers",
+      "native_tool": ""
     }
   ]
 }

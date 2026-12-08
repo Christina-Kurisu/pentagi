@@ -23,6 +23,94 @@ definitions:
         example: success
         type: string
     type: object
+  controller.MCPAction:
+    properties:
+      generation:
+        example: "1"
+        type: string
+      policy_revision:
+        example: "1"
+        type: string
+      request_id:
+        example: 304ca0d5-1d51-4d13-9cc9-10e2ef0baeed
+        type: string
+    type: object
+  controller.MCPInvocationState:
+    properties:
+      call_id:
+        type: string
+      complete:
+        type: boolean
+      generation:
+        example: ""
+        type: string
+      model_name:
+        type: string
+      native_log:
+        type: string
+      outcome:
+        $ref: '#/definitions/mcp.Outcome'
+      result_retained:
+        type: boolean
+      semantic:
+        type: string
+      toolcall_id:
+        example: ""
+        type: string
+    type: object
+  controller.MCPState:
+    properties:
+      bound:
+        type: boolean
+      cleanup_required:
+        type: boolean
+      disclosure:
+        type: string
+      enabled:
+        type: boolean
+      generation:
+        example: ""
+        type: string
+      halt_requested:
+        type: boolean
+      history_truncated:
+        type: boolean
+      instance_id:
+        type: string
+      invocations:
+        items:
+          $ref: '#/definitions/mcp.OperatorInvocation'
+        type: array
+      live_operation:
+        type: boolean
+      local_close_done:
+        type: boolean
+      log_states:
+        items:
+          $ref: '#/definitions/controller.MCPInvocationState'
+        type: array
+      native_cancellation:
+        type: string
+      native_readiness:
+        type: string
+      policy_revision:
+        example: ""
+        type: string
+      readiness:
+        type: string
+      running:
+        type: boolean
+      server:
+        type: string
+      storage_available:
+        type: boolean
+      total_invocations:
+        type: integer
+      unknown_work:
+        type: boolean
+      workspace_id:
+        type: string
+    type: object
   gqlerror.Error:
     properties:
       extensions:
@@ -79,6 +167,37 @@ definitions:
         items: {}
         type: array
     type: object
+  mcp.OperatorInvocation:
+    properties:
+      call_id:
+        type: string
+      complete:
+        type: boolean
+      generation:
+        example: ""
+        type: string
+      model_name:
+        type: string
+      outcome:
+        $ref: '#/definitions/mcp.Outcome'
+      result_retained:
+        type: boolean
+      semantic:
+        type: string
+      toolcall_id:
+        example: ""
+        type: string
+    type: object
+  mcp.Outcome:
+    enum:
+    - not_dispatched
+    - unknown
+    - reply_received
+    type: string
+    x-enum-varnames:
+    - NotDispatched
+    - Unknown
+    - ReplyReceived
   models.APIToken:
     properties:
       created_at:
@@ -95,7 +214,7 @@ definitions:
         minimum: 0
         type: integer
       status:
-        type: string
+        $ref: '#/definitions/models.TokenStatus'
       token_id:
         type: string
       ttl:
@@ -130,7 +249,7 @@ definitions:
         minimum: 0
         type: integer
       status:
-        type: string
+        $ref: '#/definitions/models.TokenStatus'
       token:
         type: string
       token_id:
@@ -198,7 +317,7 @@ definitions:
   models.AgentTypeUsageStats:
     properties:
       agent_type:
-        type: string
+        $ref: '#/definitions/models.MsgchainType'
       stats:
         $ref: '#/definitions/models.UsageStats'
     required:
@@ -210,7 +329,7 @@ definitions:
       created_at:
         type: string
       executor:
-        type: string
+        $ref: '#/definitions/models.MsgchainType'
       flow_id:
         minimum: 0
         type: integer
@@ -218,7 +337,7 @@ definitions:
         minimum: 0
         type: integer
       initiator:
-        type: string
+        $ref: '#/definitions/models.MsgchainType'
       result:
         type: string
       subtask_id:
@@ -259,12 +378,12 @@ definitions:
         maxLength: 70
         type: string
       model_provider_type:
-        type: string
+        $ref: '#/definitions/models.ProviderType'
       msgchain_id:
         minimum: 0
         type: integer
       status:
-        type: string
+        $ref: '#/definitions/models.AssistantStatus'
       title:
         type: string
       tool_call_id_template:
@@ -314,12 +433,12 @@ definitions:
         maxLength: 70
         type: string
       model_provider_type:
-        type: string
+        $ref: '#/definitions/models.ProviderType'
       msgchain_id:
         minimum: 0
         type: integer
       status:
-        type: string
+        $ref: '#/definitions/models.AssistantStatus'
       title:
         type: string
       tool_call_id_template:
@@ -343,6 +462,20 @@ definitions:
     - tool_call_id_template
     - trace_id
     type: object
+  models.AssistantStatus:
+    enum:
+    - created
+    - running
+    - waiting
+    - finished
+    - failed
+    type: string
+    x-enum-varnames:
+    - AssistantStatusCreated
+    - AssistantStatusRunning
+    - AssistantStatusWaiting
+    - AssistantStatusFinished
+    - AssistantStatusFailed
   models.Assistantlog:
     properties:
       assistant_id:
@@ -361,11 +494,11 @@ definitions:
       result:
         type: string
       result_format:
-        type: string
+        $ref: '#/definitions/models.MsglogResultFormat'
       thinking:
         type: string
       type:
-        type: string
+        $ref: '#/definitions/models.MsglogType'
     required:
     - assistant_id
     - flow_id
@@ -407,9 +540,9 @@ definitions:
       name:
         type: string
       status:
-        type: string
+        $ref: '#/definitions/models.ContainerStatus'
       type:
-        type: string
+        $ref: '#/definitions/models.ContainerType'
       updated_at:
         type: string
     required:
@@ -463,6 +596,28 @@ definitions:
           and only the first page was returned.
         type: boolean
     type: object
+  models.ContainerStatus:
+    enum:
+    - starting
+    - running
+    - stopped
+    - deleted
+    - failed
+    type: string
+    x-enum-varnames:
+    - ContainerStatusStarting
+    - ContainerStatusRunning
+    - ContainerStatusStopped
+    - ContainerStatusDeleted
+    - ContainerStatusFailed
+  models.ContainerType:
+    enum:
+    - primary
+    - secondary
+    type: string
+    x-enum-varnames:
+    - ContainerTypePrimary
+    - ContainerTypeSecondary
   models.CopyResourceRequest:
     properties:
       destination:
@@ -547,7 +702,7 @@ definitions:
   models.CreateKnowledgeDocRequest:
     properties:
       answer_type:
-        type: string
+        $ref: '#/definitions/models.KnowledgeAnswerType'
       code_lang:
         maxLength: 100
         type: string
@@ -558,9 +713,9 @@ definitions:
         maxLength: 1000
         type: string
       doc_type:
-        type: string
+        $ref: '#/definitions/models.KnowledgeDocType'
       guide_type:
-        type: string
+        $ref: '#/definitions/models.KnowledgeGuideType'
       question:
         maxLength: 2048
         type: string
@@ -633,9 +788,9 @@ definitions:
         maxLength: 70
         type: string
       model_provider_type:
-        type: string
+        $ref: '#/definitions/models.ProviderType'
       status:
-        type: string
+        $ref: '#/definitions/models.FlowStatus'
       title:
         type: string
       tool_call_id_template:
@@ -719,6 +874,20 @@ definitions:
         minimum: 0
         type: integer
     type: object
+  models.FlowStatus:
+    enum:
+    - created
+    - running
+    - waiting
+    - finished
+    - failed
+    type: string
+    x-enum-varnames:
+    - FlowStatusCreated
+    - FlowStatusRunning
+    - FlowStatusWaiting
+    - FlowStatusFinished
+    - FlowStatusFailed
   models.FlowTasksSubtasks:
     properties:
       created_at:
@@ -740,9 +909,9 @@ definitions:
         maxLength: 70
         type: string
       model_provider_type:
-        type: string
+        $ref: '#/definitions/models.ProviderType'
       status:
-        type: string
+        $ref: '#/definitions/models.FlowStatus'
       tasks:
         items:
           $ref: '#/definitions/models.TaskSubtasks'
@@ -828,10 +997,24 @@ definitions:
     required:
     - function_name
     type: object
+  models.KnowledgeAnswerType:
+    enum:
+    - guide
+    - vulnerability
+    - code
+    - tool
+    - other
+    type: string
+    x-enum-varnames:
+    - KnowledgeAnswerTypeGuide
+    - KnowledgeAnswerTypeVulnerability
+    - KnowledgeAnswerTypeCode
+    - KnowledgeAnswerTypeTool
+    - KnowledgeAnswerTypeOther
   models.KnowledgeDocEntry:
     properties:
       answer_type:
-        type: string
+        $ref: '#/definitions/models.KnowledgeAnswerType'
       code_lang:
         type: string
       content:
@@ -839,11 +1022,11 @@ definitions:
       description:
         type: string
       doc_type:
-        type: string
+        $ref: '#/definitions/models.KnowledgeDocType'
       flow_id:
         type: integer
       guide_type:
-        type: string
+        $ref: '#/definitions/models.KnowledgeGuideType'
       id:
         type: string
       manual:
@@ -870,6 +1053,16 @@ definitions:
       total:
         type: integer
     type: object
+  models.KnowledgeDocType:
+    enum:
+    - answer
+    - guide
+    - code
+    type: string
+    x-enum-varnames:
+    - KnowledgeDocTypeAnswer
+    - KnowledgeDocTypeGuide
+    - KnowledgeDocTypeCode
   models.KnowledgeDocWithScore:
     properties:
       document:
@@ -877,11 +1070,27 @@ definitions:
       score:
         type: number
     type: object
+  models.KnowledgeGuideType:
+    enum:
+    - install
+    - configure
+    - use
+    - pentest
+    - development
+    - other
+    type: string
+    x-enum-varnames:
+    - KnowledgeGuideTypeInstall
+    - KnowledgeGuideTypeConfigure
+    - KnowledgeGuideTypeUse
+    - KnowledgeGuideTypePentest
+    - KnowledgeGuideTypeDevelopment
+    - KnowledgeGuideTypeOther
   models.KnowledgeSearchRequest:
     properties:
       answer_types:
         items:
-          type: string
+          $ref: '#/definitions/models.KnowledgeAnswerType'
         type: array
       code_langs:
         items:
@@ -889,13 +1098,13 @@ definitions:
         type: array
       doc_types:
         items:
-          type: string
+          $ref: '#/definitions/models.KnowledgeDocType'
         type: array
       flow_id:
         type: integer
       guide_types:
         items:
-          type: string
+          $ref: '#/definitions/models.KnowledgeGuideType'
         type: array
       limit:
         maximum: 100
@@ -1010,6 +1219,40 @@ definitions:
         maxItems: 10000
         type: array
     type: object
+  models.MsgchainType:
+    enum:
+    - primary_agent
+    - reporter
+    - generator
+    - refiner
+    - reflector
+    - enricher
+    - adviser
+    - coder
+    - memorist
+    - searcher
+    - installer
+    - pentester
+    - summarizer
+    - tool_call_fixer
+    - assistant
+    type: string
+    x-enum-varnames:
+    - MsgchainTypePrimaryAgent
+    - MsgchainTypeReporter
+    - MsgchainTypeGenerator
+    - MsgchainTypeRefiner
+    - MsgchainTypeReflector
+    - MsgchainTypeEnricher
+    - MsgchainTypeAdviser
+    - MsgchainTypeCoder
+    - MsgchainTypeMemorist
+    - MsgchainTypeSearcher
+    - MsgchainTypeInstaller
+    - MsgchainTypePentester
+    - MsgchainTypeSummarizer
+    - MsgchainTypeToolCallFixer
+    - MsgchainTypeAssistant
   models.Msglog:
     properties:
       created_at:
@@ -1025,7 +1268,7 @@ definitions:
       result:
         type: string
       result_format:
-        type: string
+        $ref: '#/definitions/models.MsglogResultFormat'
       subtask_id:
         minimum: 0
         type: integer
@@ -1035,13 +1278,49 @@ definitions:
       thinking:
         type: string
       type:
-        type: string
+        $ref: '#/definitions/models.MsglogType'
     required:
     - flow_id
     - message
     - result_format
     - type
     type: object
+  models.MsglogResultFormat:
+    enum:
+    - plain
+    - markdown
+    - terminal
+    type: string
+    x-enum-varnames:
+    - MsglogResultFormatPlain
+    - MsglogResultFormatMarkdown
+    - MsglogResultFormatTerminal
+  models.MsglogType:
+    enum:
+    - answer
+    - report
+    - thoughts
+    - browser
+    - terminal
+    - file
+    - search
+    - advice
+    - ask
+    - input
+    - done
+    type: string
+    x-enum-varnames:
+    - MsglogTypeAnswer
+    - MsglogTypeReport
+    - MsglogTypeThoughts
+    - MsglogTypeBrowser
+    - MsglogTypeTerminal
+    - MsglogTypeFile
+    - MsglogTypeSearch
+    - MsglogTypeAdvice
+    - MsglogTypeAsk
+    - MsglogTypeInput
+    - MsglogTypeDone
   models.NameChange:
     properties:
       name:
@@ -1173,7 +1452,7 @@ definitions:
       prompt:
         type: string
       type:
-        type: string
+        $ref: '#/definitions/models.PromptType'
       updated_at:
         type: string
       user_id:
@@ -1183,6 +1462,133 @@ definitions:
     - prompt
     - type
     type: object
+  models.PromptType:
+    enum:
+    - primary_agent
+    - assistant
+    - pentester
+    - question_pentester
+    - coder
+    - question_coder
+    - installer
+    - question_installer
+    - searcher
+    - question_searcher
+    - memorist
+    - question_memorist
+    - adviser
+    - question_adviser
+    - generator
+    - subtasks_generator
+    - refiner
+    - subtasks_refiner
+    - reporter
+    - task_reporter
+    - reflector
+    - question_reflector
+    - enricher
+    - question_enricher
+    - toolcall_fixer
+    - input_toolcall_fixer
+    - summarizer
+    - image_chooser
+    - language_chooser
+    - flow_descriptor
+    - task_descriptor
+    - execution_logs
+    - full_execution_context
+    - short_execution_context
+    - tool_call_id_collector
+    - tool_call_id_detector
+    - question_execution_monitor
+    - question_task_planner
+    - task_assignment_wrapper
+    type: string
+    x-enum-comments:
+      PromptTypeAdviser: provides security recommendations and guidance
+      PromptTypeAssistant: interactive AI assistant for user conversations
+      PromptTypeCoder: develops exploits and custom security tools
+      PromptTypeEnricher: adds context and details to requests
+      PromptTypeExecutionLogs: formats execution history for display
+      PromptTypeFlowDescriptor: generates flow titles from user requests
+      PromptTypeFullExecutionContext: prepares complete context for summarization
+      PromptTypeGenerator: creates structured subtask breakdown
+      PromptTypeImageChooser: selects appropriate Docker containers
+      PromptTypeInputToolCallFixer: human input for tool argument fixing
+      PromptTypeInstaller: sets up testing environment and tools
+      PromptTypeLanguageChooser: determines user's preferred language
+      PromptTypeMemorist: retrieves knowledge from vector memory store
+      PromptTypePentester: executes security tests and vulnerability scanning
+      PromptTypePrimaryAgent: orchestrates subtask execution using AI agents
+      PromptTypeQuestionAdviser: human input seeking expert advice
+      PromptTypeQuestionCoder: human input requesting code development
+      PromptTypeQuestionEnricher: human input for context enhancement
+      PromptTypeQuestionExecutionMonitor: question for adviser to monitor agent execution
+        progress
+      PromptTypeQuestionInstaller: human input requesting system installation
+      PromptTypeQuestionMemorist: human input querying past experiences
+      PromptTypeQuestionPentester: human input requesting penetration testing
+      PromptTypeQuestionReflector: human input for self-assessment
+      PromptTypeQuestionSearcher: human input requesting information search
+      PromptTypeQuestionTaskPlanner: question for adviser to create execution plan
+        for agent
+      PromptTypeRefiner: optimizes and adjusts planned subtasks
+      PromptTypeReflector: analyzes outcomes and suggests improvements
+      PromptTypeReporter: generates comprehensive security reports
+      PromptTypeSearcher: gathers intelligence from web sources
+      PromptTypeShortExecutionContext: prepares minimal context for quick processing
+      PromptTypeSubtasksGenerator: human input for task decomposition
+      PromptTypeSubtasksRefiner: human input for task refinement
+      PromptTypeSummarizer: condenses long conversations and results
+      PromptTypeTaskAssignmentWrapper: wraps original request with execution plan
+        for specialist agents
+      PromptTypeTaskDescriptor: generates task titles from user requests
+      PromptTypeTaskReporter: human input for result documentation
+      PromptTypeToolCallFixer: corrects malformed security tool commands
+      PromptTypeToolCallIDCollector: requests function call to collect tool call ID
+        sample
+      PromptTypeToolCallIDDetector: analyzes tool call ID samples to detect pattern
+        template
+    x-enum-varnames:
+    - PromptTypePrimaryAgent
+    - PromptTypeAssistant
+    - PromptTypePentester
+    - PromptTypeQuestionPentester
+    - PromptTypeCoder
+    - PromptTypeQuestionCoder
+    - PromptTypeInstaller
+    - PromptTypeQuestionInstaller
+    - PromptTypeSearcher
+    - PromptTypeQuestionSearcher
+    - PromptTypeMemorist
+    - PromptTypeQuestionMemorist
+    - PromptTypeAdviser
+    - PromptTypeQuestionAdviser
+    - PromptTypeGenerator
+    - PromptTypeSubtasksGenerator
+    - PromptTypeRefiner
+    - PromptTypeSubtasksRefiner
+    - PromptTypeReporter
+    - PromptTypeTaskReporter
+    - PromptTypeReflector
+    - PromptTypeQuestionReflector
+    - PromptTypeEnricher
+    - PromptTypeQuestionEnricher
+    - PromptTypeToolCallFixer
+    - PromptTypeInputToolCallFixer
+    - PromptTypeSummarizer
+    - PromptTypeImageChooser
+    - PromptTypeLanguageChooser
+    - PromptTypeFlowDescriptor
+    - PromptTypeTaskDescriptor
+    - PromptTypeExecutionLogs
+    - PromptTypeFullExecutionContext
+    - PromptTypeShortExecutionContext
+    - PromptTypeToolCallIDCollector
+    - PromptTypeToolCallIDDetector
+    - PromptTypeQuestionExecutionMonitor
+    - PromptTypeQuestionTaskPlanner
+    - PromptTypeTaskAssignmentWrapper
   models.ProviderInfo:
     properties:
       default_model:
@@ -1196,14 +1602,45 @@ definitions:
         example: my openai provider
         type: string
       type:
+        allOf:
+        - $ref: '#/definitions/models.ProviderType'
         example: openai
-        type: string
     required:
     - default_model
     - models
     - name
     - type
     type: object
+  models.ProviderType:
+    enum:
+    - openai
+    - anthropic
+    - gemini
+    - bedrock
+    - ollama
+    - custom
+    - deepseek
+    - glm
+    - kimi
+    - qwen
+    - minimax
+    - mistral
+    - xai
+    type: string
+    x-enum-varnames:
+    - ProviderOpenAI
+    - ProviderAnthropic
+    - ProviderGemini
+    - ProviderBedrock
+    - ProviderOllama
+    - ProviderCustom
+    - ProviderDeepSeek
+    - ProviderGLM
+    - ProviderKimi
+    - ProviderQwen
+    - ProviderMiniMax
+    - ProviderMistral
+    - ProviderXAI
   models.ProviderUsageStats:
     properties:
       provider:
@@ -1312,14 +1749,34 @@ definitions:
     - name
     - url
     type: object
+  models.SearchEngineType:
+    enum:
+    - google
+    - duckduckgo
+    - tavily
+    - firecrawl
+    - traversaal
+    - perplexity
+    - browser
+    - sploitus
+    type: string
+    x-enum-varnames:
+    - SearchEngineTypeGoogle
+    - SearchEngineTypeDuckduckgo
+    - SearchEngineTypeTavily
+    - SearchEngineTypeFirecrawl
+    - SearchEngineTypeTraversaal
+    - SearchEngineTypePerplexity
+    - SearchEngineTypeBrowser
+    - SearchEngineTypeSploitus
   models.Searchlog:
     properties:
       created_at:
         type: string
       engine:
-        type: string
+        $ref: '#/definitions/models.SearchEngineType'
       executor:
-        type: string
+        $ref: '#/definitions/models.MsgchainType'
       flow_id:
         minimum: 0
         type: integer
@@ -1327,7 +1784,7 @@ definitions:
         minimum: 0
         type: integer
       initiator:
-        type: string
+        $ref: '#/definitions/models.MsgchainType'
       query:
         type: string
       result:
@@ -1380,7 +1837,7 @@ definitions:
       result:
         type: string
       status:
-        type: string
+        $ref: '#/definitions/models.SubtaskStatus'
       task_id:
         minimum: 0
         type: integer
@@ -1410,6 +1867,20 @@ definitions:
     required:
     - subtask_title
     type: object
+  models.SubtaskStatus:
+    enum:
+    - created
+    - running
+    - waiting
+    - finished
+    - failed
+    type: string
+    x-enum-varnames:
+    - SubtaskStatusCreated
+    - SubtaskStatusRunning
+    - SubtaskStatusWaiting
+    - SubtaskStatusFinished
+    - SubtaskStatusFailed
   models.SystemUsageResponse:
     properties:
       flows_stats_total:
@@ -1454,7 +1925,7 @@ definitions:
       result:
         type: string
       status:
-        type: string
+        $ref: '#/definitions/models.TaskStatus'
       title:
         type: string
       updated_at:
@@ -1485,6 +1956,20 @@ definitions:
     required:
     - task_title
     type: object
+  models.TaskStatus:
+    enum:
+    - created
+    - running
+    - waiting
+    - finished
+    - failed
+    type: string
+    x-enum-varnames:
+    - TaskStatusCreated
+    - TaskStatusRunning
+    - TaskStatusWaiting
+    - TaskStatusFinished
+    - TaskStatusFailed
   models.TaskSubtasks:
     properties:
       created_at:
@@ -1500,7 +1985,7 @@ definitions:
       result:
         type: string
       status:
-        type: string
+        $ref: '#/definitions/models.TaskStatus'
       subtasks:
         items:
           $ref: '#/definitions/models.Subtask'
@@ -1538,13 +2023,33 @@ definitions:
       text:
         type: string
       type:
-        type: string
+        $ref: '#/definitions/models.TermlogType'
     required:
     - container_id
     - flow_id
     - text
     - type
     type: object
+  models.TermlogType:
+    enum:
+    - stdin
+    - stdout
+    - stderr
+    type: string
+    x-enum-varnames:
+    - TermlogTypeStdin
+    - TermlogTypeStdout
+    - TermlogTypeStderr
+  models.TokenStatus:
+    enum:
+    - active
+    - revoked
+    - expired
+    type: string
+    x-enum-varnames:
+    - TokenStatusActive
+    - TokenStatusRevoked
+    - TokenStatusExpired
   models.Toolcall:
     properties:
       args:
@@ -1567,7 +2072,7 @@ definitions:
       result:
         type: string
       status:
-        type: string
+        $ref: '#/definitions/models.ToolcallStatus'
       subtask_id:
         minimum: 0
         type: integer
@@ -1583,6 +2088,18 @@ definitions:
     - name
     - status
     type: object
+  models.ToolcallStatus:
+    enum:
+    - received
+    - running
+    - finished
+    - failed
+    type: string
+    x-enum-varnames:
+    - ToolcallStatusReceived
+    - ToolcallStatusRunning
+    - ToolcallStatusFinished
+    - ToolcallStatusFailed
   models.ToolcallsStats:
     properties:
       total_count:
@@ -1598,12 +2115,12 @@ definitions:
         maxLength: 100
         type: string
       status:
-        type: string
+        $ref: '#/definitions/models.TokenStatus'
     type: object
   models.UpdateKnowledgeDocRequest:
     properties:
       answer_type:
-        type: string
+        $ref: '#/definitions/models.KnowledgeAnswerType'
       code_lang:
         maxLength: 100
         type: string
@@ -1614,7 +2131,7 @@ definitions:
         maxLength: 1000
         type: string
       guide_type:
-        type: string
+        $ref: '#/definitions/models.KnowledgeGuideType'
       question:
         maxLength: 2048
         type: string
@@ -1665,9 +2182,9 @@ definitions:
         minimum: 0
         type: integer
       status:
-        type: string
+        $ref: '#/definitions/models.UserStatus'
       type:
-        type: string
+        $ref: '#/definitions/models.UserType'
     required:
     - mail
     - role_id
@@ -1699,9 +2216,9 @@ definitions:
         minimum: 0
         type: integer
       status:
-        type: string
+        $ref: '#/definitions/models.UserStatus'
       type:
-        type: string
+        $ref: '#/definitions/models.UserType'
     required:
     - mail
     - password
@@ -1734,9 +2251,9 @@ definitions:
         minimum: 0
         type: integer
       status:
-        type: string
+        $ref: '#/definitions/models.UserStatus'
       type:
-        type: string
+        $ref: '#/definitions/models.UserType'
     required:
     - mail
     - role_id
@@ -1768,23 +2285,51 @@ definitions:
         minimum: 0
         type: integer
       status:
-        type: string
+        $ref: '#/definitions/models.UserStatus'
       type:
-        type: string
+        $ref: '#/definitions/models.UserType'
     required:
     - mail
     - role_id
     - status
     - type
     type: object
+  models.UserStatus:
+    enum:
+    - created
+    - active
+    - blocked
+    type: string
+    x-enum-varnames:
+    - UserStatusCreated
+    - UserStatusActive
+    - UserStatusBlocked
+  models.UserType:
+    enum:
+    - local
+    - oauth
+    - api
+    type: string
+    x-enum-varnames:
+    - UserTypeLocal
+    - UserTypeOAuth
+    - UserTypeAPI
+  models.VecstoreActionType:
+    enum:
+    - retrieve
+    - store
+    type: string
+    x-enum-varnames:
+    - VecstoreActionTypeRetrieve
+    - VecstoreActionTypeStore
   models.Vecstorelog:
     properties:
       action:
-        type: string
+        $ref: '#/definitions/models.VecstoreActionType'
       created_at:
         type: string
       executor:
-        type: string
+        $ref: '#/definitions/models.MsgchainType'
       filter:
         type: string
       flow_id:
@@ -1794,7 +2339,7 @@ definitions:
         minimum: 0
         type: integer
       initiator:
-        type: string
+        $ref: '#/definitions/models.MsgchainType'
       query:
         type: string
       result:
@@ -3826,6 +4371,258 @@ paths:
       summary: Retrieve flow graph by id
       tags:
       - Flows
+  /flows/{flowID}/mcp:
+    get:
+      parameters:
+      - description: Flow ID
+        in: path
+        name: flowID
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/controller.MCPState'
+              type: object
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get owned MCP workspace status
+      tags:
+      - MCP
+  /flows/{flowID}/mcp/halt:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Flow ID
+        in: path
+        name: flowID
+        required: true
+        type: integer
+      - description: Expected generation; policy revision does not gate cleanup
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/controller.MCPAction'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/controller.MCPState'
+              type: object
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Halt owned MCP admission without asserting remote cancellation
+      tags:
+      - MCP
+  /flows/{flowID}/mcp/investigate:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Flow ID
+        in: path
+        name: flowID
+        required: true
+        type: integer
+      - description: Expected generation, revision and idempotency UUID
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/controller.MCPAction'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/controller.MCPState'
+              type: object
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Run one owned synthetic investigation and retain its report
+      tags:
+      - MCP
+  /flows/{flowID}/mcp/prepare:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Flow ID
+        in: path
+        name: flowID
+        required: true
+        type: integer
+      - description: Expected generation and policy revision
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/controller.MCPAction'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/controller.MCPState'
+              type: object
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Prepare the owned synthetic MCP endpoint
+      tags:
+      - MCP
+  /flows/{flowID}/mcp/reconcile:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Flow ID
+        in: path
+        name: flowID
+        required: true
+        type: integer
+      - description: Expected generation and policy revision
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/controller.MCPAction'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/controller.MCPState'
+              type: object
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Reconcile sealed MCP invocation metadata with native logs
+      tags:
+      - MCP
+  /flows/{flowID}/mcp/results/{callID}:
+    get:
+      parameters:
+      - description: Flow ID
+        in: path
+        name: flowID
+        required: true
+        type: integer
+      - description: Invocation ID
+        in: path
+        name: callID
+        required: true
+        type: string
+      - description: Original invocation generation
+        in: query
+        name: generation
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: object
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Read an owned retained untrusted MCP observation
+      tags:
+      - MCP
+  /flows/{flowID}/mcp/run:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Flow ID
+        in: path
+        name: flowID
+        required: true
+        type: integer
+      - description: Expected generation and policy revision
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/controller.MCPAction'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/controller.MCPState'
+              type: object
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Run one owned local-mock MCP step
+      tags:
+      - MCP
   /flows/{flowID}/msglogs/:
     get:
       parameters:

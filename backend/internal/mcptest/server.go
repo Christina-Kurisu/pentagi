@@ -99,7 +99,7 @@ func Start(options Options) (*Server, error) {
 	}{
 		{&options.Framing, []string{"json", "sse"}},
 		{&options.Catalog, []string{"single", "paged", "cycle", "duplicate", "invalid-schema"}},
-		{&options.Result, []string{"metadata", "summary", "tool-error"}},
+		{&options.Result, []string{"metadata", "summary", "tool-error", "disclosure"}},
 		{&options.Fault, []string{"none", "rpc-error", "malformed-json", "missing-content", "disconnect", "late-completion"}},
 		{&options.Protocol, []string{"2025-11-25", "2024-11-05"}},
 	} {

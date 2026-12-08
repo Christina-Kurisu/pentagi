@@ -17,6 +17,8 @@ import (
 	"net"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"regexp"
 	"strconv"
 	"strings"
@@ -24,9 +26,12 @@ import (
 	"testing"
 	"time"
 
+	"pentagi/internal/mcptest"
+	"pentagi/pkg/config"
 	"pentagi/pkg/database"
 	"pentagi/pkg/docker"
 	"pentagi/pkg/graph/model"
+	"pentagi/pkg/mcp"
 	obs "pentagi/pkg/observability"
 	"pentagi/pkg/providers/embeddings"
 
@@ -37,6 +42,7 @@ import (
 	"github.com/moby/moby/client"
 	"github.com/sirupsen/logrus"
 	logtest "github.com/sirupsen/logrus/hooks/test"
+	"github.com/vxcontrol/langchaingo/llms"
 	"github.com/vxcontrol/langchaingo/schema"
 	"github.com/vxcontrol/langchaingo/vectorstores/pgvector"
 )
@@ -966,4 +972,167 @@ func fakeScraper(t *testing.T, target string, pages map[string]scraperAnswer) *h
 	t.Cleanup(ts.Close)
 
 	return ts
+}
+
+// executorMsgLog stands in for the message log and, like the database, refuses a write through a done context.
+type executorMsgLog struct {
+	puts      int
+	putErr    error
+	updateErr error
+
+	result string
+	format database.MsglogResultFormat
+}
+
+func (l *executorMsgLog) PutMsg(
+	ctx context.Context, _ database.MsglogType, _, _ *int64, _ int64, _, _ string,
+) (int64, error) {
+	if err := ctx.Err(); err != nil {
+		return 0, err
+	}
+	l.puts++
+	if l.putErr != nil {
+		return 0, l.putErr
+	}
+	return 1, nil
+}
+
+func (l *executorMsgLog) UpdateMsgResult(
+	ctx context.Context, _ int64, _ int64, result string, format database.MsglogResultFormat,
+) error {
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+	l.result, l.format = result, format
+	return l.updateErr
+}
+
+// executorToolCallLog stands in for the tool call log and, like the database, refuses a write through a done context.
+type executorToolCallLog struct {
+	puts       int
+	putErr     error
+	successErr error
+
+	success []string
+	failed  []string
+	args    []json.RawMessage
+}
+
+func (l *executorToolCallLog) PutLog(
+	ctx context.Context, _, _ string, args json.RawMessage, _, _ *int64,
+) (int64, error) {
+	if err := ctx.Err(); err != nil {
+		return 0, err
+	}
+	l.puts++
+	l.args = append(l.args, append(json.RawMessage(nil), args...))
+	if l.putErr != nil {
+		return 0, l.putErr
+	}
+	return 1, nil
+}
+
+func (l *executorToolCallLog) UpdateLogSuccess(ctx context.Context, _ int64, result string, _ float64) error {
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+	l.success = append(l.success, result)
+	return l.successErr
+}
+
+func (l *executorToolCallLog) UpdateLogFailed(ctx context.Context, _ int64, result string, _ float64) error {
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+	l.failed = append(l.failed, result)
+	return nil
+}
+
+type mcpPreviewRig struct {
+	deployment  *mcp.Deployment
+	server      *mcptest.Server
+	caller      mcp.WorkspaceCaller
+	tool        mcp.CatalogTool
+	fte         *flowToolsExecutor
+	state, path string
+	log         *executorToolCallLog
+	messages    *executorMsgLog
+}
+
+func newMCPPreviewRig(t *testing.T, options ...mcptest.Options) mcpPreviewRig {
+	return newMCPRig(t, "operator_only", options...)
+}
+
+func newMCPRig(t *testing.T, profile string, options ...mcptest.Options) mcpPreviewRig {
+	t.Helper()
+	opts := mcptest.Options{}
+	if len(options) > 0 {
+		opts = options[0]
+	}
+	opts.Token = "fixture-token"
+	opts.Access = &mcptest.WorkspaceAccess{Owner: mcptest.AccessPrincipal{TenantID: "lab", UserID: 7, FlowID: 41}, WorkspaceID: "mock-workspace-001", InstanceID: "mock-instance-001", Generation: 1}
+	server, err := mcptest.Start(opts)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() {
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		_ = server.Close(ctx)
+	})
+	root := t.TempDir()
+	token := filepath.Join(root, "credential")
+	if err := os.WriteFile(token, []byte("fixture-token"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	document := map[string]any{"version": 1, "profile": "fixed-owner-v1", "servers": []any{map[string]any{"name": "fixture", "url": server.URL(), "token_file": token}}, "workspaces": []any{map[string]any{"server": "fixture", "tenant_id": "lab", "user_id": 7, "flow_id": 41, "workspace_id": "mock-workspace-001", "instance_id": "mock-instance-001", "generation": 1, "roles": []any{"pentester", "coder"}, "disclosure": profile, "approvals": []any{}}}}
+	raw, err := json.Marshal(document)
+	if err != nil {
+		t.Fatal(err)
+	}
+	path := filepath.Join(root, "deployment.json")
+	if err := os.WriteFile(path, raw, 0600); err != nil {
+		t.Fatal(err)
+	}
+	state := filepath.Join(root, "state")
+	registry, err := mcp.CreateDurableWorkspaceRegistry(state)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := registry.Shutdown(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	deployment, err := mcp.OpenDeployment(true, path, state, "lab")
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() {
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		_ = deployment.Shutdown(ctx)
+	})
+	caller := mcp.WorkspaceCaller{AuthorizationContext: mcp.AuthorizationContext{Principal: mcp.Principal{TenantID: "lab", UserID: 7, AgentRole: "pentester"}, PolicyRevision: 1}, FlowID: 41, InstanceGeneration: 1}
+	if err := deployment.Connect(context.Background(), "fixture", caller); err != nil {
+		t.Fatal(err)
+	}
+	catalog, err := deployment.RefreshCatalog(context.Background(), "fixture", caller, mcp.CatalogOptions{Profile: mcp.PortableObjectV1})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var tool mcp.CatalogTool
+	for _, candidate := range catalog.Tools {
+		if candidate.RawName == "fixture_metadata" {
+			tool = candidate
+		}
+	}
+	if tool.ModelName == "" {
+		t.Fatal("mock tool missing")
+	}
+	if _, err := deployment.ReplacePolicy("fixture", 1, mcp.AuthorizationPolicy{Enabled: true, Approvals: []mcp.ScopedToolApproval{{ToolApproval: mcp.ToolApproval{Server: "fixture", RawName: "fixture_metadata", ContractSHA256: tool.ContractSHA256}, Principals: []mcp.Principal{caller.Principal}}}}); err != nil {
+		t.Fatal(err)
+	}
+	caller.PolicyRevision = 2
+	log, messages := &executorToolCallLog{}, &executorMsgLog{}
+	fte := &flowToolsExecutor{userID: 7, flowID: 41, cfg: &config.Config{TenantID: "lab"}, tclp: log, mlp: messages, replacer: identityReplacer{}, definitions: map[string]llms.FunctionDefinition{FinalyToolName: registryDefinitions[FinalyToolName]}, handlers: map[string]ExecutorHandler{FinalyToolName: func(context.Context, string, json.RawMessage) (string, error) { return "native result", nil }}}
+	return mcpPreviewRig{state: state, path: path, deployment: deployment, server: server, caller: caller, tool: tool, fte: fte, log: log, messages: messages}
 }

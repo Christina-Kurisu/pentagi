@@ -78,7 +78,7 @@ func main() {
 		}
 	}()
 	if mcpDeployment != nil {
-		logrus.Info("MCP admission configured; remote agent tools are not registered")
+		logrus.Info("MCP admission configured; explicit owned local-mock controls are available")
 	}
 
 	// Configure logrus log level based on DEBUG env variable
@@ -246,7 +246,7 @@ func main() {
 		logrus.WithError(err).Fatal("LLM provider controller initialization failed")
 	}
 	subscriptions := subscriptions.NewSubscriptionsController()
-	controller := controller.NewFlowController(queries, cfg, client, providers, subscriptions)
+	controller := controller.NewFlowController(queries, cfg, client, providers, subscriptions, controller.WithMCPDeployment(mcpDeployment))
 
 	if err := controller.LoadFlows(ctx); err != nil {
 		logrus.WithError(err).Fatal("Active flows restoration failed")

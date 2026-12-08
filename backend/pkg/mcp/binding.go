@@ -61,18 +61,19 @@ type flowKey struct {
 // BoundWorkspace owns its client without exposing a raw transport handle.
 // Closing it retains ownership, catalog history and unresolved cleanup scope.
 type BoundWorkspace struct {
-	mu        sync.Mutex
-	owner     WorkspaceOwner
-	identity  WorkspaceIdentity
-	config    ServerConfig
-	authority *PolicyAuthority
-	client    *Client
-	closed    bool
-	blocked   bool
-	released  bool
-	registry  *WorkspaceRegistry
-	record    journalRecord
-	operation chan struct{}
+	mu         sync.Mutex
+	owner      WorkspaceOwner
+	identity   WorkspaceIdentity
+	config     ServerConfig
+	disclosure string
+	authority  *PolicyAuthority
+	client     *Client
+	closed     bool
+	blocked    bool
+	released   bool
+	registry   *WorkspaceRegistry
+	record     journalRecord
+	operation  chan struct{}
 }
 
 type workspacePermitKey struct{}

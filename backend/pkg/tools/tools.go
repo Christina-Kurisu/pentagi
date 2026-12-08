@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"io/fs"
+	"maps"
 	"os"
 	"path"
 	"path/filepath"
@@ -195,7 +196,8 @@ type flowToolsExecutor struct {
 
 type ContextToolsExecutor interface {
 	Tools() []llms.Tool
-	// Execute returns an error only when the tool produced no result: callers run the tool again on error.
+	// MCPExecutionError is terminal even when a known reply exists. Other errors
+	// may enter native argument repair; callers must check the terminal type first.
 	Execute(ctx context.Context, streamID int64, id, name, obsName, thinking string, args json.RawMessage) (string, error)
 	IsBarrierFunction(name string) bool
 	IsFunctionExists(name string) bool
@@ -205,6 +207,7 @@ type ContextToolsExecutor interface {
 }
 
 type CustomExecutorConfig struct {
+	MCPPreview  *MCPPreviewConfig
 	TaskID      *int64
 	SubtaskID   *int64
 	Builtin     []string
@@ -270,6 +273,7 @@ type CoderExecutorConfig struct {
 }
 
 type PentesterExecutorConfig struct {
+	MCPPreview *MCPPreviewConfig
 	TaskID     *int64
 	SubtaskID  *int64
 	Adviser    ExecutorHandler
@@ -774,6 +778,11 @@ func (fte *flowToolsExecutor) GetCustomExecutor(cfg CustomExecutorConfig) (Conte
 		return nil, fmt.Errorf("definitions and handlers must have the same length")
 	}
 
+	cfg.Definitions = append([]llms.FunctionDefinition(nil), cfg.Definitions...)
+	cfg.Handlers = maps.Clone(cfg.Handlers)
+	if cfg.Handlers == nil {
+		cfg.Handlers = make(map[string]ExecutorHandler)
+	}
 	for _, def := range cfg.Definitions {
 		if _, ok := cfg.Handlers[def.Name]; !ok {
 			return nil, fmt.Errorf("handler for function %s not found", def.Name)
@@ -797,7 +806,7 @@ func (fte *flowToolsExecutor) GetCustomExecutor(cfg CustomExecutorConfig) (Conte
 		barriers[barrier] = struct{}{}
 	}
 
-	return &customExecutor{
+	ce := &customExecutor{
 		userID:      fte.userID,
 		flowID:      fte.flowID,
 		taskID:      cfg.TaskID,
@@ -812,7 +821,12 @@ func (fte *flowToolsExecutor) GetCustomExecutor(cfg CustomExecutorConfig) (Conte
 		handlers:    cfg.Handlers,
 		barriers:    barriers,
 		summarizer:  cfg.Summarizer,
-	}, nil
+	}
+	prepared, err := fte.prepareMCPPreview(ce, cfg.MCPPreview)
+	if err != nil {
+		return nil, err
+	}
+	return prepared, nil
 }
 
 func (fte *flowToolsExecutor) GetAssistantExecutor(cfg AssistantExecutorConfig) (ContextToolsExecutor, error) {
@@ -1431,7 +1445,11 @@ func (fte *flowToolsExecutor) GetPentesterExecutor(cfg PentesterExecutorConfig) 
 		ce.handlers[WebSearchToolName] = webSearch.Handle
 	}
 
-	return ce, nil
+	prepared, err := fte.prepareMCPPreview(ce, cfg.MCPPreview)
+	if err != nil {
+		return nil, err
+	}
+	return prepared, nil
 }
 
 func (fte *flowToolsExecutor) GetSearcherExecutor(cfg SearcherExecutorConfig) (ContextToolsExecutor, error) {

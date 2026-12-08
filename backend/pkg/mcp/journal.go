@@ -41,10 +41,11 @@ type journalRecord struct {
 }
 
 type journalData struct {
-	Version  int             `json:"version"`
-	Revision uint64          `json:"revision"`
-	LastID   uint64          `json:"last_id"`
-	Records  []journalRecord `json:"records"`
+	Version     int                `json:"version"`
+	Revision    uint64             `json:"revision"`
+	LastID      uint64             `json:"last_id"`
+	Records     []journalRecord    `json:"records"`
+	Invocations []invocationRecord `json:"invocations,omitempty"`
 }
 
 type bindingJournal struct {
@@ -142,7 +143,7 @@ func (j *bindingJournal) load() error {
 }
 
 func validJournal(data journalData) bool {
-	if data.Version != 1 || data.Records == nil || len(data.Records) > 1024 {
+	if data.Version != 1 || data.Records == nil || len(data.Records) > 1024 || !validInvocations(data) {
 		return false
 	}
 	instances, endpoints, flows := map[string]bool{}, map[string]bool{}, map[flowKey]bool{}
@@ -243,6 +244,7 @@ func (j *bindingJournal) change(id, version uint64, edit func(*journalData, int)
 	}
 	next := j.data
 	next.Records = append([]journalRecord{}, j.data.Records...)
+	next.Invocations = append([]invocationRecord(nil), j.data.Invocations...)
 	index := -1
 	if id != 0 {
 		for i := range next.Records {
@@ -278,6 +280,9 @@ func (j *bindingJournal) change(id, version uint64, edit func(*journalData, int)
 func (j *bindingJournal) commitLocked(next journalData) error {
 	raw, err := json.Marshal(next)
 	if err != nil || len(raw) > 16777216 {
+		return ErrJournalUnavailable
+	}
+	if _, err := parseBoundedJSON(raw, false); err != nil {
 		return ErrJournalUnavailable
 	}
 	file, err := os.CreateTemp(j.dir, ".bindings-*")

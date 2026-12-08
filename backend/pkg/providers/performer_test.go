@@ -10,7 +10,6 @@ import (
 	"net/http/httptest"
 	"slices"
 	"strings"
-	"sync"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -18,7 +17,6 @@ import (
 	"pentagi/pkg/config"
 	"pentagi/pkg/csum"
 	"pentagi/pkg/database"
-	"pentagi/pkg/graphiti"
 	"pentagi/pkg/providers/anthropic"
 	"pentagi/pkg/providers/bedrock"
 	"pentagi/pkg/providers/pconfig"
@@ -747,13 +745,6 @@ func TestPerformer_ExecToolCall_ReturnsAnErrorNoCorrectionCanFixAtOnce(t *testin
 	}
 }
 
-// usageCapturingQuerier creates chains and records usage writes; any other Querier method panics.
-type usageCapturingQuerier struct {
-	database.Querier
-
-	updates []database.UpdateMsgChainUsageParams
-}
-
 type performerUsageFailingQuerier struct {
 	usageCapturingQuerier
 	err error
@@ -763,20 +754,6 @@ func (q performerUsageFailingQuerier) UpdateMsgChainUsage(
 	context.Context, database.UpdateMsgChainUsageParams,
 ) (database.Msgchain, error) {
 	return database.Msgchain{}, q.err
-}
-
-func (q *usageCapturingQuerier) CreateMsgChain(
-	_ context.Context, _ database.CreateMsgChainParams,
-) (database.Msgchain, error) {
-	return database.Msgchain{}, nil
-}
-
-func (q *usageCapturingQuerier) UpdateMsgChainUsage(
-	_ context.Context, arg database.UpdateMsgChainUsageParams,
-) (database.Msgchain, error) {
-	q.updates = append(q.updates, arg)
-
-	return database.Msgchain{}, nil
 }
 
 type oneToolExecutor struct {
@@ -818,28 +795,6 @@ func (p *performerWindowProvider) CallWithTools(
 	p.sentBytes += windowCompactionBytes(chain)
 
 	return nil, performerLocalRefusal
-}
-
-// performerChainQuerier serves a flow with no tasks and counts the rewrites of the agent's chain.
-type performerChainQuerier struct {
-	usageCapturingQuerier
-
-	chainWrites int
-}
-
-func (q *performerChainQuerier) GetFlowTasks(ctx context.Context, _ int64) ([]database.Task, error) {
-	return nil, ctx.Err()
-}
-
-func (q *performerChainQuerier) UpdateMsgChain(
-	ctx context.Context, _ database.UpdateMsgChainParams,
-) (database.Msgchain, error) {
-	if err := ctx.Err(); err != nil {
-		return database.Msgchain{}, err
-	}
-	q.chainWrites++
-
-	return database.Msgchain{}, nil
 }
 
 type performerSchemaExecutor struct {
@@ -1019,19 +974,6 @@ func TestPerformer_PerformAgentChain_KeepsTheTimeAStopInterrupted(t *testing.T) 
 	}
 }
 
-// performerScopeQuerier also serves the subtask reads an agent with a task or a subtask makes for its execution context.
-type performerScopeQuerier struct {
-	performerChainQuerier
-}
-
-func (q *performerScopeQuerier) GetFlowSubtasks(ctx context.Context, _ int64) ([]database.Subtask, error) {
-	return nil, ctx.Err()
-}
-
-func (q *performerScopeQuerier) GetSubtask(ctx context.Context, _ int64) (database.Subtask, error) {
-	return database.Subtask{}, ctx.Err()
-}
-
 // performerBarrierExecutor answers "ok" to every call, and a call of its barrier ends the chain.
 type performerBarrierExecutor struct {
 	tools.ContextToolsExecutor
@@ -1122,55 +1064,6 @@ func TestPerformer_PerformAgentChain_HandsAFlowStateRefusalToTheAgent(t *testing
 	require.True(t, isResult, "the refusal did not reach the agent as the result of its call")
 	assert.Equal(t, "call_1", result.ToolCallID)
 	assert.Contains(t, result.Content, "drop 6 of the planned ones")
-}
-
-type performerGraphitiEpisode struct {
-	name    string
-	source  string
-	content string
-}
-
-// performerGraphitiServing is an enabled graphiti client whose server records every message posted to it.
-func performerGraphitiServing(t *testing.T) (*graphiti.Client, func() []performerGraphitiEpisode) {
-	t.Helper()
-
-	var (
-		mx       sync.Mutex
-		episodes []performerGraphitiEpisode
-	)
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		switch r.URL.Path {
-		case "/healthcheck":
-			_, _ = io.WriteString(w, `{"status":"healthy"}`)
-		case "/messages":
-			var req graphiti.AddMessagesRequest
-			if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-				http.Error(w, err.Error(), http.StatusBadRequest)
-				return
-			}
-			mx.Lock()
-			for _, msg := range req.Messages {
-				episodes = append(episodes, performerGraphitiEpisode{
-					name: msg.Name, source: msg.SourceDescription, content: msg.Content,
-				})
-			}
-			mx.Unlock()
-			_, _ = io.WriteString(w, `{"message":"accepted","success":true}`)
-		default:
-			http.NotFound(w, r)
-		}
-	}))
-	t.Cleanup(srv.Close)
-
-	client, err := graphiti.NewClient(srv.URL, 10*time.Second, true)
-	require.NoError(t, err)
-
-	return client, func() []performerGraphitiEpisode {
-		mx.Lock()
-		defer mx.Unlock()
-
-		return slices.Clone(episodes)
-	}
 }
 
 func TestPerformer_PerformAgentChain_WritesAMissingScopeToGraphitiAsADash(t *testing.T) {

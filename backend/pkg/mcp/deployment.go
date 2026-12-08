@@ -44,12 +44,13 @@ type deploymentApproval struct {
 }
 
 type deploymentEntry struct {
-	config    ServerConfig
-	identity  WorkspaceIdentity
-	owner     WorkspaceOwner
-	authority *PolicyAuthority
-	binding   *BoundWorkspace
-	roles     map[string]bool
+	config     ServerConfig
+	identity   WorkspaceIdentity
+	owner      WorkspaceOwner
+	authority  *PolicyAuthority
+	binding    *BoundWorkspace
+	roles      map[string]bool
+	disclosure string
 }
 
 // Deployment owns one host-local registry. Startup loads metadata only; trusted
@@ -120,6 +121,7 @@ func OpenDeployment(enabled bool, configPath, statePath, tenant string, protecte
 		if err != nil {
 			return fail(err)
 		}
+		entry.binding.disclosure = entry.disclosure
 	}
 	return deployment, nil
 }
@@ -166,7 +168,7 @@ func loadDeployment(path, tenant string) (map[string]*deploymentEntry, error) {
 		owner := WorkspaceOwner{TenantID: workspace.TenantID, UserID: workspace.UserID, FlowID: workspace.FlowID}
 		identity := WorkspaceIdentity{WorkspaceID: workspace.WorkspaceID, InstanceID: workspace.InstanceID, Generation: workspace.Generation}
 		if !exists || entries[workspace.Server] != nil || owner.TenantID != tenant || !validBindingMetadata(identity, owner) ||
-			workspace.Disclosure != "operator_only" || len(workspace.Roles) == 0 || len(workspace.Roles) > 32 || workspace.Approvals == nil || len(workspace.Approvals) > 1024 ||
+			(workspace.Disclosure != "operator_only" && workspace.Disclosure != "local_mock") || len(workspace.Roles) == 0 || len(workspace.Roles) > 32 || workspace.Approvals == nil || len(workspace.Approvals) > 1024 ||
 			instances[identity.InstanceID] || endpoints[server.URL] || flows[owner.FlowID] {
 			return nil, ErrInvalidDeployment
 		}
@@ -188,7 +190,7 @@ func loadDeployment(path, tenant string) (map[string]*deploymentEntry, error) {
 		if err != nil {
 			return nil, ErrInvalidDeployment
 		}
-		entries[workspace.Server] = &deploymentEntry{config: server, identity: identity, owner: owner, authority: authority, roles: roles}
+		entries[workspace.Server] = &deploymentEntry{config: server, identity: identity, owner: owner, authority: authority, roles: roles, disclosure: workspace.Disclosure}
 		instances[identity.InstanceID], endpoints[server.URL], flows[owner.FlowID] = true, true, true
 	}
 	return entries, nil

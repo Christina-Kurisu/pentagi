@@ -3,6 +3,7 @@ package provider
 import (
 	"context"
 	"errors"
+	"pentagi/pkg/mcp/disclosure"
 	"strings"
 	"testing"
 
@@ -170,5 +171,23 @@ func TestWrapper_WrapGenerate_RefusesAChainThatCannotFit(t *testing.T) {
 			require.ErrorAs(t, err, &windowErr)
 			assert.Zero(t, model.calls, "the vendor must not be called with a chain that cannot fit")
 		})
+	}
+}
+
+func TestWrapper_WrapGenerateContent_RefusesPrivateMCPBeforeModelOrTelemetry(t *testing.T) {
+	policy, err := disclosure.NewPolicy("local_mock", true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx := disclosure.Restrict(context.Background(), policy, true)
+	model := &capturingModel{}
+	prv := &catalogProvider{}
+	_, err = WrapGenerateContent(ctx, prv, pconfig.OptionsTypeSimple, model.GenerateContent, []llms.MessageContent{llms.TextParts(llms.ChatMessageTypeHuman, "MCP_PRIVATE_MODEL_22")})
+	if !errors.Is(err, disclosure.ErrDenied) || model.calls != 0 {
+		t.Fatalf("ordinary model received private chain: %v", err)
+	}
+	_, err = WrapGenerateFromSinglePrompt(ctx, prv, pconfig.OptionsTypeSimple, model, "MCP_PRIVATE_MODEL_22")
+	if !errors.Is(err, disclosure.ErrDenied) || model.calls != 0 {
+		t.Fatalf("ordinary model received private prompt: %v", err)
 	}
 }

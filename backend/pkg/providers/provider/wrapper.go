@@ -9,6 +9,7 @@ import (
 	"strings"
 	"time"
 
+	"pentagi/pkg/mcp/disclosure"
 	obs "pentagi/pkg/observability"
 	"pentagi/pkg/observability/langfuse"
 	"pentagi/pkg/providers/pconfig"
@@ -124,6 +125,9 @@ func WrapGenerateFromSinglePrompt(
 	prompt string,
 	options ...llms.CallOption,
 ) (string, error) {
+	if disclosure.Restricted(ctx) {
+		return "", disclosure.ErrDenied
+	}
 	limits := ModelLimitsFor(provider, opt)
 	options = capOutputTokens(options, limits.MaxOutputTokens)
 	ctx, options = adaptiveOptions(ctx, provider, opt, options)
@@ -262,6 +266,9 @@ func WrapGenerateContent(
 	messages []llms.MessageContent,
 	options ...llms.CallOption,
 ) (*llms.ContentResponse, error) {
+	if disclosure.Restricted(ctx) {
+		return nil, disclosure.ErrDenied
+	}
 	limits := ModelLimitsFor(provider, opt)
 	options = capOutputTokens(options, limits.MaxOutputTokens)
 	ctx, options = adaptiveOptions(ctx, provider, opt, options)

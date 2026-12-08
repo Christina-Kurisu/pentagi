@@ -173,6 +173,8 @@ axios.interceptors.response.use(
 export const api = {
     delete: <T>(url: string, config?: AxiosRequestConfig) => axios.delete<T, ApiResponse<T>>(url, config),
     get: <T>(url: string, config?: AxiosRequestConfig) => axios.get<T, ApiResponse<T>>(url, config),
+    getText: (url: string, config?: AxiosRequestConfig) =>
+        axios.get<string, string>(url, { ...config, responseType: 'text', transformResponse: [] }),
     patch: <T, B = unknown>(url: string, body?: B, config?: AxiosRequestConfig) =>
         axios.patch<T, ApiResponse<T>, B>(url, body, config),
     post: <T, B = unknown>(url: string, body?: B, config?: AxiosRequestConfig) =>

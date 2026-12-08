@@ -2664,6 +2664,431 @@
                 }
             }
         },
+        "/flows/{flowID}/mcp": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "MCP"
+                ],
+                "summary": "Get owned MCP workspace status",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Flow ID",
+                        "name": "flowID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/SuccessResponse"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/controller.MCPState"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "schema": {
+                            "$ref": "#/definitions/ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/flows/{flowID}/mcp/halt": {
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "MCP"
+                ],
+                "summary": "Halt owned MCP admission without asserting remote cancellation",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Flow ID",
+                        "name": "flowID",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Expected generation; policy revision does not gate cleanup",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/controller.MCPAction"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/SuccessResponse"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/controller.MCPState"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "$ref": "#/definitions/ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/flows/{flowID}/mcp/investigate": {
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "MCP"
+                ],
+                "summary": "Run one owned synthetic investigation and retain its report",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Flow ID",
+                        "name": "flowID",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Expected generation, revision and idempotency UUID",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/controller.MCPAction"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/SuccessResponse"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/controller.MCPState"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "$ref": "#/definitions/ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/flows/{flowID}/mcp/prepare": {
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "MCP"
+                ],
+                "summary": "Prepare the owned synthetic MCP endpoint",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Flow ID",
+                        "name": "flowID",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Expected generation and policy revision",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/controller.MCPAction"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/SuccessResponse"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/controller.MCPState"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "$ref": "#/definitions/ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/flows/{flowID}/mcp/reconcile": {
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "MCP"
+                ],
+                "summary": "Reconcile sealed MCP invocation metadata with native logs",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Flow ID",
+                        "name": "flowID",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Expected generation and policy revision",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/controller.MCPAction"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/SuccessResponse"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/controller.MCPState"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "$ref": "#/definitions/ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/flows/{flowID}/mcp/results/{callID}": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "MCP"
+                ],
+                "summary": "Read an owned retained untrusted MCP observation",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Flow ID",
+                        "name": "flowID",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Invocation ID",
+                        "name": "callID",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Original invocation generation",
+                        "name": "generation",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object"
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "$ref": "#/definitions/ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/flows/{flowID}/mcp/run": {
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "MCP"
+                ],
+                "summary": "Run one owned local-mock MCP step",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Flow ID",
+                        "name": "flowID",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Expected generation and policy revision",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/controller.MCPAction"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/SuccessResponse"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/controller.MCPState"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "$ref": "#/definitions/ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
         "/flows/{flowID}/msglogs/": {
             "get": {
                 "security": [
@@ -7800,6 +8225,136 @@
                 }
             }
         },
+        "controller.MCPAction": {
+            "type": "object",
+            "properties": {
+                "generation": {
+                    "type": "string",
+                    "example": "1"
+                },
+                "policy_revision": {
+                    "type": "string",
+                    "example": "1"
+                },
+                "request_id": {
+                    "type": "string",
+                    "example": "304ca0d5-1d51-4d13-9cc9-10e2ef0baeed"
+                }
+            }
+        },
+        "controller.MCPInvocationState": {
+            "type": "object",
+            "properties": {
+                "call_id": {
+                    "type": "string"
+                },
+                "complete": {
+                    "type": "boolean"
+                },
+                "generation": {
+                    "type": "string",
+                    "example": ""
+                },
+                "model_name": {
+                    "type": "string"
+                },
+                "native_log": {
+                    "type": "string"
+                },
+                "outcome": {
+                    "$ref": "#/definitions/mcp.Outcome"
+                },
+                "result_retained": {
+                    "type": "boolean"
+                },
+                "semantic": {
+                    "type": "string"
+                },
+                "toolcall_id": {
+                    "type": "string",
+                    "example": ""
+                }
+            }
+        },
+        "controller.MCPState": {
+            "type": "object",
+            "properties": {
+                "bound": {
+                    "type": "boolean"
+                },
+                "cleanup_required": {
+                    "type": "boolean"
+                },
+                "disclosure": {
+                    "type": "string"
+                },
+                "enabled": {
+                    "type": "boolean"
+                },
+                "generation": {
+                    "type": "string",
+                    "example": ""
+                },
+                "halt_requested": {
+                    "type": "boolean"
+                },
+                "history_truncated": {
+                    "type": "boolean"
+                },
+                "instance_id": {
+                    "type": "string"
+                },
+                "invocations": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/mcp.OperatorInvocation"
+                    }
+                },
+                "live_operation": {
+                    "type": "boolean"
+                },
+                "local_close_done": {
+                    "type": "boolean"
+                },
+                "log_states": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/controller.MCPInvocationState"
+                    }
+                },
+                "native_cancellation": {
+                    "type": "string"
+                },
+                "native_readiness": {
+                    "type": "string"
+                },
+                "policy_revision": {
+                    "type": "string",
+                    "example": ""
+                },
+                "readiness": {
+                    "type": "string"
+                },
+                "running": {
+                    "type": "boolean"
+                },
+                "server": {
+                    "type": "string"
+                },
+                "storage_available": {
+                    "type": "boolean"
+                },
+                "total_invocations": {
+                    "type": "integer"
+                },
+                "unknown_work": {
+                    "type": "boolean"
+                },
+                "workspace_id": {
+                    "type": "string"
+                }
+            }
+        },
         "gqlerror.Error": {
             "type": "object",
             "properties": {
@@ -7883,6 +8438,50 @@
                 }
             }
         },
+        "mcp.OperatorInvocation": {
+            "type": "object",
+            "properties": {
+                "call_id": {
+                    "type": "string"
+                },
+                "complete": {
+                    "type": "boolean"
+                },
+                "generation": {
+                    "type": "string",
+                    "example": ""
+                },
+                "model_name": {
+                    "type": "string"
+                },
+                "outcome": {
+                    "$ref": "#/definitions/mcp.Outcome"
+                },
+                "result_retained": {
+                    "type": "boolean"
+                },
+                "semantic": {
+                    "type": "string"
+                },
+                "toolcall_id": {
+                    "type": "string",
+                    "example": ""
+                }
+            }
+        },
+        "mcp.Outcome": {
+            "type": "string",
+            "enum": [
+                "not_dispatched",
+                "unknown",
+                "reply_received"
+            ],
+            "x-enum-varnames": [
+                "NotDispatched",
+                "Unknown",
+                "ReplyReceived"
+            ]
+        },
         "models.APIToken": {
             "type": "object",
             "required": [
@@ -7912,7 +8511,7 @@
                     "minimum": 0
                 },
                 "status": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.TokenStatus"
                 },
                 "token_id": {
                     "type": "string"
@@ -7961,7 +8560,7 @@
                     "minimum": 0
                 },
                 "status": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.TokenStatus"
                 },
                 "token": {
                     "type": "string"
@@ -8040,7 +8639,7 @@
             ],
             "properties": {
                 "agent_type": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.MsgchainType"
                 },
                 "stats": {
                     "$ref": "#/definitions/models.UsageStats"
@@ -8060,7 +8659,7 @@
                     "type": "string"
                 },
                 "executor": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.MsgchainType"
                 },
                 "flow_id": {
                     "type": "integer",
@@ -8071,7 +8670,7 @@
                     "minimum": 0
                 },
                 "initiator": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.MsgchainType"
                 },
                 "result": {
                     "type": "string"
@@ -8133,14 +8732,14 @@
                     "maxLength": 70
                 },
                 "model_provider_type": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.ProviderType"
                 },
                 "msgchain_id": {
                     "type": "integer",
                     "minimum": 0
                 },
                 "status": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.AssistantStatus"
                 },
                 "title": {
                     "type": "string"
@@ -8208,14 +8807,14 @@
                     "maxLength": 70
                 },
                 "model_provider_type": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.ProviderType"
                 },
                 "msgchain_id": {
                     "type": "integer",
                     "minimum": 0
                 },
                 "status": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.AssistantStatus"
                 },
                 "title": {
                     "type": "string"
@@ -8235,6 +8834,23 @@
                     "type": "boolean"
                 }
             }
+        },
+        "models.AssistantStatus": {
+            "type": "string",
+            "enum": [
+                "created",
+                "running",
+                "waiting",
+                "finished",
+                "failed"
+            ],
+            "x-enum-varnames": [
+                "AssistantStatusCreated",
+                "AssistantStatusRunning",
+                "AssistantStatusWaiting",
+                "AssistantStatusFinished",
+                "AssistantStatusFailed"
+            ]
         },
         "models.Assistantlog": {
             "type": "object",
@@ -8267,13 +8883,13 @@
                     "type": "string"
                 },
                 "result_format": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.MsglogResultFormat"
                 },
                 "thinking": {
                     "type": "string"
                 },
                 "type": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.MsglogType"
                 }
             }
         },
@@ -8334,10 +8950,10 @@
                     "type": "string"
                 },
                 "status": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.ContainerStatus"
                 },
                 "type": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.ContainerType"
                 },
                 "updated_at": {
                     "type": "string"
@@ -8407,6 +9023,34 @@
                     "type": "boolean"
                 }
             }
+        },
+        "models.ContainerStatus": {
+            "type": "string",
+            "enum": [
+                "starting",
+                "running",
+                "stopped",
+                "deleted",
+                "failed"
+            ],
+            "x-enum-varnames": [
+                "ContainerStatusStarting",
+                "ContainerStatusRunning",
+                "ContainerStatusStopped",
+                "ContainerStatusDeleted",
+                "ContainerStatusFailed"
+            ]
+        },
+        "models.ContainerType": {
+            "type": "string",
+            "enum": [
+                "primary",
+                "secondary"
+            ],
+            "x-enum-varnames": [
+                "ContainerTypePrimary",
+                "ContainerTypeSecondary"
+            ]
         },
         "models.CopyResourceRequest": {
             "type": "object",
@@ -8521,7 +9165,7 @@
             ],
             "properties": {
                 "answer_type": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.KnowledgeAnswerType"
                 },
                 "code_lang": {
                     "type": "string",
@@ -8536,10 +9180,10 @@
                     "maxLength": 1000
                 },
                 "doc_type": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.KnowledgeDocType"
                 },
                 "guide_type": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.KnowledgeGuideType"
                 },
                 "question": {
                     "type": "string",
@@ -8649,10 +9293,10 @@
                     "maxLength": 70
                 },
                 "model_provider_type": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.ProviderType"
                 },
                 "status": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.FlowStatus"
                 },
                 "title": {
                     "type": "string"
@@ -8762,6 +9406,23 @@
                 }
             }
         },
+        "models.FlowStatus": {
+            "type": "string",
+            "enum": [
+                "created",
+                "running",
+                "waiting",
+                "finished",
+                "failed"
+            ],
+            "x-enum-varnames": [
+                "FlowStatusCreated",
+                "FlowStatusRunning",
+                "FlowStatusWaiting",
+                "FlowStatusFinished",
+                "FlowStatusFailed"
+            ]
+        },
         "models.FlowTasksSubtasks": {
             "type": "object",
             "required": [
@@ -8802,10 +9463,10 @@
                     "maxLength": 70
                 },
                 "model_provider_type": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.ProviderType"
                 },
                 "status": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.FlowStatus"
                 },
                 "tasks": {
                     "type": "array",
@@ -8915,11 +9576,28 @@
                 }
             }
         },
+        "models.KnowledgeAnswerType": {
+            "type": "string",
+            "enum": [
+                "guide",
+                "vulnerability",
+                "code",
+                "tool",
+                "other"
+            ],
+            "x-enum-varnames": [
+                "KnowledgeAnswerTypeGuide",
+                "KnowledgeAnswerTypeVulnerability",
+                "KnowledgeAnswerTypeCode",
+                "KnowledgeAnswerTypeTool",
+                "KnowledgeAnswerTypeOther"
+            ]
+        },
         "models.KnowledgeDocEntry": {
             "type": "object",
             "properties": {
                 "answer_type": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.KnowledgeAnswerType"
                 },
                 "code_lang": {
                     "type": "string"
@@ -8931,13 +9609,13 @@
                     "type": "string"
                 },
                 "doc_type": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.KnowledgeDocType"
                 },
                 "flow_id": {
                     "type": "integer"
                 },
                 "guide_type": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.KnowledgeGuideType"
                 },
                 "id": {
                     "type": "string"
@@ -8979,6 +9657,19 @@
                 }
             }
         },
+        "models.KnowledgeDocType": {
+            "type": "string",
+            "enum": [
+                "answer",
+                "guide",
+                "code"
+            ],
+            "x-enum-varnames": [
+                "KnowledgeDocTypeAnswer",
+                "KnowledgeDocTypeGuide",
+                "KnowledgeDocTypeCode"
+            ]
+        },
         "models.KnowledgeDocWithScore": {
             "type": "object",
             "properties": {
@@ -8990,6 +9681,25 @@
                 }
             }
         },
+        "models.KnowledgeGuideType": {
+            "type": "string",
+            "enum": [
+                "install",
+                "configure",
+                "use",
+                "pentest",
+                "development",
+                "other"
+            ],
+            "x-enum-varnames": [
+                "KnowledgeGuideTypeInstall",
+                "KnowledgeGuideTypeConfigure",
+                "KnowledgeGuideTypeUse",
+                "KnowledgeGuideTypePentest",
+                "KnowledgeGuideTypeDevelopment",
+                "KnowledgeGuideTypeOther"
+            ]
+        },
         "models.KnowledgeSearchRequest": {
             "type": "object",
             "required": [
@@ -8999,7 +9709,7 @@
                 "answer_types": {
                     "type": "array",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/definitions/models.KnowledgeAnswerType"
                     }
                 },
                 "code_langs": {
@@ -9011,7 +9721,7 @@
                 "doc_types": {
                     "type": "array",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/definitions/models.KnowledgeDocType"
                     }
                 },
                 "flow_id": {
@@ -9020,7 +9730,7 @@
                 "guide_types": {
                     "type": "array",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/definitions/models.KnowledgeGuideType"
                     }
                 },
                 "limit": {
@@ -9171,6 +9881,43 @@
                 }
             }
         },
+        "models.MsgchainType": {
+            "type": "string",
+            "enum": [
+                "primary_agent",
+                "reporter",
+                "generator",
+                "refiner",
+                "reflector",
+                "enricher",
+                "adviser",
+                "coder",
+                "memorist",
+                "searcher",
+                "installer",
+                "pentester",
+                "summarizer",
+                "tool_call_fixer",
+                "assistant"
+            ],
+            "x-enum-varnames": [
+                "MsgchainTypePrimaryAgent",
+                "MsgchainTypeReporter",
+                "MsgchainTypeGenerator",
+                "MsgchainTypeRefiner",
+                "MsgchainTypeReflector",
+                "MsgchainTypeEnricher",
+                "MsgchainTypeAdviser",
+                "MsgchainTypeCoder",
+                "MsgchainTypeMemorist",
+                "MsgchainTypeSearcher",
+                "MsgchainTypeInstaller",
+                "MsgchainTypePentester",
+                "MsgchainTypeSummarizer",
+                "MsgchainTypeToolCallFixer",
+                "MsgchainTypeAssistant"
+            ]
+        },
         "models.Msglog": {
             "type": "object",
             "required": [
@@ -9198,7 +9945,7 @@
                     "type": "string"
                 },
                 "result_format": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.MsglogResultFormat"
                 },
                 "subtask_id": {
                     "type": "integer",
@@ -9212,9 +9959,51 @@
                     "type": "string"
                 },
                 "type": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.MsglogType"
                 }
             }
+        },
+        "models.MsglogResultFormat": {
+            "type": "string",
+            "enum": [
+                "plain",
+                "markdown",
+                "terminal"
+            ],
+            "x-enum-varnames": [
+                "MsglogResultFormatPlain",
+                "MsglogResultFormatMarkdown",
+                "MsglogResultFormatTerminal"
+            ]
+        },
+        "models.MsglogType": {
+            "type": "string",
+            "enum": [
+                "answer",
+                "report",
+                "thoughts",
+                "browser",
+                "terminal",
+                "file",
+                "search",
+                "advice",
+                "ask",
+                "input",
+                "done"
+            ],
+            "x-enum-varnames": [
+                "MsglogTypeAnswer",
+                "MsglogTypeReport",
+                "MsglogTypeThoughts",
+                "MsglogTypeBrowser",
+                "MsglogTypeTerminal",
+                "MsglogTypeFile",
+                "MsglogTypeSearch",
+                "MsglogTypeAdvice",
+                "MsglogTypeAsk",
+                "MsglogTypeInput",
+                "MsglogTypeDone"
+            ]
         },
         "models.NameChange": {
             "type": "object",
@@ -9407,7 +10196,7 @@
                     "type": "string"
                 },
                 "type": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.PromptType"
                 },
                 "updated_at": {
                     "type": "string"
@@ -9417,6 +10206,132 @@
                     "minimum": 0
                 }
             }
+        },
+        "models.PromptType": {
+            "type": "string",
+            "enum": [
+                "primary_agent",
+                "assistant",
+                "pentester",
+                "question_pentester",
+                "coder",
+                "question_coder",
+                "installer",
+                "question_installer",
+                "searcher",
+                "question_searcher",
+                "memorist",
+                "question_memorist",
+                "adviser",
+                "question_adviser",
+                "generator",
+                "subtasks_generator",
+                "refiner",
+                "subtasks_refiner",
+                "reporter",
+                "task_reporter",
+                "reflector",
+                "question_reflector",
+                "enricher",
+                "question_enricher",
+                "toolcall_fixer",
+                "input_toolcall_fixer",
+                "summarizer",
+                "image_chooser",
+                "language_chooser",
+                "flow_descriptor",
+                "task_descriptor",
+                "execution_logs",
+                "full_execution_context",
+                "short_execution_context",
+                "tool_call_id_collector",
+                "tool_call_id_detector",
+                "question_execution_monitor",
+                "question_task_planner",
+                "task_assignment_wrapper"
+            ],
+            "x-enum-comments": {
+                "PromptTypeAdviser": "provides security recommendations and guidance",
+                "PromptTypeAssistant": "interactive AI assistant for user conversations",
+                "PromptTypeCoder": "develops exploits and custom security tools",
+                "PromptTypeEnricher": "adds context and details to requests",
+                "PromptTypeExecutionLogs": "formats execution history for display",
+                "PromptTypeFlowDescriptor": "generates flow titles from user requests",
+                "PromptTypeFullExecutionContext": "prepares complete context for summarization",
+                "PromptTypeGenerator": "creates structured subtask breakdown",
+                "PromptTypeImageChooser": "selects appropriate Docker containers",
+                "PromptTypeInputToolCallFixer": "human input for tool argument fixing",
+                "PromptTypeInstaller": "sets up testing environment and tools",
+                "PromptTypeLanguageChooser": "determines user's preferred language",
+                "PromptTypeMemorist": "retrieves knowledge from vector memory store",
+                "PromptTypePentester": "executes security tests and vulnerability scanning",
+                "PromptTypePrimaryAgent": "orchestrates subtask execution using AI agents",
+                "PromptTypeQuestionAdviser": "human input seeking expert advice",
+                "PromptTypeQuestionCoder": "human input requesting code development",
+                "PromptTypeQuestionEnricher": "human input for context enhancement",
+                "PromptTypeQuestionExecutionMonitor": "question for adviser to monitor agent execution progress",
+                "PromptTypeQuestionInstaller": "human input requesting system installation",
+                "PromptTypeQuestionMemorist": "human input querying past experiences",
+                "PromptTypeQuestionPentester": "human input requesting penetration testing",
+                "PromptTypeQuestionReflector": "human input for self-assessment",
+                "PromptTypeQuestionSearcher": "human input requesting information search",
+                "PromptTypeQuestionTaskPlanner": "question for adviser to create execution plan for agent",
+                "PromptTypeRefiner": "optimizes and adjusts planned subtasks",
+                "PromptTypeReflector": "analyzes outcomes and suggests improvements",
+                "PromptTypeReporter": "generates comprehensive security reports",
+                "PromptTypeSearcher": "gathers intelligence from web sources",
+                "PromptTypeShortExecutionContext": "prepares minimal context for quick processing",
+                "PromptTypeSubtasksGenerator": "human input for task decomposition",
+                "PromptTypeSubtasksRefiner": "human input for task refinement",
+                "PromptTypeSummarizer": "condenses long conversations and results",
+                "PromptTypeTaskAssignmentWrapper": "wraps original request with execution plan for specialist agents",
+                "PromptTypeTaskDescriptor": "generates task titles from user requests",
+                "PromptTypeTaskReporter": "human input for result documentation",
+                "PromptTypeToolCallFixer": "corrects malformed security tool commands",
+                "PromptTypeToolCallIDCollector": "requests function call to collect tool call ID sample",
+                "PromptTypeToolCallIDDetector": "analyzes tool call ID samples to detect pattern template"
+            },
+            "x-enum-varnames": [
+                "PromptTypePrimaryAgent",
+                "PromptTypeAssistant",
+                "PromptTypePentester",
+                "PromptTypeQuestionPentester",
+                "PromptTypeCoder",
+                "PromptTypeQuestionCoder",
+                "PromptTypeInstaller",
+                "PromptTypeQuestionInstaller",
+                "PromptTypeSearcher",
+                "PromptTypeQuestionSearcher",
+                "PromptTypeMemorist",
+                "PromptTypeQuestionMemorist",
+                "PromptTypeAdviser",
+                "PromptTypeQuestionAdviser",
+                "PromptTypeGenerator",
+                "PromptTypeSubtasksGenerator",
+                "PromptTypeRefiner",
+                "PromptTypeSubtasksRefiner",
+                "PromptTypeReporter",
+                "PromptTypeTaskReporter",
+                "PromptTypeReflector",
+                "PromptTypeQuestionReflector",
+                "PromptTypeEnricher",
+                "PromptTypeQuestionEnricher",
+                "PromptTypeToolCallFixer",
+                "PromptTypeInputToolCallFixer",
+                "PromptTypeSummarizer",
+                "PromptTypeImageChooser",
+                "PromptTypeLanguageChooser",
+                "PromptTypeFlowDescriptor",
+                "PromptTypeTaskDescriptor",
+                "PromptTypeExecutionLogs",
+                "PromptTypeFullExecutionContext",
+                "PromptTypeShortExecutionContext",
+                "PromptTypeToolCallIDCollector",
+                "PromptTypeToolCallIDDetector",
+                "PromptTypeQuestionExecutionMonitor",
+                "PromptTypeQuestionTaskPlanner",
+                "PromptTypeTaskAssignmentWrapper"
+            ]
         },
         "models.ProviderInfo": {
             "type": "object",
@@ -9442,10 +10357,47 @@
                     "example": "my openai provider"
                 },
                 "type": {
-                    "type": "string",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/models.ProviderType"
+                        }
+                    ],
                     "example": "openai"
                 }
             }
+        },
+        "models.ProviderType": {
+            "type": "string",
+            "enum": [
+                "openai",
+                "anthropic",
+                "gemini",
+                "bedrock",
+                "ollama",
+                "custom",
+                "deepseek",
+                "glm",
+                "kimi",
+                "qwen",
+                "minimax",
+                "mistral",
+                "xai"
+            ],
+            "x-enum-varnames": [
+                "ProviderOpenAI",
+                "ProviderAnthropic",
+                "ProviderGemini",
+                "ProviderBedrock",
+                "ProviderOllama",
+                "ProviderCustom",
+                "ProviderDeepSeek",
+                "ProviderGLM",
+                "ProviderKimi",
+                "ProviderQwen",
+                "ProviderMiniMax",
+                "ProviderMistral",
+                "ProviderXAI"
+            ]
         },
         "models.ProviderUsageStats": {
             "type": "object",
@@ -9600,6 +10552,29 @@
                 }
             }
         },
+        "models.SearchEngineType": {
+            "type": "string",
+            "enum": [
+                "google",
+                "duckduckgo",
+                "tavily",
+                "firecrawl",
+                "traversaal",
+                "perplexity",
+                "browser",
+                "sploitus"
+            ],
+            "x-enum-varnames": [
+                "SearchEngineTypeGoogle",
+                "SearchEngineTypeDuckduckgo",
+                "SearchEngineTypeTavily",
+                "SearchEngineTypeFirecrawl",
+                "SearchEngineTypeTraversaal",
+                "SearchEngineTypePerplexity",
+                "SearchEngineTypeBrowser",
+                "SearchEngineTypeSploitus"
+            ]
+        },
         "models.Searchlog": {
             "type": "object",
             "required": [
@@ -9614,10 +10589,10 @@
                     "type": "string"
                 },
                 "engine": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.SearchEngineType"
                 },
                 "executor": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.MsgchainType"
                 },
                 "flow_id": {
                     "type": "integer",
@@ -9628,7 +10603,7 @@
                     "minimum": 0
                 },
                 "initiator": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.MsgchainType"
                 },
                 "query": {
                     "type": "string"
@@ -9701,7 +10676,7 @@
                     "type": "string"
                 },
                 "status": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.SubtaskStatus"
                 },
                 "task_id": {
                     "type": "integer",
@@ -9737,6 +10712,23 @@
                     "minimum": 0
                 }
             }
+        },
+        "models.SubtaskStatus": {
+            "type": "string",
+            "enum": [
+                "created",
+                "running",
+                "waiting",
+                "finished",
+                "failed"
+            ],
+            "x-enum-varnames": [
+                "SubtaskStatusCreated",
+                "SubtaskStatusRunning",
+                "SubtaskStatusWaiting",
+                "SubtaskStatusFinished",
+                "SubtaskStatusFailed"
+            ]
         },
         "models.SystemUsageResponse": {
             "type": "object",
@@ -9808,7 +10800,7 @@
                     "type": "string"
                 },
                 "status": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.TaskStatus"
                 },
                 "title": {
                     "type": "string"
@@ -9847,6 +10839,23 @@
                 }
             }
         },
+        "models.TaskStatus": {
+            "type": "string",
+            "enum": [
+                "created",
+                "running",
+                "waiting",
+                "finished",
+                "failed"
+            ],
+            "x-enum-varnames": [
+                "TaskStatusCreated",
+                "TaskStatusRunning",
+                "TaskStatusWaiting",
+                "TaskStatusFinished",
+                "TaskStatusFailed"
+            ]
+        },
         "models.TaskSubtasks": {
             "type": "object",
             "required": [
@@ -9875,7 +10884,7 @@
                     "type": "string"
                 },
                 "status": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.TaskStatus"
                 },
                 "subtasks": {
                     "type": "array",
@@ -9927,9 +10936,35 @@
                     "type": "string"
                 },
                 "type": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.TermlogType"
                 }
             }
+        },
+        "models.TermlogType": {
+            "type": "string",
+            "enum": [
+                "stdin",
+                "stdout",
+                "stderr"
+            ],
+            "x-enum-varnames": [
+                "TermlogTypeStdin",
+                "TermlogTypeStdout",
+                "TermlogTypeStderr"
+            ]
+        },
+        "models.TokenStatus": {
+            "type": "string",
+            "enum": [
+                "active",
+                "revoked",
+                "expired"
+            ],
+            "x-enum-varnames": [
+                "TokenStatusActive",
+                "TokenStatusRevoked",
+                "TokenStatusExpired"
+            ]
         },
         "models.Toolcall": {
             "type": "object",
@@ -9969,7 +11004,7 @@
                     "type": "string"
                 },
                 "status": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.ToolcallStatus"
                 },
                 "subtask_id": {
                     "type": "integer",
@@ -9983,6 +11018,21 @@
                     "type": "string"
                 }
             }
+        },
+        "models.ToolcallStatus": {
+            "type": "string",
+            "enum": [
+                "received",
+                "running",
+                "finished",
+                "failed"
+            ],
+            "x-enum-varnames": [
+                "ToolcallStatusReceived",
+                "ToolcallStatusRunning",
+                "ToolcallStatusFinished",
+                "ToolcallStatusFailed"
+            ]
         },
         "models.ToolcallsStats": {
             "type": "object",
@@ -10005,7 +11055,7 @@
                     "maxLength": 100
                 },
                 "status": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.TokenStatus"
                 }
             }
         },
@@ -10016,7 +11066,7 @@
             ],
             "properties": {
                 "answer_type": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.KnowledgeAnswerType"
                 },
                 "code_lang": {
                     "type": "string",
@@ -10031,7 +11081,7 @@
                     "maxLength": 1000
                 },
                 "guide_type": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.KnowledgeGuideType"
                 },
                 "question": {
                     "type": "string",
@@ -10106,10 +11156,10 @@
                     "minimum": 0
                 },
                 "status": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.UserStatus"
                 },
                 "type": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.UserType"
                 }
             }
         },
@@ -10155,10 +11205,10 @@
                     "minimum": 0
                 },
                 "status": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.UserStatus"
                 },
                 "type": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.UserType"
                 }
             }
         },
@@ -10203,10 +11253,10 @@
                     "minimum": 0
                 },
                 "status": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.UserStatus"
                 },
                 "type": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.UserType"
                 }
             }
         },
@@ -10251,12 +11301,49 @@
                     "minimum": 0
                 },
                 "status": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.UserStatus"
                 },
                 "type": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.UserType"
                 }
             }
+        },
+        "models.UserStatus": {
+            "type": "string",
+            "enum": [
+                "created",
+                "active",
+                "blocked"
+            ],
+            "x-enum-varnames": [
+                "UserStatusCreated",
+                "UserStatusActive",
+                "UserStatusBlocked"
+            ]
+        },
+        "models.UserType": {
+            "type": "string",
+            "enum": [
+                "local",
+                "oauth",
+                "api"
+            ],
+            "x-enum-varnames": [
+                "UserTypeLocal",
+                "UserTypeOAuth",
+                "UserTypeAPI"
+            ]
+        },
+        "models.VecstoreActionType": {
+            "type": "string",
+            "enum": [
+                "retrieve",
+                "store"
+            ],
+            "x-enum-varnames": [
+                "VecstoreActionTypeRetrieve",
+                "VecstoreActionTypeStore"
+            ]
         },
         "models.Vecstorelog": {
             "type": "object",
@@ -10270,13 +11357,13 @@
             ],
             "properties": {
                 "action": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.VecstoreActionType"
                 },
                 "created_at": {
                     "type": "string"
                 },
                 "executor": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.MsgchainType"
                 },
                 "filter": {
                     "type": "string"
@@ -10290,7 +11377,7 @@
                     "minimum": 0
                 },
                 "initiator": {
-                    "type": "string"
+                    "$ref": "#/definitions/models.MsgchainType"
                 },
                 "query": {
                     "type": "string"

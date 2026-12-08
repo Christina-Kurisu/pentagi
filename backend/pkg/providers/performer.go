@@ -14,6 +14,7 @@ import (
 	"pentagi/pkg/csum"
 	"pentagi/pkg/database"
 	"pentagi/pkg/graphiti"
+	"pentagi/pkg/mcp/disclosure"
 	obs "pentagi/pkg/observability"
 	"pentagi/pkg/observability/langfuse"
 	"pentagi/pkg/providers/pconfig"
@@ -65,7 +66,16 @@ func (fp *flowProvider) performAgentChain(
 	chain []llms.MessageContent,
 	executor tools.ContextToolsExecutor,
 	summarizer csum.Summarizer,
-) error {
+) (returnErr error) {
+	var scopeErr error
+	ctx, scopeErr = fp.mcpContext(ctx, executor)
+	if scopeErr != nil {
+		return scopeErr
+	}
+	defer func() { returnErr = disclosureError(ctx, returnErr) }()
+	if disclosure.Restricted(ctx) {
+		summarizer = nil
+	}
 	ctx, span := obs.Observer.NewSpan(ctx, obs.SpanKindInternal, "providers.flowProvider.performAgentChain")
 	defer span.End()
 
@@ -76,7 +86,7 @@ func (fp *flowProvider) performAgentChain(
 		summarizerHandler = fp.GetSummarizeResultHandler(taskID, subtaskID)
 	)
 
-	logger := logrus.WithContext(ctx).WithFields(enrichLogrusFields(fp.flowID, taskID, subtaskID, logrus.Fields{
+	logger := obs.Logger(ctx).WithFields(enrichLogrusFields(fp.flowID, taskID, subtaskID, logrus.Fields{
 		"provider":     fp.Type(),
 		"agent":        optAgentType,
 		"msg_chain_id": chainID,
@@ -162,6 +172,9 @@ func (fp *flowProvider) performAgentChain(
 		}
 
 		if len(result.funcCalls) == 0 {
+			if disclosure.Restricted(ctx) {
+				return nil
+			}
 			if optAgentType == pconfig.OptionsTypeAssistant {
 				fp.storeAgentResponseToGraphiti(ctx, groupID, optAgentType, result, taskID, subtaskID, chainID)
 				return fp.processAssistantResult(ctx, logger, chainID, chain, result, summarizer, summarizerHandler, rollLastUpdateTime())
@@ -330,7 +343,7 @@ func (fp *flowProvider) execToolCall(
 	funcName := toolCall.FunctionCall.Name
 	funcArgs := json.RawMessage(toolCall.FunctionCall.Arguments)
 
-	logger := logrus.WithContext(ctx).WithFields(enrichLogrusFields(fp.flowID, taskID, subtaskID, logrus.Fields{
+	logger := obs.Logger(ctx).WithFields(enrichLogrusFields(fp.flowID, taskID, subtaskID, logrus.Fields{
 		"agent":        fp.Type(),
 		"func_name":    funcName,
 		"func_args":    string(funcArgs)[:min(1000, len(funcArgs))],
@@ -379,6 +392,12 @@ func (fp *flowProvider) execToolCall(
 
 		response, err = executor.Execute(ctx, streamID, toolCall.ID, funcName, funcName, thinking, funcArgs)
 		if err != nil {
+			var terminal *tools.MCPExecutionError
+			if errors.As(err, &terminal) {
+				response = terminal.Response()
+				detector.lastResponse = response
+				return response, nil
+			}
 			if errors.Is(err, context.Canceled) {
 				return "", err
 			}
@@ -415,7 +434,7 @@ func (fp *flowProvider) execToolCall(
 		}
 	}
 
-	if monitor.shouldInvokeMentor(toolCall) && executor.IsFunctionExists(tools.AdviceToolName) {
+	if !disclosure.Restricted(ctx) && monitor.shouldInvokeMentor(toolCall) && executor.IsFunctionExists(tools.AdviceToolName) {
 		logger.WithFields(logrus.Fields{
 			"same_tool_count":  monitor.sameToolCount,
 			"total_call_count": monitor.totalCallCount,
@@ -452,7 +471,7 @@ func (fp *flowProvider) callWithRetries(
 		result  callResult
 	)
 
-	logger := logrus.WithContext(ctx).WithFields(enrichLogrusFields(fp.flowID, taskID, subtaskID, logrus.Fields{
+	logger := obs.Logger(ctx).WithFields(enrichLogrusFields(fp.flowID, taskID, subtaskID, logrus.Fields{
 		"agent":        fp.Type(),
 		"msg_chain_id": chainID,
 		"agent_type":   optAgentType,
@@ -496,6 +515,12 @@ func (fp *flowProvider) callWithRetries(
 				if toolCall.FunctionCall == nil {
 					continue
 				}
+				if disclosure.Restricted(ctx) {
+					owned := *toolCall.FunctionCall
+					toolCall.FunctionCall = &owned
+					result.funcCalls = append(result.funcCalls, toolCall)
+					continue
+				}
 				sanitizedArgs := cast.SanitizeJSONControlChars(toolCall.FunctionCall.Arguments)
 				if !json.Valid([]byte(sanitizedArgs)) {
 					logger.WithFields(logrus.Fields{
@@ -520,6 +545,9 @@ func (fp *flowProvider) callWithRetries(
 
 	for idx := 0; idx <= maxRetriesToCallAgentChain; idx++ {
 		if idx == maxRetriesToCallAgentChain {
+			if disclosure.Restricted(ctx) {
+				return nil, disclosure.ErrDenied
+			}
 			reflectorResult, err := fp.performCallerReflector(
 				ctx, optAgentType, chainID, taskID, subtaskID, chain, executor, executionContext, errs,
 			)
@@ -535,7 +563,7 @@ func (fp *flowProvider) callWithRetries(
 		}
 
 		var streamCb streaming.Callback
-		if fp.streamCb != nil {
+		if fp.streamCb != nil && !disclosure.Restricted(ctx) {
 			result.streamID = fp.callCounter.Add(1)
 			streamCb = func(ctx context.Context, chunk streaming.Chunk) error {
 				switch chunk.Type {
@@ -611,7 +639,7 @@ func (fp *flowProvider) callWithRetries(
 		}
 	}
 
-	if fp.streamCb != nil && result.streamID != 0 {
+	if fp.streamCb != nil && result.streamID != 0 && !disclosure.Restricted(ctx) {
 		_ = fp.streamCb(ctx, &StreamMessageChunk{
 			Type:     StreamMessageChunkTypeUpdate,
 			MsgType:  msgType,
@@ -647,7 +675,7 @@ func (fp *flowProvider) performReflector(
 		optAgentType = agentByChain[msgChainType]
 	)
 
-	logger := logrus.WithContext(ctx).WithFields(enrichLogrusFields(fp.flowID, taskID, subtaskID, logrus.Fields{
+	logger := obs.Logger(ctx).WithFields(enrichLogrusFields(fp.flowID, taskID, subtaskID, logrus.Fields{
 		"provider":     fp.Type(),
 		"agent":        optAgentType,
 		"origin":       optOriginType,
@@ -807,7 +835,7 @@ func (fp *flowProvider) performCallerReflector(
 	ctx, span := obs.Observer.NewSpan(ctx, obs.SpanKindInternal, "providers.flowProvider.performCallerReflector")
 	defer span.End()
 
-	logger := logrus.WithContext(ctx).WithFields(enrichLogrusFields(fp.flowID, taskID, subtaskID, logrus.Fields{
+	logger := obs.Logger(ctx).WithFields(enrichLogrusFields(fp.flowID, taskID, subtaskID, logrus.Fields{
 		"provider":     fp.Type(),
 		"agent":        optAgentType,
 		"msg_chain_id": chainID,
@@ -883,9 +911,12 @@ func (fp *flowProvider) processAssistantResult(
 ) error {
 	var err error
 
+	if disclosure.Restricted(ctx) {
+		return nil
+	}
 	processAssistantResultStartTime := time.Now()
 
-	if fp.streamCb != nil {
+	if fp.streamCb != nil && !disclosure.Restricted(ctx) {
 		if result.streamID == 0 {
 			result.streamID = fp.callCounter.Add(1)
 		}
@@ -943,6 +974,9 @@ func (fp *flowProvider) updateMsgChain(
 	chain []llms.MessageContent,
 	durationDelta float64,
 ) error {
+	if !disclosure.Allows(ctx, disclosure.Chain) {
+		return nil
+	}
 	chainBlob, err := json.Marshal(chain)
 	if err != nil {
 		return fmt.Errorf("failed to marshal msg chain: %w", err)
@@ -969,6 +1003,9 @@ func (fp *flowProvider) updateMsgChainUsage(
 	info map[string]any,
 	durationDelta float64,
 ) error {
+	if !disclosure.Allows(ctx, disclosure.Chain) {
+		return nil
+	}
 	usage := fp.GetUsage(info)
 	if usage.IsZero() {
 		return nil
@@ -1003,7 +1040,7 @@ func (fp *flowProvider) storeToGraphiti(
 	groupID string,
 	messages []graphiti.Message,
 ) error {
-	if fp.graphitiClient == nil || !fp.graphitiClient.IsEnabled() {
+	if !disclosure.Allows(ctx, disclosure.Graphiti) || fp.graphitiClient == nil || !fp.graphitiClient.IsEnabled() {
 		return nil
 	}
 
@@ -1037,7 +1074,7 @@ func (fp *flowProvider) storeAgentResponseToGraphiti(
 	taskID, subtaskID *int64,
 	chainID int64,
 ) {
-	if fp.graphitiClient == nil || !fp.graphitiClient.IsEnabled() {
+	if !disclosure.Allows(ctx, disclosure.Graphiti) || fp.graphitiClient == nil || !fp.graphitiClient.IsEnabled() {
 		return
 	}
 
@@ -1121,7 +1158,7 @@ func (fp *flowProvider) storeToolExecutionToGraphiti(
 	taskID, subtaskID *int64,
 	chainID int64,
 ) {
-	if fp.graphitiClient == nil || !fp.graphitiClient.IsEnabled() {
+	if !disclosure.Allows(ctx, disclosure.Graphiti) || fp.graphitiClient == nil || !fp.graphitiClient.IsEnabled() {
 		return
 	}
 
@@ -1243,4 +1280,37 @@ func correctorFailure(ctx context.Context, correctorErr error, funcName string, 
 		return correctorErr
 	}
 	return fmt.Errorf("failed to exec function '%s' and could not correct its arguments: %w", funcName, funcExecErr)
+}
+
+// MCP executors and trusted wrappers must retain this capability. The provider
+// marker is supplied by a local scripted implementation, never by its model name.
+func (fp *flowProvider) mcpContext(ctx context.Context, executor tools.ContextToolsExecutor) (context.Context, error) {
+	if scoped, ok := executor.(interface {
+		MCPDisclosure() (disclosure.Policy, bool)
+	}); ok {
+		if policy, enabled := scoped.MCPDisclosure(); enabled {
+			ctx = disclosure.Restrict(ctx, policy, true)
+		}
+	}
+	if !disclosure.Restricted(ctx) {
+		return ctx, nil
+	}
+	local, ok := fp.Provider.(interface{ MCPMockProvider() bool })
+	if !disclosure.Allows(ctx, disclosure.ModelMetadata) || !ok || !local.MCPMockProvider() {
+		return ctx, disclosure.ErrDenied
+	}
+	return ctx, nil
+}
+
+func disclosureError(ctx context.Context, err error) error {
+	if err == nil || !disclosure.Restricted(ctx) {
+		return err
+	}
+	if errors.Is(err, context.Canceled) {
+		return errors.Join(disclosure.ErrDenied, context.Canceled)
+	}
+	if errors.Is(err, context.DeadlineExceeded) {
+		return errors.Join(disclosure.ErrDenied, context.DeadlineExceeded)
+	}
+	return disclosure.ErrDenied
 }

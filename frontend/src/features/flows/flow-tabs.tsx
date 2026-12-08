@@ -5,6 +5,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import FlowAgents from '@/features/flows/agents/flow-agents';
 import FlowDashboard from '@/features/flows/dashboard/flow-dashboard';
 import FlowFiles from '@/features/flows/files/flow-files';
+import FlowMCP from '@/features/flows/mcp/flow-mcp';
 import FlowAssistantMessages from '@/features/flows/messages/flow-assistant-messages';
 import FlowAutomationMessages from '@/features/flows/messages/flow-automation-messages';
 import FlowScreenshots from '@/features/flows/screenshots/flow-screenshots';
@@ -13,6 +14,8 @@ import FlowTerminal from '@/features/flows/terminal/flow-terminal';
 import FlowTools from '@/features/flows/tools/flow-tools';
 import FlowVectorStores from '@/features/flows/vector-stores/flow-vector-stores';
 import { useBreakpoint } from '@/hooks/use-breakpoint';
+import { useFlow } from '@/providers/flow-provider';
+import { MCPProvider } from '@/providers/mcp-provider';
 
 interface FlowTabsProps {
     activeTab: string;
@@ -21,6 +24,7 @@ interface FlowTabsProps {
 
 function FlowTabs({ activeTab, onTabChange }: FlowTabsProps) {
     const { isDesktop } = useBreakpoint();
+    const { flowId } = useFlow();
 
     const previousActiveTabRef = useRef<string>(activeTab);
 
@@ -45,6 +49,7 @@ function FlowTabs({ activeTab, onTabChange }: FlowTabsProps) {
                         {!isDesktop && <TabsTrigger value="assistant">Assistant</TabsTrigger>}
                         {!isDesktop && <TabsTrigger value="dashboard">Dashboard</TabsTrigger>}
                         <TabsTrigger value="terminal">Terminal</TabsTrigger>
+                        <TabsTrigger value="mcp">MCP</TabsTrigger>
                         <TabsTrigger value="tasks">Tasks</TabsTrigger>
                         <TabsTrigger value="agents">Agents</TabsTrigger>
                         <TabsTrigger value="tools">Searches</TabsTrigger>
@@ -81,6 +86,14 @@ function FlowTabs({ activeTab, onTabChange }: FlowTabsProps) {
                 </TabsContent>
             )}
 
+            <TabsContent
+                className="mt-1 flex-1 overflow-auto"
+                value="mcp"
+            >
+                <MCPProvider flowId={flowId}>
+                    <FlowMCP />
+                </MCPProvider>
+            </TabsContent>
             <TabsContent
                 className="mt-1 flex-1 overflow-auto"
                 value="terminal"

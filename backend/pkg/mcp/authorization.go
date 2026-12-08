@@ -121,16 +121,8 @@ func (a *PolicyAuthority) admit(scope *requestScope, caller AuthorizationContext
 	if fault := a.callerFaultLocked(caller); fault != nil {
 		return fault
 	}
-	key := approvalKey{server: server, tool: name}
-	expected, approved := a.policy.contracts.approvals[key]
-	if !approved {
-		return denyApproval("tool_not_approved")
-	}
-	if expected != digest {
-		return denyApproval("contract_not_approved")
-	}
-	if _, permitted := a.policy.principals[key][caller.Principal]; !permitted {
-		return denyApproval("principal_not_allowed")
+	if fault := a.toolFaultLocked(caller, server, name, digest); fault != nil {
+		return fault
 	}
 	if scope.dispatched.Load() {
 		return denyApproval("dispatch_already_attempted")
@@ -189,4 +181,19 @@ func compileAuthorizationPolicy(config AuthorizationPolicy) (*authorizationSnaps
 
 func validPrincipal(principal Principal) bool {
 	return principal.UserID > 0 && (principal.TenantID == "" || serverNamePattern.MatchString(principal.TenantID)) && agentRolePattern.MatchString(principal.AgentRole)
+}
+
+func (a *PolicyAuthority) toolFaultLocked(caller AuthorizationContext, server, name, digest string) *RequestError {
+	key := approvalKey{server: server, tool: name}
+	expected, approved := a.policy.contracts.approvals[key]
+	if !approved {
+		return denyApproval("tool_not_approved")
+	}
+	if expected != digest {
+		return denyApproval("contract_not_approved")
+	}
+	if _, permitted := a.policy.principals[key][caller.Principal]; !permitted {
+		return denyApproval("principal_not_allowed")
+	}
+	return nil
 }

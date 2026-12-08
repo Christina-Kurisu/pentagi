@@ -1,0 +1,350 @@
+{
+  "config": {
+    "argv": [
+      "/tmp/pentagi-node/bin/node",
+      "/home/awkwardly/Projects/modified_source/pentagi/frontend/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "e2e/playwright.config.ts",
+      "e2e/specs/flows/mcp.spec.ts",
+      "e2e/specs/flows/tabs.spec.ts",
+      "--workers=1"
+    ],
+    "configFile": "/home/awkwardly/Projects/modified_source/pentagi/frontend/e2e/playwright.config.ts",
+    "rootDir": "/home/awkwardly/Projects/modified_source/pentagi/frontend/e2e/specs",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 600000,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/awkwardly/Projects/modified_source/pentagi/frontend/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mock-chromium",
+        "name": "mock-chromium",
+        "testDir": "/home/awkwardly/Projects/modified_source/pentagi/frontend/e2e/specs",
+        "testIgnore": [
+          "**/specs/real/**",
+          "**/specs/visual/**"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json",
+        {
+          "outputFile": "/home/awkwardly/Projects/modified_source/pentagi/frontend/e2e/test-results/results.json"
+        }
+      ],
+      [
+        "github",
+        null
+      ],
+      [
+        "list",
+        null
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "pnpm run build && pnpm exec vite preview",
+      "cwd": "/home/awkwardly/Projects/modified_source/pentagi/frontend/",
+      "env": {
+        "PORT": "8100",
+        "VITE_PORT": "8000",
+        "VITE_USE_HTTPS": "false"
+      },
+      "reuseExistingServer": false,
+      "timeout": 240000,
+      "url": "http://localhost:8100"
+    }
+  },
+  "suites": [
+    {
+      "title": "flows/mcp.spec.ts",
+      "file": "flows/mcp.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "owned MCP investigation controls",
+          "file": "flows/mcp.spec.ts",
+          "line": 44,
+          "column": 6,
+          "specs": [
+            {
+              "title": "sends an investigation key and displays exact untrusted report bytes",
+              "ok": true,
+              "tags": [
+                "flows"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mock-chromium",
+                  "projectName": "mock-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1060,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T07:21:53.218Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e312998a906a2184d83a-fee09a444ba44688d62d",
+              "file": "flows/mcp.spec.ts",
+              "line": 72,
+              "column": 5
+            },
+            {
+              "title": "halts further work without asserting remote cancellation",
+              "ok": true,
+              "tags": [
+                "flows"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mock-chromium",
+                  "projectName": "mock-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 964,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T07:21:54.345Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e312998a906a2184d83a-485378c35b1f199c8b37",
+              "file": "flows/mcp.spec.ts",
+              "line": 88,
+              "column": 5
+            },
+            {
+              "title": "reuses an unconfirmed delivery key across a full page reload",
+              "ok": true,
+              "tags": [
+                "flows"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mock-chromium",
+                  "projectName": "mock-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1705,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T07:21:55.317Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e312998a906a2184d83a-069ab7c0f6c80c1f068f",
+              "file": "flows/mcp.spec.ts",
+              "line": 99,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "flows/tabs.spec.ts",
+      "file": "flows/tabs.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "flow detail tabs",
+          "file": "flows/tabs.spec.ts",
+          "line": 12,
+          "column": 6,
+          "specs": [
+            {
+              "title": "each tab renders its populated content",
+              "ok": true,
+              "tags": [
+                "flows"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mock-chromium",
+                  "projectName": "mock-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1570,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T07:21:57.041Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "fa74285c8577d5143f6a-a1159558bf64d0824342",
+              "file": "flows/tabs.spec.ts",
+              "line": 15,
+              "column": 5
+            },
+            {
+              "title": "the screenshot image decodes from its REST endpoint",
+              "ok": true,
+              "tags": [
+                "flows"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mock-chromium",
+                  "projectName": "mock-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 912,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T07:21:58.618Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "fa74285c8577d5143f6a-2fea82556f9219463d55",
+              "file": "flows/tabs.spec.ts",
+              "line": 30,
+              "column": 5
+            },
+            {
+              "title": "renders screenshots in the order the server sent, without re-sorting them",
+              "ok": true,
+              "tags": [
+                "flows"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mock-chromium",
+                  "projectName": "mock-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 868,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T07:21:59.537Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "fa74285c8577d5143f6a-e81888168c644884520d",
+              "file": "flows/tabs.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-08T07:21:30.883Z",
+    "duration": 29570.499,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

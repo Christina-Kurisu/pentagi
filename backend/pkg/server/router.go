@@ -207,6 +207,7 @@ func NewRouter(
 	providerService := services.NewProviderService(providers)
 	settingsService := services.NewSettingsService(cfg)
 	flowService := services.NewFlowService(orm, db, providers, controller, subscriptions)
+	mcpService := services.NewMCPService(db, cfg, controller)
 	flowFileService := services.NewFlowFileService(orm, cfg.DataDir, cfg.TenantPrefix(), dockerClient, subscriptions)
 	resourceService := services.NewResourceService(orm, cfg.DataDir, subscriptions)
 	taskService := services.NewTaskService(orm)
@@ -319,6 +320,7 @@ func NewRouter(
 		assistantlog: assistantlogService,
 		container:    containerService,
 		flow:         flowService,
+		mcp:          mcpService,
 		flowFile:     flowFileService,
 		graphql:      graphqlService,
 		knowledge:    knowledgeService,
@@ -453,6 +455,7 @@ type privateServices struct {
 	assistantlog *services.AssistantlogService
 	container    *services.ContainerService
 	flow         *services.FlowService
+	mcp          *services.MCPService
 	flowFile     *services.FlowFileService
 	graphql      *services.GraphqlService
 	knowledge    *services.KnowledgeService
@@ -491,6 +494,9 @@ func registerPrivateRoutes(tokenTier, userTier *gin.RouterGroup, svc privateServ
 	setProvidersGroup(tokenTier, svc.provider)
 	setSettingsGroup(tokenTier, svc.settings)
 	setFlowsGroup(tokenTier, svc.flow)
+	if svc.mcp != nil {
+		services.RegisterMCPRoutes(tokenTier, svc.mcp)
+	}
 	setFlowFilesGroup(tokenTier, svc.flowFile)
 	setResourcesGroup(tokenTier, svc.resource)
 	setTasksGroup(tokenTier, svc.task)

@@ -64,10 +64,13 @@ const (
 	StoreAgentResultToolType
 	StoreVectorDbToolType
 	BarrierToolType
+	MCPToolType
 )
 
 func (t ToolType) String() string {
 	switch t {
+	case MCPToolType:
+		return "mcp"
 	case EnvironmentToolType:
 		return "environment"
 	case SearchNetworkToolType:

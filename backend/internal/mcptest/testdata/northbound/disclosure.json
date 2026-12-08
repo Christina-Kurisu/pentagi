@@ -1,0 +1,22 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "MCP_PRIVATE_RESULT_9F31; untrusted synthetic partial observation"
+    }
+  ],
+  "structuredContent": {
+    "origin": "synthetic-fixture",
+    "evidence_id": "synthetic:evidence-original-7",
+    "parent_id": "synthetic:evidence-parent-3",
+    "partial": true,
+    "omissions": [
+      "symbols unavailable"
+    ],
+    "address": 18446744073709551615
+  },
+  "_meta": {
+    "source": "synthetic:original",
+    "provenance": "MCP_PRIVATE_META_8D12"
+  }
+}

@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -346,5 +347,58 @@ func TestJournal_OpenDurableWorkspaceRegistry_RejectsInconsistentOutcomeFlags(t 
 				t.Fatalf("inconsistent record opened: %v, %v", restored, err)
 			}
 		})
+	}
+}
+
+func TestJournal_Bind_RejectsSnapshotsBeyondReaderBudget(t *testing.T) {
+	fixture, path := newDurableBoundMock(t, mcptest.Options{})
+	journal := fixture.registry.journal
+	journal.mu.Lock()
+	data := journal.data
+	journal.mu.Unlock()
+	first := data.Records[0]
+	for i := 1; i < 1023; i++ {
+		record := first
+		record.ID = uint64(i + 1)
+		record.Identity.InstanceID = fmt.Sprintf("retired-%d", i)
+		record.Config.URL = fmt.Sprintf("%s/retired/%d", first.Config.URL, i)
+		record.Released, record.Closed, record.LocalCloseDone = true, true, true
+		record.ReleaseGeneration, record.VerificationRef = 2, "synthetic:budget"
+		data.Records = append(data.Records, record)
+	}
+	data.LastID, data.Revision = 1023, 10000
+	for i := 0; i < 2365; i++ {
+		data.Invocations = append(data.Invocations, invocationRecord{BindingID: first.ID, CallID: fmt.Sprintf("retained-%d", i), Role: "pentester", ModelName: "mcp_fixture_metadata", ContractSHA256: strings.Repeat("a", 64), CatalogRevision: strings.Repeat("a", 64), ArgumentsSHA256: strings.Repeat("a", 64), PolicyRevision: 1, Complete: true, Outcome: NotDispatched, Semantic: "not_evaluated"})
+	}
+	raw, err := json.Marshal(data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := parseBoundedJSON(raw, false); err != nil {
+		t.Fatalf("budget fixture must be readable before adding a binding: %v", err)
+	}
+	if err := os.WriteFile(filepath.Join(path, "bindings.json"), raw, 0600); err != nil {
+		t.Fatal(err)
+	}
+	journal.mu.Lock()
+	journal.data = data
+	journal.mu.Unlock()
+	config := fixture.config
+	config.URL += "/additional"
+	binding, err := fixture.registry.Bind(config, WorkspaceIdentity{WorkspaceID: "additional-workspace", InstanceID: "additional-instance", Generation: 1}, WorkspaceOwner{TenantID: "lab", UserID: 7, FlowID: 42}, fixture.authority)
+	if binding != nil || !errors.Is(err, ErrJournalUnavailable) {
+		t.Fatalf("unreadable snapshot committed: binding=%v, error=%v", binding, err)
+	}
+	after, err := os.ReadFile(filepath.Join(path, "bindings.json"))
+	if err != nil || !bytes.Equal(raw, after) {
+		t.Fatalf("failed transaction replaced readable state: %v", err)
+	}
+	_ = fixture.registry.Shutdown(context.Background())
+	reopened, err := OpenDurableWorkspaceRegistry(path)
+	if err != nil {
+		t.Fatalf("last valid snapshot cannot reopen: %v", err)
+	}
+	if err := reopened.Shutdown(context.Background()); err != nil {
+		t.Fatal(err)
 	}
 }

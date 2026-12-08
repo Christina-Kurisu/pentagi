@@ -337,3 +337,42 @@ func verifiedRecovery(ctx context.Context, request RecoveryRequest) (RecoveryPro
 	return RecoveryProof{Action: request.Action, ReplacementConfig: request.ReplacementConfig, RecordID: request.RecordID, RecordVersion: request.RecordVersion, Owner: request.Owner, PreviousIdentity: request.Identity, NextGeneration: request.Identity.Generation + 1,
 		WorkResolved: true, CleanupConfirmed: true, EvidenceResolved: true, EvidenceReference: "synthetic:verified-recovery"}, nil
 }
+
+func deploymentDocumentJSON(url, token string) map[string]any {
+	return map[string]any{"version": 1, "profile": "fixed-owner-v1", "servers": []any{map[string]any{"name": "fixture", "url": url, "token_file": token}}, "workspaces": []any{map[string]any{"server": "fixture", "tenant_id": "lab", "user_id": 7, "flow_id": 41, "workspace_id": "mock-workspace-001", "instance_id": "mock-instance-001", "generation": 1, "roles": []any{"pentester"}, "disclosure": "operator_only", "approvals": []any{}}}}
+}
+
+func deploymentScope(document map[string]any) map[string]any {
+	return document["workspaces"].([]any)[0].(map[string]any)
+}
+
+func writeDeployment(t *testing.T, document map[string]any) string {
+	t.Helper()
+	raw, err := json.Marshal(document)
+	if err != nil {
+		t.Fatal(err)
+	}
+	path := filepath.Join(t.TempDir(), "deployment.json")
+	if err := os.WriteFile(path, raw, 0600); err != nil {
+		t.Fatal(err)
+	}
+	return path
+}
+
+func newInvocationRig(t *testing.T, options mcptest.Options) (boundFixture, *Deployment, InvocationRequest, string) {
+	t.Helper()
+	fixture, path := newDurableBoundMock(t, options)
+	prepareBoundMock(t, &fixture)
+	catalog, _, err := fixture.binding.Catalog(fixture.caller)
+	if err != nil {
+		t.Fatal(err)
+	}
+	request := InvocationRequest{CallID: "call-durable", ModelName: fixture.modelName, CatalogRevision: catalog.Revision, Arguments: json.RawMessage(`{"fixture_id":"synthetic-x64-001"}`)}
+	for _, tool := range catalog.Tools {
+		if tool.ModelName == request.ModelName {
+			request.ContractSHA256 = tool.ContractSHA256
+		}
+	}
+	deployment := &Deployment{registry: fixture.registry, entries: map[string]*deploymentEntry{"fixture": {binding: fixture.binding, owner: fixture.owner, config: fixture.config, identity: fixture.identity, authority: fixture.authority, roles: map[string]bool{"pentester": true}}}}
+	return fixture, deployment, request, path
+}

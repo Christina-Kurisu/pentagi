@@ -65,7 +65,7 @@ func TestCorpus_DefaultCorpus_PreservesIndependentIdentityAndCopies(t *testing.T
 		t.Fatal(err)
 	}
 	manifest := corpus.Manifest()
-	if manifest.Version != 1 || manifest.FixtureID != "synthetic-x64-001" || len(manifest.Fixtures) != 19 || len(manifest.Sources) != 2 || manifest.Sources[1].Blob != "5f10c0399e5dc7f9d23d4fe1f6130dfb1b25f28d" {
+	if manifest.Version != 1 || manifest.FixtureID != "synthetic-x64-001" || len(manifest.Fixtures) != 20 || len(manifest.Sources) != 2 || manifest.Sources[1].Blob != "5f10c0399e5dc7f9d23d4fe1f6130dfb1b25f28d" {
 		t.Fatalf("manifest=%+v", manifest)
 	}
 	artifact, err := corpus.Read("artifact")

@@ -468,8 +468,13 @@ func TestClient_CallTool_BlocksDependentWorkAfterDispatchedFault(t *testing.T) {
 			if history, current := client.Catalog(); current || history.Revision != catalog.Revision {
 				t.Fatal("uncertain call left a current catalog")
 			}
+			closeCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+			defer cancel()
+			if err := client.Close(closeCtx); err != nil {
+				t.Fatal(err)
+			}
 			state := waitMockState(t, server, func(s mcptest.Snapshot) bool { return s.Active == 0 && s.Counters.CleanupSettled == 1 })
-			if state.Counters.Received != 4 || state.Counters.Started != 1 || state.Counters.Produced != 1 {
+			if state.Counters.Received != 5 || state.Counters.SessionDeletes != 1 || state.Counters.Started != 1 || state.Counters.Produced != 1 {
 				t.Fatalf("call replayed=%+v", state.Counters)
 			}
 		})

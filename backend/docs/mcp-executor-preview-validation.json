@@ -1,0 +1,765 @@
+{
+  "date": "2026-12-07",
+  "scope": "S3.1 approved inventory and scoped native executor preview registration",
+  "status": "S3.1 complete for local/mock approved inventory and native executor preview registration; execution and production agent exposure remain blocked",
+  "mutation_limits": {
+    "seconds": 60,
+    "family_rss_bytes": 1073741824,
+    "sequential": true,
+    "throwaway_tree": true
+  },
+  "baseline": {
+    "name": "baseline",
+    "command": [
+      "/tmp/pentagi-go-toolchain/go/bin/go",
+      "test",
+      "-p",
+      "1",
+      "-race",
+      "-json",
+      "-count=1",
+      "-timeout=40s",
+      "-run",
+      "TestInventory_|TestMCP_",
+      "./pkg/mcp",
+      "./pkg/tools"
+    ],
+    "returncode": 0,
+    "seconds": 29.282,
+    "peak_family_rss_bytes": 922349568,
+    "limit_exceeded": null,
+    "failures": [],
+    "passed_test_events": 15
+  },
+  "mutants": [
+    {
+      "name": "approved_filter",
+      "command": [
+        "/tmp/pentagi-go-toolchain/go/bin/go",
+        "test",
+        "-p",
+        "1",
+        "-race",
+        "-json",
+        "-count=1",
+        "-timeout=40s",
+        "-run",
+        "TestInventory_",
+        "./pkg/mcp"
+      ],
+      "returncode": 1,
+      "seconds": 1.812,
+      "peak_family_rss_bytes": 287870976,
+      "limit_exceeded": null,
+      "failures": [
+        "TestInventory_ApprovedTools_CopiesOnlyCurrentExactScopedGrants"
+      ],
+      "passed_test_events": 0,
+      "change": {
+        "file": "backend/pkg/mcp/inventory.go",
+        "before": "if binding.authority.toolFaultLocked(caller.AuthorizationContext, catalog.Server, tool.RawName, tool.ContractSHA256) != nil {",
+        "after": "if false && binding.authority.toolFaultLocked(caller.AuthorizationContext, catalog.Server, tool.RawName, tool.ContractSHA256) != nil {"
+      }
+    },
+    {
+      "name": "executor_tenant_scope",
+      "command": [
+        "/tmp/pentagi-go-toolchain/go/bin/go",
+        "test",
+        "-p",
+        "1",
+        "-race",
+        "-json",
+        "-count=1",
+        "-timeout=40s",
+        "-run",
+        "TestMCP_",
+        "./pkg/tools"
+      ],
+      "returncode": 1,
+      "seconds": 8.323,
+      "peak_family_rss_bytes": 970375168,
+      "limit_exceeded": null,
+      "failures": [
+        "TestMCP_GetCustomExecutor_RejectsForeignScopesAndCollisions/executor_tenant",
+        "TestMCP_GetCustomExecutor_RejectsForeignScopesAndCollisions"
+      ],
+      "passed_test_events": 12,
+      "change": {
+        "file": "backend/pkg/tools/mcp.go",
+        "before": "caller.Principal.TenantID != fte.cfg.TenantID",
+        "after": "false"
+      }
+    },
+    {
+      "name": "executor_user_scope",
+      "command": [
+        "/tmp/pentagi-go-toolchain/go/bin/go",
+        "test",
+        "-p",
+        "1",
+        "-race",
+        "-json",
+        "-count=1",
+        "-timeout=40s",
+        "-run",
+        "TestMCP_",
+        "./pkg/tools"
+      ],
+      "returncode": 1,
+      "seconds": 8.082,
+      "peak_family_rss_bytes": 854097920,
+      "limit_exceeded": null,
+      "failures": [
+        "TestMCP_GetCustomExecutor_RejectsForeignScopesAndCollisions/executor_user",
+        "TestMCP_GetCustomExecutor_RejectsForeignScopesAndCollisions"
+      ],
+      "passed_test_events": 12,
+      "change": {
+        "file": "backend/pkg/tools/mcp.go",
+        "before": "caller.Principal.UserID != fte.userID",
+        "after": "false"
+      }
+    },
+    {
+      "name": "executor_flow_scope",
+      "command": [
+        "/tmp/pentagi-go-toolchain/go/bin/go",
+        "test",
+        "-p",
+        "1",
+        "-race",
+        "-json",
+        "-count=1",
+        "-timeout=40s",
+        "-run",
+        "TestMCP_",
+        "./pkg/tools"
+      ],
+      "returncode": 1,
+      "seconds": 8.503,
+      "peak_family_rss_bytes": 983781376,
+      "limit_exceeded": null,
+      "failures": [
+        "TestMCP_GetCustomExecutor_RejectsForeignScopesAndCollisions/executor_flow",
+        "TestMCP_GetCustomExecutor_RejectsForeignScopesAndCollisions",
+        "TestMCP_GetPentesterExecutor_UsesTheSameScopedPreviewRegistration"
+      ],
+      "passed_test_events": 11,
+      "change": {
+        "file": "backend/pkg/tools/mcp.go",
+        "before": "caller.FlowID != fte.flowID",
+        "after": "false"
+      }
+    },
+    {
+      "name": "pentester_only_scope",
+      "command": [
+        "/tmp/pentagi-go-toolchain/go/bin/go",
+        "test",
+        "-p",
+        "1",
+        "-race",
+        "-json",
+        "-count=1",
+        "-timeout=40s",
+        "-run",
+        "TestMCP_",
+        "./pkg/tools"
+      ],
+      "returncode": 1,
+      "seconds": 13.618,
+      "peak_family_rss_bytes": 926208000,
+      "limit_exceeded": null,
+      "failures": [
+        "TestMCP_GetCustomExecutor_RejectsForeignScopesAndCollisions/role",
+        "TestMCP_GetCustomExecutor_RejectsForeignScopesAndCollisions"
+      ],
+      "passed_test_events": 12,
+      "change": {
+        "file": "backend/pkg/tools/mcp.go",
+        "before": "caller.Principal.AgentRole != string(database.MsgchainTypePentester)",
+        "after": "func() bool { _ = database.MsgchainTypePentester; return false }()"
+      }
+    },
+    {
+      "name": "preview_before_sinks",
+      "command": [
+        "/tmp/pentagi-go-toolchain/go/bin/go",
+        "test",
+        "-p",
+        "1",
+        "-race",
+        "-json",
+        "-count=1",
+        "-timeout=40s",
+        "-run",
+        "TestMCP_",
+        "./pkg/tools"
+      ],
+      "returncode": 1,
+      "seconds": 8.205,
+      "peak_family_rss_bytes": 856666112,
+      "limit_exceeded": null,
+      "failures": [
+        "TestMCP_GetCustomExecutor_RegistersCopiedApprovedPreviewsAndBlocksBeforeSinks"
+      ],
+      "passed_test_events": 13,
+      "change": {
+        "file": "backend/pkg/tools/executor.go",
+        "before": "if _, remote := ce.mcpTools[name]; remote {",
+        "after": "if _, remote := ce.mcpTools[name]; false && remote {"
+      }
+    },
+    {
+      "name": "copied_schema",
+      "command": [
+        "/tmp/pentagi-go-toolchain/go/bin/go",
+        "test",
+        "-p",
+        "1",
+        "-race",
+        "-json",
+        "-count=1",
+        "-timeout=40s",
+        "-run",
+        "TestMCP_",
+        "./pkg/tools"
+      ],
+      "returncode": 1,
+      "seconds": 8.079,
+      "peak_family_rss_bytes": 950317056,
+      "limit_exceeded": null,
+      "failures": [
+        "TestMCP_GetCustomExecutor_RegistersCopiedApprovedPreviewsAndBlocksBeforeSinks"
+      ],
+      "passed_test_events": 13,
+      "change": {
+        "file": "backend/pkg/tools/executor.go",
+        "before": "definition.Parameters = append(json.RawMessage(nil), definition.Parameters.(json.RawMessage)...)",
+        "after": "definition.Parameters = ce.definitions[idx].Parameters"
+      }
+    },
+    {
+      "name": "copied_definition",
+      "command": [
+        "/tmp/pentagi-go-toolchain/go/bin/go",
+        "test",
+        "-p",
+        "1",
+        "-race",
+        "-json",
+        "-count=1",
+        "-timeout=40s",
+        "-run",
+        "TestMCP_",
+        "./pkg/tools"
+      ],
+      "returncode": 1,
+      "seconds": 8.106,
+      "peak_family_rss_bytes": 860143616,
+      "limit_exceeded": null,
+      "failures": [
+        "TestMCP_GetCustomExecutor_RegistersCopiedApprovedPreviewsAndBlocksBeforeSinks"
+      ],
+      "passed_test_events": 13,
+      "change": {
+        "file": "backend/pkg/tools/executor.go",
+        "before": "Function: &definition",
+        "after": "Function: &ce.definitions[idx]"
+      }
+    },
+    {
+      "name": "copied_constructor_handlers",
+      "command": [
+        "/tmp/pentagi-go-toolchain/go/bin/go",
+        "test",
+        "-p",
+        "1",
+        "-race",
+        "-json",
+        "-count=1",
+        "-timeout=40s",
+        "-run",
+        "TestMCP_",
+        "./pkg/tools"
+      ],
+      "returncode": 1,
+      "seconds": 8.192,
+      "peak_family_rss_bytes": 974495744,
+      "limit_exceeded": null,
+      "failures": [
+        "TestMCP_GetCustomExecutor_RegistersCopiedApprovedPreviewsAndBlocksBeforeSinks"
+      ],
+      "passed_test_events": 13,
+      "change": {
+        "file": "backend/pkg/tools/tools.go",
+        "before": "cfg.Handlers = maps.Clone(cfg.Handlers)",
+        "after": "_ = maps.Clone(cfg.Handlers)"
+      }
+    },
+    {
+      "name": "metadata_revision",
+      "command": [
+        "/tmp/pentagi-go-toolchain/go/bin/go",
+        "test",
+        "-p",
+        "1",
+        "-race",
+        "-json",
+        "-count=1",
+        "-timeout=40s",
+        "-run",
+        "TestMCP_",
+        "./pkg/tools"
+      ],
+      "returncode": 1,
+      "seconds": 8.069,
+      "peak_family_rss_bytes": 859881472,
+      "limit_exceeded": null,
+      "failures": [
+        "TestMCP_GetCustomExecutor_RegistersCopiedApprovedPreviewsAndBlocksBeforeSinks"
+      ],
+      "passed_test_events": 13,
+      "change": {
+        "file": "backend/pkg/tools/mcp.go",
+        "before": "PolicyRevision: inventory.PolicyRevision",
+        "after": "PolicyRevision: 0"
+      }
+    },
+    {
+      "name": "local_classification",
+      "command": [
+        "/tmp/pentagi-go-toolchain/go/bin/go",
+        "test",
+        "-p",
+        "1",
+        "-race",
+        "-json",
+        "-count=1",
+        "-timeout=40s",
+        "-run",
+        "TestMCP_",
+        "./pkg/tools"
+      ],
+      "returncode": 1,
+      "seconds": 8.991,
+      "peak_family_rss_bytes": 853237760,
+      "limit_exceeded": null,
+      "failures": [
+        "TestMCP_GetCustomExecutor_RegistersCopiedApprovedPreviewsAndBlocksBeforeSinks"
+      ],
+      "passed_test_events": 13,
+      "change": {
+        "file": "backend/pkg/tools/mcp.go",
+        "before": "return MCPToolType",
+        "after": "return NoneToolType"
+      }
+    },
+    {
+      "name": "pentester_registration",
+      "command": [
+        "/tmp/pentagi-go-toolchain/go/bin/go",
+        "test",
+        "-p",
+        "1",
+        "-race",
+        "-json",
+        "-count=1",
+        "-timeout=40s",
+        "-run",
+        "TestMCP_",
+        "./pkg/tools"
+      ],
+      "returncode": 1,
+      "seconds": 8.578,
+      "peak_family_rss_bytes": 976433152,
+      "limit_exceeded": null,
+      "failures": [
+        "TestMCP_GetPentesterExecutor_UsesTheSameScopedPreviewRegistration"
+      ],
+      "passed_test_events": 13,
+      "change": {
+        "file": "backend/pkg/tools/tools.go",
+        "before": "func (fte *flowToolsExecutor) GetPentesterExecutor(cfg PentesterExecutorConfig) (ContextToolsExecutor, error) {\n\tif cfg.HackResult == nil {\n\t\treturn nil, fmt.Errorf(\"hack result handler is required\")\n\t}\n\n\tif cfg.Adviser == nil {\n\t\treturn nil, fmt.Errorf(\"adviser handler is required\")\n\t}\n\n\tif cfg.Coder == nil {\n\t\treturn nil, fmt.Errorf(\"coder handler is required\")\n\t}\n\n\tif cfg.Installer == nil {\n\t\treturn nil, fmt.Errorf(\"installer handler is required\")\n\t}\n\n\tif cfg.Memorist == nil {\n\t\treturn nil, fmt.Errorf(\"memorist handler is required\")\n\t}\n\n\tif cfg.Searcher == nil {\n\t\treturn nil, fmt.Errorf(\"searcher handler is required\")\n\t}\n\n\tcontainer, err := fte.db.GetFlowPrimaryContainer(context.Background(), fte.flowID)\n\tif err != nil {\n\t\treturn nil, fmt.Errorf(\"failed to get container %d: %w\", fte.flowID, err)\n\t}\n\n\tterm := NewTerminalTool(\n\t\tfte.flowID,\n\t\tcfg.TaskID,\n\t\tcfg.SubtaskID,\n\t\tcontainer.ID,\n\t\tcontainer.LocalID.String,\n\t\tfte.cfg.TenantPrefix(),\n\t\tfte.docker,\n\t\tfte.tlp,\n\t\ttime.Duration(fte.cfg.TerminalToolTimeout)*time.Second,\n\t)\n\n\tce := &customExecutor{\n\t\tuserID:    fte.userID,\n\t\tflowID:    fte.flowID,\n\t\ttaskID:    cfg.TaskID,\n\t\tsubtaskID: cfg.SubtaskID,\n\t\tmlp:       fte.mlp,\n\t\ttclp:      fte.tclp,\n\t\treplacer:  fte.replacer,\n\t\tvslp:      fte.vslp,\n\t\tdb:        fte.db,\n\t\tstore:     fte.store,\n\t\tdefinitions: []llms.FunctionDefinition{\n\t\t\tregistryDefinitions[HackResultToolName],\n\t\t\tregistryDefinitions[AdviceToolName],\n\t\t\tregistryDefinitions[CoderToolName],\n\t\t\tregistryDefinitions[MaintenanceToolName],\n\t\t\tregistryDefinitions[MemoristToolName],\n\t\t\tregistryDefinitions[SearchToolName],\n\t\t\tregistryDefinitions[TerminalToolName],\n\t\t\tregistryDefinitions[FileToolName],\n\t\t},\n\t\thandlers: map[string]ExecutorHandler{\n\t\t\tHackResultToolName:  cfg.HackResult,\n\t\t\tAdviceToolName:      cfg.Adviser,\n\t\t\tCoderToolName:       cfg.Coder,\n\t\t\tMaintenanceToolName: cfg.Installer,\n\t\t\tMemoristToolName:    cfg.Memorist,\n\t\t\tSearchToolName:      cfg.Searcher,\n\t\t\tTerminalToolName:    term.Handle,\n\t\t\tFileToolName:        term.Handle,\n\t\t},\n\t\tbarriers: map[string]struct{}{\n\t\t\tHackResultToolName: {},\n\t\t},\n\t\tsummarizer: cfg.Summarizer,\n\t}\n\n\tbrowser := NewBrowserTool(\n\t\tfte.flowID,\n\t\tcfg.TaskID,\n\t\tcfg.SubtaskID,\n\t\tfte.cfg.DataDir,\n\t\tfte.cfg.ScraperPrivateURL,\n\t\tfte.cfg.ScraperPublicURL,\n\t\tfte.scp,\n\t)\n\tif browser.IsAvailable() {\n\t\tce.definitions = append(ce.definitions, registryDefinitions[BrowserToolName])\n\t\tce.handlers[BrowserToolName] = browser.Handle\n\t}\n\n\tguide := NewGuideTool(\n\t\tfte.userID,\n\t\tfte.flowID,\n\t\tcfg.TaskID,\n\t\tcfg.SubtaskID,\n\t\tfte.replacer,\n\t\tfte.store,\n\t\tfte.embedder,\n\t\tfte.db,\n\t\tfte.cfg.EmbeddingMaxTextBytes,\n\t\tfte.vslp,\n\t\tfte.knp,\n\t)\n\tif guide.IsAvailable() {\n\t\tce.definitions = append(ce.definitions, registryDefinitions[StoreGuideToolName])\n\t\tce.definitions = append(ce.definitions, registryDefinitions[SearchGuideToolName])\n\t\tce.handlers[StoreGuideToolName] = guide.Handle\n\t\tce.handlers[SearchGuideToolName] = guide.Handle\n\t}\n\n\tgraphitiSearch := NewGraphitiSearchTool(\n\t\tfte.flowID,\n\t\tcfg.TaskID,\n\t\tcfg.SubtaskID,\n\t\tfte.cfg.GroupID(fte.flowID),\n\t\tfte.graphitiClient,\n\t)\n\tif graphitiSearch.IsAvailable() {\n\t\tce.definitions = append(ce.definitions, registryDefinitions[GraphitiSearchToolName])\n\t\tce.handlers[GraphitiSearchToolName] = graphitiSearch.Handle\n\t}\n\n\twebSearch := buildWebSearch(fte, cfg.TaskID, cfg.SubtaskID, cfg.Summarizer)\n\tif webSearch.IsAvailable() {\n\t\tce.definitions = append(ce.definitions, registryDefinitions[WebSearchToolName])\n\t\tce.handlers[WebSearchToolName] = webSearch.Handle\n\t}\n\n\tprepared, err := fte.prepareMCPPreview(ce, cfg.MCPPreview)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\treturn prepared, nil\n}\n\n",
+        "after": "func (fte *flowToolsExecutor) GetPentesterExecutor(cfg PentesterExecutorConfig) (ContextToolsExecutor, error) {\n\tif cfg.HackResult == nil {\n\t\treturn nil, fmt.Errorf(\"hack result handler is required\")\n\t}\n\n\tif cfg.Adviser == nil {\n\t\treturn nil, fmt.Errorf(\"adviser handler is required\")\n\t}\n\n\tif cfg.Coder == nil {\n\t\treturn nil, fmt.Errorf(\"coder handler is required\")\n\t}\n\n\tif cfg.Installer == nil {\n\t\treturn nil, fmt.Errorf(\"installer handler is required\")\n\t}\n\n\tif cfg.Memorist == nil {\n\t\treturn nil, fmt.Errorf(\"memorist handler is required\")\n\t}\n\n\tif cfg.Searcher == nil {\n\t\treturn nil, fmt.Errorf(\"searcher handler is required\")\n\t}\n\n\tcontainer, err := fte.db.GetFlowPrimaryContainer(context.Background(), fte.flowID)\n\tif err != nil {\n\t\treturn nil, fmt.Errorf(\"failed to get container %d: %w\", fte.flowID, err)\n\t}\n\n\tterm := NewTerminalTool(\n\t\tfte.flowID,\n\t\tcfg.TaskID,\n\t\tcfg.SubtaskID,\n\t\tcontainer.ID,\n\t\tcontainer.LocalID.String,\n\t\tfte.cfg.TenantPrefix(),\n\t\tfte.docker,\n\t\tfte.tlp,\n\t\ttime.Duration(fte.cfg.TerminalToolTimeout)*time.Second,\n\t)\n\n\tce := &customExecutor{\n\t\tuserID:    fte.userID,\n\t\tflowID:    fte.flowID,\n\t\ttaskID:    cfg.TaskID,\n\t\tsubtaskID: cfg.SubtaskID,\n\t\tmlp:       fte.mlp,\n\t\ttclp:      fte.tclp,\n\t\treplacer:  fte.replacer,\n\t\tvslp:      fte.vslp,\n\t\tdb:        fte.db,\n\t\tstore:     fte.store,\n\t\tdefinitions: []llms.FunctionDefinition{\n\t\t\tregistryDefinitions[HackResultToolName],\n\t\t\tregistryDefinitions[AdviceToolName],\n\t\t\tregistryDefinitions[CoderToolName],\n\t\t\tregistryDefinitions[MaintenanceToolName],\n\t\t\tregistryDefinitions[MemoristToolName],\n\t\t\tregistryDefinitions[SearchToolName],\n\t\t\tregistryDefinitions[TerminalToolName],\n\t\t\tregistryDefinitions[FileToolName],\n\t\t},\n\t\thandlers: map[string]ExecutorHandler{\n\t\t\tHackResultToolName:  cfg.HackResult,\n\t\t\tAdviceToolName:      cfg.Adviser,\n\t\t\tCoderToolName:       cfg.Coder,\n\t\t\tMaintenanceToolName: cfg.Installer,\n\t\t\tMemoristToolName:    cfg.Memorist,\n\t\t\tSearchToolName:      cfg.Searcher,\n\t\t\tTerminalToolName:    term.Handle,\n\t\t\tFileToolName:        term.Handle,\n\t\t},\n\t\tbarriers: map[string]struct{}{\n\t\t\tHackResultToolName: {},\n\t\t},\n\t\tsummarizer: cfg.Summarizer,\n\t}\n\n\tbrowser := NewBrowserTool(\n\t\tfte.flowID,\n\t\tcfg.TaskID,\n\t\tcfg.SubtaskID,\n\t\tfte.cfg.DataDir,\n\t\tfte.cfg.ScraperPrivateURL,\n\t\tfte.cfg.ScraperPublicURL,\n\t\tfte.scp,\n\t)\n\tif browser.IsAvailable() {\n\t\tce.definitions = append(ce.definitions, registryDefinitions[BrowserToolName])\n\t\tce.handlers[BrowserToolName] = browser.Handle\n\t}\n\n\tguide := NewGuideTool(\n\t\tfte.userID,\n\t\tfte.flowID,\n\t\tcfg.TaskID,\n\t\tcfg.SubtaskID,\n\t\tfte.replacer,\n\t\tfte.store,\n\t\tfte.embedder,\n\t\tfte.db,\n\t\tfte.cfg.EmbeddingMaxTextBytes,\n\t\tfte.vslp,\n\t\tfte.knp,\n\t)\n\tif guide.IsAvailable() {\n\t\tce.definitions = append(ce.definitions, registryDefinitions[StoreGuideToolName])\n\t\tce.definitions = append(ce.definitions, registryDefinitions[SearchGuideToolName])\n\t\tce.handlers[StoreGuideToolName] = guide.Handle\n\t\tce.handlers[SearchGuideToolName] = guide.Handle\n\t}\n\n\tgraphitiSearch := NewGraphitiSearchTool(\n\t\tfte.flowID,\n\t\tcfg.TaskID,\n\t\tcfg.SubtaskID,\n\t\tfte.cfg.GroupID(fte.flowID),\n\t\tfte.graphitiClient,\n\t)\n\tif graphitiSearch.IsAvailable() {\n\t\tce.definitions = append(ce.definitions, registryDefinitions[GraphitiSearchToolName])\n\t\tce.handlers[GraphitiSearchToolName] = graphitiSearch.Handle\n\t}\n\n\twebSearch := buildWebSearch(fte, cfg.TaskID, cfg.SubtaskID, cfg.Summarizer)\n\tif webSearch.IsAvailable() {\n\t\tce.definitions = append(ce.definitions, registryDefinitions[WebSearchToolName])\n\t\tce.handlers[WebSearchToolName] = webSearch.Handle\n\t}\n\n\tprepared, err := ce, error(nil)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\treturn prepared, nil\n}\n\n"
+      }
+    },
+    {
+      "name": "native_collision",
+      "command": [
+        "/tmp/pentagi-go-toolchain/go/bin/go",
+        "test",
+        "-p",
+        "1",
+        "-race",
+        "-json",
+        "-count=1",
+        "-timeout=40s",
+        "-run",
+        "TestMCP_",
+        "./pkg/tools"
+      ],
+      "returncode": 1,
+      "seconds": 8.638,
+      "peak_family_rss_bytes": 964169728,
+      "limit_exceeded": null,
+      "failures": [
+        "TestMCP_GetCustomExecutor_RejectsForeignScopesAndCollisions"
+      ],
+      "passed_test_events": 13,
+      "change": {
+        "file": "backend/pkg/tools/mcp.go",
+        "before": "\t\tif _, exists := handlers[tool.ModelName]; exists {\n\t\t\treturn nil, ErrMCPPreview\n\t\t}\n\t\tfor _, definition := range definitions {\n\t\t\tif definition.Name == tool.ModelName {\n\t\t\t\treturn nil, ErrMCPPreview\n\t\t\t}\n\t\t}\n",
+        "after": ""
+      }
+    }
+  ],
+  "restored": {
+    "name": "restored",
+    "command": [
+      "/tmp/pentagi-go-toolchain/go/bin/go",
+      "test",
+      "-p",
+      "1",
+      "-race",
+      "-json",
+      "-count=1",
+      "-timeout=40s",
+      "-run",
+      "TestInventory_|TestMCP_",
+      "./pkg/mcp",
+      "./pkg/tools"
+    ],
+    "returncode": 0,
+    "seconds": 4.308,
+    "peak_family_rss_bytes": 865382400,
+    "limit_exceeded": null,
+    "failures": [],
+    "passed_test_events": 15
+  },
+  "source_sha256": {
+    "backend/pkg/tools/registry_test.go": "3f6d041348cebe69431aee200f8917c1e94a88955cd7e511618283096f9f0926",
+    "backend/pkg/tools/mcp_linux_test.go": "95d0a88a38b560957c1c003b03963646ff5d9f5b78709fe38de7f1676e506a1b",
+    "backend/pkg/tools/guide_test.go": "f809e744f8e258b06432e053d65f1297ba9d676356cbb6d93ab37aa56ec1a62e",
+    "backend/pkg/tools/web_search.go": "f30886ea275dd5853608b58bd68aec5b77beb7fe61fdf0cded4f7825ecdc2af9",
+    "backend/pkg/tools/memory_utils.go": "d510e7fa11012e57e6c0605c1b65515d6f0094fbc780c086e26ddd6fff02c507",
+    "backend/pkg/tools/executor_test.go": "35d95340f5ad6ea3ba5f8fb8704bfe9ef319765e6096c66a9ce99c0ee3595127",
+    "backend/pkg/tools/guide.go": "5041802b889d64f90052243b150ef8b9ba2d159bf3456a920862011efc5a85a2",
+    "backend/pkg/tools/context_test.go": "3b6b4dcf6284e2abff9ec47a066f7c1a7c76bcb562c5da1f4910f5980f6fe543",
+    "backend/pkg/tools/search.go": "51a6382ba18190dfe645011473c271d4bfbb180478a780eef7652bab2813a901",
+    "backend/pkg/tools/fixtures_test.go": "f75909a028e9499d44a9362251c1676b5884d801a72767344e33db02c9d91a1d",
+    "backend/pkg/tools/flow_manager.go": "9ad66bed9a1425e98c295dc7d3d685e4d4474506eabb6a74bdfee6532faef9fa",
+    "backend/pkg/tools/tools.go": "c84079bf9b3a2ac4a36000bf7200289a661f5d8ef3789c55c66dfb382a123e7b",
+    "backend/pkg/tools/search_ext_test.go": "ef5a8fd0ae73943e0d671891bd1edf898eb0f63956c63c9d5cc1f0f204005477",
+    "backend/pkg/tools/memory.go": "9565442fb9e35ca6d1f8e1ea114d577b9c9c67e153352cd0cd6adcd0f0c23eca",
+    "backend/pkg/tools/web_search_test.go": "347b01eb864f2a032816f9f376fa31a15a4f3598551ccf58ff3b8d15a0b09f02",
+    "backend/pkg/tools/file_diff.go": "7b94833cbe4f1c5cdbc6e76c554746a3072d3f059d76d7192314130668ea43fa",
+    "backend/pkg/tools/tools_test.go": "4481a3a41bd87875126d98d3811d4fbf097acc78515ac174e9c1af6eb1b32051",
+    "backend/pkg/tools/memory_test.go": "cc1fcaffda3701fdaa136785e9c915843e004ba3ee8933ab44bc6fa01a824549",
+    "backend/pkg/tools/executor.go": "3be9f18eb5407787eef0707483e79f55de9cc3716ae2a8b744eaa9f7f2ec3cf8",
+    "backend/pkg/tools/search_test.go": "5c2527774844d4eacb61b8098d14b7534ea16e476a21d75d3a4467d5a7966d02",
+    "backend/pkg/tools/vecstore_helper.go": "8bf6b56746da3661ef6dfbdcecbdc936519e29939306d6f35cb38eb8242f3bbd",
+    "backend/pkg/tools/args_test.go": "7c52d6f682bafb7fa009023b4d7fa7acbdc0b1c3d798ecd93ebdcf9ebf5d4d53",
+    "backend/pkg/tools/browser.go": "2d78f6373a120def0bf0f1d4bf31564f48ce3efc40556f30a5044ce3f375c99e",
+    "backend/pkg/tools/flow_manager_test.go": "435c6ee9e0c2ac052798751b38235c8c0ac9e1280eb883ef57acce38f003b7ea",
+    "backend/pkg/tools/args.go": "be742d3d8821d5912e288a13a3c0b764fb9f912fbd6f4fb9427673afa60f5888",
+    "backend/pkg/tools/code_test.go": "7bf3f91d97e23dca7f7fd74ee6c7041fd30b82f358a6a909b2a84a16b10c841d",
+    "backend/pkg/tools/memory_utils_test.go": "67ca6170d9620609816f8b5f41a99fb25b023d6b32a2d261f4123a1d5f07220b",
+    "backend/pkg/tools/code.go": "e595c7d581ae1cc0e0eb531d3bd06dd4c73fc8a02cf8b4bd90f02047880b9ad6",
+    "backend/pkg/tools/vecstore_helper_test.go": "11bdfcda3fdec7fae41d2d71b40772f988c80146e94487e842ad9d1d8e1aa6f5",
+    "backend/pkg/tools/mcp.go": "a8196fd874958711b946d1b92b91e5c04923892656909de317133177383503e3",
+    "backend/pkg/tools/registry.go": "0893a5386e938ae5e6772ec04de3ad5fd825ad98715fa1e3d1528fc7e264c589",
+    "backend/pkg/tools/browser_test.go": "b4cd6a91b58b2c3df3286fc7c2630c80fcdf897aa16c9788a64f56859b32c5a2",
+    "backend/pkg/tools/graphiti_search_test.go": "a08339c0fd0f4b169060fed4c16bcdaeaec275bf6a89ac03f6bb236a5876c06b",
+    "backend/pkg/tools/terminal.go": "e3c9ed17fbf90109b28c7b522913c2412c95cf55394ef072c2766bd799783126",
+    "backend/pkg/tools/terminal_test.go": "9eb050fec388ace99a18268b044e06cc3da13bae5e063837966e950bc33616ec",
+    "backend/pkg/tools/file_diff_test.go": "7dc1c9c2cf92aa16598465a6f68059ffc3338ace58fd2c34234afc92003ac18c",
+    "backend/pkg/tools/graphiti_search.go": "cfd42df3e87e459060cbc4c68f12ac836c5095ad319c9daa2bd7853706f4efa9",
+    "backend/pkg/tools/context.go": "8b3f43adc0d443734a153b9869da07c9cd4aebacbf89637718a090e414bdb6d7",
+    "backend/pkg/tools/searchers/errors.go": "2178b1ed170a17433f983dc17da5abc10e9e72dceccc9a3c986954937acabda3",
+    "backend/pkg/tools/searchers/searxng_test.go": "e48a545eef3e0b03ea8eb357db33ea110e86dca7335a59750c19d704147d6424",
+    "backend/pkg/tools/searchers/internal.go": "df6cdc4fa7b30bb93d902a5c13db456c36f97575a02ec5591c610326366ddb83",
+    "backend/pkg/tools/searchers/firecrawl.go": "8c522205460d778f94c835c3b6c7f4e4701ea518551b85d8392b226c1093b5af",
+    "backend/pkg/tools/searchers/tavily.go": "270e75b2374e13c1dcfbe1808d8893d102e5f9bd0c7bac118ebc9f4e3de498ce",
+    "backend/pkg/tools/searchers/google_test.go": "9250c65a942daa57a08201dc4a8e2b32712209399c1b52b7de0f491ec6d8d723",
+    "backend/pkg/tools/searchers/fixtures_test.go": "8b819d80b8a38c0037d4b7a91ada2b8b64431d3608d78d1d844cfbc3c108f837",
+    "backend/pkg/tools/searchers/traversaal.go": "8b93e4191b7e9a5548f1d052c501a7ad7d2bcb24326b3a23ce6958948c8123bf",
+    "backend/pkg/tools/searchers/tavily_test.go": "5d055feb6b3d831525318b9a48443c82939bac9a9e66374d64b2282665ab0245",
+    "backend/pkg/tools/searchers/errors_test.go": "15715c172ed4cf2d04b6cd4a80d161ff19f2ac775ffd6466ace0c21b6aa2edd4",
+    "backend/pkg/tools/searchers/searchers.go": "88d732df350f733f657b48cf50d53c76748499353aba9e15d583cde04e34e2f9",
+    "backend/pkg/tools/searchers/firecrawl_test.go": "143b123be7f6be8cae7543bef4a84769a8f6533fd615518a96d3f15814927f1e",
+    "backend/pkg/tools/searchers/traversaal_test.go": "7a36a6b4f54e3c05caec21c41e182ba825bdbc1eb7212384ce1a69615d5f5d8c",
+    "backend/pkg/tools/searchers/duckduckgo.go": "befbdb49dfb71d049599fee6a2631a41d60e8c322354e17e2f927210e418901c",
+    "backend/pkg/tools/searchers/internal_test.go": "ea3a25a2d66d7c5f06f9089d3b11e4a54deefc276ded873b21935f5ec8658e90",
+    "backend/pkg/tools/searchers/sploitus_test.go": "ba1f2716a313849e9097d1ed3f6273fb8ebce06b1a77b27fb3a97d7c91ec767f",
+    "backend/pkg/tools/searchers/duckduckgo_test.go": "1a3fd9cf115d3140c22c9d28bec1d17820e54c5825b684418a71043a1e78ca1b",
+    "backend/pkg/tools/searchers/README.md": "60cf457ae970db6f4da3891ef580275ec1a9e6453d23ce6f1439cd6edc321151",
+    "backend/pkg/tools/searchers/google.go": "f3154705e61465d39395f57fbd685a0c7ff108b78455e73b40ec79cce6187605",
+    "backend/pkg/tools/searchers/searxng.go": "595b0fb8509b0f0d6b0bd6409a0028f86ceeca28ea17f24f069f243265772303",
+    "backend/pkg/tools/searchers/perplexity_test.go": "d4c4bf64d80d371ab0a83f88ee4f7d22f63abdd33907ea4bb0f7a84c7b581ee0",
+    "backend/pkg/tools/searchers/sploitus.go": "42ba3d0379a8ba3c9e88761940b66a1ae9e0cdafd7eee42605572b47f874d505",
+    "backend/pkg/tools/searchers/perplexity.go": "efcae1157eb4e0d57a2dea5931c91b90f3203a0a28ae34236ea68213db9874da",
+    "backend/pkg/tools/searchers/testdata/sploitus_result_nmap.json": "617aeb84fa51186f822d55548c45712bfc3c674bc96718631f9eb37d2c9123dd",
+    "backend/pkg/tools/searchers/testdata/ddg_result_sql_injection.html": "d1f2e9e9185f42dfc8853031a74015aff913ca4568ab5b78390decf679b36ad0",
+    "backend/pkg/tools/searchers/testdata/sploitus_result_nginx.json": "b76ff82d20ffcd23b1eca19398f9aeadfd3a47bf0071f45c8ef34e21324c71f0",
+    "backend/pkg/tools/searchers/testdata/ddg_result_golang_http_client.html": "b4479ce0c64d3455d41ed40c06199e5fefa8dd9859f584a19c97b26ed7e479be",
+    "backend/pkg/tools/searchers/testdata/ddg_result_docker_security.html": "2db15b808220a8dd56051dcd3e2b71273faf287dc4cc7824fd664ebc0a0db483",
+    "backend/pkg/tools/searchers/testdata/ddg_result_owasp_vulnerabilities.html": "80a0b2e50b478c9f654701140ebd4faed5349d7dc93bd9235aff05e5dfd3eae7",
+    "backend/pkg/tools/searchers/testdata/ddg_result_site_github_golang.html": "b176b22a9946aa5eb61f170bf5a07622de1b574db9f81204ac0e27fb1b81c757",
+    "backend/pkg/tools/searchers/testdata/sploitus_result_cve_2026.json": "57bfe4fabe7098d885b1d9d614e040b13c5fc821c6857be630091b58b02d9f27",
+    "backend/pkg/tools/searchers/testdata/sploitus_result_metasploit.json": "82c1d21d422bf7f9de38a670c44deaf9274e767981e60a7ca7f9f2525e9be994",
+    "backend/pkg/mcp/binding_test.go": "1f8746ab00d5beb57b0b6a814e995de3afbb04f7a922a89eb89a0d0893c2d5d1",
+    "backend/pkg/mcp/errors.go": "e9388abaeeb07d1f301eb493bfd3e69054c71f232acf47b31bf0a7df7da0f1b6",
+    "backend/pkg/mcp/catalog.go": "f22fa9234615a4509431abbb28c3817db139cf2146d08d7bd1c459ed468216f2",
+    "backend/pkg/mcp/http_test.go": "731f1fef3232780790ce92569d4a11e1cd2db263663f196eb2b29dca859cdec9",
+    "backend/pkg/mcp/authorization_test.go": "e36c5359f3139b04f5e02a4e13964ffb657907431eec04c50968975a27058da7",
+    "backend/pkg/mcp/authorization.go": "3170cb1b1ceb996515136fe7edee42c9891eaf94322ab7c2b4fb3eafb7623e46",
+    "backend/pkg/mcp/client_test.go": "1fad22b9ca6b19413e0e1f3d0ae7d084d66233b511fe84066021870f3d560c9c",
+    "backend/pkg/mcp/fixtures_test.go": "198f8c2307747308ac73eee5e29fc680cb299e382428acdb97f7d77eeb248ffb",
+    "backend/pkg/mcp/journal_linux.go": "e34374a613706c722759b63004f5c56e110d880e88d808a72c63bda21be3c662",
+    "backend/pkg/mcp/journal.go": "10b7a9f71a81daea5e1b75acece5744b7e54728e94a308ee4afa0c2ae0c3030f",
+    "backend/pkg/mcp/policy.go": "cc611de88406978ffcd6828bc11c5cbc81fd93f2a332965f4576582e082e4cee",
+    "backend/pkg/mcp/journal_linux_test.go": "f83f2d5037a858ab1af7de861d3cda5c2754e64bf775a226add1500eb5e539b3",
+    "backend/pkg/mcp/deployment_linux_test.go": "7d64c685ad90a299151e3d84d1e48eba9ef69357ad6fa6a17918cab9efe3c2ba",
+    "backend/pkg/mcp/client.go": "ff30048d2f78605cbb2ed337228fa0b57a0e43ad7ee252e63dc9f4a9242b4589",
+    "backend/pkg/mcp/http.go": "53cb57cf6636ae382afdbf26cc794d1c0f832e64d20bb158058afe09abcd0342",
+    "backend/pkg/mcp/binding.go": "b5a9c90ec2fd68429fafc30fc16392f7299220053e65ad6c356a7aa77305dc1e",
+    "backend/pkg/mcp/main_test.go": "ac8e4ad9bf5de8e8a44b9207615f23bbef2e31c3b330101102faa5ddc9c88e80",
+    "backend/pkg/mcp/catalog_test.go": "2edcece0dfa9f6b6c17a0760511c7c2e3de153345ead46e3d491c23e5ddb0089",
+    "backend/pkg/mcp/policy_test.go": "e9f2c4cfaa8d88d932017f4cdf7ff2cbb78a3097161b80732df45f7f71465584",
+    "backend/pkg/mcp/config.go": "2c50ba36264bea67bffe4a31102078932dab64a4a4ed773e5eccab5767ceb05a",
+    "backend/pkg/mcp/journal_unsupported.go": "980d0fe511eb089f78592983ddfb93ffefe086d902e5059920ad1907d256ba86",
+    "backend/pkg/mcp/schema.go": "2907546f1ff501c85d181e23e8ac3a08da89a757bb37efe1c59b5cc860c45d4c",
+    "backend/pkg/mcp/deployment.go": "30115c21cf112f6c5934a7a47310f3ef9c99ab8b01d897ee76ff6e55adc2a2b9",
+    "backend/pkg/mcp/inventory.go": "334720d00e3834804fb4a641598e697ecf3bb9b017d90045ffca695c4b74bdb0",
+    "backend/pkg/mcp/config_test.go": "774da846381d996be664efa78d37c099b09b4762743c8ae1d8c0755a4161c06b",
+    "backend/pkg/mcp/schema_test.go": "ee07c43dd28215dd59f88888a146130fcd99f09cf0189b86466bc929025e337c",
+    "backend/pkg/mcp/inventory_linux_test.go": "ff0576250b028b7164a835902a124676fd114c3d42f15eb077365a8371e1bfed",
+    "backend/pkg/mcp/recovery.go": "7c908d2bbe111912bf75270c8e48c5205e36b19269520f3fcd1fe839af54e676",
+    "backend/pkg/mcp/recovery_linux_test.go": "6af824616cf71133f8ec534d6e5898b6f6d53d7dccf9836963c4e292934daee7",
+    "backend/internal/mcptest/server.go": "fae53deb5e06739091622a1544d74028ec61aed57b4791e63cdde25654287751",
+    "backend/internal/mcptest/server_test.go": "dabe6ceced637acb881695473c23dcd4fba4aeec9022680ce1c724029fdace1f",
+    "backend/internal/mcptest/access_test.go": "6b2d55ebfc090b1e86e21127017d0946867945da1e094c73d5eff24d04600822",
+    "backend/internal/mcptest/fixtures_test.go": "666718066cf2ea07a166c6f987ae29956f09ed5f527b760b7e17de50b58ff7f2",
+    "backend/internal/mcptest/corpus.go": "474b5db9e6f4e5c9cc204a44023320a459568792dd1fd71c21b1cf73876404aa",
+    "backend/internal/mcptest/gate.go": "32d472eeaab3da0aa5adc2ea525f41f5906d9a2530c986810ccf3fb524709e94",
+    "backend/internal/mcptest/access.go": "672c198accd7d1359906fb991e150338fa404dad0134534eecb48f89f5e5d05e",
+    "backend/internal/mcptest/corpus_test.go": "623384bba686a1718729799eb7d36cb25920a45932125d9c53364e599547a759",
+    "backend/internal/mcptest/gate_test.go": "6bca9f7a4a446a5910faeb35c9112a66b4cf2f02d650de2ee663305d51a70236",
+    "backend/internal/mcptest/testdata/manifest.json": "66b35280769d86f907967c680e617579ca6f9c1c43ae3eec4f679de46799329a",
+    "backend/internal/mcptest/testdata/artifact.txt": "7d26a531a66b8af9dd1e3b30caa2612608410c0e0c0b6c6b158b281ac739f2a6",
+    "backend/internal/mcptest/testdata/x64dbg/modules-partial.json": "4c09bb0771160b82451abf497436bfd18de1b9b3ef0dde649ffb65c0f92204eb",
+    "backend/internal/mcptest/testdata/x64dbg/modules-events-state.json": "76778bf0c9c31098a4de4b8a2c044adb5ba3649352481071c1101b80595b2f5a",
+    "backend/internal/mcptest/testdata/x64dbg/status-paused.json": "3831e48007530e1c895e0c467f3f204a2b0e8c83426bf7de6caf603fb4550d18",
+    "backend/internal/mcptest/testdata/x64dbg/status-locked.json": "15f508045be4d7d23d82e1ca943073871b18cbf1624e71a79dbeaa4314e6eb5a",
+    "backend/internal/mcptest/testdata/x64dbg/status-no-target.json": "dd5170a41627f57b717304337f4dd1076c7d216d24a3a18d4914a4b5a10d859f",
+    "backend/internal/mcptest/testdata/x64dbg/malformed-json.json": "6ef6b9252675b41929b24f4f39620026583c05530858c784aa2d2093daa13e57",
+    "backend/internal/mcptest/testdata/x64dbg/modules-no-target.json": "7fb0c8233f01c1df7529542b7c4527efd43840949c444fe0899902e599ac7515",
+    "backend/internal/mcptest/testdata/x64dbg/malformed-content.json": "cc20ccba70af3f58391e984244185989a57304532e80514eea9246f800c69642",
+    "backend/internal/mcptest/testdata/x64dbg/status-running.json": "c34eb82fed86385222b40b954e1a44112919fc209a460f165f0f069dd83ef2df",
+    "backend/internal/mcptest/testdata/northbound/tool-error.json": "ad9e03a3b85e4a33e39b618169e6c4f78036c45547c55fce48dbea0f4acb2ecd",
+    "backend/internal/mcptest/testdata/northbound/page-one.json": "cfff771e726053b1c559b9041f26cd3c90aaabac47f0d35f2e91e8a5a4bdb597",
+    "backend/internal/mcptest/testdata/northbound/duplicate.json": "b75dc282dfdad133eb8258702d304238587b8071d33682c3f2cebe16bf76e40d",
+    "backend/internal/mcptest/testdata/northbound/summary.json": "b7ecd982ee79363c01e671be7221b6485caa3f4b0d9a3d82ee901affd684cfd4",
+    "backend/internal/mcptest/testdata/northbound/catalog.json": "8c9edf4e330c2d8046a936aa24515e681ab90bb2c4038a5f1e6f18a029002431",
+    "backend/internal/mcptest/testdata/northbound/invalid-schema.json": "75752e1679cf5b97f0e1e50888724bfd449596378a50939aba435ad932c3d51d",
+    "backend/internal/mcptest/testdata/northbound/page-two.json": "6c152a8250c5139554e0e52d40b3f4468e45041680ad2e401ce09e51ae9e093d",
+    "backend/internal/mcptest/testdata/northbound/metadata.json": "f4a66ee74c90fbf36ff70fc7990e707831168a6e206202c34c0d212b802dd084",
+    "backend/internal/mcptest/testdata/northbound/cycle.json": "fdd8da9a3aac7ff821413acbd0ca03161cba032879d9b18bc5486707dc68f51d",
+    "backend/pkg/config/tenant_test.go": "b530772bf73c9bb67c4fa85e9ad8fb3c56400370aca8ab681e9a472dea68ca08",
+    "backend/pkg/config/tenant.go": "1c3ade6da47d34fc02a9d79dbd76bf00513fb598c019d42a4455fedf01817741",
+    "backend/pkg/config/config.go": "efb6b037bcd3e28a857fcbdf9cb38ce3a6058a9c1e235a62fd386c17e61428a8",
+    "backend/pkg/config/config_test.go": "bcf4d197daf987f86de77a30ed67b76655b36d28689165bbda9bfbd892139251",
+    "backend/cmd/pentagi/mcp_linux_test.go": "fec56eda239a8f1dfddd401d8bc86a948554091e79b402dd4b9205c6e70bc813",
+    "backend/cmd/pentagi/info.go": "d0b9a975f672efe89cc269602d341f5ce364260127433d399c3a55cff4d1bcf8",
+    "backend/cmd/pentagi/mcp.go": "f4c90e1c5db5e4f1f4b09f424e5e0aa4c90f8238b7da9c85b7b456e5c4507447",
+    "backend/cmd/pentagi/main.go": "cc867111dcf263437178935debcc1f48aeb10e21e2acc881c20ef08b6396b15b",
+    "backend/cmd/installer/wizard/controller/controller.go": "8d241a642829a4137be6b2e77e996d5157ea4e692347eaa43a6bc07d0c2d9299",
+    "backend/cmd/installer/wizard/controller/controller_test.go": "937cb5aabe09d20bae2f4c47d7ed7701e40ccf9b6188a78c6caeab9076dd34f0",
+    "backend/cmd/installer/wizard/models/types_test.go": "096741dbbbed2ac6001a92fc9e5d6144d8d7cb2f3597eabc7699e99d4c6d5360",
+    "backend/cmd/installer/wizard/models/docker_form.go": "2d27a6157d36f79c2e0372416cfb5a6a2ab9bdf57a09ee3a0c5e3eca5cce287b",
+    "backend/cmd/installer/wizard/models/embedder_form_test.go": "3f6bc01ef24aa05fb090c93f57648b11ade7db630f5a5f432fa7874e0075a611",
+    "backend/cmd/installer/wizard/models/base_controls.go": "35742051772da21e4d81123885b2d32399242a41aa6a12bd2c724abb7bc5707b",
+    "backend/cmd/installer/wizard/models/installer_update.go": "f8956118d7a8d657cb331335688891f8797dc9d9c08127df67dc6a06efed87d3",
+    "backend/cmd/installer/wizard/models/ai_agents_settings_form.go": "0e4fcba067dd0ebff5c1c164479efe8986b25911b08ae73b9776726cf59ffae7",
+    "backend/cmd/installer/wizard/models/welcome.go": "bad2dde133660ecd62e4dafc2b30a4b51b6863a331c2e0add68add3d76429ec7",
+    "backend/cmd/installer/wizard/models/embedder_form.go": "eeba5c57e949f45ba77bf021cc862b01fd7168ac3cdeba27df58eaa24992ce8f",
+    "backend/cmd/installer/wizard/models/reset_password_test.go": "841d443f04151a94488614f98003a6a7af021fe72f86cea2e7b70be59407c5cb",
+    "backend/cmd/installer/wizard/models/fixtures_test.go": "c18154bad6cfffbe58605a9bf8fa0f2cb7a5d395400ffa6eb8f747636a6bdfbe",
+    "backend/cmd/installer/wizard/models/processor_operation_form.go": "ae893243ea128a3614d469ee127f021bdc885aad6c26a53e9128a9a9f5c30af7",
+    "backend/cmd/installer/wizard/models/base_screen.go": "f034b7d4b9b030e699525067cf25695667c3282b8d913e8f9d83d113c9f921d3",
+    "backend/cmd/installer/wizard/models/eula.go": "e8c8e64aed909bf9aba08c557dfced36c87c699707084574c1d3bca8610de323",
+    "backend/cmd/installer/wizard/models/tools.go": "c04010e7abbd10f46edd3d917ac2425b9fad51603a6a7fc1c89e1d391b56d5f3",
+    "backend/cmd/installer/wizard/models/graphiti_form.go": "90ef780a670b23073beee758e5f9c0470234ed59859ad9a340100de2d2c9095d",
+    "backend/cmd/installer/wizard/models/scraper_form.go": "9076e22d890bd95f36ad50221ac4e90fde4a43dd4710833cb3775ed7e0606bd6",
+    "backend/cmd/installer/wizard/models/llm_provider_form.go": "bde964a8bf7b6471bf66811e10f407019e9dce264a5ff2b50343daf2333b440e",
+    "backend/cmd/installer/wizard/models/main_menu.go": "14aac302abd0fed79fb36375839176cb585617ad27b09d25a56280ac1efc9b09",
+    "backend/cmd/installer/wizard/models/apply_changes_test.go": "41683a5e9d7da51b007b2a1bc4328cab88d78df140c3ed1d77bef0ff00b5d8be",
+    "backend/cmd/installer/wizard/models/main_menu_test.go": "923c57a6271d3505f8979fcd828d35ef680f05cf8fb763d8165241a329b855a7",
+    "backend/cmd/installer/wizard/models/apply_changes.go": "adf0030e75584174ccf45217377d2c20e510e5c7b747ef7b482649c021a50a37",
+    "backend/cmd/installer/wizard/models/server_settings_form_test.go": "8ec2d91c79915bd4b1e291c013cc6be7ceb3428ff85dcafc9d92e2aa2967753f",
+    "backend/cmd/installer/wizard/models/observability_form.go": "a965d6f25c7d41184e06b545d3f44c8e6d8354b902b5e0d2e3402ee6309c56f8",
+    "backend/cmd/installer/wizard/models/llm_provider_form_test.go": "42b425da7b60f3e461e8bb8745d6d4a5ad90680905253b330afe4dc864a756e2",
+    "backend/cmd/installer/wizard/models/monitoring.go": "b5e048703c5bb7db0f1083e5112e1ad86719da36aded252c25d5a313ec5a07c6",
+    "backend/cmd/installer/wizard/models/installer_update_test.go": "c2af2fbf89e10f41b52ea4bf025d9dc9d6ee9af3ea1de52434c1eb9b5d90e819",
+    "backend/cmd/installer/wizard/models/summarizer.go": "2439bb7469e41df9a044942d31ec8100257d29fdc68a034adace3dc7552daf0b",
+    "backend/cmd/installer/wizard/models/docker_form_test.go": "1323e06a550cee584063f4b17b5eef7cc9633c586d4c195a39e1be599a19a787",
+    "backend/cmd/installer/wizard/models/update_overview_test.go": "441f5bcb85ea692a70160d1f4291390d96bbd55f17a54e95d1b66de3252ac34d",
+    "backend/cmd/installer/wizard/models/llm_providers_test.go": "9d0d60218473e4b9f86e7682df0bc2e93657926b5d43ae3fbb9ae111234fc591",
+    "backend/cmd/installer/wizard/models/processor_operation_form_test.go": "29d83b06e35ae522dfad925d500baa5e2f5df0bb6490b58ceb8f02a534cf6621",
+    "backend/cmd/installer/wizard/models/maintenance.go": "2d0a2624ce5f3ca183a7a5ca17ca2c97c9bca2906607a5aac21cc92f28e3931d",
+    "backend/cmd/installer/wizard/models/list_screen.go": "0a42ae0cbbf3759bf5023b8f02d1642b17b6a60a5b011a73ab11ad15c20e553b",
+    "backend/cmd/installer/wizard/models/mock_form.go": "a1f105998dd503c422f14b5b1bd1fee93666817559aed0730329d179c3528925",
+    "backend/cmd/installer/wizard/models/search_engines_form.go": "6013a94c1d6ea3a00435b51f64e3c4ff6bb1ba4c709c139a42c30b2aadaaeb60",
+    "backend/cmd/installer/wizard/models/summarizer_form.go": "4104bcdd784f4a9172bfee44155c8abc454e2065910b956feeaf08da06ead069",
+    "backend/cmd/installer/wizard/models/llm_providers.go": "cd1a0bd61cff3384d6f92183e0778add5cd868257723523efc9c9415db5984b2",
+    "backend/cmd/installer/wizard/models/ai_agents_settings_form_test.go": "3aa3c9b98574c5c3b6b4a934a66651c612f673f73b623e79da1b21dfff8c2c18",
+    "backend/cmd/installer/wizard/models/reset_password.go": "2710abf7ea5942685ef09161265c8dc995432004ddedd3d37fb032819e397e6a",
+    "backend/cmd/installer/wizard/models/langfuse_form.go": "d93aa91361e616a6cc591df9528a1d1a12d79c0a37372bb62e70856146a809c7",
+    "backend/cmd/installer/wizard/models/server_settings_form.go": "3b63bb6fba0be5f7729fe7733808405c95895e489dac6fe703934925996724cf",
+    "backend/cmd/installer/wizard/models/update_overview.go": "4e2d559a8a66e738c682b889bd5e8ea2c6d5ef87d99da392f11619f38422077b",
+    "backend/cmd/installer/wizard/models/types.go": "7e409b9769e29fe876cb7f81a9e250ccc97427420d1780aa0edb276aada358c5",
+    "backend/cmd/installer/wizard/models/helpers/calc_context.go": "7f49f68b7f5bdcd372dd33b729a1aba2543b935796cc0de7369773f743a6117b",
+    "backend/cmd/installer/wizard/models/helpers/calc_context_test.go": "e22fad9bd2c3d927a9e018defc2fef3c2dba21c66ff7ed51fb92a8146ed7b79d",
+    "backend/cmd/installer/loader/loader_test.go": "7d0f0c0ac1282ac890ff5e3bf3bafe6225d804569921189ae4fd10f0211a9c48",
+    "backend/cmd/installer/loader/example_test.go": "1e2881bcd304a18a5506e78e91bd16980a2140388006063531193231cf2b46fa",
+    "backend/cmd/installer/loader/fixtures_test.go": "07467d8f486f8c53e47076c13ea595cf31235ac1f4664bb360ca4a469c4587d5",
+    "backend/cmd/installer/loader/loader.go": "6d71ca6741ddbba1b5ef1ee3e580eaeae7ac332ab71805c1044e4e41eb7b8fe3",
+    "backend/cmd/installer/loader/file.go": "5a64a411146da3a391ed6f9c11506a09a943db9c691614c7c5a59082268f28e3",
+    "backend/cmd/installer/loader/file_test.go": "4e1e3afe469d6b97697790b35a9c689771c663d0942e66b7a68b5d9a049f6cfb",
+    "backend/go.mod": "2444891be199e234a13f530f6498cc4b929fd5e65ae72293c27b29623e7ce220",
+    "backend/go.sum": "bf16630f0e99cd173f38518ae707c8804b18ab60423471784155520b709ca02b",
+    "Dockerfile": "c21c4f60eaa0f82a60ba5e97ee3bb7e85c961e410a5c4daf8c56fde6188517d6",
+    ".env.example": "4ce409412b572b43725ba58d9a332b17f07840ba742f3911065e813df45d3ee4",
+    "docker-compose.yml": "abd46881f83aafa63f0c2e9b0ee0a1bc6ef7c987014a407ae72bf9636d7c752c",
+    "docker-compose-mcp.yml": "9f55bd652ef4b9d430ee86f4bbd724ecfbdb491e57e04b0cab2d130d20eab08c"
+  },
+  "go": "1.26.5",
+  "sdk": "v1.9.0",
+  "protocol": "2025-11-25",
+  "tests": {
+    "packages": {
+      "pentagi/internal/mcptest": {
+        "top_level": 20,
+        "subtests": 63,
+        "skipped_events": 0
+      },
+      "pentagi/pkg/mcp": {
+        "top_level": 89,
+        "subtests": 385,
+        "skipped_events": 0
+      },
+      "pentagi/pkg/tools": {
+        "top_level": 178,
+        "subtests": 898,
+        "skipped_events": 1
+      }
+    },
+    "total": {
+      "top_level": 287,
+      "subtests": 1346,
+      "skipped_events": 1
+    },
+    "new_top_level": 4,
+    "new_subtests": 11,
+    "raw_report": "mcp-executor-preview-race.jsonl",
+    "raw_report_sha256": "47e73f5b3757d6a43a946cb042f054272dbe6ca6af436b213fa790cb7a3ac5fa",
+    "skipped_tests": [
+      {
+        "package": "pentagi/pkg/tools",
+        "test": "TestTools_Prepare_SyncsTheFilesARealSandboxLacks"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "command": "go test -race -json -count=1 -timeout=120s ./pkg/tools ./pkg/mcp ./internal/mcptest",
+      "result": "passed"
+    },
+    {
+      "command": "go vet ./pkg/tools ./pkg/mcp ./internal/mcptest",
+      "result": "passed"
+    },
+    {
+      "command": "go build ./cmd/pentagi ./cmd/installer",
+      "result": "passed"
+    },
+    {
+      "command": "gofmt, git diff --check, relative documentation links and source/report hash verification",
+      "result": "passed"
+    }
+  ],
+  "tool_environment": {
+    "GOTOOLCHAIN": "local",
+    "GOCACHE": "/tmp/pentagi-go-cache",
+    "GOPATH": "/tmp/pentagi-go-work",
+    "go_binary": "/tmp/pentagi-go-toolchain/go/bin/go",
+    "cwd": "backend/",
+    "network": "isolated loopback mock initialization/catalog discovery; no remote tool operation or real endpoint/provider"
+  },
+  "mutation_reproduction": "Copy backend with generated installer files and root Dockerfile/.env.example/Compose files into a temporary root. Run recorded selected tests with passing controls. Apply each exact recorded replacement separately, require failing tests rather than compilation failures, restore between mutants, then require passing restored controls. Each process family runs sequentially under 60-second / 1 GiB RSS bounds. Original source hashes remain unchanged; generated installer log.json is excluded from source hashes.",
+  "mutation_notes": [
+    "Targeted behavior evidence, not an exhaustive mutation score.",
+    "All four new top-level tests appear among mutation failure events.",
+    "The collision fault disables both handler membership and definition membership checks together, because either independently refuses the same collision.",
+    "Native factory mutation records a full function block to uniquely identify the pentester registration boundary."
+  ],
+  "workspace_source_unchanged_by_mutations": true,
+  "acceptance_scope": {
+    "qualified": [
+      "read-only current inventory requires exact owner/generation/policy and scoped contract grants",
+      "copied review descriptors contain explicit model/raw names and portable provider schemas without endpoint/credential references",
+      "optional custom/pentester registration is bound to the actual executor tenant/user/flow and pentester role",
+      "native/global/external/executor name collisions cannot overwrite registration",
+      "per-executor MCP classification does not mutate native global registry or trust a prefix",
+      "copied returned definitions and MCP schema bytes cannot mutate owned registration",
+      "custom constructor input maps/definition slices remain isolated, including repeated construction",
+      "native tool and barrier membership and synthetic native execution remain correct",
+      "preview Execute is blocked before argument parsing, executor message/tool logs, handler invocation or RPC",
+      "fresh construction rejects revoked cached policy revisions",
+      "all affected MCP/tool/mock regressions"
+    ],
+    "pending": [
+      "S3.2 durable invocation metadata and actual controlled mock dispatch through typed terminal outcomes/performer retry exclusion",
+      "S3.3 end-to-end disclosure across provider/model/storage/telemetry/memory/export sinks",
+      "S3.4 authenticated controller/flow injection and operator state/halt surfaces",
+      "S3.5 complete scripted mock-agent/report workflow and deployed regression qualification",
+      "real REA/x64dbg/Windows and live provider/native target validation"
+    ]
+  },
+  "not_run": [
+    "full backend suite",
+    "live Docker-dependent tools preparation test skipped because daemon unavailable",
+    "live PostgreSQL/frontend/generated API tiers (no schema/API/frontend changes)",
+    "actual model/provider performer workflow (preview only)",
+    "real remote tool operation; synthetic mock counters Started remain zero during preview",
+    "full Docker image/deployment execution",
+    "real REA/x64dbg/Windows endpoints"
+  ],
+  "profile": {
+    "mode": "constructor-only approved inventory preview",
+    "allowed_initial_role": "pentester",
+    "application_controller_wiring": false,
+    "MCP_ENABLED_enables_agent_tools": false,
+    "remote_execution_enabled": false,
+    "executor_blocked_result": {
+      "status": "blocked",
+      "outcome": "not_dispatched",
+      "reason": "mcp_execution_not_enabled"
+    },
+    "tool_parameters": "raw copied non-strict provider schema",
+    "production_disclosure": "operator_only; no provider/model activation"
+  },
+  "metadata_sha256": {
+    "backend/go.mod": "2444891be199e234a13f530f6498cc4b929fd5e65ae72293c27b29623e7ce220",
+    "backend/go.sum": "bf16630f0e99cd173f38518ae707c8804b18ab60423471784155520b709ca02b",
+    "licenses/modelcontextprotocol-go-sdk-v1.9.0.LICENSE": "af679003d933f045393a6a029f43da113f9ae364eac651d9ae268392985580f5",
+    "PentAGI_REA_MCP_Integration_Architecture_v0.3-R2_WORKFLOW_REVIEW_CANDIDATE.md": "b168656f50c940dd16847acaf6a5dd5eb2aeba6c44664543191291bc1fc09e34",
+    "PA-REA-X64DBG-001_Target_Profile_v0.1.md": "06a64caee4570dc4625190ca9acc73f585285b53bbc19f5b436f1683f16e5d45"
+  },
+  "source_baseline": {
+    "git_head_at_final_review": "49a8c1b99979799fa4e8bb4130f05b189118aee9",
+    "worktree": "S3.1 implementation remains uncommitted; source_sha256 identifies the qualified inventory/executor snapshot"
+  }
+}
