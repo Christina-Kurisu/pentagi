@@ -120,7 +120,7 @@ func Open(ctx context.Context, selected Config) (*Connection, error) {
 	address, err := netip.ParseAddr(endpoint.Hostname())
 	if err != nil || !address.IsLoopback() || address.Zone() != "" || len(selected.Model) == 0 || len(selected.Model) > 128 || strings.TrimSpace(selected.Model) != selected.Model ||
 		strings.ContainsAny(selected.Model, "\r\n\x00") || len(selected.Credential) == 0 || len(selected.Credential) > 4096 || strings.ContainsAny(selected.Credential, "\r\n\x00") ||
-		len(selected.CredentialReference) == 0 || len(selected.CredentialReference) > 4096 || selected.Timeout < time.Second || selected.Timeout > 120*time.Second || selected.MaxTokens < 128 || selected.MaxTokens > 8192 {
+		len(selected.CredentialReference) == 0 || len(selected.CredentialReference) > 4096 || selected.Timeout < time.Second || selected.Timeout > 240*time.Second || selected.MaxTokens < 128 || selected.MaxTokens > 8192 {
 		return nil, ErrConfiguration
 	}
 	if err := ctx.Err(); err != nil {

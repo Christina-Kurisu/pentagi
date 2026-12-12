@@ -1,0 +1,19 @@
+{
+  "milestones": [
+    "D3.1",
+    "D3.2",
+    "D3.3",
+    "D3.4"
+  ],
+  "files": {
+    "backend/pkg/urca/project.go": "619e39d95b0af1f098aa015d579ca3527273d28f0c06c1c0a5c4696af6bbf286",
+    "backend/pkg/urca/project_test.go": "9a47cb92493f37d907014c4828605f29a93e80881d8e4d3f7aa8ed0c3e3b3398",
+    "integrations/urca/d3/mutations.py": "ad91d847b694196882eb8d1821ceee3c057d377bce506110a97e21e0f26b6128",
+    "integrations/urca/d3/run.sh": "7edc46a80d53b65565c6c70c918e0bc0e9a305031aff0023e37d4d0eaa21116b",
+    "integrations/urca/d3/seed.go": "9651b60ab814c6bd7b50fb71e47c1f90a3cbcce650d3875dec9f691e14dd6748",
+    "integrations/urca/d3/verify.py": "53e882d3c78b633e8c7a7b8feacd468a69157c8d409533530c58b024688ecaa2",
+    "integrations/urca/evidence/d3/entry.json": "14debbea3a2b9b594de6da006db8a2a1cfea62b643c901a5ba2f5258558b5d69",
+    "integrations/urca/evidence/d3/mutations.txt": "51cb87e3427d3b293c88f93540adb95b24d3213a3ffbfaced1a7023c962a0b14",
+    "integrations/urca/evidence/d3/run.txt": "9afe8da7ca033164199ae5ff0afeeb2df63b96fed5d0bba61c1f1e8f72c22670"
+  }
+}

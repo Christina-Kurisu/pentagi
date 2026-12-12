@@ -57,17 +57,11 @@ func run() error {
 		if e != nil {
 			return e
 		}
-		var config fileanalysis.Config
-		config, e = fileanalysis.ParseConfig(raw)
-		if e != nil {
-			return e
+		registry, err := fileanalysis.DefaultRegistry()
+		if err != nil {
+			return err
 		}
-		var provider *fileanalysis.REA
-		provider, e = fileanalysis.NewREA(config)
-		if e != nil {
-			return e
-		}
-		app, e = fileanalysis.New(store, provider, config)
+		app, e = fileanalysis.Open(store, raw, registry)
 	}
 	if e != nil {
 		return e

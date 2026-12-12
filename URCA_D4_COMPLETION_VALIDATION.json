@@ -1,0 +1,25 @@
+{
+  "milestones": [
+    "D4.1",
+    "D4.2",
+    "D4.3",
+    "D4.4"
+  ],
+  "files": {
+    "URCA_D4_COMPLETION.md": "8cef9c98d2908dd331f27986879ce40c2022e546e1a7b2883a84c39684fa6ac0",
+    "integrations/urca/d4/mutations.py": "fee69c5624e903084aeb6139b9502b3dfbca7a83cacb4c4a2dd250d86ac7a040",
+    "integrations/urca/d4/run.sh": "64a50731be33bb92dbdc663582e417ad59ee94788b8a721371d1e5e4e206b7cd",
+    "integrations/urca/d4/verify.py": "46c22c9d63d08a213bf5c70cd632f91d7aa009f21734fed1d055cb24b1b71c4e",
+    "integrations/urca/evidence/d4/catalog.json": "686f9f750cbfed6f926aa8c786256e6435ec2b964c90e4a48e90ed792f168cf7",
+    "integrations/urca/evidence/d4/entry.json": "96664b6b73ba1e9aec020d217b7999719d376e8717c16dfd35201ffa6e63b788",
+    "integrations/urca/evidence/d4/mutations.txt": "b22120e7b3d5df6d660b25992e0fdb7277bafa3f1c4d864e2319d32b52b39394",
+    "integrations/urca/evidence/d4/run.txt": "05d0d3a3ccdc62072b0f2e6fe75dfd10777c5d4c9780a625fbb49749785f7e68",
+    "urca/internal/adapters/registration/registration.go": "544a3c09a2daae21f37c0926fc830850fb060e8d35cd527afb57e15c143120a8",
+    "urca/internal/adapters/registration/registration_test.go": "52ddd27b5006ce5b4cc3f44c399762c120f8b7ea5799c6aeca2eec0184fe941b",
+    "urca/internal/application/operations.go": "49cb399ab930fe17bdc122a186d7d3688cdbf2dd17590e1b1863f3cee9246b34",
+    "urca/internal/application/operations_ext_test.go": "99e58a36c0f5611a73ce0e186b7b701bf75811967b1a1f6f4deeb236c385056e",
+    "urca/internal/capabilities/functionanalysis/provider.go": "5f0b83af6569d01f8f4ea15ba209ebae38c0815a995f1051911325e60cd5a8a8",
+    "urca/internal/fileanalysis/deployment_test.go": "3701a54f22557ee84c375442edadd9ec6a7292cef5aa6e29f70fe632d92b558d",
+    "urca/internal/fileanalysis/service_test.go": "d0a468e5763d4e1b44a1de0d4167262c570d1b4be55c269e5c7960916cbe0655"
+  }
+}

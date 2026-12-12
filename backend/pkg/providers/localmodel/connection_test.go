@@ -62,7 +62,7 @@ func TestConnection_Open_RejectsInvalidLimitsAndCredentialConfiguration(t *testi
 			case "small timeout":
 				cfg.Timeout = time.Millisecond
 			case "large timeout":
-				cfg.Timeout = 121 * time.Second
+				cfg.Timeout = 241 * time.Second
 			case "missing credential":
 				cfg.Credential = ""
 			case "missing reference":

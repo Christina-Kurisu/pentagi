@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-12",
+  "scope": "Isolated Linux loopback test tenants and real Windows VM. Current urcafile and urcaread with existing R4 host and UI. Original deployment unchanged.",
+  "file": {
+    "actual_browser_model_gateway_domain_vm_ida_answer": true,
+    "artifact_sha256": "623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1",
+    "browser_errors": [],
+    "caller_endpoint_refused": 400,
+    "cleanup": "confirmed",
+    "cross_flow_refused": 403,
+    "model": "Qwen_Qwen3.5-4B-Q8_0.gguf",
+    "no_private_reasoning_returned": true,
+    "ordinary_docker_selector_preserved": true,
+    "passed": true,
+    "profile_id": "urca-file-analysis-v1",
+    "refresh_preserves_evidence": true,
+    "refreshed_during_active_turn": true,
+    "retained_follow_up_without_analysis": true,
+    "stale_revision_refused": 409,
+    "verified_fact": "32-bit argument XOR 0x51a1"
+  },
+  "debugger": {
+    "actual_native_pid": "8900",
+    "browser_errors": [],
+    "caller_endpoint_denial": 400,
+    "cross_flow_denial": 403,
+    "existing_docker_selector": true,
+    "native_identity": "unverified",
+    "native_source": "actual_x64dbg",
+    "originating_role": "assistant",
+    "passed": true,
+    "refreshed_during_running_turn": true,
+    "retained_follow_up_without_reobserve": true,
+    "revision_denial": 409,
+    "schema_profile": "urca-u2-first-representation-v1",
+    "web_model_gateway_urca_provider_model_answer": true,
+    "route": "urcaread with external REA observation adapter and x64dbg MCP"
+  },
+  "retained_file_bytes_verified": 60532,
+  "debugger_test_adjustment": "Temporary U7 browser script expected the current qualified Qwen name instead of local-model. All other assertions unchanged.",
+  "sha256": {
+    "file/urcafile": "5e787505251cad9d615e235a2d34fbba655fe8595f6253d8fa864c294d9b8276",
+    "debug/urcaread": "288d7330117d9f1b570f61898ef3695d536b76c00a31ce1ef3b8ecece262f6fe",
+    "debug-live.mjs": "ddb887781417b3b339418e92523d052372baa6f23ddb0b5cc6dab8897a5efee3"
+  }
+}

@@ -1,0 +1,14 @@
+qualified
+=== RUN   TestAssisted_Assist_StopsAtOneHistoricalAnswer
+    assisted_test.go:240: cancel to idle 2.623242854s
+    assisted_test.go:173: overlap rejected before second generation
+    assisted_test.go:176: rendered tokens 56730
+    assisted_test.go:176: rendered tokens 16622
+    assisted_test.go:176: rendered tokens 14993
+    assisted_test.go:250: extended false elapsed 22.303388349s tokens 14993 partial true cited true error <nil>
+    assisted_test.go:176: rendered tokens 56730
+    assisted_test.go:250: extended true elapsed 1m8.56224267s tokens 56730 partial false cited true error <nil>
+--- PASS: TestAssisted_Assist_StopsAtOneHistoricalAnswer (95.97s)
+PASS
+ok  	pentagi/pkg/urca	97.007s
+{"samples": 51, "elapsed": 102.31, "peak_gpu_mib": 8659, "min_available_kib": 19115436, "swap_in_pages": 5849, "swap_out_pages": 0, "io_full_us": 85587, "guest_host_kib_before": {"VmRSS": 5620476, "VmSwap": 745200}, "guest_host_kib_after": {"VmRSS": 5622356, "VmSwap": 743868}, "exit_code": 0}

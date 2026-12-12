@@ -12,8 +12,8 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/auth"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
-	"urca/contracts"
 	"urca/internal/application"
+	"urca/internal/capabilities/runtimeobservation"
 	"urca/internal/domain"
 	"urca/internal/ports"
 )
@@ -36,23 +36,9 @@ func New(a *application.App) http.Handler {
 	}})
 	tools := map[string]*mcp.Tool{}
 	for _, alias := range []string{"runtime_status_observe", "runtime_modules_observe", "evidence_read", "operation_get", "operation_cancel"} {
-		file := alias + ".json"
-		if alias == "evidence_read" {
-			file = "evidence_read-u2.json"
-		}
-		raw, e := contracts.Files.ReadFile("v0/compiled/" + file)
-		if e != nil {
-			panic(e)
-		}
-		wrapper, _ := domain.Strict(raw, 65536)
-		input := wrapper.(domain.Object)
-		// SDK registration requires an explicit object type alongside the selected definition.
-		input["type"] = "object"
-		catalogBytes, _ := contracts.Files.ReadFile("v0/catalog-u2.json")
-		catalogValue, _ := domain.Strict(catalogBytes, 65536)
+		input := runtimeobservation.Schema(alias)
 		meta := domain.Object{}
-		for _, item := range catalogValue.(domain.Object)["capabilities"].([]any) {
-			entry := item.(domain.Object)
+		for _, entry := range runtimeobservation.Catalog() {
 			if entry["alias"] == alias {
 				meta = domain.Copy(entry)
 			}

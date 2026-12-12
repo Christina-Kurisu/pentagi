@@ -1,0 +1,6 @@
+Mutation detected over budget
+Mutation detected busy
+Mutation detected no_output_reserve
+Mutation detected large_timeout
+Mutation detected unconfigured extension
+Mutation detected extended excerpt choice

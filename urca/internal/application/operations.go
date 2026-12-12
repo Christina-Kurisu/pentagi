@@ -8,32 +8,13 @@ import (
 	"strconv"
 	"time"
 
-	"urca/contracts"
+	"urca/internal/capabilities/runtimeobservation"
 	"urca/internal/domain"
 	"urca/internal/ports"
 )
 
-func catalog() []domain.Object {
-	b, _ := contracts.Files.ReadFile("v0/catalog-u2.json")
-	v, _ := domain.Strict(b, 65536)
-	out := []domain.Object{}
-	for _, item := range v.(domain.Object)["capabilities"].([]any) {
-		out = append(out, item.(domain.Object))
-	}
-	return out
-}
-func identity(alias string) domain.Object {
-	for _, item := range catalog() {
-		if item["alias"] == alias {
-			out := domain.Object{}
-			for _, k := range []string{"capability_id", "alias", "contract_version", "schema_sha256"} {
-				out[k] = item[k]
-			}
-			return out
-		}
-	}
-	return nil
-}
+func catalog() []domain.Object            { return runtimeobservation.Catalog() }
+func identity(alias string) domain.Object { return runtimeobservation.Identity(alias) }
 func keyRef(p Principal, c domain.Object, key string) string {
 	return string(domain.JSON([]string{domain.Text(p.Claims, "iss"), domain.Text(p.Claims, "sub"), domain.Text(c, "project_ref"), key}))
 }
@@ -94,8 +75,8 @@ func (a *App) Submit(ctx context.Context, p Principal, request domain.Object) (d
 			if string(bytes) != string(stored) || digest != saved["intent_sha256"] {
 				return fmt.Errorf("intent_conflict")
 			}
-			result = op
-			return nil
+			result, e = a.present(tx, op)
+			return e
 		}
 		if e = a.Validator.Valid("submission", "Submission", request); e != nil {
 			return e
@@ -228,31 +209,37 @@ func (a *App) Get(ctx context.Context, p Principal, request domain.Object, cance
 				return e
 			}
 		}
-		result = domain.Copy(op)
-		dispatch, e := tx.Get("dispatch", ref)
-		if e != nil {
-			return e
-		}
-		if dispatch != nil {
-			budget := domain.Number(domain.Map(domain.Map(dispatch, "request"), "bounds"), "max_inline_bytes", 16384)
-			if result["result"] != nil && int64(len(domain.JSON(result["result"]))) > budget {
-				result["result"] = nil
-				domain.Map(result, "outcomes")["completeness"] = "partial"
-			}
-		}
-		if _, failed := a.failures.Load(ref); failed {
-			return fmt.Errorf("continuity_failed")
-		}
-		return nil
+		result, e = a.present(tx, op)
+		return e
 	})
 	return result, err
+}
+
+func (a *App) present(tx ports.Tx, op domain.Object) (domain.Object, error) {
+	ref := domain.Text(op, "operation_ref")
+	result := domain.Copy(op)
+	dispatch, e := tx.Get("dispatch", ref)
+	if e != nil {
+		return nil, e
+	}
+	if dispatch != nil {
+		budget := domain.Number(domain.Map(domain.Map(dispatch, "request"), "bounds"), "max_inline_bytes", 16384)
+		if result["result"] != nil && int64(len(domain.JSON(result["result"]))) > budget {
+			result["result"] = nil
+			domain.Map(result, "outcomes")["completeness"] = "partial"
+		}
+	}
+	if _, failed := a.failures.Load(ref); failed {
+		return nil, fmt.Errorf("continuity_failed")
+	}
+	return result, nil
 }
 
 func (a *App) run(j job) {
 	if a.BeforeFence != nil {
 		a.BeforeFence(a.ctx, j.Ref)
 	}
-	var op, dispatch domain.Object
+	var op, dispatch, native domain.Object
 	err := a.Store.Update(a.ctx, func(tx ports.Tx) error {
 		var e error
 		op, e = tx.Get("operation", j.Ref)
@@ -267,14 +254,31 @@ func (a *App) run(j job) {
 			return fmt.Errorf("unavailable")
 		}
 		request := domain.Map(dispatch, "request")
-		_, _, e = a.Resolve(tx, j.Principal, request)
-		if e != nil || time.Now().After(j.Deadline) || a.Now().UnixMilli() >= domain.Number(dispatch, "deadline_ms", 0) {
-			if e == nil {
-				e = fmt.Errorf("timeout")
+		binding, resource, e := a.Resolve(tx, j.Principal, request)
+		if e == nil {
+			if binding["realization_ref"] != dispatch["realization_ref"] || resource["resource_ref"] != op["resource_ref"] || resource["coordination_domain_ref"] != op["coordination_domain_ref"] {
+				e = fmt.Errorf("stale_context")
+			} else {
+				q := a.Providers[domain.Text(binding, "realization_ref")].Qualification()
+				if !domain.Equal(q.Effects, op["declared_effects"]) {
+					e = fmt.Errorf("stale_context")
+				}
+				native = domain.Copy(q.NativeIdentity)
+			}
+		}
+		if e != nil || !time.Now().Before(j.Deadline) || a.Now().UnixMilli() >= domain.Number(dispatch, "deadline_ms", 0) {
+			code := "timeout"
+			if e != nil {
+				switch e.Error() {
+				case "not_authorized", "stale_context", "unsupported", "resource_quarantined", "unavailable":
+					code = e.Error()
+				default:
+					code = "unavailable"
+				}
 			}
 			op["phase"] = "terminal"
 			domain.Map(op, "outcomes")["retention"] = "not_applicable"
-			op["error"] = domain.Object{"code": "not_authorized", "retryable": false}
+			op["error"] = domain.Object{"code": code, "retryable": false}
 			if x := tx.Put("operation", j.Ref, op); x != nil {
 				return x
 			}
@@ -292,7 +296,8 @@ func (a *App) run(j job) {
 	defer cancel()
 	provider := a.Providers[domain.Text(dispatch, "realization_ref")]
 	result, observeErr := provider.Observe(ctx, ports.Observation{Context: domain.Map(op, "context"), Alias: domain.Text(domain.Map(op, "capability"), "alias"), MaxItems: int(domain.Number(dispatch, "max_items", 128)), Operation: j.Ref, Attempt: domain.Text(op, "attempt_ref")})
-	commitErr := a.Store.Update(context.Background(), func(tx ports.Tx) error {
+	var evidenceFailed bool
+	commit := func(tx ports.Tx) error {
 		current, e := tx.Get("operation", j.Ref)
 		if e != nil || current == nil {
 			return e
@@ -300,6 +305,7 @@ func (a *App) run(j job) {
 		out := domain.Map(current, "outcomes")
 		current["phase"] = "terminal"
 		if result.Execution != "completed" && result.Execution != "not_started" {
+			out["retention"] = "failed"
 			current["quarantined"] = true
 			current["known_effects"] = "unknown"
 			current["error"] = domain.Object{"code": "continuity_failed", "retryable": false}
@@ -318,7 +324,14 @@ func (a *App) run(j job) {
 			if domain.Text(domain.Map(op, "capability"), "alias") == "runtime_modules_observe" {
 				component = "runtime-modules"
 			}
-			if e = a.Validator.Valid(component, "Result", result.Facts); e != nil || observeErr != nil {
+			identity := domain.Map(result.Facts, "native_identity")
+			mismatch := !domain.Equal(result.Facts["context"], op["context"]) || domain.Map(result.Facts, "source")["realization_ref"] != dispatch["realization_ref"]
+			for _, key := range []string{"address_space_ref", "artifact_sha256"} {
+				if native[key] != nil && identity[key] != nil && !domain.Equal(native[key], identity[key]) {
+					mismatch = true
+				}
+			}
+			if e = a.Validator.Valid(component, "Result", result.Facts); e != nil || observeErr != nil || mismatch {
 				out["execution"] = "completed"
 				out["semantic"] = "failed"
 				out["retention"] = "failed"
@@ -342,20 +355,26 @@ func (a *App) run(j job) {
 			}
 			current["result"] = result.Facts
 			out["retention"] = "retained"
-			total, e := tx.BlobBytes()
-			if e != nil {
-				return e
+			var total int64
+			if !evidenceFailed {
+				total, e = tx.BlobBytes()
+				if e != nil {
+					evidenceFailed = true
+					return e
+				}
 			}
-			if len(result.Raw) > 1048576 || total+int64(len(result.Raw)) > 67108864 {
+			if evidenceFailed || len(result.Raw) > 1048576 || total+int64(len(result.Raw)) > 67108864 {
 				out["retention"] = "failed"
 				current["error"] = domain.Object{"code": "retention_failed", "retryable": false}
 			} else {
 				ev, rep := domain.Ref(), domain.Ref()
 				metadata := domain.Object{"evidence_ref": ev, "representation_ref": rep, "project_ref": current["project_ref"], "operation_ref": j.Ref, "attempt_ref": current["attempt_ref"], "captured_context": current["context"], "source": result.Facts["source"], "availability": "retained", "content_sha256": domain.Digest(result.Raw), "byte_length": fmt.Sprint(len(result.Raw))}
 				if e = tx.PutBlob(rep, result.Raw); e != nil {
+					evidenceFailed = true
 					return e
 				}
 				if e = tx.Put("evidence", ev, metadata); e != nil {
+					evidenceFailed = true
 					return e
 				}
 				current["evidence_ref"] = ev
@@ -365,7 +384,12 @@ func (a *App) run(j job) {
 			}
 		}
 		return tx.Put("operation", j.Ref, current)
-	})
+	}
+	commitErr := a.Store.Update(context.Background(), commit)
+	if commitErr != nil && evidenceFailed {
+		// The failed transaction rolled back the blob. Commit only the validated facts and retention failure.
+		commitErr = a.Store.Update(context.Background(), commit)
+	}
 	if commitErr != nil {
 		_ = a.Store.Update(context.Background(), func(tx ports.Tx) error {
 			saved, e := tx.Get("operation", j.Ref)

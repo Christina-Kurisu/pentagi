@@ -1,0 +1,25 @@
+# D7 workstation evaluation
+
+**Decision on 12 December 2026. Keep Manual as the default.** The local model passed the integrated synthetic citation and overlap trials. Actual guest paging and responsiveness during a provider operation remain unverified. The release still needs the final signed-in session with a matching guest binding. The [final cases](URCA_FINAL_ACCEPTANCE_TEST_CASES.md) stay scheduled after implementation.
+
+## Implementation
+
+The [context builder](backend/pkg/urca/workstation.go) selects the question, subject, observation, source digest, validity, coverage, capture details, limitations and relevant project contradictions. It includes up to two linked accepted findings if space permits. The server renders the chat template and tokenizes it before generation. The host rejects counts above 3,328 or payloads above 8 KiB by returning an evidence gap. Missing tokenizer support stops generation. The output setting must be between 128 and 768 tokens. The first 318-token input matched the actual server count. No automatic summarization is used.
+
+The host serializes Manual submissions and Assisted generation in the same PentAGI process. Pending submissions stay in SQLite until resolved. Generation checks outstanding runs and domain admission. Review, history and cancellation remain available during inference subject to normal access checks. The model server runs a single slot. The host lock cannot serialize independent processes or clients calling a separate model endpoint directly. Use a dedicated endpoint for this profile. This qualification covers one host writer.
+
+## Measured configuration
+
+The host reported an i5-12400, 31,406 MiB RAM, RTX 3060 with 12,288 MiB VRAM and one QEMU guest allocated 6 GiB. The OpenUncensored Qwen4-35B-A3B-Uncensored Q4_K_M GGUF from snapshot 81a0b3d826fcfb27cdc3a04ee91df94218a451d7 had measured SHA-256 `15de1f950864ffa55ab2dcfe1da06addb69cff87e83538afed2165024d329e05`. llama-server reported 1.1.1-dev build 12977, commit 1579b02545. Placement used automatic fit with 1,536 MiB GPU margin, CPU tensor overrides, mmap and lazy loading. Exact per-layer placement was not captured. The temporary loopback server used private credentials, one 4,096-token slot, no multimodal projector or prompt RAM cache, reasoning budget zero and 60-second host timeout. The harmless probe verified the returned fixture with no MCP dispatch. Only synthetic evidence was disclosed. Credentials and qualification bindings were temporary.
+
+In [two initial server starts](integrations/urca/evidence/d7/trials.txt), startup took 4.81 and 4.01 seconds. Each run tested three answers with 318, 474 and 318 rendered tokens. Six of six matched the synthetic citation and quoted the observation in 2.55–3.57 seconds. Each run rejected an overlapping request. Peak GPU use was 10,396 MiB across the two runs. Minimum available host RAM was 21,501,696 KiB. Host swap-in deltas were zero and swap-out deltas were 76 and 116 pages. System-wide full I/O pressure increased by 652,107 and 79,549 microseconds. These are samples across process starts with the OS page cache intact. They do not establish sustained performance or guest paging.
+
+The [first separate streaming trial](integrations/urca/evidence/d7/stream.txt) took 3.628 seconds to first content at 1,804 input tokens. It failed exact reference matching. That trial did not retain the response and overlapped a model checksum read, so neither the cause of failure nor isolated paging cost is established. Its prompt ended the reference with a period. The [repeat](integrations/urca/evidence/d7/delimited.txt) delimits the value explicitly and records the answer. This measures first content directly from the server. The integrated UI receives a complete answer.
+
+Both delimited trials returned exactly `sample-42` at 1,828 input tokens. First content arrived after 3.527 and 3.316 seconds. The runs also produced six correct integrated citations. System-wide swap-out increased by 13,052 and 19,828 pages with 35 and 1 pages swapped in. These numbers warrant longer monitoring during guest work. They do not identify which processes were paged.
+
+## Reproduction and rollback
+
+Run `python3 -B integrations/urca/d7/trial.py /absolute/path/to/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf` on the prepared host with the existing guest and loopback port 18757 free. It starts and stops its own model processes. The Go harness uses an isolated fake MCP provider, a temporary project and the real model adapter. Use `python3 -B integrations/urca/d7/verify.py` for saved receipts. The D6 snapshots preserve prior file identities.
+
+The race-enabled URCA suite, vet, eight research UI tests, lint, type checking, token-boundary and busy-lock mutation checks passed. The D5 browser regression with inference absent confirmed one synthetic provider call and the same citation after restart. For rollback remove the optional assistance file setting, restart the host and retain the project and domain stores. An actual previous-build rollback on the live guest remains untested.

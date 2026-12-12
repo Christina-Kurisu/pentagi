@@ -2,6 +2,7 @@ package fileanalysis
 
 import (
 	"context"
+	_ "embed"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -18,6 +19,9 @@ import (
 	"urca/internal/adapters/sqlite"
 	"urca/internal/domain"
 )
+
+//go:embed rea-tools.json
+var reaToolsBytes []byte
 
 func configFixture() Config {
 	return Config{Owner: "operator-a", Context: Context{Project: "project-a", Artifact: "artifact-a", Environment: "windows-a", Binding: "rea-ida-a", Revision: "1"}, Endpoint: "http://127.0.0.1:8765/mcp", Path: `C:\Users\test\Downloads\pentagi-rea-observe-x64.exe`, SHA256: "623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1", ServerStartedAt: "2026-12-11T04:11:26.586Z", ServerPath: `C:\Users\test\AppData\Roaming\npm\node_modules\rea-agents\scripts\rea.mjs`, RegistrationDigest: "48e59214b1b03202306da93d8358e00104912e5e2292904cdae8640ef0ee5796", AllowAnalysisProcess: true, AllowAnalysisWorkspace: true}
@@ -260,4 +264,12 @@ func requireCode(t *testing.T, e error, code string) {
 	if e == nil || e.Error() != code {
 		t.Fatal(fmt.Sprintf("want %s, got %v", code, e))
 	}
+}
+
+type credentialTransport struct{ token string }
+
+func (t credentialTransport) RoundTrip(r *http.Request) (*http.Response, error) {
+	r = r.Clone(r.Context())
+	r.Header.Set("Authorization", "Bearer "+t.token)
+	return http.DefaultTransport.RoundTrip(r)
 }

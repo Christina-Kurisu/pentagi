@@ -1,0 +1,8 @@
+qualified
+=== RUN   TestAssisted_Assist_StopsAtOneHistoricalAnswer
+    assisted_test.go:239: cancel to idle 3.03680098s
+    assisted_test.go:249: extended false elapsed 20.971508131s tokens 14933 partial true cited true error <nil>
+    assisted_test.go:249: extended true elapsed 44.550273532s tokens 33330 partial false cited true error <nil>
+--- PASS: TestAssisted_Assist_StopsAtOneHistoricalAnswer (70.13s)
+PASS
+ok  	pentagi/pkg/urca	71.160s

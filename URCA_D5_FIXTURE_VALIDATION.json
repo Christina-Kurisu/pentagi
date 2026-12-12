@@ -1,0 +1,33 @@
+{
+  "milestones": [
+    "D5.1",
+    "D5.2",
+    "D5.3",
+    "D5.4"
+  ],
+  "browser_fixture": true,
+  "live_release": "pending",
+  "files": {
+    "URCA_D5_MANUAL_RESEARCH.md": "61cf746eb6b8296a2afdb0a5896d60c8eed5603fb1df0c891d241d80212a449e",
+    "backend/pkg/controller/urca_assistant.go": "18026fb81e0c50fb42209e49135e989f84f04d76660ba68c2e9727f6b2ef6fcd",
+    "backend/pkg/server/services/urca.go": "7dfa90e1178af2b5d0eeba6468cdffde8baba07a87ab8d73615cbb248914bef1",
+    "backend/pkg/server/services/urca_test.go": "559cecbdbc87fda7abdea77e03eb2e54573831e0464e92078f71eed04029df41",
+    "backend/pkg/urca/file.go": "d0290565b96bb9b70960105b3a0b09c7d15935def9088d18c74de879c4d309c7",
+    "backend/pkg/urca/manual.go": "d18087d776ea90753c62421c63befb3d23ff9e572e1958fe3d9acecc589d8845",
+    "backend/pkg/urca/manual_test.go": "97b028b12ac84191d4e54f4a3d5b56209a83991804123ce0f0921cf529dd00c6",
+    "backend/pkg/urca/project.go": "fd234169c8cf3a10e81656a8d969b421e732484e19dc0b61a7ef8012a66a86bb",
+    "frontend/e2e/tools/urca-d5.mjs": "6af8634421f01c7ff516589d5c6cb8ca62fef50282f837e4787b429dd27882ff",
+    "frontend/src/features/flows/urca/flow-urca-assistant.tsx": "d4072584be8b2f77bcd64966d404d440ae620679646d3101415c457ecf498c1b",
+    "frontend/src/features/flows/urca/manual-research.tsx": "823310498565dd4992188169a0e8668d4435fdabcaf0982b05b4637497948c93",
+    "integrations/urca/d5/fixture.go": "31cba03d3a622d1973d194bd510a97193c0069efb8f91291c1266c4afd35dd27",
+    "integrations/urca/d5/mutations.py": "c247d29730021c688f90649b6f4c311719777865d4f4bbfce4fa3d1dcb471f4a",
+    "integrations/urca/d5/run.sh": "1cae88790109dce527df02a25aa93c3a14b750b10943b3241de0e983c2e19ca7",
+    "integrations/urca/d5/verify.py": "4aed6fc820d6a7d24df78da0922e0b8a4f7cf6e5333a1ed230538521185a315f",
+    "integrations/urca/evidence/d5/browser.txt": "5eab3760fb76e234d236d377679a261999264a52340861cc44d5a22bad8680bb",
+    "integrations/urca/evidence/d5/entry.json": "45d5ba8e5f1c7e3c5a3d2b2353c3271a56c797297320462aef6c36551f278dfa",
+    "integrations/urca/evidence/d5/frontend.txt": "0c71e2e1b13e546a6aa24416c1eb03dfab20e3a4d0334863fa821266077dba67",
+    "integrations/urca/evidence/d5/mutations.txt": "769fddc09620312c745af2d6ea1e6294440900cd0591c447b1be7236b387f24a",
+    "integrations/urca/evidence/d5/ordinary.txt": "7f8b3acd170bdf6aa1ca769525eda12191ba12e35a14efc6d2f76d8f51a6a201",
+    "integrations/urca/evidence/d5/run.txt": "e76a0f580829d679e1e9e9a7da64c6be7d5bf05ac0cde5293b33a1bab24b5708"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "revision": "4309718c046948db83b1ffcd570f92f93393b2a0",
+  "d4_verified": true,
+  "predecessor": "3fcf35ca2076e633e3f9e36f97c34d63dad71ecc1b6a1fa887a624db4f3fed72",
+  "files": {
+    "backend/pkg/urca/file.go": "a75b0ac305a7696475056b24416a00498a2b3a129a36be26c3bd58fdd828a247",
+    "backend/pkg/urca/project.go": "619e39d95b0af1f098aa015d579ca3527273d28f0c06c1c0a5c4696af6bbf286",
+    "backend/pkg/controller/urca_assistant.go": "b4ea0d842ab8e147f47d684ae7059d3e0f1310876deb26ccf5abf07beaeba53c",
+    "backend/pkg/server/services/urca.go": "02eb32646a3140e449da7b3f56c78ad9ca5f97014fa4575db8c2d978b9fa16f2",
+    "frontend/src/features/flows/urca/flow-urca-assistant.tsx": "397208164c4e0a21e5dcfa4321ee20c4793de18fb414cad8ad94434ad9cfdf1c",
+    "backend/pkg/server/services/urca_test.go": "8c44e66fde4a75155fb5c83a93befb1232ba759ef915ab11dd9534a3e22d01b4"
+  }
+}

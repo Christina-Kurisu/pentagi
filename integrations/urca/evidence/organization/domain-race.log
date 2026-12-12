@@ -1,0 +1,25 @@
+?   	urca/cmd/urcactl	[no test files]
+?   	urca/cmd/urcad	[no test files]
+ok  	urca/cmd/urcaextend	2.875s
+ok  	urca/cmd/urcafile	1.064s
+ok  	urca/cmd/urcaread	1.152s
+ok  	urca/cmd/urcaroute	1.073s
+?   	urca/contracts	[no test files]
+ok  	urca/internal/adapters/component	1.362s
+ok  	urca/internal/adapters/composition	1.470s
+ok  	urca/internal/adapters/gateway	3.798s
+ok  	urca/internal/adapters/mcp	2.072s
+ok  	urca/internal/adapters/providers	1.017s
+ok  	urca/internal/adapters/rea	1.573s
+ok  	urca/internal/adapters/registration	1.015s
+ok  	urca/internal/adapters/sqlite	1.013s
+ok  	urca/internal/application	10.897s
+?   	urca/internal/capabilities/functionanalysis	[no test files]
+?   	urca/internal/capabilities/runtimeobservation	[no test files]
+?   	urca/internal/core	[no test files]
+ok  	urca/internal/domain	1.072s
+ok  	urca/internal/fileanalysis	1.675s
+ok  	urca/internal/platform	1.099s
+?   	urca/internal/ports	[no test files]
+?   	urca/internal/providers	[no test files]
+?   	urca/internal/providers/rea	[no test files]

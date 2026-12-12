@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "milestones": 5,
+  "architecture_preserved": true,
+  "boundaries": {
+    "passed": true,
+    "packages": [
+      "urca/internal/capabilities/functionanalysis",
+      "urca/internal/capabilities/runtimeobservation",
+      "urca/internal/core",
+      "urca/internal/providers",
+      "urca/internal/providers/rea"
+    ],
+    "canonical_schema_projections_identical": true,
+    "core_and_capabilities_import_no_native_provider_or_mcp_transport": true
+  },
+  "source_faults_detected": 20,
+  "predecessor_acceptance": {
+    "passed": true,
+    "architecture_preserved": true,
+    "unchanged_moved_declarations": 10,
+    "detected_faults": 9,
+    "historical_acceptance": {
+      "passed": true,
+      "scope": "archived source revisions for R4 historical acceptance",
+      "r4": {
+        "status": "complete_for_selected_provider_only_deployment",
+        "milestones": 5,
+        "package_files": 811,
+        "actual_packaged_browser_model_vm_analysis": true,
+        "restart_upgrade_rollback_cases": 4,
+        "supervisor_crash_recovery": true,
+        "history_with_provider_offline": true,
+        "uncertain_execution_replayed": false,
+        "source_faults_detected": 14,
+        "preserved_predecessor_commitments": 2338,
+        "private_state_archived": false,
+        "owned_services_stopped": true,
+        "encrypted_remote_transport_qualified": false,
+        "scope": "saved package/captures and preserved predecessor identities; no live deployment or VM attestation"
+      }
+    },
+    "scope": "refactored source, regression tests and preserved R4 evidence; no new live VM/model qualification or deployment"
+  },
+  "scope": "current source and fixture/regression evidence; original real VM/model acceptance remains historical; no new deployment or live-provider claim"
+}

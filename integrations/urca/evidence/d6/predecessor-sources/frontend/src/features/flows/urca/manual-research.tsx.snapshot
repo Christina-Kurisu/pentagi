@@ -1,0 +1,295 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+
+import { Button } from '@/components/ui/button';
+import { api, unwrapApiResponse } from '@/lib/axios';
+
+interface Citation {
+    Conversation: string;
+    Evidence: string;
+    Operation: string;
+    Scope: string;
+}
+interface RecordView {
+    CaptureKind: string;
+    Facts?: {
+        artifact_sha256?: string;
+        captured_at?: string;
+        limitations?: string[];
+        provider_ref?: string;
+        pseudocode?: string;
+        relationship_coverage?: unknown;
+    };
+    Format: string;
+    Operation: {
+        cleanup: string;
+        error?: string;
+        outcomes: Record<string, string>;
+        phase: string;
+        quarantined: boolean;
+    };
+    Ref: Citation;
+    SourceSHA256: string;
+    Validity: string;
+}
+interface View {
+    admission: string;
+    artifact: string;
+    can_run: boolean;
+    history: boolean;
+    procedure: string;
+    project: { Context: Record<string, string>; Incompatible?: string[]; Next: number; Records?: Citation[] };
+    provider: string;
+    review?: string;
+    runs: { evidence?: string; id: string; operation?: string; state: string }[];
+}
+
+export default function ManualResearch({ flowId }: { flowId: string }) {
+    const root = `/flows/${flowId}/urca/manual`;
+    const [view, setView] = useState<View>();
+    const [record, setRecord] = useState<RecordView>();
+    const [busy, setBusy] = useState(false);
+    const [error, setError] = useState('');
+    const locked = useRef(false);
+
+    const action = async (fn: () => Promise<void>) => {
+        if (locked.current) {
+            return;
+        }
+
+        locked.current = true;
+        setBusy(true);
+        setError('');
+        setRecord(undefined);
+
+        try {
+            await fn();
+        } catch {
+            setView(undefined);
+            setError(
+                'Request unavailable or unconfirmed. Refresh and look up the saved run before requesting new work.',
+            );
+        } finally {
+            locked.current = false;
+            setBusy(false);
+        }
+    };
+
+    const refresh = useCallback(
+        async (offset = 0) => {
+            const value = unwrapApiResponse(await api.get<View>(`${root}?offset=${offset}`));
+            setView(value);
+        },
+        [root],
+    );
+    useEffect(() => {
+        let active = true;
+        void api
+            .get<View>(root)
+            .then((response) => {
+                if (active) {
+                    setView(unwrapApiResponse(response));
+                }
+            })
+            .catch(() => {
+                if (active) {
+                    setError('Project unavailable. Check access and host storage.');
+                }
+            });
+
+        return () => {
+            active = false;
+        };
+    }, [root]);
+
+    const lookup = async (id: string) => {
+        const value = unwrapApiResponse(await api.get<RecordView>(`${root}/runs/${id}`));
+        await refresh();
+        setRecord(value);
+    };
+
+    const review = async () => setView(unwrapApiResponse(await api.post<View>(`${root}/review`, {})));
+
+    const confirm = async () => {
+        if (!view?.review) {
+            return;
+        }
+
+        const { id } = unwrapApiResponse(await api.post<{ id: string }>(`${root}/run`, { review: view.review }));
+        await lookup(id);
+    };
+
+    const citation = async (ref: Citation) => {
+        setRecord(
+            unwrapApiResponse(
+                await api.post<RecordView>(`${root}/citation`, {
+                    conversation: ref.Conversation,
+                    evidence: ref.Evidence,
+                    operation: ref.Operation,
+                    scope: ref.Scope,
+                }),
+            ),
+        );
+    };
+
+    const subject = view?.project.Context;
+
+    return (
+        <section
+            aria-label="Manual research"
+            className="flex min-h-0 flex-col gap-3 overflow-y-auto p-2 text-sm"
+        >
+            <div className="flex items-center justify-between">
+                <h3 className="font-semibold">Manual research</h3>
+                <Button
+                    disabled={busy}
+                    onClick={() => void action(() => refresh())}
+                    variant="outline"
+                >
+                    Refresh
+                </Button>
+            </div>
+            {error && <p role="alert">{error}</p>}
+            {view && (
+                <>
+                    <div className="space-y-1 rounded border p-3 break-words">
+                        <p className="font-medium">
+                            {subject?.project_ref} · {view.artifact}
+                        </p>
+                        <p>
+                            {subject?.artifact_ref} · {subject?.environment_ref}
+                        </p>
+                        <p>
+                            {view.provider} · {subject?.provider_binding_ref} · revision {subject?.binding_revision}
+                        </p>
+                        <p>
+                            History {view.history ? 'available' : 'unavailable'} · Admission {view.admission}
+                        </p>
+                        <p>Provider reachability unchecked · Explanation off</p>
+                    </div>
+                    {view.review ? (
+                        <div className="space-y-2 rounded border p-3">
+                            <h4>Review one static inspection</h4>
+                            <p>
+                                {view.procedure} in {view.artifact} using {view.provider}
+                            </p>
+                            <p>
+                                Reads the artifact, changes the provider session and may launch analysis or write a
+                                workspace. The target stays unexecuted.
+                            </p>
+                            <p>
+                                180 seconds for analysis · 15 seconds for cleanup · 8 KiB inline · 2 MiB evidence. This
+                                profile has no native cancellation.
+                            </p>
+                            <Button
+                                disabled={busy}
+                                onClick={() => void action(confirm)}
+                            >
+                                Confirm one run
+                            </Button>
+                            <Button
+                                disabled={busy}
+                                onClick={() => void action(() => refresh())}
+                                variant="outline"
+                            >
+                                Discard review
+                            </Button>
+                        </div>
+                    ) : (
+                        <Button
+                            disabled={busy || !view.can_run}
+                            onClick={() => void action(review)}
+                        >
+                            Review run
+                        </Button>
+                    )}
+                    {view.runs.map((run) => (
+                        <div
+                            className="space-y-1 break-all"
+                            key={run.id}
+                        >
+                            <p>
+                                {run.state} · {run.operation ?? run.id}
+                            </p>
+                            <Button
+                                disabled={busy || run.state === 'refused'}
+                                onClick={() => void action(() => lookup(run.id))}
+                                variant="outline"
+                            >
+                                {run.state === 'refused'
+                                    ? 'Request refused'
+                                    : run.evidence
+                                      ? `View ${run.evidence.slice(0, 15)}…`
+                                      : 'Look up run'}
+                            </Button>
+                        </div>
+                    ))}
+                    {record && <Outcome item={record} />}
+                    {!!view.project.Incompatible?.length && <p>Older records have a different binding or subject.</p>}
+                    {view.project.Records?.map((ref) => (
+                        <Button
+                            disabled={busy}
+                            key={ref.Operation}
+                            onClick={() => void action(() => citation(ref))}
+                            variant="outline"
+                        >
+                            View {ref.Operation}
+                        </Button>
+                    ))}
+                    {view.project.Next > 0 && (
+                        <Button
+                            disabled={busy}
+                            onClick={() => void action(() => refresh(view.project.Next))}
+                        >
+                            Next records
+                        </Button>
+                    )}
+                </>
+            )}
+        </section>
+    );
+}
+
+function Outcome({ item }: { item: RecordView }) {
+    const { Facts: facts, Operation: op } = item;
+
+    return (
+        <section
+            aria-label="Operation details"
+            className="space-y-2 rounded border p-3 break-all"
+        >
+            <h4 className="font-medium">
+                {item.Validity} · {op.phase}
+            </h4>
+            <p>Operation {item.Ref.Operation}</p>
+            <p>
+                Execution {op.outcomes.execution} · Result {op.outcomes.semantic} · Coverage {op.outcomes.completeness}
+            </p>
+            <p>
+                Retention {op.outcomes.retention} · Cleanup {op.cleanup}
+            </p>
+            {op.quarantined && <p>Resource quarantined. Review its state before further work.</p>}
+            {op.error && (
+                <p role="alert">
+                    {['analysis_provider_unavailable', 'provider_unavailable'].includes(op.error)
+                        ? 'Provider unavailable. Retained records remain accessible.'
+                        : 'Reported issue · ' + op.error}
+                </p>
+            )}
+            <p>Evidence {item.Ref.Evidence || 'unavailable'}</p>
+            <p>
+                Source {facts?.provider_ref ?? item.Format} · {item.CaptureKind} · {item.SourceSHA256 || 'unknown'}
+            </p>
+            <p>
+                Captured {facts?.captured_at ?? 'at an unknown time'} · Artifact SHA-256{' '}
+                {facts?.artifact_sha256 ?? 'unknown'}
+            </p>
+            {facts?.relationship_coverage != null && (
+                <p>Relationship coverage {JSON.stringify(facts.relationship_coverage)}</p>
+            )}
+            {facts?.limitations?.map((line, i) => (
+                <p key={i}>{line}</p>
+            ))}
+            {facts?.pseudocode && <pre className="overflow-x-auto whitespace-pre-wrap">{facts.pseudocode}</pre>}
+        </section>
+    );
+}

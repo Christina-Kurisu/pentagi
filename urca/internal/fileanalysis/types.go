@@ -1,20 +1,19 @@
 package fileanalysis
 
 import (
-	"context"
-	"urca/internal/domain"
+	"urca/internal/capabilities/functionanalysis"
+	"urca/internal/core"
+	"urca/internal/providers/rea"
 )
 
-const ProfileID = "urca-file-analysis-v1"
+const ProfileID = functionanalysis.ProfileID
 
-type Context struct {
-	Project     string `json:"project_ref"`
-	Artifact    string `json:"artifact_ref"`
-	Environment string `json:"environment_ref"`
-	Binding     string `json:"provider_binding_ref"`
-	Revision    string `json:"binding_revision"`
-}
+type Context = core.Context
+type Inspection = functionanalysis.Inspection
+type Reply = functionanalysis.Reply
+type FileProvider = functionanalysis.Provider
 
+// Config preserves the original flat REA deployment format; explicit providers use Open.
 type Config struct {
 	Owner                  string  `json:"owner_ref"`
 	Context                Context `json:"context"`
@@ -28,20 +27,12 @@ type Config struct {
 	AllowAnalysisWorkspace bool    `json:"allow_analysis_workspace"`
 }
 
-type Inspection struct {
-	Procedure string
+func (c Config) native() rea.Settings {
+	return rea.Settings{Endpoint: c.Endpoint, Path: c.Path, SHA256: c.SHA256, ServerStartedAt: c.ServerStartedAt, ServerPath: c.ServerPath, RegistrationDigest: c.RegistrationDigest, AllowAnalysisProcess: c.AllowAnalysisProcess, AllowAnalysisWorkspace: c.AllowAnalysisWorkspace}
 }
-
-// Reply distinguishes an acknowledged provider failure from an ambiguous dispatch.
-type Reply struct {
-	Execution   string
-	Code        string
-	Facts       domain.Object
-	Source      []byte
-	Cleanup     string
-	Quarantined bool
-}
-
-type FileProvider interface {
-	Inspect(context.Context, Inspection) Reply
+func (c Config) Validate() error {
+	if e := (core.Binding{Owner: c.Owner, Context: c.Context}).Validate(); e != nil {
+		return e
+	}
+	return c.native().Validate()
 }

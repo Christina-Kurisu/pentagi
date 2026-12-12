@@ -50,7 +50,7 @@ func TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle(t *testing.T) 
 				t.Fatal("uncertain cleanup not quarantined")
 			}
 			if test.mode == "normal" {
-				if !strings.Contains(domain.Text(r.Facts, "pseudocode"), "return a1 ^ 0x51A1u;") || r.Facts["artifact_sha256"] != "623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1" || domain.Map(r.Facts, "relationship_coverage")["status"] != "unknown" {
+				if r.Facts["artifact_ref"] != "artifact-a" || !strings.Contains(domain.Text(r.Facts, "pseudocode"), "return a1 ^ 0x51A1u;") || r.Facts["artifact_sha256"] != "623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1" || domain.Map(r.Facts, "relationship_coverage")["status"] != "unknown" {
 					t.Fatal(r.Facts)
 				}
 				if !strings.Contains(string(r.Source), `"sdk_result"`) || !strings.Contains(string(r.Source), `"raw_result"`) {

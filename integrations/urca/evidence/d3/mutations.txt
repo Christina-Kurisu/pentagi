@@ -1,0 +1,7 @@
+go version go1.26.5 linux/amd64
+Mutation detected revoked read
+Mutation detected unreviewed finding
+Mutation detected provenance lost
+Mutation detected changed binding accepted
+Mutation detected unsupported correlation
+Mutation detected missing evidence silently replaced

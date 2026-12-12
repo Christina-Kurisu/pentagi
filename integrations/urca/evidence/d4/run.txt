@@ -1,0 +1,229 @@
+go version go1.26.5 linux/amd64
+=== RUN   TestRegistry_New_RejectsAmbiguousOrIncompleteRegistrations
+=== RUN   TestRegistry_New_RejectsAmbiguousOrIncompleteRegistrations/duplicate
+=== RUN   TestRegistry_New_RejectsAmbiguousOrIncompleteRegistrations/invalid_id
+=== RUN   TestRegistry_New_RejectsAmbiguousOrIncompleteRegistrations/no_factory
+=== RUN   TestRegistry_New_RejectsAmbiguousOrIncompleteRegistrations/no_provenance
+--- PASS: TestRegistry_New_RejectsAmbiguousOrIncompleteRegistrations (0.00s)
+    --- PASS: TestRegistry_New_RejectsAmbiguousOrIncompleteRegistrations/duplicate (0.00s)
+    --- PASS: TestRegistry_New_RejectsAmbiguousOrIncompleteRegistrations/invalid_id (0.00s)
+    --- PASS: TestRegistry_New_RejectsAmbiguousOrIncompleteRegistrations/no_factory (0.00s)
+    --- PASS: TestRegistry_New_RejectsAmbiguousOrIncompleteRegistrations/no_provenance (0.00s)
+=== RUN   TestRegistry_Function_RejectsUnsupportedAndMissingProvider
+--- PASS: TestRegistry_Function_RejectsUnsupportedAndMissingProvider (0.00s)
+PASS
+ok  	urca/internal/providers	1.034s
+=== RUN   TestRegistration_Observe_BindsInstanceAndPreservesOriginalProducer
+--- PASS: TestRegistration_Observe_BindsInstanceAndPreservesOriginalProducer (0.00s)
+=== RUN   TestRegistration_Observe_RejectsMissingProducer
+--- PASS: TestRegistration_Observe_RejectsMissingProducer (0.00s)
+PASS
+ok  	urca/internal/adapters/registration	1.008s
+=== RUN   TestComposition_Observe_UnionsEffectsAndPreservesContributors
+--- PASS: TestComposition_Observe_UnionsEffectsAndPreservesContributors (0.05s)
+=== RUN   TestComposition_Observe_KeepsPartialInventoryAndUnknownExecutionSeparate
+=== RUN   TestComposition_Observe_KeepsPartialInventoryAndUnknownExecutionSeparate/before_denied
+=== RUN   TestComposition_Observe_KeepsPartialInventoryAndUnknownExecutionSeparate/inventory_denied
+=== RUN   TestComposition_Observe_KeepsPartialInventoryAndUnknownExecutionSeparate/inventory_unknown
+=== RUN   TestComposition_Observe_KeepsPartialInventoryAndUnknownExecutionSeparate/after_denied
+=== RUN   TestComposition_Observe_KeepsPartialInventoryAndUnknownExecutionSeparate/after_unknown
+=== RUN   TestComposition_Observe_KeepsPartialInventoryAndUnknownExecutionSeparate/after_changed
+=== RUN   TestComposition_Observe_KeepsPartialInventoryAndUnknownExecutionSeparate/malformed_facts
+=== RUN   TestComposition_Observe_KeepsPartialInventoryAndUnknownExecutionSeparate/unknown_effects
+--- PASS: TestComposition_Observe_KeepsPartialInventoryAndUnknownExecutionSeparate (0.26s)
+    --- PASS: TestComposition_Observe_KeepsPartialInventoryAndUnknownExecutionSeparate/before_denied (0.01s)
+    --- PASS: TestComposition_Observe_KeepsPartialInventoryAndUnknownExecutionSeparate/inventory_denied (0.03s)
+    --- PASS: TestComposition_Observe_KeepsPartialInventoryAndUnknownExecutionSeparate/inventory_unknown (0.04s)
+    --- PASS: TestComposition_Observe_KeepsPartialInventoryAndUnknownExecutionSeparate/after_denied (0.04s)
+    --- PASS: TestComposition_Observe_KeepsPartialInventoryAndUnknownExecutionSeparate/after_unknown (0.04s)
+    --- PASS: TestComposition_Observe_KeepsPartialInventoryAndUnknownExecutionSeparate/after_changed (0.04s)
+    --- PASS: TestComposition_Observe_KeepsPartialInventoryAndUnknownExecutionSeparate/malformed_facts (0.03s)
+    --- PASS: TestComposition_Observe_KeepsPartialInventoryAndUnknownExecutionSeparate/unknown_effects (0.03s)
+=== RUN   TestComposition_New_RefusesIncompatibleNativeScopeAndEffects
+=== RUN   TestComposition_New_RefusesIncompatibleNativeScopeAndEffects/space
+=== RUN   TestComposition_New_RefusesIncompatibleNativeScopeAndEffects/effects
+--- PASS: TestComposition_New_RefusesIncompatibleNativeScopeAndEffects (0.03s)
+    --- PASS: TestComposition_New_RefusesIncompatibleNativeScopeAndEffects/space (0.00s)
+    --- PASS: TestComposition_New_RefusesIncompatibleNativeScopeAndEffects/effects (0.00s)
+PASS
+ok  	urca/internal/adapters/composition	1.346s
+=== RUN   TestFixture_Observe_IndependentShapesAndBoundedCoverage
+=== RUN   TestFixture_Observe_IndependentShapesAndBoundedCoverage/fixture-a
+=== RUN   TestFixture_Observe_IndependentShapesAndBoundedCoverage/fixture-b
+--- PASS: TestFixture_Observe_IndependentShapesAndBoundedCoverage (0.00s)
+    --- PASS: TestFixture_Observe_IndependentShapesAndBoundedCoverage/fixture-a (0.00s)
+    --- PASS: TestFixture_Observe_IndependentShapesAndBoundedCoverage/fixture-b (0.00s)
+PASS
+ok  	urca/internal/adapters/providers	1.012s
+=== RUN   TestProvider_ValidateResult_RejectsMalformedFactsAndKeepsUnavailableFacets
+=== RUN   TestProvider_ValidateResult_RejectsMalformedFactsAndKeepsUnavailableFacets/minimal
+=== RUN   TestProvider_ValidateResult_RejectsMalformedFactsAndKeepsUnavailableFacets/unavailable_facet
+=== RUN   TestProvider_ValidateResult_RejectsMalformedFactsAndKeepsUnavailableFacets/no_pseudocode
+=== RUN   TestProvider_ValidateResult_RejectsMalformedFactsAndKeepsUnavailableFacets/wrong_pseudocode
+=== RUN   TestProvider_ValidateResult_RejectsMalformedFactsAndKeepsUnavailableFacets/empty_pseudocode
+=== RUN   TestProvider_ValidateResult_RejectsMalformedFactsAndKeepsUnavailableFacets/unnamed_procedure
+=== RUN   TestProvider_ValidateResult_RejectsMalformedFactsAndKeepsUnavailableFacets/bad_assembly
+--- PASS: TestProvider_ValidateResult_RejectsMalformedFactsAndKeepsUnavailableFacets (0.00s)
+    --- PASS: TestProvider_ValidateResult_RejectsMalformedFactsAndKeepsUnavailableFacets/minimal (0.00s)
+    --- PASS: TestProvider_ValidateResult_RejectsMalformedFactsAndKeepsUnavailableFacets/unavailable_facet (0.00s)
+    --- PASS: TestProvider_ValidateResult_RejectsMalformedFactsAndKeepsUnavailableFacets/no_pseudocode (0.00s)
+    --- PASS: TestProvider_ValidateResult_RejectsMalformedFactsAndKeepsUnavailableFacets/wrong_pseudocode (0.00s)
+    --- PASS: TestProvider_ValidateResult_RejectsMalformedFactsAndKeepsUnavailableFacets/empty_pseudocode (0.00s)
+    --- PASS: TestProvider_ValidateResult_RejectsMalformedFactsAndKeepsUnavailableFacets/unnamed_procedure (0.00s)
+    --- PASS: TestProvider_ValidateResult_RejectsMalformedFactsAndKeepsUnavailableFacets/bad_assembly (0.00s)
+PASS
+ok  	urca/internal/capabilities/functionanalysis	1.031s
+=== RUN   TestOperations_Submit_PrincipalNamespaceAndFixtureReplacement
+--- PASS: TestOperations_Submit_PrincipalNamespaceAndFixtureReplacement (0.45s)
+=== RUN   TestOperations_Submit_NarrowedRightsAndBoundedPresentation
+    operations_ext_test.go:361: inline omitted outcomes=map[completeness:partial delivery:not_confirmed execution:completed retention:retained semantic:available] calls=1
+--- PASS: TestOperations_Submit_NarrowedRightsAndBoundedPresentation (0.38s)
+=== RUN   TestOperations_Submit_RejectsUnrelatedProviderFactsWithoutFallback
+=== RUN   TestOperations_Submit_RejectsUnrelatedProviderFactsWithoutFallback/context
+=== RUN   TestOperations_Submit_RejectsUnrelatedProviderFactsWithoutFallback/source
+=== RUN   TestOperations_Submit_RejectsUnrelatedProviderFactsWithoutFallback/space
+--- PASS: TestOperations_Submit_RejectsUnrelatedProviderFactsWithoutFallback (1.11s)
+    --- PASS: TestOperations_Submit_RejectsUnrelatedProviderFactsWithoutFallback/context (0.42s)
+    --- PASS: TestOperations_Submit_RejectsUnrelatedProviderFactsWithoutFallback/source (0.32s)
+    --- PASS: TestOperations_Submit_RejectsUnrelatedProviderFactsWithoutFallback/space (0.37s)
+=== RUN   TestOperations_Submit_RefusesChangedEffectsBeforeDispatch
+--- PASS: TestOperations_Submit_RefusesChangedEffectsBeforeDispatch (0.32s)
+PASS
+ok  	urca/internal/application	3.278s
+=== RUN   TestDeployment_Open_UsesRegisteredMCPProviderAndRetainsCanonicalHistory
+=== RUN   TestDeployment_Open_UsesRegisteredMCPProviderAndRetainsCanonicalHistory/normal
+=== RUN   TestDeployment_Open_UsesRegisteredMCPProviderAndRetainsCanonicalHistory/invalid-output
+=== RUN   TestDeployment_Open_UsesRegisteredMCPProviderAndRetainsCanonicalHistory/schema-drift
+=== RUN   TestDeployment_Open_UsesRegisteredMCPProviderAndRetainsCanonicalHistory/version-drift
+--- PASS: TestDeployment_Open_UsesRegisteredMCPProviderAndRetainsCanonicalHistory (0.20s)
+    --- PASS: TestDeployment_Open_UsesRegisteredMCPProviderAndRetainsCanonicalHistory/normal (0.06s)
+    --- PASS: TestDeployment_Open_UsesRegisteredMCPProviderAndRetainsCanonicalHistory/invalid-output (0.06s)
+    --- PASS: TestDeployment_Open_UsesRegisteredMCPProviderAndRetainsCanonicalHistory/schema-drift (0.04s)
+    --- PASS: TestDeployment_Open_UsesRegisteredMCPProviderAndRetainsCanonicalHistory/version-drift (0.04s)
+=== RUN   TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle
+=== RUN   TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle/normal
+=== RUN   TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle/schema
+=== RUN   TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle/missing-tool
+=== RUN   TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle/instance
+=== RUN   TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle/existing
+=== RUN   TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle/unavailable
+=== RUN   TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle/missing-file
+=== RUN   TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle/hash
+=== RUN   TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle/gui
+=== RUN   TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle/changed
+=== RUN   TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle/replaced
+=== RUN   TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle/lost
+=== RUN   TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle/tool-error
+=== RUN   TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle/retained
+=== RUN   TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle/analysis-hash
+=== RUN   TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle/cleanup
+--- PASS: TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle (0.23s)
+    --- PASS: TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle/normal (0.02s)
+    --- PASS: TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle/schema (0.01s)
+    --- PASS: TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle/missing-tool (0.01s)
+    --- PASS: TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle/instance (0.01s)
+    --- PASS: TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle/existing (0.01s)
+    --- PASS: TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle/unavailable (0.01s)
+    --- PASS: TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle/missing-file (0.01s)
+    --- PASS: TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle/hash (0.02s)
+    --- PASS: TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle/gui (0.01s)
+    --- PASS: TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle/changed (0.02s)
+    --- PASS: TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle/replaced (0.02s)
+    --- PASS: TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle/lost (0.01s)
+    --- PASS: TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle/tool-error (0.01s)
+    --- PASS: TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle/retained (0.02s)
+    --- PASS: TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle/analysis-hash (0.02s)
+    --- PASS: TestREA_Inspect_UsesSelectedSchemasIdentityAndOwnedLifecycle/cleanup (0.02s)
+=== RUN   TestService_Submit_RejectsMissingOrForeignFacts
+=== RUN   TestService_Submit_RejectsMissingOrForeignFacts/missing
+=== RUN   TestService_Submit_RejectsMissingOrForeignFacts/incomplete
+=== RUN   TestService_Submit_RejectsMissingOrForeignFacts/foreign
+--- PASS: TestService_Submit_RejectsMissingOrForeignFacts (0.02s)
+    --- PASS: TestService_Submit_RejectsMissingOrForeignFacts/missing (0.01s)
+    --- PASS: TestService_Submit_RejectsMissingOrForeignFacts/incomplete (0.01s)
+    --- PASS: TestService_Submit_RejectsMissingOrForeignFacts/foreign (0.01s)
+PASS
+ok  	urca/internal/fileanalysis	1.488s
+integrations/urca/.local/r4-provider-release-v2/payload/agentgateway: OK
+go version go1.26.5 linux/amd64
+=== RUN   TestDeployment_Open_StandaloneGatewayContinuity
+    deployment_test.go:638: D1 receipt {"evidence":"fe-5f03e1dfc6b26bb81343e4f3b58dced1d492703ad56bd584e7849f45a578be93","history":"history_only","native_calls":["binary_session","open_binary","binary_session","analyze_function","inspect_analysis_view","binary_session","close_binary","binary_session"],"operation":"fo-a1f6344003d3d650ba811ece371b2834","operations":1,"pages_per_pass":22,"rejections":["wrong_credential","stale_context","intent_conflict","history_only"]}
+--- PASS: TestDeployment_Open_StandaloneGatewayContinuity (2.80s)
+=== RUN   TestService_Submit_RetainsImmutableIntentEvidenceAndRestartWithoutReplay
+    service_test.go:133: typed provider_invocations=1 after duplicates and restart
+--- PASS: TestService_Submit_RetainsImmutableIntentEvidenceAndRestartWithoutReplay (0.05s)
+=== RUN   TestService_Submit_FencesBeforeDispatchAndRejectsOtherOwnersAndBusyRequests
+--- PASS: TestService_Submit_FencesBeforeDispatchAndRejectsOtherOwnersAndBusyRequests (0.01s)
+=== RUN   TestService_Close_PreservesDispatchBoundaryOnRestart
+=== RUN   TestService_Close_PreservesDispatchBoundaryOnRestart/pending
+    service_test.go:437: execution=not_started admission=available provider_invocations=0
+=== RUN   TestService_Close_PreservesDispatchBoundaryOnRestart/fenced
+    service_test.go:437: execution=unknown admission=resource_quarantined provider_invocations=1
+--- PASS: TestService_Close_PreservesDispatchBoundaryOnRestart (0.02s)
+    --- PASS: TestService_Close_PreservesDispatchBoundaryOnRestart/pending (0.01s)
+    --- PASS: TestService_Close_PreservesDispatchBoundaryOnRestart/fenced (0.01s)
+PASS
+ok  	urca/internal/fileanalysis	3.912s
+?   	urca/cmd/urcactl	[no test files]
+?   	urca/cmd/urcad	[no test files]
+ok  	urca/cmd/urcaextend	2.719s
+ok  	urca/cmd/urcafile	1.043s
+ok  	urca/cmd/urcaread	1.100s
+ok  	urca/cmd/urcaroute	1.055s
+?   	urca/contracts	[no test files]
+ok  	urca/internal/adapters/component	1.299s
+ok  	urca/internal/adapters/composition	1.390s
+ok  	urca/internal/adapters/gateway	3.574s
+ok  	urca/internal/adapters/mcp	2.008s
+ok  	urca/internal/adapters/providers	1.014s
+ok  	urca/internal/adapters/rea	1.491s
+ok  	urca/internal/adapters/registration	1.010s
+ok  	urca/internal/adapters/sqlite	1.013s
+ok  	urca/internal/application	12.894s
+ok  	urca/internal/capabilities/functionanalysis	1.036s
+?   	urca/internal/capabilities/runtimeobservation	[no test files]
+ok  	urca/internal/core	1.007s
+ok  	urca/internal/domain	1.065s
+ok  	urca/internal/fileanalysis	4.435s
+ok  	urca/internal/platform	1.083s
+?   	urca/internal/ports	[no test files]
+ok  	urca/internal/providers	1.031s
+ok  	urca/internal/providers/rea	1.031s
+go vet passed
+Mutation detected status = "resource_quarantined" by TestService_Close_PreservesDispatchBoundaryOnRestart with after restart:
+Mutation detected unknown := op["phase"] == "fenced" by TestService_Close_PreservesDispatchBoundaryOnRestart with unexpected restart
+Mutation detected status = "history_only" by TestDeployment_Open_StandaloneGatewayContinuity with readiness map
+=== RUN   TestClient_Observe_ChecksCanonicalIdentityAndPreservesOperation
+=== RUN   TestClient_Observe_ChecksCanonicalIdentityAndPreservesOperation/normal
+=== RUN   TestClient_Observe_ChecksCanonicalIdentityAndPreservesOperation/changed_schema
+=== RUN   TestClient_Observe_ChecksCanonicalIdentityAndPreservesOperation/changed_metadata
+=== RUN   TestClient_Observe_ChecksCanonicalIdentityAndPreservesOperation/missing_tool
+=== RUN   TestClient_Observe_ChecksCanonicalIdentityAndPreservesOperation/wrong_context
+=== RUN   TestClient_Observe_ChecksCanonicalIdentityAndPreservesOperation/failure
+--- PASS: TestClient_Observe_ChecksCanonicalIdentityAndPreservesOperation (0.62s)
+    --- PASS: TestClient_Observe_ChecksCanonicalIdentityAndPreservesOperation/normal (0.16s)
+    --- PASS: TestClient_Observe_ChecksCanonicalIdentityAndPreservesOperation/changed_schema (0.08s)
+    --- PASS: TestClient_Observe_ChecksCanonicalIdentityAndPreservesOperation/changed_metadata (0.05s)
+    --- PASS: TestClient_Observe_ChecksCanonicalIdentityAndPreservesOperation/missing_tool (0.06s)
+    --- PASS: TestClient_Observe_ChecksCanonicalIdentityAndPreservesOperation/wrong_context (0.19s)
+    --- PASS: TestClient_Observe_ChecksCanonicalIdentityAndPreservesOperation/failure (0.08s)
+=== RUN   TestFile_Client_PinsCanonicalCatalogScopeAndStaticArguments
+=== RUN   TestFile_Client_PinsCanonicalCatalogScopeAndStaticArguments/normal
+=== RUN   TestFile_Client_PinsCanonicalCatalogScopeAndStaticArguments/schema
+=== RUN   TestFile_Client_PinsCanonicalCatalogScopeAndStaticArguments/profile
+=== RUN   TestFile_Client_PinsCanonicalCatalogScopeAndStaticArguments/missing
+=== RUN   TestFile_Client_PinsCanonicalCatalogScopeAndStaticArguments/owner
+=== RUN   TestFile_Client_PinsCanonicalCatalogScopeAndStaticArguments/context
+=== RUN   TestFile_Client_PinsCanonicalCatalogScopeAndStaticArguments/capability
+=== RUN   TestFile_Client_PinsCanonicalCatalogScopeAndStaticArguments/server
+--- PASS: TestFile_Client_PinsCanonicalCatalogScopeAndStaticArguments (0.17s)
+    --- PASS: TestFile_Client_PinsCanonicalCatalogScopeAndStaticArguments/normal (0.05s)
+    --- PASS: TestFile_Client_PinsCanonicalCatalogScopeAndStaticArguments/schema (0.02s)
+    --- PASS: TestFile_Client_PinsCanonicalCatalogScopeAndStaticArguments/profile (0.02s)
+    --- PASS: TestFile_Client_PinsCanonicalCatalogScopeAndStaticArguments/missing (0.02s)
+    --- PASS: TestFile_Client_PinsCanonicalCatalogScopeAndStaticArguments/owner (0.02s)
+    --- PASS: TestFile_Client_PinsCanonicalCatalogScopeAndStaticArguments/context (0.02s)
+    --- PASS: TestFile_Client_PinsCanonicalCatalogScopeAndStaticArguments/capability (0.02s)
+    --- PASS: TestFile_Client_PinsCanonicalCatalogScopeAndStaticArguments/server (0.01s)
+PASS
+ok  	pentagi/pkg/urca	1.821s

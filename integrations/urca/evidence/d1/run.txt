@@ -1,0 +1,49 @@
+integrations/urca/.local/r4-provider-release-v2/payload/agentgateway: OK
+go version go1.26.5 linux/amd64
+=== RUN   TestDeployment_Open_StandaloneGatewayContinuity
+    deployment_test.go:623: D1 receipt {"evidence":"fe-1c2cf8d10a400de7974abe3546239108b537360b1c32169eca8b4ba19d08ddc6","history":"history_only","native_calls":["binary_session","open_binary","binary_session","analyze_function","inspect_analysis_view","binary_session","close_binary","binary_session"],"operation":"fo-eccb3e7980f1fd9e4a8a12e4594a9a5d","operations":1,"pages_per_pass":22,"rejections":["wrong_credential","stale_context","intent_conflict","history_only"]}
+--- PASS: TestDeployment_Open_StandaloneGatewayContinuity (2.80s)
+=== RUN   TestService_Submit_RetainsImmutableIntentEvidenceAndRestartWithoutReplay
+    service_test.go:131: typed provider_invocations=1 after duplicates and restart
+--- PASS: TestService_Submit_RetainsImmutableIntentEvidenceAndRestartWithoutReplay (0.07s)
+=== RUN   TestService_Submit_FencesBeforeDispatchAndRejectsOtherOwnersAndBusyRequests
+--- PASS: TestService_Submit_FencesBeforeDispatchAndRejectsOtherOwnersAndBusyRequests (0.01s)
+=== RUN   TestService_Close_PreservesDispatchBoundaryOnRestart
+=== RUN   TestService_Close_PreservesDispatchBoundaryOnRestart/pending
+    service_test.go:435: execution=not_started admission=available provider_invocations=0
+=== RUN   TestService_Close_PreservesDispatchBoundaryOnRestart/fenced
+    service_test.go:435: execution=unknown admission=resource_quarantined provider_invocations=1
+--- PASS: TestService_Close_PreservesDispatchBoundaryOnRestart (0.02s)
+    --- PASS: TestService_Close_PreservesDispatchBoundaryOnRestart/pending (0.01s)
+    --- PASS: TestService_Close_PreservesDispatchBoundaryOnRestart/fenced (0.01s)
+PASS
+ok  	urca/internal/fileanalysis	3.935s
+?   	urca/cmd/urcactl	[no test files]
+?   	urca/cmd/urcad	[no test files]
+ok  	urca/cmd/urcaextend	2.740s
+ok  	urca/cmd/urcafile	1.047s
+ok  	urca/cmd/urcaread	1.125s
+ok  	urca/cmd/urcaroute	1.068s
+?   	urca/contracts	[no test files]
+ok  	urca/internal/adapters/component	1.353s
+ok  	urca/internal/adapters/composition	1.421s
+ok  	urca/internal/adapters/gateway	3.497s
+ok  	urca/internal/adapters/mcp	1.904s
+ok  	urca/internal/adapters/providers	1.013s
+ok  	urca/internal/adapters/rea	1.487s
+ok  	urca/internal/adapters/registration	1.008s
+ok  	urca/internal/adapters/sqlite	1.010s
+ok  	urca/internal/application	10.218s
+ok  	urca/internal/capabilities/functionanalysis	1.027s
+?   	urca/internal/capabilities/runtimeobservation	[no test files]
+ok  	urca/internal/core	1.006s
+ok  	urca/internal/domain	1.062s
+ok  	urca/internal/fileanalysis	4.237s
+ok  	urca/internal/platform	1.086s
+?   	urca/internal/ports	[no test files]
+ok  	urca/internal/providers	1.036s
+ok  	urca/internal/providers/rea	1.035s
+go vet passed
+Mutation detected status = "resource_quarantined" by TestService_Close_PreservesDispatchBoundaryOnRestart with after restart:
+Mutation detected unknown := op["phase"] == "fenced" by TestService_Close_PreservesDispatchBoundaryOnRestart with unexpected restart
+Mutation detected status = "history_only" by TestDeployment_Open_StandaloneGatewayContinuity with readiness map

@@ -1,0 +1,100 @@
+{
+  "public": [
+    {
+      "profile": "urca-file-analysis-v1",
+      "alias": "artifact_inspect",
+      "version": "1.0.0",
+      "capability_metadata": "urca.artifact.inspect",
+      "input_json_sha256": "35fa25e5f9745280644f2c4d4312f0ad0ef9cdf7b3dd17b3c8a2d0f6fa7d87c9",
+      "handler": "Submit"
+    },
+    {
+      "profile": "urca-file-analysis-v1",
+      "alias": "operation_get",
+      "version": "1.0.0",
+      "capability_metadata": "urca.artifact.inspect",
+      "input_json_sha256": "7748dfe3d26604e06a5422be8f3d4855bd2eeffb646942afe621a6aa4542c5d4",
+      "handler": "Get"
+    },
+    {
+      "profile": "urca-file-analysis-v1",
+      "alias": "evidence_read",
+      "version": "1.0.0",
+      "capability_metadata": "urca.artifact.inspect",
+      "input_json_sha256": "c2c38a5a4a879045f1008e4951fecac3b5c245eeca70afc17986379e1f730e93",
+      "handler": "Read"
+    },
+    {
+      "profile": "urca-u2-first-representation-v1",
+      "compiled_file_sha256": "c174f80cd23fba23ee240303801ef612fa2ecf913b24c1d91a562e45c3078b21",
+      "capability_id": "urca.runtime.status",
+      "alias": "runtime_status_observe",
+      "contract_version": "0.1.0",
+      "schema_file": "runtime-status.schema.json",
+      "schema_sha256": "e770a149f05441a89b2229a019dc85f94513c4fe25081a35c7ca27139b53bdeb",
+      "input_definition": "Request",
+      "compiled_file": "runtime_status_observe.json"
+    },
+    {
+      "profile": "urca-u2-first-representation-v1",
+      "compiled_file_sha256": "b46794c4e6fd39ec720b7f8d4553dbd6e9ec439f466b905e730cd9e222b49ca1",
+      "capability_id": "urca.runtime.modules",
+      "alias": "runtime_modules_observe",
+      "contract_version": "0.1.0",
+      "schema_file": "runtime-modules.schema.json",
+      "schema_sha256": "fe19972ac074d53d974ec2c2455887ee93c2c3b32c834bde3f8e742dec687267",
+      "input_definition": "Request",
+      "compiled_file": "runtime_modules_observe.json"
+    },
+    {
+      "profile": "urca-u2-first-representation-v1",
+      "compiled_file_sha256": "67f908571335a38a6d94716922ecc4c8846529c8bb3f0e5c8e3e4d7e11dbcaa9",
+      "capability_id": "urca.evidence.read",
+      "alias": "evidence_read",
+      "contract_version": "0.1.0",
+      "schema_file": "evidence-read-v2.schema.json",
+      "schema_sha256": "7b18094a59167f5854b9e2470a2ef7da1147264243936be1bb39a7dd5b43cf7b",
+      "input_definition": "Request",
+      "compiled_file": "evidence_read-u2.json"
+    },
+    {
+      "profile": "urca-u2-first-representation-v1",
+      "compiled_file_sha256": "dd4027f1a6e922fff712dc2ba0841465ef08ae52b564e7c2ad06e4e9a5cff290",
+      "capability_id": "urca.operation.get",
+      "alias": "operation_get",
+      "contract_version": "0.1.0",
+      "schema_file": "operation.schema.json",
+      "schema_sha256": "9128ccaeef41271dedacae48c2d2a3e1b4857da30da7acc5ced251ec62a12765",
+      "input_definition": "GetRequest",
+      "compiled_file": "operation_get.json"
+    },
+    {
+      "profile": "urca-u2-first-representation-v1",
+      "compiled_file_sha256": "a177f514b734c71dcb24c94c3c73765929e05c55b62d7f2b40d60b88ed167986",
+      "capability_id": "urca.operation.cancel",
+      "alias": "operation_cancel",
+      "contract_version": "0.1.0",
+      "schema_file": "operation.schema.json",
+      "schema_sha256": "9128ccaeef41271dedacae48c2d2a3e1b4857da30da7acc5ced251ec62a12765",
+      "input_definition": "CancelRequest",
+      "compiled_file": "operation_cancel.json"
+    }
+  ],
+  "file_result_schema_sha256": "afa16949fcedf2719fa5f24cb0fc51179d4f70aa942593b92e89a69703231140",
+  "file_effects": {
+    "reads_selected_artifact": true,
+    "mutates_provider_session": true,
+    "may_launch_analysis_process": true,
+    "may_write_analysis_workspace": true,
+    "executes_target": false,
+    "controls_debugger": false
+  },
+  "file_limits": {
+    "operation_timeout_ms": 180000,
+    "cleanup_timeout_ms": 15000,
+    "provider_response_bytes": 1048576,
+    "evidence_bytes": 2097152,
+    "store_blob_bytes": 33554432,
+    "retained_operations": 64
+  }
+}

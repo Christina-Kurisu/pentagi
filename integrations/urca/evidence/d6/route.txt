@@ -1,0 +1,14 @@
+=== RUN   TestURCA_ManualAssist_RejectsUnreviewedFieldsAndMissingAccess
+=== RUN   TestURCA_ManualAssist_RejectsUnreviewedFieldsAndMissingAccess/view_only
+=== RUN   TestURCA_ManualAssist_RejectsUnreviewedFieldsAndMissingAccess/endpoint
+=== RUN   TestURCA_ManualAssist_RejectsUnreviewedFieldsAndMissingAccess/action
+=== RUN   TestURCA_ManualAssist_RejectsUnreviewedFieldsAndMissingAccess/duplicate
+=== RUN   TestURCA_ManualAssist_RejectsUnreviewedFieldsAndMissingAccess/disabled
+--- PASS: TestURCA_ManualAssist_RejectsUnreviewedFieldsAndMissingAccess (0.00s)
+    --- PASS: TestURCA_ManualAssist_RejectsUnreviewedFieldsAndMissingAccess/view_only (0.00s)
+    --- PASS: TestURCA_ManualAssist_RejectsUnreviewedFieldsAndMissingAccess/endpoint (0.00s)
+    --- PASS: TestURCA_ManualAssist_RejectsUnreviewedFieldsAndMissingAccess/action (0.00s)
+    --- PASS: TestURCA_ManualAssist_RejectsUnreviewedFieldsAndMissingAccess/duplicate (0.00s)
+    --- PASS: TestURCA_ManualAssist_RejectsUnreviewedFieldsAndMissingAccess/disabled (0.00s)
+PASS
+ok  	pentagi/pkg/server/services	1.066s

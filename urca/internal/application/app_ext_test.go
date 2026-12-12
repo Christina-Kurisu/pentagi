@@ -90,6 +90,9 @@ func TestApp_New_KilledProcessRecoveryWithoutReplay(t *testing.T) {
 			execution := "not_started"
 			if mode == "fenced" {
 				execution = "unknown"
+				if domain.Map(op, "outcomes")["retention"] != "failed" || op["known_effects"] != "unknown" || op["evidence_ref"] != nil {
+					t.Fatal("uncertain recovery", op)
+				}
 			}
 			if op["phase"] != "terminal" || domain.Map(op, "outcomes")["execution"] != execution {
 				t.Fatal(op)

@@ -11,6 +11,7 @@ import (
 )
 
 type URCAAssistant struct {
+	Manual  *urca.Manual
 	Runtime *urca.Runtime
 	Binding *urca.Binding
 	Enabled bool
@@ -20,7 +21,8 @@ type URCAAssistant struct {
 func NewURCAAssistant(q database.Querier, cfg *config.Config) *URCAAssistant {
 	result := &URCAAssistant{}
 	path := os.Getenv("URCA_ASSISTANT_CONFIG")
-	if path == "" {
+	manual := os.Getenv("URCA_MANUAL_CONFIG")
+	if path == "" && manual == "" {
 		return result
 	}
 	result.Enabled = true
@@ -37,6 +39,20 @@ func NewURCAAssistant(q database.Querier, cfg *config.Config) *URCAAssistant {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 10e9)
 	defer cancel()
+	if manual != "" {
+		if path != "" {
+			return result
+		}
+		edit := func(ctx context.Context, o urca.Owner) error {
+			user, e := q.GetUser(ctx, o.User)
+			if e != nil || user.Status != "active" || !slices.Contains(user.Privileges, "flows.edit") && !slices.Contains(user.Privileges, "flows.admin") {
+				return urca.ErrDenied
+			}
+			return nil
+		}
+		result.Manual, _ = urca.OpenManual(ctx, manual, cfg.TenantID, authorize, edit, cfg.DataDir, cfg.StaticDir)
+		return result
+	}
 	binding, e := urca.LoadBinding(ctx, path, cfg.DataDir, cfg.StaticDir)
 	if e != nil || binding.Config.Owner.Tenant != cfg.TenantID {
 		if binding != nil {
@@ -86,6 +102,9 @@ func NewURCAAssistant(q database.Querier, cfg *config.Config) *URCAAssistant {
 	return result
 }
 func (a *URCAAssistant) Close() {
+	if a.Manual != nil {
+		a.Manual.Close()
+	}
 	if a.Runtime != nil {
 		a.Runtime.Close()
 		a.Runtime.Store.Close()

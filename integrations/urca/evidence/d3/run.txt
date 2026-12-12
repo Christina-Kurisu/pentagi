@@ -1,0 +1,10 @@
+go version go1.26.5 linux/amd64
+=== RUN   TestProject_OpenProject_RestoresVerifiedHistoryAcrossConversations
+    project_test.go:298: restored operation=fo-475f696458409f9697d7921e9f6a60b2 evidence=fe-46944a0c3483c744589963238fc2a314c215c5a6122985fb5cc5cb64cd266565 source=6814e67237d8b934e2bd83a172dc34ab2465c634151d606f708f3b480cdea640 newer=fe-ad051b84fd529c2f7fcab9e12e3385f2d68f3c7552373a56df2a34d1ef3aed6d entries=6 provider_starts=0
+--- PASS: TestProject_OpenProject_RestoresVerifiedHistoryAcrossConversations (4.24s)
+PASS
+ok  	pentagi/pkg/urca	5.272s
+ok  	pentagi/pkg/urca	6.284s
+ok  	pentagi/pkg/controller	103.083s
+ok  	pentagi/pkg/server/services	108.910s
+host vet passed

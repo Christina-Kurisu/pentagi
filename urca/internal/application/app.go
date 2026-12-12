@@ -52,6 +52,8 @@ func New(store ports.Store, validator ports.Validator, providers map[string]port
 			op["phase"] = "terminal"
 			if phase == "fenced" {
 				out["execution"] = "unknown"
+				out["retention"] = "failed"
+				op["known_effects"] = "unknown"
 				op["quarantined"] = true
 				op["error"] = domain.Object{"code": "continuity_failed", "retryable": false}
 				if e = a.group(tx, domain.Text(op, "coordination_domain_ref"), "", true); e != nil {

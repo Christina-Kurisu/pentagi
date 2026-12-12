@@ -1,0 +1,89 @@
+{
+  "passed": true,
+  "faults": [
+    {
+      "fault": "duplicate registration",
+      "assertion_failure": true
+    },
+    {
+      "fault": "unsupported provider",
+      "assertion_failure": true
+    },
+    {
+      "fault": "unsupported capability profile",
+      "assertion_failure": true
+    },
+    {
+      "fault": "normalized result validation",
+      "assertion_failure": true
+    },
+    {
+      "fault": "result schema",
+      "assertion_failure": true
+    },
+    {
+      "fault": "immutable intent codec",
+      "assertion_failure": true
+    },
+    {
+      "fault": "sealed binding",
+      "assertion_failure": true
+    },
+    {
+      "fault": "common owner binding",
+      "assertion_failure": true
+    },
+    {
+      "fault": "unknown configuration fields",
+      "assertion_failure": true
+    },
+    {
+      "fault": "owner authorization",
+      "assertion_failure": true
+    },
+    {
+      "fault": "dispatch fence",
+      "assertion_failure": true
+    },
+    {
+      "fault": "retention outcome",
+      "assertion_failure": true
+    },
+    {
+      "fault": "cleanup outcome validation",
+      "assertion_failure": true
+    },
+    {
+      "fault": "history admission",
+      "assertion_failure": true
+    },
+    {
+      "fault": "native effect policy",
+      "assertion_failure": true
+    },
+    {
+      "fault": "native selected schema",
+      "assertion_failure": true
+    },
+    {
+      "fault": "prior operation continuity",
+      "assertion_failure": true
+    },
+    {
+      "fault": "prior evidence paging",
+      "assertion_failure": true
+    },
+    {
+      "fault": "native artifact binding",
+      "assertion_failure": true
+    },
+    {
+      "fault": "native cleanup ownership",
+      "assertion_failure": true
+    }
+  ],
+  "disposable_copies_only": true,
+  "per_process_address_space_bytes": 4294967296,
+  "per_process_cpu_seconds": 40,
+  "per_process_wall_seconds": 50
+}

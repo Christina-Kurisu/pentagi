@@ -1,0 +1,17 @@
+manual submissions=1 lookups=2 pages=1 generations=0
+assisted submissions=1 lookups=3 pages=2 generations=1
+bounded submissions=1 lookups=2 pages=1 generations=0
+no opt in submissions=0 lookups=0 pages=0 generations=0
+expired review submissions=0 lookups=0 pages=0 generations=0
+duplicate submissions=1 lookups=2 pages=1 generations=0
+partial submissions=1 lookups=2 pages=1 generations=0
+lost response submissions=1 lookups=0 pages=0 generations=0
+cancel before submissions=0 lookups=0 pages=0 generations=0
+cancel after submissions=1 lookups=0 pages=0 generations=0
+foreign owner submissions=0 lookups=0 pages=0 generations=0
+changed subject submissions=0 lookups=0 pages=0 generations=0
+changed after submissions=1 lookups=0 pages=0 generations=0
+expired after submissions=1 lookups=0 pages=0 generations=0
+revoked submissions=1 lookups=0 pages=0 generations=0
+Mutation detected expired_review
+Mutation detected lost_response

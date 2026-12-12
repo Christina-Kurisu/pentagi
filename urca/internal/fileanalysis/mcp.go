@@ -23,7 +23,7 @@ func Handler(s *Service, token string) (http.Handler, error) {
 	server := mcp.NewServer(&mcp.Implementation{Name: "urca-research-domain-file", Version: "1.0.0"}, &mcp.ServerOptions{SupportedProtocolVersions: []string{"2025-11-25"}, Logger: slog.New(slog.NewTextHandler(io.Discard, nil))})
 	for _, alias := range []string{"artifact_inspect", "operation_get", "evidence_read"} {
 		server.AddTool(&mcp.Tool{Name: alias, InputSchema: Schema(alias), Meta: mcp.Meta{"urca": domain.Object{"profile_id": ProfileID, "capability": Identity()}}, Annotations: &mcp.ToolAnnotations{ReadOnlyHint: alias != "artifact_inspect"}}, func(ctx context.Context, req *mcp.CallToolRequest) (*mcp.CallToolResult, error) {
-			if req.Extra == nil || req.Extra.TokenInfo == nil || req.Extra.TokenInfo.Extra["owner"] != s.config.Owner {
+			if req.Extra == nil || req.Extra.TokenInfo == nil || req.Extra.TokenInfo.Extra["owner"] != s.Owner() {
 				return toolFailure("not_authorized"), nil
 			}
 			request, e := domain.Decode(req.Params.Arguments)
@@ -33,7 +33,7 @@ func Handler(s *Service, token string) (http.Handler, error) {
 			var result domain.Object
 			switch alias {
 			case "artifact_inspect":
-				result, e = s.Submit(ctx, s.config.Owner, request)
+				result, e = s.Submit(ctx, s.Owner(), request)
 				if e == nil {
 					wait := time.Duration(domain.Number(domain.Map(request, "delivery"), "wait_ms", 0)) * time.Millisecond
 					deadline := time.NewTimer(wait)
@@ -49,16 +49,16 @@ func Handler(s *Service, token string) (http.Handler, error) {
 							wait = 0
 						case <-tick.C:
 						}
-						result, e = s.Get(ctx, s.config.Owner, lookup)
+						result, e = s.Get(ctx, s.Owner(), lookup)
 						if e != nil {
 							break
 						}
 					}
 				}
 			case "operation_get":
-				result, e = s.Get(ctx, s.config.Owner, request)
+				result, e = s.Get(ctx, s.Owner(), request)
 			case "evidence_read":
-				result, e = s.Read(ctx, s.config.Owner, request)
+				result, e = s.Read(ctx, s.Owner(), request)
 			}
 			if e != nil {
 				return toolFailure(e.Error()), nil
@@ -71,16 +71,29 @@ func Handler(s *Service, token string) (http.Handler, error) {
 		})
 	}
 	transport := mcp.NewStreamableHTTPHandler(func(*http.Request) *mcp.Server { return server }, &mcp.StreamableHTTPOptions{JSONResponse: true, MaxRequestBodyBytes: 16384, SessionTimeout: time.Minute})
+	routes := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/ready" {
+			status, err := s.Readiness(r.Context())
+			if err != nil {
+				http.Error(w, "unavailable", http.StatusServiceUnavailable)
+				return
+			}
+			w.Header().Set("Content-Type", "application/json")
+			_, _ = w.Write(domain.JSON(domain.Object{"history": "available", "admission": status, "provider": "unchecked"}))
+			return
+		}
+		transport.ServeHTTP(w, r)
+	})
 	verified := auth.RequireBearerToken(func(_ context.Context, supplied string, _ *http.Request) (*auth.TokenInfo, error) {
 		if subtle.ConstantTimeCompare([]byte(supplied), []byte(token)) != 1 {
 			return nil, auth.ErrInvalidToken
 		}
-		return &auth.TokenInfo{UserID: domain.Digest(domain.JSON([]string{ProfileID, s.config.Owner})), Extra: map[string]any{"owner": s.config.Owner}}, nil
-	}, &auth.RequireBearerTokenOptions{AllowMissingExpiration: true})(transport)
+		return &auth.TokenInfo{UserID: domain.Digest(domain.JSON([]string{ProfileID, s.Owner()})), Extra: map[string]any{"owner": s.Owner()}}, nil
+	}, &auth.RequireBearerTokenOptions{AllowMissingExpiration: true})(routes)
 	capacity := make(chan struct{}, 16)
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "private, no-store")
-		if r.URL.Path != "/mcp" || r.Method == "GET" {
+		if (r.URL.Path != "/mcp" || r.Method == "GET") && !(r.URL.Path == "/ready" && r.Method == "GET") {
 			http.Error(w, "unavailable", 405)
 			return
 		}

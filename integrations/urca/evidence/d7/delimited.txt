@@ -1,0 +1,46 @@
+baseline MiB GPU, KiB available, swap in/out, io full us [429, 23548372, 6468, 105809, 61692643]
+loaded seconds 4.01 resources [10338, 23028280, 6473, 105809, 61754071]
+protocol qualified
+=== RUN   TestAssisted_Assist_StopsAtOneHistoricalAnswer
+    assisted_test.go:154: overlap rejected before second generation
+    assisted_test.go:157: rendered tokens 318
+    assisted_test.go:164: duration 3.556209169s answer Fixture observation citation matched true error <nil>
+    assisted_test.go:157: rendered tokens 474
+    assisted_test.go:164: duration 2.765043031s answer Fixture observation citation matched true error <nil>
+    assisted_test.go:157: rendered tokens 318
+    assisted_test.go:164: duration 2.583893092s answer Fixture observation citation matched true error <nil>
+--- PASS: TestAssisted_Assist_StopsAtOneHistoricalAnswer (9.00s)
+PASS
+ok  	pentagi/pkg/urca	10.028s
+first content seconds 3.527
+sample 'sample-42' stream seconds 3.628 prompt tokens 1828 completion tokens 6 reference correct True
+samples, peak GPU MiB, minimum available KiB, swap in/out delta, io full us delta 43 10389 22319052 35 13052 217295
+ =    1114.62 ms /   236 tokens (    4.72 ms per token,   211.73 tokens per second)
+ =     426.81 ms /    47 tokens (    9.08 ms per token,   110.12 tokens per second)
+ =    1721.04 ms /   318 tokens (    5.41 ms per token,   184.77 tokens per second)
+ =     998.66 ms /   384 tokens (    2.60 ms per token,   384.51 tokens per second)
+ =     831.88 ms /   228 tokens (    3.65 ms per token,   274.08 tokens per second)
+ =    3495.18 ms /  1828 tokens (    1.91 ms per token,   523.01 tokens per second)
+baseline MiB GPU, KiB available, swap in/out, io full us [424, 23542776, 6503, 118861, 61910347]
+loaded seconds 3.61 resources [10338, 23041316, 6503, 118861, 61914474]
+protocol qualified
+=== RUN   TestAssisted_Assist_StopsAtOneHistoricalAnswer
+    assisted_test.go:154: overlap rejected before second generation
+    assisted_test.go:157: rendered tokens 318
+    assisted_test.go:164: duration 3.227594507s answer Fixture observation citation matched true error <nil>
+    assisted_test.go:157: rendered tokens 474
+    assisted_test.go:164: duration 2.750493895s answer Fixture observation citation matched true error <nil>
+    assisted_test.go:157: rendered tokens 318
+    assisted_test.go:164: duration 2.596729895s answer Fixture observation citation matched true error <nil>
+--- PASS: TestAssisted_Assist_StopsAtOneHistoricalAnswer (8.68s)
+PASS
+ok  	pentagi/pkg/urca	9.709s
+first content seconds 3.316
+sample 'sample-42' stream seconds 3.414 prompt tokens 1828 completion tokens 6 reference correct True
+samples, peak GPU MiB, minimum available KiB, swap in/out delta, io full us delta 41 10388 22481084 1 19828 19073
+ =    1129.19 ms /   236 tokens (    4.78 ms per token,   209.00 tokens per second)
+ =     420.91 ms /    47 tokens (    8.96 ms per token,   111.66 tokens per second)
+ =    1402.72 ms /   318 tokens (    4.41 ms per token,   226.70 tokens per second)
+ =     980.72 ms /   384 tokens (    2.55 ms per token,   391.55 tokens per second)
+ =     837.93 ms /   228 tokens (    3.68 ms per token,   272.10 tokens per second)
+ =    3284.61 ms /  1828 tokens (    1.80 ms per token,   556.53 tokens per second)

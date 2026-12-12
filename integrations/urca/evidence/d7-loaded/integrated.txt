@@ -1,0 +1,11 @@
+=== RUN   TestAssisted_Assist_StopsAtOneHistoricalAnswer
+    assisted_test.go:154: overlap rejected before second generation
+    assisted_test.go:157: rendered tokens 318
+    assisted_test.go:164: duration 6.615634867s answer Fixture observation citation matched true error <nil>
+    assisted_test.go:157: rendered tokens 474
+    assisted_test.go:164: duration 5.826119576s answer Fixture observation citation matched true error <nil>
+    assisted_test.go:157: rendered tokens 318
+    assisted_test.go:164: duration 2.843431186s answer Fixture observation citation matched true error <nil>
+--- PASS: TestAssisted_Assist_StopsAtOneHistoricalAnswer (15.39s)
+PASS
+ok  	pentagi/pkg/urca	16.425s

@@ -62,7 +62,7 @@ func LoadBinding(ctx context.Context, path string, protectedRoots ...string) (*B
 		return nil, ErrConfiguration
 	}
 	var config BindingConfig
-	if decodeBindingJSON(raw, &config) != nil || config.Version != 1 || config.Owner.UserID <= 0 || config.Owner.FlowID <= 0 || config.TimeoutSeconds < 1 || config.TimeoutSeconds > 120 || config.Owner.Provider == "" || len(config.Owner.Provider) > 50 || len(config.Owner.TenantID) > 32 {
+	if decodeBindingJSON(raw, &config) != nil || config.Version != 1 || config.Owner.UserID <= 0 || config.Owner.FlowID <= 0 || config.TimeoutSeconds < 1 || config.TimeoutSeconds > 240 || config.Owner.Provider == "" || len(config.Owner.Provider) > 50 || len(config.Owner.TenantID) > 32 {
 		return nil, ErrConfiguration
 	}
 	paths := []string{path, config.CredentialFile, config.QualificationFile}

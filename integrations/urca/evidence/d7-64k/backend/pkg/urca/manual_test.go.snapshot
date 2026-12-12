@@ -1,0 +1,73 @@
+package urca
+
+import (
+	"context"
+	"errors"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+func TestManual_OpenManual_SeparatesProjectAccessFromInferenceAndExecution(t *testing.T) {
+	ctx := context.Background()
+	root := t.TempDir()
+	state := filepath.Join(root, "state")
+	if err := os.Mkdir(state, 0700); err != nil {
+		t.Fatal(err)
+	}
+	token := filepath.Join(root, "token")
+	path := filepath.Join(root, "manual.json")
+	if err := os.WriteFile(token, []byte(strings.Repeat("q", 40)), 0600); err != nil {
+		t.Fatal(err)
+	}
+	f := selectedFile()
+	f.CredentialFile = token
+	owner := Owner{"lab", 7, 41}
+	cfg := ManualConfig{Version: 3, Role: "manual", Owner: owner, StateDirectory: state, Gateway: "http://127.0.0.1:1/mcp", Readiness: "http://127.0.0.1:1/ready", File: f}
+	allow := func(ctx context.Context, _ Owner) error { return ctx.Err() }
+	for _, tc := range []struct {
+		field string
+		value any
+	}{
+		{"version", 2}, {"role", "assistant"}, {"allow_model_results", true}, {"model_binding_file", "secret"}, {"gateway", "https://invalid.example/mcp"}, {"readiness", "http://invalid.example/ready"},
+	} {
+		t.Run(tc.field, func(t *testing.T) {
+			body := objectJSON(encode(cfg))
+			body[tc.field] = tc.value
+			if err := os.WriteFile(path, encode(body), 0600); err != nil {
+				t.Fatal(err)
+			}
+			if m, e := OpenManual(ctx, path, "lab", allow, nil); !errors.Is(e, ErrDenied) {
+				if m != nil {
+					m.Close()
+				}
+				t.Fatal("invalid manual configuration accepted", e)
+			}
+		})
+	}
+	if err := os.WriteFile(path, encode(cfg), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := OpenManual(ctx, path, "other", allow, nil); !errors.Is(err, ErrDenied) {
+		t.Fatal("wrong tenant", err)
+	}
+	m, err := OpenManual(ctx, path, "lab", allow, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer m.Close()
+	v, err := m.View(ctx, owner, 0)
+	if err != nil || v.Admission != "unavailable" || v.History || v.CanRun || v.Project.Context["project_ref"] != "project-a" || len(v.Project.Conversations) != 0 {
+		t.Fatal("offline readiness", v, err)
+	}
+	if _, err = m.Run(ctx, owner, "forged"); !errors.Is(err, ErrDenied) {
+		t.Fatal("view only confirmation", err)
+	}
+	if err = os.WriteFile(token, []byte(strings.Repeat("z", 40)), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err = m.View(ctx, owner, 0); !errors.Is(err, ErrDenied) {
+		t.Fatal("credential drift", err)
+	}
+}

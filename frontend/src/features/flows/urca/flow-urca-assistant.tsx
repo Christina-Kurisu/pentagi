@@ -7,6 +7,8 @@ import FlowAssistantMessages from '@/features/flows/messages/flow-assistant-mess
 import { api, unwrapApiResponse } from '@/lib/axios';
 import { useFlow } from '@/providers/flow-provider';
 
+import ManualResearch from './manual-research';
+
 interface Conversation {
     artifact?: string;
     binding: string;
@@ -21,6 +23,7 @@ interface Status {
     artifact?: string;
     binding?: string;
     enabled: boolean;
+    manual?: boolean;
     model?: string;
     procedure?: string;
     profile_id?: string;
@@ -106,10 +109,15 @@ export default function FlowURCAAssistant({ className }: { className?: string })
                     value={target}
                 >
                     <option value="existing">Existing assistant</option>
-                    <option value="urca">URCA research</option>
+                    <option value="urca">{status.manual ? 'Manual research' : 'URCA research'}</option>
                 </select>
             </label>
-            {target === 'urca' ? (
+            {target === 'urca' && status.manual ? (
+                <ManualResearch
+                    flowId={flowId}
+                    key={flowId}
+                />
+            ) : target === 'urca' ? (
                 <ResearchConversation
                     flowId={flowId}
                     key={flowId}

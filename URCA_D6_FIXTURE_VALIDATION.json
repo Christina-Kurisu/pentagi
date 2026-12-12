@@ -1,0 +1,26 @@
+{
+  "stage": "D6",
+  "live_release": "pending",
+  "files": {
+    "URCA_D5_FIXTURE_VALIDATION.json": "537f3db17760b7ed8677b99027701e29bf0b04d9a8dca65a55e265998a008819",
+    "URCA_D6_ASSISTED_RESEARCH.md": "804bb9856c3c49d10559c54582d2377fdb3bf2c1fbcaf879855559d9aa0e1559",
+    "backend/pkg/server/services/urca.go": "624392400fbba32da03fbce38203d1371d236143dc09c8ec91e2a281540e5685",
+    "backend/pkg/server/services/urca_test.go": "a02513571b9d7dfda31a3a8e014de4115863b35cc6ee73d8a38690cf071ba3eb",
+    "backend/pkg/urca/assisted.go": "fea420f7aabcb45e177c454d5b6ed9c4ae58277c50fb70d4b2bb36168577a14b",
+    "backend/pkg/urca/assisted_test.go": "89fd12f7c7db96be95ae137e81eacd920b8b581b53f9b442355ac48cc742ba6d",
+    "backend/pkg/urca/manual.go": "443e53c7bd684e1c54825e9c0b027bc4e17745edbe213a297607c29bd4ceba00",
+    "frontend/src/features/flows/urca/manual-research.test.tsx": "78766b4a0af63ab75be3eb7b8c66213e9bc7fc837e07923b62fbbc75bbadd70d",
+    "frontend/src/features/flows/urca/manual-research.tsx": "76c18d8ae524d19b2bd26580275e2d0b802ce84050588abd548f97aade13f19c",
+    "integrations/urca/d6/mutations.py": "ec5d988c2e09d54de7544be6137c64de7bbadc4d738cee4a02c71a1d130d05a6",
+    "integrations/urca/d6/verify.py": "b9d1e84e00d1046f5890caf946ac88c2982bdb0f4b5e1a6ebb9abf14b27cd15b",
+    "integrations/urca/evidence/d6/assisted.txt": "67d7098f8e9f3df2c624158ca072a0964fd64c486ebf0663c1947e91ee685fa4",
+    "integrations/urca/evidence/d6/host.txt": "00c0668ada96e58b3d19d5467d674c2d0057114012aa6dab2e426078d3b3185f",
+    "integrations/urca/evidence/d6/mutations.txt": "1bebe81955425b7e5c370ce188c17ad2dae602cdf5ac319eb3d4194b1e763712",
+    "integrations/urca/evidence/d6/predecessor-sources/backend/pkg/server/services/urca.go.snapshot": "7dfa90e1178af2b5d0eeba6468cdffde8baba07a87ab8d73615cbb248914bef1",
+    "integrations/urca/evidence/d6/predecessor-sources/backend/pkg/server/services/urca_test.go.snapshot": "559cecbdbc87fda7abdea77e03eb2e54573831e0464e92078f71eed04029df41",
+    "integrations/urca/evidence/d6/predecessor-sources/backend/pkg/urca/manual.go.snapshot": "d18087d776ea90753c62421c63befb3d23ff9e572e1958fe3d9acecc589d8845",
+    "integrations/urca/evidence/d6/predecessor-sources/frontend/src/features/flows/urca/manual-research.tsx.snapshot": "823310498565dd4992188169a0e8668d4435fdabcaf0982b05b4637497948c93",
+    "integrations/urca/evidence/d6/route.txt": "338cffe5443242796bb73645ec38708542e474cc22192e3a8faa85e2cac5932a",
+    "integrations/urca/evidence/d6/ui.txt": "aff5284c7120ea4226f2244bed1c81d91e50f86a7162828bffa3969072ea0a63"
+  }
+}

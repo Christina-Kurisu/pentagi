@@ -1,0 +1,9 @@
+=== RUN   TestURCA_ManualRun_BrowserRecoversOneConfirmedInspection
+    urca_test.go:175: browser live fe-911887029e429631107a9724fcfb5928fc19a5add740bc260e6cc45304572a72
+        
+    urca_test.go:175: browser history fe-911887029e429631107a9724fcfb5928fc19a5add740bc260e6cc45304572a72
+        
+    urca_test.go:184: provider_calls=1 model_runtime_absent=true
+--- PASS: TestURCA_ManualRun_BrowserRecoversOneConfirmedInspection (5.99s)
+PASS
+ok  	pentagi/pkg/server/services	7.055s

@@ -1,0 +1,7 @@
+{
+  "context_tokens": 65536,
+  "input_tokens": 16384,
+  "max_input_tokens": 57344,
+  "output_tokens": 4096,
+  "timeout_seconds": 240
+}

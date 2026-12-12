@@ -13,14 +13,6 @@ import (
 	"urca/internal/domain"
 )
 
-type credentialTransport struct{ token string }
-
-func (t credentialTransport) RoundTrip(r *http.Request) (*http.Response, error) {
-	r = r.Clone(r.Context())
-	r.Header.Set("Authorization", "Bearer "+t.token)
-	return http.DefaultTransport.RoundTrip(r)
-}
-
 func TestMCP_Handler_ExposesOnlyCanonicalFileToolsAndRetainedAnswers(t *testing.T) {
 	p := &providerFixture{reply: Reply{Execution: "completed", Cleanup: "confirmed", Facts: domain.Object{"pseudocode": "return a1 ^ 0x51A1u;"}, Source: []byte(`{"provider":"actual-style-fixture"}`)}}
 	s, _ := serviceFixture(t, p)

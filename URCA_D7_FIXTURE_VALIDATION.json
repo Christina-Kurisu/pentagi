@@ -1,0 +1,23 @@
+{
+  "stage": "D7",
+  "live_release": "pending",
+  "files": {
+    "URCA_D6_FIXTURE_VALIDATION.json": "b9366023ae30cc79462aeb5f0dd4f320f2aaa0869e57ea5f612e9d276c51a1e4",
+    "URCA_D7_WORKSTATION.md": "ead02679d9af913d1a365773bd0330b5bedf74282271f3ea6d3c4e5692e1e10d",
+    "backend/pkg/urca/assisted.go": "ed29b04047f805a6c15c92e58ef792d1ce599b8d84289fe41939266262e7165a",
+    "backend/pkg/urca/assisted_test.go": "7b5214b0c97af4b1102e2254df3a921d182f91c55e998bab1a549a8c94735516",
+    "backend/pkg/urca/manual.go": "6e200fe787bdd59ddfb16807671cb2fcb69dbf34c2a81f3666fd4fa521f7a054",
+    "backend/pkg/urca/workstation.go": "44ffc01ecf9c585e1defcbd6c6abdfaa2211a63f13e8944177fffe5978ba77fc",
+    "frontend/src/features/flows/urca/manual-research.tsx": "e084dbb2db92889d6b1f135a673ff3991e6a89336206dac6992966794163c217",
+    "integrations/urca/d7/mutations.py": "246149d9449ad3124aa0f599a1f25b3e5ad255adcee7bd8c47233f800ab9d553",
+    "integrations/urca/d7/trial.py": "abacf6284b2b7ac8f0b1d09ea887326aee6a566de36776544e02989d6c2d044d",
+    "integrations/urca/d7/verify.py": "0f5d04c6bf65d8f895a1e3f23e50bfeb1e824a104a31be7cc889bb1d34bcd4a0",
+    "integrations/urca/evidence/d7/backend/pkg/urca/assisted.go.snapshot": "fea420f7aabcb45e177c454d5b6ed9c4ae58277c50fb70d4b2bb36168577a14b",
+    "integrations/urca/evidence/d7/backend/pkg/urca/assisted_test.go.snapshot": "89fd12f7c7db96be95ae137e81eacd920b8b581b53f9b442355ac48cc742ba6d",
+    "integrations/urca/evidence/d7/backend/pkg/urca/manual.go.snapshot": "443e53c7bd684e1c54825e9c0b027bc4e17745edbe213a297607c29bd4ceba00",
+    "integrations/urca/evidence/d7/delimited.txt": "48f7a4eb9abaddac201da72f32db3224936a22baf567a84ddb18a64a1c93a868",
+    "integrations/urca/evidence/d7/frontend/src/features/flows/urca/manual-research.tsx.snapshot": "76c18d8ae524d19b2bd26580275e2d0b802ce84050588abd548f97aade13f19c",
+    "integrations/urca/evidence/d7/stream.txt": "7c310a603d2a4aa0c5a8451781837585632c8487f03ed76487b13f8287a00adc",
+    "integrations/urca/evidence/d7/trials.txt": "7b86553f7ecab09f451cbad435897ac6491b940769a9e250b03f22f6e77f1c7d"
+  }
+}

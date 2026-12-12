@@ -27,6 +27,12 @@ func NewURCAService(q database.Querier, cfg *config.Config) *URCAService {
 }
 func RegisterURCARoutes(group *gin.RouterGroup, s *URCAService) {
 	group.GET("/flows/:flowID/urca", s.Status)
+	group.GET("/flows/:flowID/urca/manual", s.ManualView)
+	group.POST("/flows/:flowID/urca/manual/assist", s.ManualAssist)
+	group.POST("/flows/:flowID/urca/manual/review", s.ManualReview)
+	group.POST("/flows/:flowID/urca/manual/run", s.ManualRun)
+	group.GET("/flows/:flowID/urca/manual/runs/:runID", s.ManualLookup)
+	group.POST("/flows/:flowID/urca/manual/citation", s.ManualCitation)
 	group.GET("/flows/:flowID/urca/conversations", s.List)
 	group.POST("/flows/:flowID/urca/conversations", s.Create)
 	group.GET("/flows/:flowID/urca/conversations/:conversationID", s.Read)
@@ -76,6 +82,7 @@ func (s *URCAService) Status(c *gin.Context) {
 		return
 	}
 	status := gin.H{"enabled": s.assistant.Enabled, "ready": false, "target": "urca", "role": "assistant"}
+	status["manual"] = s.assistant.Manual != nil
 	if s.assistant.Ready && s.assistant.Binding.Config.Owner == o {
 		status["ready"] = s.assistant.Runtime.Ready(c.Request.Context(), o)
 		status["model"] = s.assistant.Binding.ModelName
@@ -182,4 +189,80 @@ func urcaBody(c *gin.Context, target any) bool {
 		return false
 	}
 	return true
+}
+
+func (s *URCAService) manual(c *gin.Context, edit bool) (*urca.Manual, urca.Owner, bool) {
+	o, ok := s.owner(c, edit)
+	if !ok {
+		return nil, o, false
+	}
+	if s.assistant.Manual == nil {
+		c.AbortWithStatus(503)
+		return nil, o, false
+	}
+	return s.assistant.Manual, o, true
+}
+func (s *URCAService) ManualView(c *gin.Context) {
+	m, o, ok := s.manual(c, false)
+	if !ok {
+		return
+	}
+	offset, e := strconv.Atoi(c.DefaultQuery("offset", "0"))
+	if e != nil || offset < 0 {
+		c.AbortWithStatus(400)
+		return
+	}
+	v, e := m.View(c.Request.Context(), o, offset)
+	urcaResponse(c, v, e, 200)
+}
+func (s *URCAService) ManualReview(c *gin.Context) {
+	m, o, ok := s.manual(c, true)
+	if !ok || !urcaBody(c, &struct{}{}) {
+		return
+	}
+	v, e := m.Review(c.Request.Context(), o)
+	urcaResponse(c, v, e, 200)
+}
+func (s *URCAService) ManualRun(c *gin.Context) {
+	var input struct {
+		Review string `json:"review"`
+	}
+	m, o, ok := s.manual(c, true)
+	if !ok || !urcaBody(c, &input) {
+		return
+	}
+	id, e := m.Run(c.Request.Context(), o, input.Review)
+	urcaResponse(c, gin.H{"id": id}, e, 202)
+}
+func (s *URCAService) ManualLookup(c *gin.Context) {
+	m, o, ok := s.manual(c, false)
+	if !ok {
+		return
+	}
+	v, e := m.Lookup(c.Request.Context(), o, c.Param("runID"))
+	urcaResponse(c, v, e, 200)
+}
+func (s *URCAService) ManualCitation(c *gin.Context) {
+	var input struct {
+		Scope        string `json:"scope"`
+		Conversation string `json:"conversation"`
+		Operation    string `json:"operation"`
+		Evidence     string `json:"evidence"`
+	}
+	m, o, ok := s.manual(c, false)
+	if !ok || !urcaBody(c, &input) {
+		return
+	}
+	v, e := m.Citation(c.Request.Context(), o, urca.ProjectRef{Scope: input.Scope, Conversation: input.Conversation, Operation: input.Operation, Evidence: input.Evidence})
+	urcaResponse(c, v, e, 200)
+}
+
+func (s *URCAService) ManualAssist(c *gin.Context) {
+	m, o, ok := s.manual(c, true)
+	var input urca.AssistRequest
+	if !ok || !urcaBody(c, &input) {
+		return
+	}
+	v, e := m.Assist(c.Request.Context(), o, input)
+	urcaResponse(c, v, e, 200)
 }

@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "properties": {
+    "pseudocode": {"type": "string", "minLength": 1},
+    "procedure": {"type": "object", "properties": {"name": {"type": "string", "minLength": 1}}, "required": ["name"], "additionalProperties": true},
+    "artifact_ref": {"type": "string", "minLength": 1},
+    "artifact_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "provider_ref": {"type": "string", "minLength": 1},
+    "provider_instance": {"type": "string", "minLength": 1},
+    "assembly": {"type": "array", "items": {"type": "string"}},
+    "facet_availability": {"type": "object"},
+    "relationship_coverage": {"type": "object"},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  },
+  "required": ["pseudocode"],
+  "additionalProperties": true
+}

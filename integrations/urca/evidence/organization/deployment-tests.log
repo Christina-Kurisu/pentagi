@@ -1,0 +1,10 @@
+test_initialize_pins_private_inputs_owner_effects_and_stable_configuration (deploy_test.TestDeploy.test_initialize_pins_private_inputs_owner_effects_and_stable_configuration) ... ok
+test_initialize_refuses_unselected_owner_effects_and_public_or_linked_inputs (deploy_test.TestDeploy.test_initialize_refuses_unselected_owner_effects_and_public_or_linked_inputs) ... ok
+test_select_preserves_state_and_requires_matching_stopped_release (deploy_test.TestDeploy.test_select_preserves_state_and_requires_matching_stopped_release) ... ok
+test_signal_owned_refuses_reused_identity_and_only_stops_its_child (deploy_test.TestDeploy.test_signal_owned_refuses_reused_identity_and_only_stops_its_child) ... ok
+test_verified_bundle_refuses_content_mode_identity_extra_file_and_symlink_changes (package_test.TestPackage.test_verified_bundle_refuses_content_mode_identity_extra_file_and_symlink_changes) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.301s
+
+OK

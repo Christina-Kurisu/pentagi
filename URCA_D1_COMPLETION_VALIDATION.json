@@ -1,0 +1,21 @@
+{
+  "milestones": [
+    "D1.1",
+    "D1.2",
+    "D1.3",
+    "D1.4"
+  ],
+  "files": {
+    "integrations/urca/evidence/d1/baseline.json": "3a346c54d8441d196459e4e5b000baaee37f20d47dd25dc01102dae53977d7c6",
+    "integrations/urca/evidence/d1/run.txt": "ab1b0f2cbaf64cf6077054aec4a4440ef12ec3e5ffcde25a1b13e99c76469f37",
+    "integrations/urca/evidence/r1/actual/analysis.json": "ccd2c2ceaa81d1bbdfa5ec563ba0be254373303125ca94710e5803cb756fffed",
+    "integrations/urca/standalone/gateway.json": "e1e96d5e72d8002b26393432d12c7f618020a78f578e5fb7080645eb2f0855ea",
+    "integrations/urca/standalone/mutations.py": "8d52105b024af3e2172225bbc3878c39fa2fd41eb1112c584711de41847589c7",
+    "integrations/urca/standalone/run.sh": "08074a06d623452b5b631d617fa753f96084dcc24664b71be2cf387a3f90f774",
+    "integrations/urca/standalone/verify.py": "3d76dfa31d571313fe4345241ba74d5a1f9e8ad48311e6ed1641376c2b2ff4f3",
+    "urca/internal/core/service.go": "304ca714aad86777f2ecdd6947b2b38b7d54088f8d27a51a2419c0812de9f065",
+    "urca/internal/fileanalysis/deployment_test.go": "71dc22aa02440710cbe9b6c12c7feda8dfcdb43f82f8760e9c334aba6972985e",
+    "urca/internal/fileanalysis/mcp.go": "55ea5845de4d52c4366127f94e3b152344a257ff36f28669b9417e0bd29a7411",
+    "urca/internal/fileanalysis/service_test.go": "b2b50f6024dc6567afb53fd6907746ee86c9b63e313f2c35a62fc0a872cba39b"
+  }
+}

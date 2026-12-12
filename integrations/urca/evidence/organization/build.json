@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "validation_artifacts_only": true,
+  "binaries": {
+    "urcafile": {
+      "path": "/tmp/urca-organization-bin/urcafile",
+      "sha256": "5e787505251cad9d615e235a2d34fbba655fe8595f6253d8fa864c294d9b8276",
+      "bytes": 17437872
+    },
+    "urcad": {
+      "path": "/tmp/urca-organization-bin/urcad",
+      "sha256": "3597dea8da4cb937a750d6f4150d15182f8b8a56f7e9762013e5ea9ce58ba523",
+      "bytes": 18102536
+    },
+    "urcaextend": {
+      "path": "/tmp/urca-organization-bin/urcaextend",
+      "sha256": "5f1f6739cf3e46783466cefbc97102e23daed5434bf1c4b720e7bf6987e7f222",
+      "bytes": 19332960
+    }
+  }
+}

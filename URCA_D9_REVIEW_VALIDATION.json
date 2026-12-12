@@ -1,0 +1,32 @@
+{
+  "decision": "defer",
+  "files": {
+    "URCA_D9_DELEGATION_REVIEW.md": "b7625fe598543afd5194fe5f8442b4d2a74a425f533739f76e7251e3e2aba271",
+    "backend/pkg/urca/assisted.go": "78558617431d87cd21cae2272d09ebaafdaa0171734d225b089a8362398bb6d4",
+    "backend/pkg/urca/assisted_test.go": "ac53163aeb62346930cfda575d6e65ccce95a75f9964117b4a5a9c6f0f0045d0",
+    "backend/pkg/urca/client.go": "f54689b4cc85a1ba313690e7bb9ddaa3815e420ea56faeccde73b1eeae9d045a",
+    "backend/pkg/urca/config.go": "b5e5561ab240359cdbc4fb63d302df6a2f3a42e2f517c4ec25bea812fade24c4",
+    "backend/pkg/urca/contracts/catalog.json": "74a0dd139e00e4e011b6a450416c64b89545a7372cfd3616a40dacf4dabfe873",
+    "backend/pkg/urca/contracts/evidence_read-u2.json": "67f908571335a38a6d94716922ecc4c8846529c8bb3f0e5c8e3e4d7e11dbcaa9",
+    "backend/pkg/urca/contracts/evidence_read.json": "c1a16efe5cd671207c363d8a3b40cc37de6b030b0a28be7016cca8a27976f53a",
+    "backend/pkg/urca/contracts/file-profile.json": "54ed12e7a2375e6b82b47edfe8227b441d0c10085200498d51d8eaa8e29b5e45",
+    "backend/pkg/urca/contracts/operation_cancel.json": "a177f514b734c71dcb24c94c3c73765929e05c55b62d7f2b40d60b88ed167986",
+    "backend/pkg/urca/contracts/operation_get.json": "dd4027f1a6e922fff712dc2ba0841465ef08ae52b564e7c2ad06e4e9a5cff290",
+    "backend/pkg/urca/contracts/runtime_modules_observe.json": "b46794c4e6fd39ec720b7f8d4553dbd6e9ec439f466b905e730cd9e222b49ca1",
+    "backend/pkg/urca/contracts/runtime_status_observe.json": "c174f80cd23fba23ee240303801ef612fa2ecf913b24c1d91a562e45c3078b21",
+    "backend/pkg/urca/file.go": "d0290565b96bb9b70960105b3a0b09c7d15935def9088d18c74de879c4d309c7",
+    "backend/pkg/urca/json.go": "606d2e25d4845b7d39512daae65b8f09c2926826457ab6a5c5a5db498a6c0b51",
+    "backend/pkg/urca/manual.go": "6d8a3a7ed0e8a34c29ffed1e06e440df93bd187c0b1c35ea18ebfff341959568",
+    "backend/pkg/urca/model.go": "1ab53ece3d0efd7515ebdc0420cac61b0b8dc39e3070a94f0283553ef45e4498",
+    "backend/pkg/urca/project.go": "fd234169c8cf3a10e81656a8d969b421e732484e19dc0b61a7ef8012a66a86bb",
+    "backend/pkg/urca/runtime.go": "ad9800abff8326526167a9cbca9ef7d87ae8571e6eb13bd93845cf3c362b44a4",
+    "backend/pkg/urca/store.go": "5f280b1b332d55105b52e86261df4874cc66ee0ac8cabe41f994fc8c163f5c23",
+    "backend/pkg/urca/types.go": "32779818434f798b2bd28edd3a28149426cf735d88d22fbafe51aae54881856d",
+    "backend/pkg/urca/workstation.go": "607db40bd5e7ccb49128e27a483e524cb192e665c2a39b4f57c44df973f0acab",
+    "frontend/src/features/flows/urca/manual-research.tsx": "0d40d219fe096830c4869893467189b57b321179e6621d12ae8c22306fd41beb",
+    "integrations/urca/d9/review.go.inc": "bae9a0b5d460805050bf4cd9a5c5bfe729bb7b514ec79217d6c149099fd1c215",
+    "integrations/urca/d9/review.py": "b86b1b236756d7e018052cd666d6ca1b0e443a3a6587f81dfaf4ff23875d44aa",
+    "integrations/urca/d9/verify.py": "2374322312049ebac846077a4291900f436933199fdcb30d6997d63a204a1ec2",
+    "integrations/urca/evidence/d9/results.txt": "b94f5da51ec629a900edcc723dae6bf4aad255fa382abe126714ca688664f241"
+  }
+}

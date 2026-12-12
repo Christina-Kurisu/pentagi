@@ -1,0 +1,32 @@
+{
+  "files": {
+    "urca/internal/fileanalysis/intent.go": "f1a8fdd524a338f4d3f755c9647c4917a842920b272f9843e0b1094a921f57b7",
+    "urca/internal/fileanalysis/query.go": "5d29bbf360f7d94641216a0dfcbd98ea8700555df2c465272f006a9f1ad0d99f",
+    "urca/internal/fileanalysis/intent_test.go": "d7b9f121d800f05d6734ce54087c733de1fa1dc3f0c599dc7c1e240945ffa7ad",
+    "urca/internal/fileanalysis/contract_test.go": "343a056d5910ef2c185310e408f2dde566b5b440b8ffb1d621dc5cbe7469ba51",
+    "urca/internal/fileanalysis/submission_test.go": "6bdabfe127904b10a5bfa3c7899ac0bc84ba97da22027f61675cb113c96bef3c",
+    "urca/internal/fileanalysis/submission.go": "e10d3e249164eac4bde150e9047446d1888032e6b86155cc625ec2ef3eb2fc35",
+    "urca/internal/fileanalysis/fixtures_test.go": "c8197c03f1df0de09307abcd2b45504cc5efdd7d8493f02729eefcfdc6d7d74d",
+    "urca/internal/fileanalysis/mcp_test.go": "43926064388105b44244998d98085467073e26288e7833468808ac0689793a79",
+    "urca/internal/fileanalysis/execution.go": "7e879ee3985f7d6a306c9dd214c98324353a21a8bdd73c10c7af4549d1526cd5",
+    "urca/internal/fileanalysis/query_test.go": "bedb958e333b319e921a17dd6d73c98a6f683389202c1f936a8c8cf39845433f",
+    "urca/internal/fileanalysis/service.go": "9fccaf957d2b1f9b23ddd09dd09646369eb88139276406d7550b3cb2469a1d17",
+    "urca/internal/fileanalysis/contract.go": "cbbf0be3499b2c46fd020d59f5c1c29c2b487f5bcf00e61c6c589c3560c0b442",
+    "urca/internal/fileanalysis/history.go": "ea232d40d91ad1a0cb2b1bc9e1ec026c0e8d1b09b1b78a3ac1086d52b4d7ea2a",
+    "urca/internal/fileanalysis/rea_test.go": "43e692e293722228dc58ba277c21b3007a1ab9ee2f2123b46be3520653fed59b",
+    "urca/internal/fileanalysis/history_test.go": "515f87a8a6c513b04abcb77357f3d8dfc37c0bcd76668eca15d3aae61bddc38a",
+    "urca/internal/fileanalysis/service_test.go": "d7122fd336224bd0b73059b89948a0aca9d9a9258f40b907ca5754e53521a77f",
+    "urca/internal/fileanalysis/rea.go": "a57f33a3da73a36ac676311ec13c307110ab690fc279b0ffc51d0da8ca72da00",
+    "urca/internal/fileanalysis/mcp.go": "8285f6b95d696afea586b199a3e2d2bec1528175c02ae4891dcf808d20b66a37",
+    "urca/internal/fileanalysis/types.go": "1a8a00cd50c8ac63ff298129f6ac42aa853391b61b8b957c84dcfae64517b8e0",
+    "urca/cmd/urcafile/main.go": "1f9831747433e20109d5bc81e1b61f757a8c8def575d56c88b69b9139e4d2674",
+    "urca/internal/application/operations.go": "6e7d3fc800ffda24438a8ce0e420f989e5bfca94688f8622eb24e00046ab780e",
+    "URCA_CURRENT.md": "d56f4b3d02665582dc35eba44b877299744a7c1fe4dd34a9eb8aa2ef4a3fdfeb",
+    "urca/internal/adapters/mcp/server.go": "ab17c11cc82114b8306363cb7b9ab34f7b44b48f30c077ff616daaca884e355f"
+  },
+  "predecessor_manifests": {
+    "URCA_CODE_ORGANIZATION_VALIDATION.json": "9e0dc946246efbb997f751d517c2c660fcf27ead4005ceaa9b2da5fd5ccac0a7",
+    "URCA_R4_COMPLETION_VALIDATION.json": "8a191a864d8905ca4e272c13a7d2c4a87a05357851e74a8f63eddb31c3554533"
+  },
+  "architecture_sha256": "ca1f77e1a63e5ffec0629859c432e945667da3e7f675a21e52d5ef894310fdda"
+}

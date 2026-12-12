@@ -1,0 +1,5 @@
+ok  	urca/internal/fileanalysis	1.731s
+ok  	urca/internal/capabilities/functionanalysis	1.036s
+?   	urca/internal/capabilities/runtimeobservation	[no test files]
+ok  	urca/internal/providers	1.034s
+?   	urca/internal/providers/rea	[no test files]

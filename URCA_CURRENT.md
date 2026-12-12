@@ -13,6 +13,7 @@ Updated: 2026-12-12. The current direction is the user-confirmed simplified remo
 | [R3 completion](URCA_R3_COMPLETION.md) | Usable authenticated PentAGI/model/gateway/VM analysis with citations and retained follow-up |
 | [R4 completion](URCA_R4_COMPLETION.md) | Provider-only release, repeatable installation, retained restart/rollback and offline history |
 | [Code organization](URCA_CODE_ORGANIZATION.md) | Architecture-preserving file-analysis modules, compiled schemas and measured validation overhead |
+| [Provider organization completion](URCA_PROVIDER_ORGANIZATION_COMPLETION.md) | Shared core utilities, capability contracts, isolated REA adapter and explicit typed provider registration |
 | [U7 completion](URCA_U7_COMPLETION.md) | Qualified local debugger-observation implementation and actual acceptance scope |
 
 The current architecture and plan supersede the future implementation direction in [the v0.4 architecture](URCA_v0.4_Architecture_and_Workflows.md) and [the U0–U8 plan](URCA_IMPLEMENTATION_PLAN.md). Those files remain historical inputs to recorded U0–U7 qualification. Their source/evidence hashes and completion records are preserved rather than rewritten to describe a different design.
@@ -21,4 +22,10 @@ R0 planning, R1 direct-provider qualification, R2 canonical file analysis, R3 Pe
 
 R3 changes the host/UI under a new qualification and preserves predecessor bytes in [the source snapshot](integrations/urca/evidence/r3/predecessor-sources). Use the [R3 saved verifier](integrations/urca/fileassistant/verify.py) for the historical R3 acceptance; historical U7/R1/R2 manifests still identify their original source versions.
 
-[Refactor saved verification](integrations/urca/refactor/check.py) is the current successor-aware acceptance entry point. It checks the refactored source and regression records, then runs [R4 saved verification](integrations/urca/filedeployment/verify.py) with explicit archived revisions of the changed files. The R4 release package is unchanged; old stage verifiers remain tied to their recorded source bytes.
+[Provider organization verification](integrations/urca/organization/verify.py) is the current successor-aware acceptance entry point. It checks shared core/capability/provider boundaries, current source and regression evidence, then checks [the earlier refactor](integrations/urca/refactor/check.py) and [R4 saved verification](integrations/urca/filedeployment/verify.py) with explicit archived revisions of changed files. The R4 release package is unchanged; old stage verifiers remain tied to their recorded source bytes. See [the module and extension guide](urca/ORGANIZATION.md) for manual provider registration and configuration compatibility.
+
+The user will perform manual acceptance after implementation stages finish. Automated checks continue during development. The [prepared final test cases](URCA_FINAL_ACCEPTANCE_TEST_CASES.md) cover D1–D7 and the explicit D8/D9 decisions. D5 live acceptance and the guest workload portion of [D7 workstation qualification](URCA_D7_WORKSTATION.md) remain pending. The real Qwen model passed integrated synthetic citation checks.
+
+[D8 capability review](URCA_D8_CAPABILITY_REVIEW.md) deferred expansion because the current workflow fits the existing profile. [D9 delegation review](URCA_D9_DELEGATION_REVIEW.md) found no operator step to eliminate. Delegated remains disabled.
+
+The [D7 64K profile](URCA_D7_64K.md) adds opt-in budgets and a larger excerpt control. Manual remains the default. The restored guest instance differs from the saved D5 binding and needs requalification before live acceptance.

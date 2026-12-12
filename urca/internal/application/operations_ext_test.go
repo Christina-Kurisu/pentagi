@@ -80,7 +80,7 @@ func TestOperations_Submit_UnknownQuarantinesFreshKeys(t *testing.T) {
 	}
 	ref := domain.Text(op, "operation_ref")
 	op = f.terminal(t, ref)
-	if op["quarantined"] != true || domain.Map(op, "outcomes")["execution"] != "unknown" {
+	if domain.Map(op, "outcomes")["retention"] != "failed" || op["quarantined"] != true || domain.Map(op, "outcomes")["execution"] != "unknown" {
 		t.Fatal(op)
 	}
 	status, e := f.A.Manage(context.Background(), domain.Object{"protocol": "urca-management-v1", "request_ref": "quarantine-status", "command": domain.Object{"action": "status", "selector": domain.Object{"kind": "resource", "resource_ref": "resource-a"}}})
@@ -186,6 +186,7 @@ func TestOperations_Get_CancellationBeforeAndAfterFence(t *testing.T) {
 			if after {
 				expected = 1
 			}
+			t.Logf("cancel after fence=%v outcomes=%v effects=%v calls=%d", after, op["outcomes"], op["known_effects"], f.One.Calls.Load())
 			if f.One.Calls.Load() != expected {
 				t.Fatal(f.One.Calls.Load())
 			}
@@ -234,7 +235,8 @@ func TestOperations_Submit_QueuedRevocationPreventsDispatch(t *testing.T) {
 			t.Fatal(e)
 		}
 		if saved["phase"] == "terminal" {
-			if domain.Map(saved, "outcomes")["execution"] != "not_started" || f.One.Calls.Load() != 0 {
+			t.Logf("revoked reason=%v calls=%d", saved["error"], f.One.Calls.Load())
+			if domain.Map(saved, "error")["code"] != "not_authorized" || domain.Map(saved, "outcomes")["execution"] != "not_started" || f.One.Calls.Load() != 0 {
 				t.Fatal(saved)
 			}
 			break
@@ -352,6 +354,11 @@ func TestOperations_Submit_NarrowedRightsAndBoundedPresentation(t *testing.T) {
 	if op["result"] != nil || domain.Map(op, "outcomes")["completeness"] != "partial" || domain.Map(op, "outcomes")["execution"] != "completed" || op["evidence_ref"] == nil {
 		t.Fatal(op)
 	}
+	dup, err := f.A.Submit(context.Background(), f.P, request)
+	if err != nil || !domain.Equal(dup, op) {
+		t.Fatal("duplicate exceeded inline bound", err)
+	}
+	t.Logf("inline omitted outcomes=%v calls=%d", op["outcomes"], f.One.Calls.Load())
 	claims = domain.Copy(f.Claims)
 	domain.Map(domain.Map(claims, "scope"), "rights")["request_operation_cancellation"] = false
 	readOnly := f.authenticate(t, claims)
@@ -443,5 +450,168 @@ func TestOperations_Submit_TerminalWriteFailurePreservesFenceAndQuarantine(t *te
 	saved, e := recovered.Get(context.Background(), f.P, domain.Object{"context": domain.Object{"project_ref": "project-a"}, "selector": domain.Object{"operation_ref": ref}}, false)
 	if e != nil || saved["quarantined"] != true || domain.Map(saved, "outcomes")["execution"] != "unknown" || f.One.Calls.Load() != 1 {
 		t.Fatal(saved, e)
+	}
+}
+
+func TestOperations_Submit_RechecksDispatchReason(t *testing.T) {
+	for _, reason := range []string{"timeout", "stale_context"} {
+		t.Run(reason, func(t *testing.T) {
+			f := setup(t)
+			var clock atomic.Int64
+			clock.Store(time.Now().Unix())
+			f.A.Now = func() time.Time { return time.Unix(clock.Load(), 0) }
+			entered, release := make(chan struct{}), make(chan struct{})
+			f.A.BeforeFence = func(ctx context.Context, _ string) {
+				close(entered)
+				select {
+				case <-release:
+				case <-ctx.Done():
+				case <-time.After(5 * time.Second):
+					t.Error("dispatch release timed out")
+				}
+			}
+			ctx := context.Background()
+			req := f.request(t, "runtime_status_observe", "dispatch-reason")
+			op, err := f.A.Submit(ctx, f.P, req)
+			if err != nil {
+				t.Fatal(err)
+			}
+			select {
+			case <-entered:
+			case <-time.After(5 * time.Second):
+				t.Fatal("dispatch checkpoint timed out")
+			}
+			switch reason {
+			case "timeout":
+				clock.Add(6)
+			case "stale_context":
+				target := domain.Copy(domain.Map(domain.Map(domain.Map(load(t, "fixtures/context-registry.json"), "baseline"), "registry"), "targets")["target-a"].(domain.Object))
+				target["enabled"] = false
+				target["target_revision"] = "5"
+				f.manage(t, "put_target", "4", target)
+			}
+			close(release)
+			saved := f.terminal(t, domain.Text(op, "operation_ref"))
+			out := domain.Map(saved, "outcomes")
+			if err != nil || saved["phase"] != "terminal" || domain.Map(saved, "error")["code"] != reason || out["execution"] != "not_started" || out["retention"] != "not_applicable" || saved["known_effects"] != "none" || saved["evidence_ref"] != nil || f.One.Calls.Load() != 0 {
+				t.Fatal("dispatch reason", saved, err)
+			}
+			t.Logf("reason=%s outcomes=%v calls=%d", reason, out, f.One.Calls.Load())
+		})
+	}
+}
+
+type evidenceFault struct{ ports.Store }
+type evidenceTx struct {
+	ports.Tx
+	ctx context.Context
+}
+
+func (s evidenceFault) Update(ctx context.Context, fn func(ports.Tx) error) error {
+	return s.Store.Update(ctx, func(tx ports.Tx) error { return fn(evidenceTx{tx, ctx}) })
+}
+func (tx evidenceTx) PutBlob(string, []byte) error {
+	if err := tx.ctx.Err(); err != nil {
+		return err
+	}
+	return fmt.Errorf("injected blob failure")
+}
+
+func TestOperations_Submit_PreservesFactsOnBlobFailure(t *testing.T) {
+	f := setup(t)
+	f.A.Close()
+	app, err := application.New(evidenceFault{f.Store}, f.Schemas, map[string]ports.Provider{"fixture-a": f.One}, "installation-a")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer app.Close()
+	f.A = app
+	f.One.Fault = "changed"
+	req := f.request(t, "runtime_status_observe", "blob-failure")
+	op, err := app.Submit(context.Background(), f.P, req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ref := domain.Text(op, "operation_ref")
+	op = f.terminal(t, ref)
+	out := domain.Map(op, "outcomes")
+	if out["execution"] != "completed" || out["semantic"] != "available" || out["completeness"] != "partial" || out["retention"] != "failed" || out["delivery"] != "not_confirmed" || op["known_effects"] != "occurred" || domain.Map(op, "result")["context_validity"] != "changed" || op["evidence_ref"] != nil || domain.Map(op, "error")["code"] != "retention_failed" {
+		t.Fatal("lost partial facts", op)
+	}
+	duplicate, err := app.Submit(context.Background(), f.P, req)
+	if err != nil || !domain.Equal(duplicate, op) || f.One.Calls.Load() != 1 {
+		t.Fatal("replayed", err, duplicate)
+	}
+	t.Logf("effects=%v outcomes=%v evidence=%v calls=%d", op["known_effects"], out, op["evidence_ref"], f.One.Calls.Load())
+}
+
+type mismatchedProvider struct {
+	ports.Provider
+	field string
+}
+
+func (p mismatchedProvider) Observe(ctx context.Context, r ports.Observation) (ports.Result, error) {
+	result, err := p.Provider.Observe(ctx, r)
+	if err == nil {
+		switch p.field {
+		case "context":
+			domain.Map(result.Facts, "context")["target_ref"] = "target-b"
+		case "source":
+			domain.Map(result.Facts, "source")["realization_ref"] = "fixture-b"
+		case "space":
+			domain.Map(result.Facts, "native_identity")["address_space_ref"] = "space-b"
+		}
+	}
+	return result, err
+}
+
+func TestOperations_Submit_RejectsUnrelatedProviderFactsWithoutFallback(t *testing.T) {
+	for _, field := range []string{"context", "source", "space"} {
+		t.Run(field, func(t *testing.T) {
+			f := setup(t)
+			f.A.Providers["fixture-a"] = mismatchedProvider{f.One, field}
+			req := f.request(t, "runtime_status_observe", "unrelated")
+			op, err := f.A.Submit(context.Background(), f.P, req)
+			if err != nil {
+				t.Fatal(err)
+			}
+			op = f.terminal(t, domain.Text(op, "operation_ref"))
+			out := domain.Map(op, "outcomes")
+			if out["execution"] != "completed" || out["semantic"] != "failed" || op["quarantined"] != true || op["result"] != nil || op["evidence_ref"] != nil || domain.Map(op, "error")["code"] != "provider_failed" {
+				t.Fatal("unrelated facts accepted", out)
+			}
+			dup, err := f.A.Submit(context.Background(), f.P, req)
+			if err != nil || dup["operation_ref"] != op["operation_ref"] || f.One.Calls.Load() != 1 || f.Two.Calls.Load() != 0 {
+				t.Fatal("fallback or replay", err)
+			}
+		})
+	}
+}
+
+type changedEffects struct {
+	ports.Provider
+	changed atomic.Bool
+}
+
+func (p *changedEffects) Qualification() ports.Qualification {
+	q := p.Provider.Qualification()
+	if p.changed.Load() {
+		q.Effects["mutate_provider_state_possible"] = false
+	}
+	return q
+}
+
+func TestOperations_Submit_RefusesChangedEffectsBeforeDispatch(t *testing.T) {
+	f := setup(t)
+	provider := &changedEffects{Provider: f.One}
+	f.A.Providers["fixture-a"] = provider
+	f.A.BeforeFence = func(context.Context, string) { provider.changed.Store(true) }
+	op, err := f.A.Submit(context.Background(), f.P, f.request(t, "runtime_status_observe", "effect-drift"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	op = f.terminal(t, domain.Text(op, "operation_ref"))
+	if domain.Map(op, "error")["code"] != "stale_context" || domain.Map(op, "outcomes")["execution"] != "not_started" || f.One.Calls.Load() != 0 || f.Two.Calls.Load() != 0 {
+		t.Fatal("changed effects dispatched", op["error"])
 	}
 }

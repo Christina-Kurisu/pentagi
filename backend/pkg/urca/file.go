@@ -22,6 +22,11 @@ func readFileConfig(path string, raw []byte, c Config, roots ...string) (Config,
 	if f == nil || c.Version != 2 || c.Role != "assistant" || c.Owner.User <= 0 || c.Owner.Flow <= 0 || c.Owner.Tenant == "" || !c.AllowModelResults || c.ExpectedReturnedModel == "" || f.Profile != fileProfile || len(c.Claims) != 0 || c.IssuerKeyFile != "" || c.Kid != "" {
 		return Config{}, nil, nil, ErrDenied
 	}
+	return validateFilePaths(path, raw, c, roots...)
+}
+
+func validateFilePaths(path string, raw []byte, c Config, roots ...string) (Config, *rsa.PrivateKey, map[string]string, error) {
+	f := c.File
 	u, e := url.Parse(c.Gateway)
 	if e != nil || u.Scheme != "http" || u.Hostname() != "127.0.0.1" || u.Port() == "" || u.Path != "/mcp" || u.User != nil || u.RawQuery != "" || u.Fragment != "" || u.RawPath != "" || u.ForceQuery || u.Opaque != "" {
 		return Config{}, nil, nil, ErrDenied
@@ -37,7 +42,11 @@ func readFileConfig(path string, raw []byte, c Config, roots ...string) (Config,
 	if !regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$`).MatchString(f.DomainOwner) {
 		return Config{}, nil, nil, ErrDenied
 	}
-	for _, selected := range []string{path, c.StateDirectory, c.ModelBindingFile, f.CredentialFile} {
+	paths := []string{path, c.StateDirectory, f.CredentialFile}
+	if c.Version == 2 {
+		paths = append(paths, c.ModelBindingFile)
+	}
+	for _, selected := range paths {
 		if !filepath.IsAbs(selected) {
 			return Config{}, nil, nil, ErrDenied
 		}

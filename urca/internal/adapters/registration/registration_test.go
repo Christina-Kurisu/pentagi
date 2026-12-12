@@ -44,3 +44,18 @@ func TestRegistration_Observe_BindsInstanceAndPreservesOriginalProducer(t *testi
 		t.Fatal("qualification aliases caller state")
 	}
 }
+
+type incompletePeer struct{ peer }
+
+func (incompletePeer) Observe(ctx context.Context, _ ports.Observation) (ports.Result, error) {
+	if err := ctx.Err(); err != nil {
+		return ports.Result{}, err
+	}
+	return ports.Result{Execution: "completed", Effects: "occurred", Facts: domain.Object{"state": "paused"}}, nil
+}
+func TestRegistration_Observe_RejectsMissingProducer(t *testing.T) {
+	result, err := New("registered-instance", incompletePeer{}).Observe(context.Background(), ports.Observation{})
+	if err == nil || err.Error() != "provider_result_invalid" || result.Execution != "completed" || result.Effects != "occurred" || result.Facts != nil {
+		t.Fatal("missing producer accepted", result, err)
+	}
+}

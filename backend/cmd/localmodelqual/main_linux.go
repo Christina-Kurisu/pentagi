@@ -46,7 +46,7 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) int {
 	endpoint := flags.String("endpoint", "", "literal loopback OpenAI-compatible /v1 endpoint")
 	model := flags.String("model", "", "requested model name or accepted alias")
 	credential := flags.String("token-file", "", "absolute private credential file")
-	timeout := flags.Duration("timeout", 90*time.Second, "overall probe deadline, up to 120s")
+	timeout := flags.Duration("timeout", 90*time.Second, "overall probe deadline, up to 240s")
 	budget := flags.Int("max-tokens", 2048, "maximum output tokens per model call")
 	preserve := flags.Bool("preserve-reasoning", true, "preserve endpoint reasoning fields across tool rounds")
 	probe := flags.Bool("probe", false, "perform the harmless function/result/final-answer exchange")

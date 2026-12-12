@@ -1,0 +1,7 @@
+=== RUN   TestAssisted_Assist_StopsAtOneHistoricalAnswer
+    assisted_test.go:186: oversized input and 3329 rendered tokens both refused before generation
+    assisted_test.go:192: pending operation blocked generation
+    assisted_test.go:200: manual record survived unavailable model with no replay
+--- PASS: TestAssisted_Assist_StopsAtOneHistoricalAnswer (0.34s)
+PASS
+ok  	pentagi/pkg/urca	1.369s

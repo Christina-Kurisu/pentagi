@@ -1,0 +1,26 @@
+=== RUN   TestAssisted_Assist_StopsAtOneHistoricalAnswer
+=== RUN   TestAssisted_Assist_StopsAtOneHistoricalAnswer/cited_proposal
+=== RUN   TestAssisted_Assist_StopsAtOneHistoricalAnswer/incomplete
+=== RUN   TestAssisted_Assist_StopsAtOneHistoricalAnswer/fabrication
+=== RUN   TestAssisted_Assist_StopsAtOneHistoricalAnswer/embedded_citation
+=== RUN   TestAssisted_Assist_StopsAtOneHistoricalAnswer/unexpected_action
+=== RUN   TestAssisted_Assist_StopsAtOneHistoricalAnswer/truncation
+=== RUN   TestAssisted_Assist_StopsAtOneHistoricalAnswer/extra_arguments
+=== RUN   TestAssisted_Assist_StopsAtOneHistoricalAnswer/timeout
+=== RUN   TestAssisted_Assist_StopsAtOneHistoricalAnswer/cancel
+=== RUN   TestAssisted_Assist_StopsAtOneHistoricalAnswer/outage
+=== NAME  TestAssisted_Assist_StopsAtOneHistoricalAnswer
+    assisted_test.go:198: one confirmed inspection, ten explicit generations, zero follow-up submissions
+--- PASS: TestAssisted_Assist_StopsAtOneHistoricalAnswer (0.44s)
+    --- PASS: TestAssisted_Assist_StopsAtOneHistoricalAnswer/cited_proposal (0.03s)
+    --- PASS: TestAssisted_Assist_StopsAtOneHistoricalAnswer/incomplete (0.03s)
+    --- PASS: TestAssisted_Assist_StopsAtOneHistoricalAnswer/fabrication (0.02s)
+    --- PASS: TestAssisted_Assist_StopsAtOneHistoricalAnswer/embedded_citation (0.03s)
+    --- PASS: TestAssisted_Assist_StopsAtOneHistoricalAnswer/unexpected_action (0.03s)
+    --- PASS: TestAssisted_Assist_StopsAtOneHistoricalAnswer/truncation (0.03s)
+    --- PASS: TestAssisted_Assist_StopsAtOneHistoricalAnswer/extra_arguments (0.03s)
+    --- PASS: TestAssisted_Assist_StopsAtOneHistoricalAnswer/timeout (0.02s)
+    --- PASS: TestAssisted_Assist_StopsAtOneHistoricalAnswer/cancel (0.03s)
+    --- PASS: TestAssisted_Assist_StopsAtOneHistoricalAnswer/outage (0.02s)
+PASS
+ok  	pentagi/pkg/urca	1.466s

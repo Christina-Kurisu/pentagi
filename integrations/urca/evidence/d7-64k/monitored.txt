@@ -1,0 +1,9 @@
+qualified
+=== RUN   TestAssisted_Assist_StopsAtOneHistoricalAnswer
+    assisted_test.go:239: cancel to idle 2.727584022s
+    assisted_test.go:249: extended false elapsed 21.461422011s tokens 14993 partial true cited true error <nil>
+    assisted_test.go:249: extended true elapsed 1m10.065155762s tokens 56730 partial false cited true error <nil>
+--- PASS: TestAssisted_Assist_StopsAtOneHistoricalAnswer (96.61s)
+PASS
+ok  	pentagi/pkg/urca	97.649s
+{"samples": 52, "elapsed": 103.34, "peak_gpu_mib": 8699, "min_available_kib": 19351544, "swap_in_pages": 55475, "swap_out_pages": 24334, "io_full_us": 413430, "guest_host_kib_before": {"VmRSS": 5596712, "VmSwap": 770412}, "guest_host_kib_after": {"VmRSS": 5597460, "VmSwap": 768220}, "exit_code": 0}

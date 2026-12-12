@@ -1,0 +1,7 @@
+RUN  v4.1.9 frontend
+
+
+ Test Files  2 passed (2)
+      Tests  17 passed (17)
+   Start at  19:54:24
+   Duration  3.09s (transform 492ms, setup 181ms, import 4.33s, tests 409ms, environment 777ms)

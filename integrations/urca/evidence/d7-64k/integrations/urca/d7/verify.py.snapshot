@@ -1,0 +1,28 @@
+"""Verify receipts and historical source identities without using the GPU."""
+from hashlib import sha256
+from pathlib import Path
+import json
+import re
+
+root = Path(__file__).resolve().parents[3]
+base = root / "integrations/urca/evidence/d7"
+if not __debug__:
+    raise RuntimeError("assertions required")
+for stage in ("D7","D6"):
+    manifest=json.loads((root/f"URCA_{stage}_FIXTURE_VALIDATION.json").read_text())
+    for name,digest in manifest["files"].items():
+        archive=base/(name+".snapshot")
+        path=archive if stage=="D6" and archive.is_file() else root/name
+        assert path.resolve().is_relative_to(root)
+        assert sha256(path.read_bytes()).hexdigest()==digest,name
+trial=(base/"trials.txt").read_text()
+assert trial.count("protocol qualified")==2
+assert trial.count("overlap rejected before second generation")==2
+assert trial.count("answer Fixture observation citation matched true")==6
+assert trial.count("samples, peak GPU")==2
+assert "reference correct False" in (base/"stream.txt").read_text()
+repeat=(base/"delimited.txt").read_text()
+assert repeat.count("reference correct True")==2
+assert repeat.count("answer Fixture observation citation matched true")==6
+assert len(re.findall("first content seconds [0-9.]+",repeat))==2
+print("Verified synthetic D7 trials and D6 source identities. Manual remains the default.")

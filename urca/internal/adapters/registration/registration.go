@@ -3,6 +3,7 @@ package registration
 import (
 	"context"
 	"encoding/base64"
+	"fmt"
 	"urca/internal/domain"
 	"urca/internal/ports"
 )
@@ -26,7 +27,12 @@ func (a *Adapter) Observe(ctx context.Context, request ports.Observation) (ports
 	if result.Facts == nil {
 		return result, e
 	}
-	facts := domain.Copy(result.Facts)
+	value, err := domain.Strict(domain.JSON(result.Facts), 1048576)
+	facts, ok := value.(domain.Object)
+	if err != nil || !ok || domain.Text(domain.Map(facts, "source"), "realization_ref") == "" {
+		result.Facts = nil
+		return result, fmt.Errorf("provider_result_invalid")
+	}
 	original := domain.Copy(domain.Map(facts, "source"))
 	domain.Map(facts, "source")["realization_ref"] = a.reference
 	result.Raw = domain.JSON(domain.Object{"format": "urca-registration-v1", "realization_ref": a.reference, "original_source": original, "captured_context": request.Context, "original_capsule_base64": base64.StdEncoding.EncodeToString(result.Raw), "original_capsule_sha256": domain.Digest(result.Raw), "original_capsule_bytes": len(result.Raw)})

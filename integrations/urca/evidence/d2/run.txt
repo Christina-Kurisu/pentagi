@@ -1,0 +1,111 @@
+=== RUN   TestApp_New_KilledProcessRecoveryWithoutReplay
+=== RUN   TestApp_New_KilledProcessRecoveryWithoutReplay/pending
+=== RUN   TestApp_New_KilledProcessRecoveryWithoutReplay/fenced
+--- PASS: TestApp_New_KilledProcessRecoveryWithoutReplay (0.74s)
+    --- PASS: TestApp_New_KilledProcessRecoveryWithoutReplay/pending (0.36s)
+    --- PASS: TestApp_New_KilledProcessRecoveryWithoutReplay/fenced (0.39s)
+=== RUN   TestOperations_Submit_UnknownQuarantinesFreshKeys
+--- PASS: TestOperations_Submit_UnknownQuarantinesFreshKeys (0.39s)
+=== RUN   TestOperations_Get_CancellationBeforeAndAfterFence
+=== RUN   TestOperations_Get_CancellationBeforeAndAfterFence/false
+    operations_ext_test.go:189: cancel after fence=false outcomes=map[completeness:unknown delivery:not_confirmed execution:not_started retention:not_applicable semantic:unavailable] effects=none calls=0
+=== RUN   TestOperations_Get_CancellationBeforeAndAfterFence/true
+    operations_ext_test.go:189: cancel after fence=true outcomes=map[completeness:complete delivery:not_confirmed execution:completed retention:retained semantic:available] effects=occurred calls=1
+--- PASS: TestOperations_Get_CancellationBeforeAndAfterFence (0.67s)
+    --- PASS: TestOperations_Get_CancellationBeforeAndAfterFence/false (0.34s)
+    --- PASS: TestOperations_Get_CancellationBeforeAndAfterFence/true (0.32s)
+=== RUN   TestOperations_Submit_QueuedRevocationPreventsDispatch
+    operations_ext_test.go:238: revoked reason=map[code:not_authorized retryable:false] calls=0
+--- PASS: TestOperations_Submit_QueuedRevocationPreventsDispatch (0.26s)
+=== RUN   TestOperations_Submit_NarrowedRightsAndBoundedPresentation
+    operations_ext_test.go:361: inline omitted outcomes=map[completeness:partial delivery:not_confirmed execution:completed retention:retained semantic:available] calls=1
+--- PASS: TestOperations_Submit_NarrowedRightsAndBoundedPresentation (0.42s)
+=== RUN   TestOperations_Submit_TerminalWriteFailurePreservesFenceAndQuarantine
+--- PASS: TestOperations_Submit_TerminalWriteFailurePreservesFenceAndQuarantine (0.37s)
+=== RUN   TestOperations_Submit_RechecksDispatchReason
+=== RUN   TestOperations_Submit_RechecksDispatchReason/timeout
+    operations_ext_test.go:499: reason=timeout outcomes=map[completeness:unknown delivery:not_confirmed execution:not_started retention:not_applicable semantic:unavailable] calls=0
+=== RUN   TestOperations_Submit_RechecksDispatchReason/stale_context
+    operations_ext_test.go:499: reason=stale_context outcomes=map[completeness:unknown delivery:not_confirmed execution:not_started retention:not_applicable semantic:unavailable] calls=0
+--- PASS: TestOperations_Submit_RechecksDispatchReason (0.61s)
+    --- PASS: TestOperations_Submit_RechecksDispatchReason/timeout (0.29s)
+    --- PASS: TestOperations_Submit_RechecksDispatchReason/stale_context (0.32s)
+=== RUN   TestOperations_Submit_PreservesFactsOnBlobFailure
+    operations_ext_test.go:545: effects=occurred outcomes=map[completeness:partial delivery:not_confirmed execution:completed retention:failed semantic:available] evidence=<nil> calls=1
+--- PASS: TestOperations_Submit_PreservesFactsOnBlobFailure (0.33s)
+PASS
+ok  	urca/internal/application	4.804s
+=== RUN   TestService_Submit_RetainsKnownExecutionWhenSourceRetentionFails
+--- PASS: TestService_Submit_RetainsKnownExecutionWhenSourceRetentionFails (0.01s)
+=== RUN   TestService_Submit_MapsProviderFailuresWithoutReplay
+=== RUN   TestService_Submit_MapsProviderFailuresWithoutReplay/lost
+=== RUN   TestService_Submit_MapsProviderFailuresWithoutReplay/schema
+=== RUN   TestService_Submit_MapsProviderFailuresWithoutReplay/hash
+=== RUN   TestService_Submit_MapsProviderFailuresWithoutReplay/unavailable
+--- PASS: TestService_Submit_MapsProviderFailuresWithoutReplay (0.07s)
+    --- PASS: TestService_Submit_MapsProviderFailuresWithoutReplay/lost (0.02s)
+    --- PASS: TestService_Submit_MapsProviderFailuresWithoutReplay/schema (0.01s)
+    --- PASS: TestService_Submit_MapsProviderFailuresWithoutReplay/hash (0.02s)
+    --- PASS: TestService_Submit_MapsProviderFailuresWithoutReplay/unavailable (0.02s)
+=== RUN   TestService_Close_PreservesDispatchBoundaryOnRestart
+=== RUN   TestService_Close_PreservesDispatchBoundaryOnRestart/pending
+    service_test.go:437: execution=not_started admission=available provider_invocations=0
+=== RUN   TestService_Close_PreservesDispatchBoundaryOnRestart/fenced
+    service_test.go:437: execution=unknown admission=resource_quarantined provider_invocations=1
+--- PASS: TestService_Close_PreservesDispatchBoundaryOnRestart (0.02s)
+    --- PASS: TestService_Close_PreservesDispatchBoundaryOnRestart/pending (0.01s)
+    --- PASS: TestService_Close_PreservesDispatchBoundaryOnRestart/fenced (0.01s)
+=== RUN   TestService_Submit_PreservesFactsAfterCleanupFailure
+    service_test.go:478: cleanup=unverified outcomes=map[completeness:selected_function_only delivery:not_confirmed execution:completed retention:saved semantic:succeeded] native=[binary_session open_binary binary_session analyze_function inspect_analysis_view binary_session close_binary]
+--- PASS: TestService_Submit_PreservesFactsAfterCleanupFailure (0.03s)
+PASS
+ok  	urca/internal/fileanalysis	1.165s
+integrations/urca/.local/r4-provider-release-v2/payload/agentgateway: OK
+go version go1.26.5 linux/amd64
+=== RUN   TestDeployment_Open_StandaloneGatewayContinuity
+    deployment_test.go:623: D1 receipt {"evidence":"fe-ae01303a964ea83b7868f7a759a8139c36281e067d531251de5a9eda4acee064","history":"history_only","native_calls":["binary_session","open_binary","binary_session","analyze_function","inspect_analysis_view","binary_session","close_binary","binary_session"],"operation":"fo-1a13e373b52785c6c914ac5d559ca8e1","operations":1,"pages_per_pass":22,"rejections":["wrong_credential","stale_context","intent_conflict","history_only"]}
+--- PASS: TestDeployment_Open_StandaloneGatewayContinuity (2.62s)
+=== RUN   TestService_Submit_RetainsImmutableIntentEvidenceAndRestartWithoutReplay
+    service_test.go:133: typed provider_invocations=1 after duplicates and restart
+--- PASS: TestService_Submit_RetainsImmutableIntentEvidenceAndRestartWithoutReplay (0.06s)
+=== RUN   TestService_Submit_FencesBeforeDispatchAndRejectsOtherOwnersAndBusyRequests
+--- PASS: TestService_Submit_FencesBeforeDispatchAndRejectsOtherOwnersAndBusyRequests (0.01s)
+=== RUN   TestService_Close_PreservesDispatchBoundaryOnRestart
+=== RUN   TestService_Close_PreservesDispatchBoundaryOnRestart/pending
+    service_test.go:437: execution=not_started admission=available provider_invocations=0
+=== RUN   TestService_Close_PreservesDispatchBoundaryOnRestart/fenced
+    service_test.go:437: execution=unknown admission=resource_quarantined provider_invocations=1
+--- PASS: TestService_Close_PreservesDispatchBoundaryOnRestart (0.03s)
+    --- PASS: TestService_Close_PreservesDispatchBoundaryOnRestart/pending (0.01s)
+    --- PASS: TestService_Close_PreservesDispatchBoundaryOnRestart/fenced (0.02s)
+PASS
+ok  	urca/internal/fileanalysis	3.758s
+?   	urca/cmd/urcactl	[no test files]
+?   	urca/cmd/urcad	[no test files]
+ok  	urca/cmd/urcaextend	2.824s
+ok  	urca/cmd/urcafile	1.042s
+ok  	urca/cmd/urcaread	1.092s
+ok  	urca/cmd/urcaroute	1.055s
+?   	urca/contracts	[no test files]
+ok  	urca/internal/adapters/component	1.292s
+ok  	urca/internal/adapters/composition	1.388s
+ok  	urca/internal/adapters/gateway	3.431s
+ok  	urca/internal/adapters/mcp	1.764s
+ok  	urca/internal/adapters/providers	1.013s
+ok  	urca/internal/adapters/rea	1.488s
+ok  	urca/internal/adapters/registration	1.008s
+ok  	urca/internal/adapters/sqlite	1.011s
+ok  	urca/internal/application	10.935s
+ok  	urca/internal/capabilities/functionanalysis	1.028s
+?   	urca/internal/capabilities/runtimeobservation	[no test files]
+ok  	urca/internal/core	1.006s
+ok  	urca/internal/domain	1.077s
+ok  	urca/internal/fileanalysis	4.302s
+ok  	urca/internal/platform	1.090s
+?   	urca/internal/ports	[no test files]
+ok  	urca/internal/providers	1.032s
+ok  	urca/internal/providers/rea	1.038s
+go vet passed
+Mutation detected status = "resource_quarantined" by TestService_Close_PreservesDispatchBoundaryOnRestart with after restart:
+Mutation detected unknown := op["phase"] == "fenced" by TestService_Close_PreservesDispatchBoundaryOnRestart with unexpected restart
+Mutation detected status = "history_only" by TestDeployment_Open_StandaloneGatewayContinuity with readiness map

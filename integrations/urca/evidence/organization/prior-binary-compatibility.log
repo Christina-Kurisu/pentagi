@@ -1,0 +1,4 @@
+=== RUN   TestDeployment_Open_RetainsReleasedBinaryJournalWithoutReplay
+--- PASS: TestDeployment_Open_RetainsReleasedBinaryJournalWithoutReplay (0.07s)
+PASS
+ok  	urca/internal/fileanalysis	1.103s

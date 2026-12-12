@@ -1,0 +1,199 @@
+package urca
+
+import (
+	"context"
+	"crypto/sha256"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"strings"
+	"sync/atomic"
+	"testing"
+	"time"
+
+	sdk "github.com/modelcontextprotocol/go-sdk/mcp"
+	"github.com/vxcontrol/langchaingo/llms"
+)
+
+type explanationDouble struct {
+	calls  int
+	reply  Reply
+	err    error
+	cancel context.CancelFunc
+}
+
+func (d *explanationDouble) Next(ctx context.Context, msg []Message, tools []llms.Tool) (Reply, error) {
+	if ctx.Err() != nil {
+		return Reply{}, ctx.Err()
+	}
+	d.calls++
+	if len(tools) != 0 || len(msg) != 2 || len(msg[1].Text) > 8192 || !strings.Contains(msg[1].Text, "Fixture observation") || strings.Contains(msg[1].Text, "private-source") {
+		return Reply{}, ErrDenied
+	}
+	if d.cancel != nil {
+		d.cancel()
+		return Reply{}, ctx.Err()
+	}
+	return d.reply, d.err
+}
+
+func TestAssisted_Assist_StopsAtOneHistoricalAnswer(t *testing.T) {
+	ctx, cancel := context.WithTimeout(context.Background(), 40*time.Second)
+	defer cancel()
+	dir := t.TempDir()
+	if err := os.Chmod(dir, 0700); err != nil {
+		t.Fatal(err)
+	}
+	write := func(name string, raw []byte) string {
+		path := filepath.Join(dir, name)
+		if e := os.WriteFile(path, raw, 0600); e != nil {
+			t.Fatal(e)
+		}
+		return path
+	}
+	owner := Owner{"fixture", 7, 41}
+	f := &FileSelection{Profile: "urca-file-analysis-v1", DomainOwner: "selected-operator", Context: Object{"project_ref": "project-a", "artifact_ref": "fixture-a", "environment_ref": "vm-a", "provider_binding_ref": "binding-a", "binding_revision": "1"}, ArtifactLabel: "fixture", ProviderLabel: "local", Procedure: "FixtureProbe", CredentialFile: write("token", []byte(strings.Repeat("q", 40)))}
+	source := []byte("private-source")
+	facts := Object{"pseudocode": "Fixture observation", "limitations": []string{"Synthetic only"}}
+	raw := encode(Object{"operation_ref": "fo-known", "context": f.Context, "provider_binding": f.Context, "facts": facts, "source_base64": source, "source_bytes": len(source), "source_sha256": fmt.Sprintf("%x", sha256.Sum256(source))})
+	hash := fmt.Sprintf("%x", sha256.Sum256(raw))
+	evidence := "fe-" + hash
+	var inspections atomic.Int32
+	var key atomic.Value
+	server := sdk.NewServer(&sdk.Implementation{Name: "urca-research-domain-file", Version: "1.0.0"}, nil)
+	catalog, e := contracts.ReadFile("contracts/file-profile.json")
+	if e != nil {
+		t.Fatal(e)
+	}
+	var profile Object
+	if e = json.Unmarshal(catalog, &profile); e != nil {
+		t.Fatal(e)
+	}
+	for alias, schema := range object(profile["tool_schemas"]) {
+		server.AddTool(&sdk.Tool{Name: alias, InputSchema: schema, Meta: sdk.Meta{"urca": Object{"profile_id": "urca-file-analysis-v1", "capability": fileIdentity()}}}, func(ctx context.Context, req *sdk.CallToolRequest) (*sdk.CallToolResult, error) {
+			if ctx.Err() != nil {
+				return nil, ctx.Err()
+			}
+			var args Object
+			if e := json.Unmarshal(req.Params.Arguments, &args); e != nil {
+				return nil, e
+			}
+			if req.Params.Name == "artifact_inspect" {
+				inspections.Add(1)
+				key.Store(args["client_operation_key"])
+			}
+			out := Object{"profile_id": "urca-file-analysis-v1", "owner_ref": f.DomainOwner, "operation_ref": "fo-known", "evidence_ref": evidence, "client_operation_key": key.Load(), "capability": fileIdentity(), "context": f.Context, "phase": "terminal", "intent_sha256": "fixture", "outcomes": Object{"retention": "saved"}, "result": facts}
+			if req.Params.Name == "evidence_read" {
+				out = Object{"sha256": hash, "evidence_ref": evidence, "offset": 0, "total_bytes": len(raw), "data_base64": raw}
+			}
+			return &sdk.CallToolResult{Content: []sdk.Content{&sdk.TextContent{Text: string(encode(out))}}, StructuredContent: out}, nil
+		})
+	}
+	mux := http.NewServeMux()
+	mux.Handle("/mcp", sdk.NewStreamableHTTPHandler(func(*http.Request) *sdk.Server { return server }, &sdk.StreamableHTTPOptions{JSONResponse: true}))
+	mux.HandleFunc("/ready", func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprint(w, `{"history":"available","admission":"available","provider":"unchecked"}`)
+	})
+	host := httptest.NewServer(mux)
+	defer host.Close()
+	cfg := Config{Version: 2, Role: "assistant", Owner: owner, StateDirectory: dir, Gateway: host.URL + "/mcp", File: f, ModelBindingFile: write("model", encode(Object{"version": 1, "owner": Object{"tenant_id": "fixture", "user_id": 7, "flow_id": 41, "provider": "custom"}, "credential_file": write("credential", []byte("synthetic")), "qualification_file": write("proof", []byte("{}"))})), ExpectedReturnedModel: "local", AllowModelResults: true}
+	path := write("assist", encode(cfg))
+	manual := ManualConfig{Version: 3, Role: "manual", Owner: owner, StateDirectory: dir, Gateway: cfg.Gateway, Readiness: host.URL + "/ready", File: f, AssistanceFile: path}
+	allow := func(c context.Context, _ Owner) error { return c.Err() }
+	m, e := OpenManual(ctx, write("manual", encode(manual)), owner.Tenant, allow, allow)
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer m.Close()
+	double := &explanationDouble{}
+	opened := 0
+	m.assistance.open = func(ctx context.Context) (Model, func(), error) { opened++; return double, func() {}, ctx.Err() }
+	review, e := m.Review(ctx, owner)
+	if e != nil || review.Assistance != "configured" {
+		t.Fatal(review, e)
+	}
+	id, e := m.Run(ctx, owner, review.Review)
+	if e != nil {
+		t.Fatal(e)
+	}
+	record, e := m.Lookup(ctx, owner, id)
+	if e != nil || record.Ref.Evidence != evidence || opened != 0 || inspections.Load() != 1 {
+		t.Fatal(record, e)
+	}
+	input := AssistRequest{Mode: "ask", Question: "What was observed?", Run: id, Scope: record.Ref.Scope, Operation: "fo-known", Evidence: evidence}
+	good := Reply{Text: `{"answer":"Historical fixture","citation":"` + evidence + `","suggest_review":true}`}
+	for _, tc := range []struct {
+		name          string
+		reply         Reply
+		failure, want error
+	}{
+		{"cited proposal", good, nil, nil},
+		{"incomplete", Reply{Text: `{"answer":"","citation":""}`}, nil, nil},
+		{"fabrication", Reply{Text: `{"answer":"claim","citation":"fe-invented"}`}, nil, ErrDenied},
+		{"embedded citation", Reply{Text: strings.Replace(good.Text, "Historical", "[2]", 1)}, nil, ErrDenied},
+		{"unexpected action", Reply{Text: good.Text, Calls: []ToolCall{{Name: "artifact_inspect"}}}, nil, ErrDenied},
+		{"truncation", Reply{Text: good.Text, Truncated: true}, nil, ErrDenied},
+		{"extra arguments", Reply{Text: strings.Replace(good.Text, "{", `{"endpoint":"bad",`, 1)}, nil, ErrDenied},
+		{"timeout", Reply{}, context.DeadlineExceeded, ErrUnavailable},
+		{"cancel", Reply{}, nil, ErrUnavailable},
+		{"outage", Reply{}, ErrUnavailable, ErrUnavailable},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			request, stop := context.WithCancel(ctx)
+			defer stop()
+			double.reply, double.err, double.cancel = tc.reply, tc.failure, nil
+			if tc.name == "outage" {
+				input.Mode, input.Question = "explain", ""
+			}
+			if tc.name == "cancel" {
+				double.cancel = stop
+			}
+			before := double.calls
+			answer, err := m.Assist(request, owner, input)
+			if !errors.Is(err, tc.want) || double.calls != before+1 || opened != double.calls || inspections.Load() != 1 {
+				t.Fatal(answer, err, double.calls, opened)
+			}
+			if tc.want != nil && answer != (AssistanceResult{}) {
+				t.Fatal(answer)
+			}
+			if tc.name == "cited proposal" && (answer.Citation != evidence || answer.Answer != "Historical fixture" || !answer.Proposal) {
+				t.Fatal(answer)
+			}
+			if tc.name == "incomplete" && (!strings.Contains(answer.Answer, "cannot establish") || answer.Citation != "") {
+				t.Fatal(answer)
+			}
+		})
+	}
+	input.Mode, input.Question = "current", ""
+	answer, e := m.Assist(ctx, owner, input)
+	if e != nil || !answer.Proposal || !strings.Contains(answer.Answer, "cannot establish") || opened != 10 {
+		t.Fatal(answer, e, opened)
+	}
+	input.Mode, input.Question = "ask", "What is the current state?"
+	if answer, e = m.Assist(ctx, owner, input); e != nil || answer.Citation != "" || opened != 10 {
+		t.Fatal(answer, e, opened)
+	}
+	input.Mode, input.Question = "explain", ""
+	if _, e = m.Assist(ctx, Owner{"fixture", 8, 41}, input); !errors.Is(e, ErrDenied) {
+		t.Fatal(e)
+	}
+	input.Evidence = "fe-incorrect"
+	if _, e = m.Assist(ctx, owner, input); !errors.Is(e, ErrConflict) {
+		t.Fatal(e)
+	}
+	input.Evidence = evidence
+	cfg.AllowModelResults = false
+	write("assist", encode(cfg))
+	if _, e = m.Assist(ctx, owner, input); !errors.Is(e, ErrDenied) || opened != 10 {
+		t.Fatal(e, opened)
+	}
+	again, e := m.Lookup(ctx, owner, id)
+	if e != nil || again.Ref != record.Ref || inspections.Load() != 1 || double.calls != 10 {
+		t.Fatal(again, e)
+	}
+	t.Log("one confirmed inspection, ten explicit generations, zero follow-up submissions")
+}

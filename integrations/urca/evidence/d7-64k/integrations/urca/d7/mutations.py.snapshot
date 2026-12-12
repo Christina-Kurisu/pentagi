@@ -1,0 +1,25 @@
+"""Run against disposable copies from the backend directory."""
+from pathlib import Path
+import tempfile
+import subprocess
+import json
+
+source = Path("pkg/urca/assisted.go").resolve()
+for old,new,marker in [
+    ("tokens > 3328","tokens > 3329","over budget"),
+    ("!workstation.TryLock()", "false","busy"),
+]:
+    with tempfile.TemporaryDirectory() as directory:
+        target=Path(directory)/source.name
+        body=source.read_text()
+        if body.count(old)!=1:
+            raise ValueError(old)
+        if marker=="busy":
+            body=body.replace("defer workstation.Unlock()", "")
+        target.write_text(body.replace(old,new))
+        overlay=Path(directory)/"overlay.json"
+        overlay.write_text(json.dumps({"Replace":{str(source):str(target)}}))
+        run=subprocess.run(["go","test","-race","-overlay",str(overlay),"-count=1","./pkg/urca","-run","^TestAssisted_"],text=True,capture_output=True,timeout=100)
+        if run.returncode!=1 or "--- FAIL: TestAssisted_" not in run.stdout or marker not in run.stdout:
+            raise RuntimeError((run.stdout+run.stderr)[-1000:])
+        print("Mutation detected",marker)

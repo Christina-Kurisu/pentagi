@@ -1,0 +1,21 @@
+{
+  "model_http_requests": 2,
+  "connection": {
+    "endpoint": "http://127.0.0.1:8080/v1",
+    "requested_model": "qwen-reasoning",
+    "advertised_models": [
+      "qwen-reasoning"
+    ],
+    "requested_model_advertised": true,
+    "preserve_reasoning": true,
+    "config_sha256": "cb6847901e54a79d96f7ca502e09a0120667b0135380e39e53f7b89894b08d84",
+    "status": "connected",
+    "tool_protocol": "qualified"
+  },
+  "status": "qualified",
+  "model_calls": 2,
+  "fixture_calls": 1,
+  "reasoning_observed": false,
+  "final_answer_verified": true,
+  "mcp_dispatched": false
+}

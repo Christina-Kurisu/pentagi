@@ -1,0 +1,35 @@
+Checking formatting...
+All matched files use Prettier code style!
+
+ RUN  v4.1.9 frontend
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  19:52:51
+   Duration  937ms (transform 62ms, setup 99ms, import 123ms, tests 182ms, environment 446ms)
+
+
+ WARN  The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+
+
+ WARN 
+(!) outDir /tmp/tmp.DsxV5Wq6lx/web is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+
+
+ WARN  [PLUGIN_TIMINGS] Your build spent significant time in plugins. Here is a breakdown:
+  - vite-tsconfig-paths (90%)
+  - vite:terser (10%)
+See https://rolldown.rs/options/checks#plugintimings for more details.
+
+
+
+ WARN  [plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 1000 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+frontend checks passed

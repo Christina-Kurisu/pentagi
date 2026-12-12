@@ -1,0 +1,20 @@
+Detected: duplicate registration
+Detected: unsupported provider
+Detected: unsupported capability profile
+Detected: normalized result validation
+Detected: result schema
+Detected: immutable intent codec
+Detected: sealed binding
+Detected: common owner binding
+Detected: unknown configuration fields
+Detected: owner authorization
+Detected: dispatch fence
+Detected: retention outcome
+Detected: cleanup outcome validation
+Detected: history admission
+Detected: native effect policy
+Detected: native selected schema
+Detected: prior operation continuity
+Detected: prior evidence paging
+Detected: native artifact binding
+Detected: native cleanup ownership
