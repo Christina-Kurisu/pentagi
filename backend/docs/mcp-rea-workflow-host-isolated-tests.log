@@ -1,0 +1,25 @@
+
+ RUN  v5.1.2 /home/awkwardly/Projects/modified_source/pentagi/.s46-work/rea
+
+ ✓ |adapters| src/server/http/serveStreamableHttp.test.ts (72 tests) 1426ms
+ ✓ |adapters| src/server/EvidenceMcpServer.test.ts (19 tests) 2318ms
+   ✓ unknown MCP tool remediation (3)
+     ✓ points unknown decompile calls to discover_tools under hot/cold on the real catalog without leaking cold tools 1752ms
+ ✓ |adapters| src/server/toolListPagination.test.ts (9 tests) 588ms
+ ✓ |cli-boundary| tests/boundary/cli/setupProviderReadiness.test.ts (3 tests) 4828ms
+   ✓ setup dry-run reports Kuna readiness for a blocked cache 2028ms
+   ✓ setup dry-run reports Kuna readiness for a ready cache 1507ms
+   ✓ setup and doctor do not execute host Java while Ghidra is unconfigured 1277ms
+ ✓ |cli-boundary| tests/boundary/cli/runtimeAdmission.test.ts (4 tests) 1ms
+ ✓ |cli-boundary| tests/boundary/cli/setupToolCatalog.test.ts (5 tests) 10862ms
+   ✓ plans, preserves and reverses an explicit catalog selection for codex 3139ms
+   ✓ plans, preserves and reverses an explicit catalog selection for cursor 2516ms
+   ✓ keeps the full catalog by default for codex without a verified refresh selection 1380ms
+   ✓ keeps the full catalog by default for cursor without a verified refresh selection 1455ms
+   ✓ keeps DeepSeek Harness upfront by default and restores it by explicit selection 2353ms
+
+ Test Files  6 passed (6)
+      Tests  112 passed (112)
+   Start at  09:22:03
+   Duration  18.32s (tests 67%, import 24%, transform 9%)
+

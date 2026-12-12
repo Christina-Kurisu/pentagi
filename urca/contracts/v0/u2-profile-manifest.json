@@ -1,0 +1,22 @@
+{
+  "profile_id": "urca-u2-first-representation-v1",
+  "predecessor_contract_manifest_sha256": "c1f58ebf4a1a105301e044cc0cd6b3d3a198ab754e4631d28aa94c26cbe69b8b",
+  "artifacts": {
+    "evidence-read-v2.schema.json": {
+      "sha256": "7b18094a59167f5854b9e2470a2ef7da1147264243936be1bb39a7dd5b43cf7b",
+      "bytes": 2282
+    },
+    "catalog-u2.json": {
+      "sha256": "74a0dd139e00e4e011b6a450416c64b89545a7372cfd3616a40dacf4dabfe873",
+      "bytes": 1956
+    },
+    "compiled/evidence_read-u2.json": {
+      "sha256": "67f908571335a38a6d94716922ecc4c8846529c8bb3f0e5c8e3e4d7e11dbcaa9",
+      "bytes": 2397
+    },
+    "U2_PROFILE.md": {
+      "sha256": "b290f092cdb08a552cc5c6a6ca94d3a171e11f7ec260263420b03266f4ff2840",
+      "bytes": 1276
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "control_bytes": 16384,
+  "original_oversize_reject": 16385,
+  "page_default_bytes": 8192,
+  "page_max_bytes": 16384,
+  "reply_event_bytes": 65536,
+  "representation_bytes": 1048576,
+  "logical_blob_bytes": 67108864,
+  "intent_capacity": 64,
+  "operation_max_ms": 5000,
+  "gateway_timeout_ms": 10000,
+  "client_timeout_ms": 15000,
+  "original_ingress_cases": [
+    "padded",
+    "chunked",
+    "duplicate_decoded_keys",
+    "malformed_unicode",
+    "fractional_numbers",
+    "overload"
+  ],
+  "sink_markers": [
+    "bearer",
+    "session",
+    "arguments",
+    "result",
+    "native_body"
+  ],
+  "runtime_gateway_qualified": false
+}

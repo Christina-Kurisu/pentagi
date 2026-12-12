@@ -1,0 +1,7 @@
+test_false_execution_replay_and_history_submission_are_rejected (verify_test.TestVerify.test_false_execution_replay_and_history_submission_are_rejected) ... ok
+test_saved_lifecycle_keeps_uncertainty_and_preserves_historical_inputs (verify_test.TestVerify.test_saved_lifecycle_keeps_uncertainty_and_preserves_historical_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.538s
+
+OK

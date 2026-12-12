@@ -1,0 +1,4 @@
+{"sequence": 1, "tool": "GetDebugState"}
+{"sequence": 2, "tool": "GetDebugState"}
+{"sequence": 3, "tool": "ListModules"}
+{"sequence": 4, "tool": "GetDebugState"}

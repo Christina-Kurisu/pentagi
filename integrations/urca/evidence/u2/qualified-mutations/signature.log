@@ -1,0 +1,5 @@
+--- FAIL: TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims (0.05s)
+    authority_ext_test.go:26: forged signature accepted <nil>
+FAIL
+FAIL	urca/internal/application	0.055s
+FAIL

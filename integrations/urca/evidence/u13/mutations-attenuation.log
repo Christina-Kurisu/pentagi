@@ -1,0 +1,35 @@
+..FF
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R037-grant.scope.rights.observe_runtime_status]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-486n6vgf/integrations/urca/authorization/reference_test.py", line 14, in test_reference_evaluate_authority_and_management
+    self.assertEqual(evaluate(case['kind'], value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': False, 'code': 'right_denied'} != {'eligible': False, 'code': 'scope_widened'}
+- {'code': 'right_denied', 'eligible': False}
+?           ^ ----   -
+
++ {'code': 'scope_widened', 'eligible': False}
+?           ^^^^^^^
+
+
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R038-grant.scope.effects.mutate_provider_state_possible]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-486n6vgf/integrations/urca/authorization/reference_test.py", line 14, in test_reference_evaluate_authority_and_management
+    self.assertEqual(evaluate(case['kind'], value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': False, 'code': 'effect_denied'} != {'eligible': False, 'code': 'scope_widened'}
+- {'code': 'effect_denied', 'eligible': False}
+?            -----    -
+
++ {'code': 'scope_widened', 'eligible': False}
+?           ++++  ++
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.290s
+
+FAILED (failures=2)

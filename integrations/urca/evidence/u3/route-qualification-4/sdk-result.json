@@ -1,0 +1,187 @@
+{
+  "duplicate_operation_preserved": true,
+  "evidence_bytes": "258",
+  "evidence_sha256": "73b4a5c26240b44fba628e7554d5a556cd1d94f10573f0c0305971bcbee80eb6",
+  "lookup_and_cancellation_passed": true,
+  "modules": {
+    "attempt_ref": "81e53054ec5eaee79698e5fb1e47f867",
+    "cancel_requested": false,
+    "capability": {
+      "alias": "runtime_modules_observe",
+      "capability_id": "urca.runtime.modules",
+      "contract_version": "0.1.0",
+      "schema_sha256": "fe19972ac074d53d974ec2c2455887ee93c2c3b32c834bde3f8e742dec687267"
+    },
+    "client_operation_key": "u3-smoke-1",
+    "context": {
+      "binding_revision": "2",
+      "context_revision": "3",
+      "execution_context_ref": "execution-a",
+      "project_ref": "project-a",
+      "provider_binding_ref": "binding-a",
+      "research_session_ref": "session-a",
+      "target_ref": "target-a"
+    },
+    "coordination_domain_ref": "coordination-unknown",
+    "declared_effects": {
+      "access_provider_transport": true,
+      "mutate_provider_state_possible": true,
+      "observe_target": true,
+      "read_retained_evidence": false,
+      "write_research_records": true
+    },
+    "error": null,
+    "evidence_ref": "0edf1b93e4d86335b8be78dba6d204b0",
+    "known_effects": "occurred",
+    "operation_ref": "877e32b80a8ee3877ca54b4a7d3dda42",
+    "origin": {
+      "issuer": "urn:urca:authority:installation-a",
+      "subject": "principal-a"
+    },
+    "outcomes": {
+      "completeness": "partial",
+      "delivery": "not_confirmed",
+      "execution": "completed",
+      "retention": "retained",
+      "semantic": "available"
+    },
+    "phase": "terminal",
+    "project_ref": "project-a",
+    "quarantined": false,
+    "resource_ref": "resource-a",
+    "result": {
+      "context": {
+        "binding_revision": "2",
+        "context_revision": "3",
+        "execution_context_ref": "execution-a",
+        "project_ref": "project-a",
+        "provider_binding_ref": "binding-a",
+        "research_session_ref": "session-a",
+        "target_ref": "target-a"
+      },
+      "context_validity": "unchanged",
+      "coverage": {
+        "completeness": "unknown",
+        "omitted_count": null,
+        "scope": "selected_process"
+      },
+      "modules": [
+        {
+          "address_space_ref": "space-a",
+          "base_address": "0xffff800000001000",
+          "name": "fixture.exe",
+          "size_bytes": "4096"
+        },
+        {
+          "address_space_ref": "space-a",
+          "base_address": "0xffff800000003000",
+          "name": "helper.dll",
+          "size_bytes": "8192"
+        }
+      ],
+      "native_identity": {
+        "address_space_ref": "space-a",
+        "artifact_sha256": null,
+        "debugger_generation": null,
+        "process_generation": null,
+        "process_id": "4242",
+        "verification": "unverified",
+        "verification_basis_ref": null
+      },
+      "source": {
+        "adapter_version": "1.0.0",
+        "capture_kind": "supplied_fixture",
+        "provider_ref": "provider-a",
+        "provider_version": "1.0.0",
+        "realization_ref": "fixture-a"
+      }
+    }
+  },
+  "protocol": "2025-11-25",
+  "raw_credentials_exported": false,
+  "status": {
+    "attempt_ref": "15fac33555ec30aaf9b84c7c81798f52",
+    "cancel_requested": false,
+    "capability": {
+      "alias": "runtime_status_observe",
+      "capability_id": "urca.runtime.status",
+      "contract_version": "0.1.0",
+      "schema_sha256": "e770a149f05441a89b2229a019dc85f94513c4fe25081a35c7ca27139b53bdeb"
+    },
+    "client_operation_key": "u3-smoke-0",
+    "context": {
+      "binding_revision": "2",
+      "context_revision": "3",
+      "execution_context_ref": "execution-a",
+      "project_ref": "project-a",
+      "provider_binding_ref": "binding-a",
+      "research_session_ref": "session-a",
+      "target_ref": "target-a"
+    },
+    "coordination_domain_ref": "coordination-unknown",
+    "declared_effects": {
+      "access_provider_transport": true,
+      "mutate_provider_state_possible": true,
+      "observe_target": true,
+      "read_retained_evidence": false,
+      "write_research_records": true
+    },
+    "error": null,
+    "evidence_ref": "96d86919331ddf06b49af65b4206a8cb",
+    "known_effects": "occurred",
+    "operation_ref": "15a33acfb5601750cd6165a038dc4d20",
+    "origin": {
+      "issuer": "urn:urca:authority:installation-a",
+      "subject": "principal-a"
+    },
+    "outcomes": {
+      "completeness": "complete",
+      "delivery": "not_confirmed",
+      "execution": "completed",
+      "retention": "retained",
+      "semantic": "available"
+    },
+    "phase": "terminal",
+    "project_ref": "project-a",
+    "quarantined": false,
+    "resource_ref": "resource-a",
+    "result": {
+      "context": {
+        "binding_revision": "2",
+        "context_revision": "3",
+        "execution_context_ref": "execution-a",
+        "project_ref": "project-a",
+        "provider_binding_ref": "binding-a",
+        "research_session_ref": "session-a",
+        "target_ref": "target-a"
+      },
+      "context_validity": "unchanged",
+      "instruction_pointer": "0xffff800000001000",
+      "native_identity": {
+        "address_space_ref": "space-a",
+        "artifact_sha256": null,
+        "debugger_generation": null,
+        "process_generation": null,
+        "process_id": "4242",
+        "verification": "unverified",
+        "verification_basis_ref": null
+      },
+      "source": {
+        "adapter_version": "1.0.0",
+        "capture_kind": "supplied_fixture",
+        "provider_ref": "provider-a",
+        "provider_version": "1.0.0",
+        "realization_ref": "fixture-a"
+      },
+      "state": "paused",
+      "target_present": true
+    }
+  },
+  "tools": [
+    "runtime_status_observe",
+    "runtime_modules_observe",
+    "evidence_read",
+    "operation_get",
+    "operation_cancel"
+  ]
+}

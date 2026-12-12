@@ -1,0 +1,12 @@
+{
+  "status": "passed_with_measured_limitations",
+  "profile": "minimal",
+  "cases": 83,
+  "accepted_operations": 64,
+  "counted_provider_effects": 64,
+  "marker_bytes_sha256": "e59f067980872d933667956d4718ef32633bd863d09b95f42596cbac568c3039",
+  "selected_admin_surfaces": "off/refused",
+  "body_capture_sinks": [],
+  "sessions_in_metadata": false,
+  "owned_cleanup_verified": true
+}

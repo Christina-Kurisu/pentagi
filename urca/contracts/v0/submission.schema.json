@@ -1,0 +1,328 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:urca:contracts:0.1.0:submission:1",
+  "$defs": {
+    "VerifiedOrigin": {
+      "type": "object",
+      "properties": {
+        "issuer": {
+          "$ref": "urn:urca:contracts:0.1.0:authority:1#/$defs/IssuerName"
+        },
+        "subject": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        }
+      },
+      "required": [
+        "issuer",
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "KeyScope": {
+      "type": "object",
+      "properties": {
+        "issuer": {
+          "$ref": "urn:urca:contracts:0.1.0:authority:1#/$defs/IssuerName"
+        },
+        "subject": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "project_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "client_operation_key": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/ClientOperationKey"
+        }
+      },
+      "required": [
+        "issuer",
+        "subject",
+        "project_ref",
+        "client_operation_key"
+      ],
+      "additionalProperties": false
+    },
+    "RequestedBounds": {
+      "type": "object",
+      "properties": {
+        "operation_timeout_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5000
+        },
+        "max_inline_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "NormalizedBounds": {
+      "type": "object",
+      "properties": {
+        "operation_timeout_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5000
+        },
+        "max_inline_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+        }
+      },
+      "required": [
+        "operation_timeout_ms",
+        "max_inline_bytes"
+      ],
+      "additionalProperties": false
+    },
+    "DeliveryPreference": {
+      "type": "object",
+      "properties": {
+        "wait_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5000
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "StatusArguments": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "ModulesArguments": {
+      "type": "object",
+      "properties": {
+        "max_items": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "NormalizedModulesArguments": {
+      "type": "object",
+      "properties": {
+        "max_items": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        }
+      },
+      "required": [
+        "max_items"
+      ],
+      "additionalProperties": false
+    },
+    "StatusCapability": {
+      "allOf": [
+        {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/CapabilityIdentity"
+        },
+        {
+          "properties": {
+            "capability_id": {
+              "const": "urca.runtime.status"
+            },
+            "alias": {
+              "const": "runtime_status_observe"
+            }
+          }
+        }
+      ]
+    },
+    "StatusSubmission": {
+      "type": "object",
+      "properties": {
+        "capability": {
+          "$ref": "#/$defs/StatusCapability"
+        },
+        "client_operation_key": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/ClientOperationKey"
+        },
+        "intent_codec": {
+          "const": "urca-intent-v1"
+        },
+        "context": {
+          "$ref": "urn:urca:contracts:0.1.0:context:1#/$defs/LiveContext"
+        },
+        "arguments": {
+          "$ref": "#/$defs/StatusArguments"
+        },
+        "bounds": {
+          "$ref": "#/$defs/RequestedBounds"
+        },
+        "delivery": {
+          "$ref": "#/$defs/DeliveryPreference"
+        }
+      },
+      "required": [
+        "capability",
+        "client_operation_key",
+        "intent_codec",
+        "context"
+      ],
+      "additionalProperties": false
+    },
+    "StatusIntent": {
+      "type": "object",
+      "properties": {
+        "codec": {
+          "const": "urca-intent-v1"
+        },
+        "origin": {
+          "$ref": "#/$defs/VerifiedOrigin"
+        },
+        "capability": {
+          "$ref": "#/$defs/StatusCapability"
+        },
+        "context": {
+          "$ref": "urn:urca:contracts:0.1.0:context:1#/$defs/LiveContext"
+        },
+        "arguments": {
+          "$ref": "#/$defs/StatusArguments"
+        },
+        "bounds": {
+          "$ref": "#/$defs/NormalizedBounds"
+        }
+      },
+      "required": [
+        "codec",
+        "origin",
+        "capability",
+        "context",
+        "arguments",
+        "bounds"
+      ],
+      "additionalProperties": false
+    },
+    "ModulesCapability": {
+      "allOf": [
+        {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/CapabilityIdentity"
+        },
+        {
+          "properties": {
+            "capability_id": {
+              "const": "urca.runtime.modules"
+            },
+            "alias": {
+              "const": "runtime_modules_observe"
+            }
+          }
+        }
+      ]
+    },
+    "ModulesSubmission": {
+      "type": "object",
+      "properties": {
+        "capability": {
+          "$ref": "#/$defs/ModulesCapability"
+        },
+        "client_operation_key": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/ClientOperationKey"
+        },
+        "intent_codec": {
+          "const": "urca-intent-v1"
+        },
+        "context": {
+          "$ref": "urn:urca:contracts:0.1.0:context:1#/$defs/LiveContext"
+        },
+        "arguments": {
+          "$ref": "#/$defs/ModulesArguments"
+        },
+        "bounds": {
+          "$ref": "#/$defs/RequestedBounds"
+        },
+        "delivery": {
+          "$ref": "#/$defs/DeliveryPreference"
+        }
+      },
+      "required": [
+        "capability",
+        "client_operation_key",
+        "intent_codec",
+        "context"
+      ],
+      "additionalProperties": false
+    },
+    "ModulesIntent": {
+      "type": "object",
+      "properties": {
+        "codec": {
+          "const": "urca-intent-v1"
+        },
+        "origin": {
+          "$ref": "#/$defs/VerifiedOrigin"
+        },
+        "capability": {
+          "$ref": "#/$defs/ModulesCapability"
+        },
+        "context": {
+          "$ref": "urn:urca:contracts:0.1.0:context:1#/$defs/LiveContext"
+        },
+        "arguments": {
+          "$ref": "#/$defs/NormalizedModulesArguments"
+        },
+        "bounds": {
+          "$ref": "#/$defs/NormalizedBounds"
+        }
+      },
+      "required": [
+        "codec",
+        "origin",
+        "capability",
+        "context",
+        "arguments",
+        "bounds"
+      ],
+      "additionalProperties": false
+    },
+    "Submission": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/StatusSubmission"
+        },
+        {
+          "$ref": "#/$defs/ModulesSubmission"
+        }
+      ]
+    },
+    "NormalizedIntent": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/StatusIntent"
+        },
+        {
+          "$ref": "#/$defs/ModulesIntent"
+        }
+      ]
+    },
+    "Commitment": {
+      "type": "object",
+      "properties": {
+        "intent_codec": {
+          "const": "urca-intent-v1"
+        },
+        "intent_sha256": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DigestSha256"
+        }
+      },
+      "required": [
+        "intent_codec",
+        "intent_sha256"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "not": {}
+}

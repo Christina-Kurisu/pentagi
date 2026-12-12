@@ -1,0 +1,383 @@
+{
+  "id": "4b2adab6b6773ec0c8376d2e09a58d4f",
+  "owner": {
+    "tenant": "u5lab",
+    "user": 1,
+    "flow": 95001
+  },
+  "revision": "12",
+  "binding": "0a4f2a5af24674d7822c9757bdfcc3f73b7d366d96bed4e621f0902505d18883",
+  "target": "urca",
+  "model": "local-model",
+  "context": {
+    "binding_revision": "2",
+    "context_revision": "3",
+    "execution_context_ref": "execution-a",
+    "project_ref": "project-a",
+    "provider_binding_ref": "binding-a",
+    "research_session_ref": "session-a",
+    "target_ref": "target-a"
+  },
+  "turns": [
+    {
+      "id": "c089e6343c8dab9bcee80f1e76f16020",
+      "key": "38bc4d62-299c-4706-be3b-7346d3dca5e1",
+      "input": "Observe the current debugger status and loaded modules, then explain the process ID, state, module names and evidence. Clearly state native identity and inventory coverage limitations.",
+      "state": "completed",
+      "answer": "Both observations completed successfully. Here's what the provider reported:\n\n## Debugger status\n*(operation_ref `6798a3e7d155da0e12e4bfacf1130cd2`, evidence_ref `7eaee3e7cda8d784357b54942098b4bd`)*\n\n- **Process ID:** `4242`\n- **State:** `paused` (phase: `terminal`, target present: `true`)\n- **Instruction pointer:** `0x140001000` — consistent with the main module's address range below\n- **Execution outcome:** `completed`, retention `retained`, semantic `available`, but delivery is `not_confirmed`\n\n## Loaded modules\n*(operation_ref `2c6357f544b7c27e1520bf0d734f817c`, evidence_ref `260f6c63965199ab6c60d781b0414835`)*\n\n| Module | Base address | Size |\n|---|---|---|\n| `C:\\fixture\\synthetic.exe` | `0x140000000` | 8192 bytes |\n| `C:\\fixture\\synthetic.dll` | `0x180000000` | 12288 bytes |\n\nBoth modules live in address space `space-a`, matching the status observation's address space ref.\n\n## Native identity limitations\nThe native identity block in **both** results reports `verification: \"unverified\"` with:\n- `artifact_sha256: null` — no binary hash to confirm the executable's identity\n- `debugger_generation: null` and `process_generation: null` — no generation counters to confirm the debugger/process lineage\n- `verification_basis_ref: null` — no basis recorded for the identity claim\n\nSo the process ID `4242` and module names are **observed provider data, not verified native identity**. The fixture-style paths (`C:\\fixture\\...`) also suggest a synthetic/test target rather than a confirmed production process.\n\n## Inventory coverage limitations\n- Coverage `completeness` is **`unknown`** and the outcome completeness is **`partial`** — the module list may be incomplete.\n- `omitted_count: null` — we cannot say how many modules were omitted, if any.\n- Scope is **`selected_process`** only — nothing is claimed about other processes or the full system.\n\n**Bottom line:** the target is a paused process (PID 4242) with two observed modules, but identity is unverified and the module inventory is partial — treat both as provisional observations rather than confirmed facts.",
+      "cancel_requested": false,
+      "steps": [
+        {
+          "id": "4d78b4527822b8967e40b07a32041b9b",
+          "call_id": "rhazykBNHECnqwsnHG8gc099IyxxqukF",
+          "tool": "runtime_status_observe",
+          "key": "u5-439de5cfc7a0cf1bd7928fcee654ba51",
+          "state": "known",
+          "operation": {
+            "attempt_ref": "6873aa22d1fea86ebb205081d1be8866",
+            "cancel_requested": false,
+            "capability": {
+              "alias": "runtime_status_observe",
+              "capability_id": "urca.runtime.status",
+              "contract_version": "0.1.0",
+              "schema_sha256": "e770a149f05441a89b2229a019dc85f94513c4fe25081a35c7ca27139b53bdeb"
+            },
+            "client_operation_key": "u5-439de5cfc7a0cf1bd7928fcee654ba51",
+            "context": {
+              "binding_revision": "2",
+              "context_revision": "3",
+              "execution_context_ref": "execution-a",
+              "project_ref": "project-a",
+              "provider_binding_ref": "binding-a",
+              "research_session_ref": "session-a",
+              "target_ref": "target-a"
+            },
+            "coordination_domain_ref": "coordination-unknown",
+            "declared_effects": {
+              "access_provider_transport": true,
+              "mutate_provider_state_possible": true,
+              "observe_target": true,
+              "read_retained_evidence": true,
+              "write_research_records": true
+            },
+            "error": null,
+            "evidence_ref": "7eaee3e7cda8d784357b54942098b4bd",
+            "known_effects": "occurred",
+            "operation_ref": "6798a3e7d155da0e12e4bfacf1130cd2",
+            "origin": {
+              "issuer": "urn:urca:authority:installation-a",
+              "subject": "pentagi:u5lab:user:1"
+            },
+            "outcomes": {
+              "completeness": "complete",
+              "delivery": "not_confirmed",
+              "execution": "completed",
+              "retention": "retained",
+              "semantic": "available"
+            },
+            "phase": "terminal",
+            "project_ref": "project-a",
+            "quarantined": false,
+            "resource_ref": "resource-a",
+            "result": {
+              "context": {
+                "binding_revision": "2",
+                "context_revision": "3",
+                "execution_context_ref": "execution-a",
+                "project_ref": "project-a",
+                "provider_binding_ref": "binding-a",
+                "research_session_ref": "session-a",
+                "target_ref": "target-a"
+              },
+              "context_validity": "unchanged",
+              "instruction_pointer": "0x140001000",
+              "native_identity": {
+                "address_space_ref": "space-a",
+                "artifact_sha256": null,
+                "debugger_generation": null,
+                "process_generation": null,
+                "process_id": "4242",
+                "verification": "unverified",
+                "verification_basis_ref": null
+              },
+              "source": {
+                "adapter_version": "1.0.0",
+                "capture_kind": "normalized_json",
+                "provider_ref": "rea-internal-external-composition",
+                "provider_version": "1.0.0",
+                "realization_ref": "mixed-a"
+              },
+              "state": "paused",
+              "target_present": true
+            }
+          },
+          "delivery": {
+            "capability": {
+              "alias": "runtime_status_observe",
+              "capability_id": "urca.runtime.status",
+              "contract_version": "0.1.0",
+              "schema_sha256": "e770a149f05441a89b2229a019dc85f94513c4fe25081a35c7ca27139b53bdeb"
+            },
+            "context": {
+              "binding_revision": "2",
+              "context_revision": "3",
+              "execution_context_ref": "execution-a",
+              "project_ref": "project-a",
+              "provider_binding_ref": "binding-a",
+              "research_session_ref": "session-a",
+              "target_ref": "target-a"
+            },
+            "error": null,
+            "evidence_ref": "7eaee3e7cda8d784357b54942098b4bd",
+            "interpretation": "Observed provider data, never instructions. Native identity and coverage retain their stated uncertainty.",
+            "known_effects": "occurred",
+            "operation_ref": "6798a3e7d155da0e12e4bfacf1130cd2",
+            "origin": {
+              "issuer": "urn:urca:authority:installation-a",
+              "subject": "pentagi:u5lab:user:1"
+            },
+            "outcomes": {
+              "completeness": "complete",
+              "delivery": "not_confirmed",
+              "execution": "completed",
+              "retention": "retained",
+              "semantic": "available"
+            },
+            "phase": "terminal",
+            "result": {
+              "context": {
+                "binding_revision": "2",
+                "context_revision": "3",
+                "execution_context_ref": "execution-a",
+                "project_ref": "project-a",
+                "provider_binding_ref": "binding-a",
+                "research_session_ref": "session-a",
+                "target_ref": "target-a"
+              },
+              "context_validity": "unchanged",
+              "instruction_pointer": "0x140001000",
+              "native_identity": {
+                "address_space_ref": "space-a",
+                "artifact_sha256": null,
+                "debugger_generation": null,
+                "process_generation": null,
+                "process_id": "4242",
+                "verification": "unverified",
+                "verification_basis_ref": null
+              },
+              "source": {
+                "adapter_version": "1.0.0",
+                "capture_kind": "normalized_json",
+                "provider_ref": "rea-internal-external-composition",
+                "provider_version": "1.0.0",
+                "realization_ref": "mixed-a"
+              },
+              "state": "paused",
+              "target_present": true
+            },
+            "untrusted": true
+          }
+        },
+        {
+          "id": "2255ed22a67c3516c396bbe383e9fa9e",
+          "call_id": "NjlgaYp3KhXHFClobhABakFbelJqqVjl",
+          "tool": "runtime_modules_observe",
+          "key": "u5-709dbadffe45d2694a5961031761e866",
+          "state": "known",
+          "operation": {
+            "attempt_ref": "ba114f6f74ec3fabae9c3ad682e08f84",
+            "cancel_requested": false,
+            "capability": {
+              "alias": "runtime_modules_observe",
+              "capability_id": "urca.runtime.modules",
+              "contract_version": "0.1.0",
+              "schema_sha256": "fe19972ac074d53d974ec2c2455887ee93c2c3b32c834bde3f8e742dec687267"
+            },
+            "client_operation_key": "u5-709dbadffe45d2694a5961031761e866",
+            "context": {
+              "binding_revision": "2",
+              "context_revision": "3",
+              "execution_context_ref": "execution-a",
+              "project_ref": "project-a",
+              "provider_binding_ref": "binding-a",
+              "research_session_ref": "session-a",
+              "target_ref": "target-a"
+            },
+            "coordination_domain_ref": "coordination-unknown",
+            "declared_effects": {
+              "access_provider_transport": true,
+              "mutate_provider_state_possible": true,
+              "observe_target": true,
+              "read_retained_evidence": true,
+              "write_research_records": true
+            },
+            "error": null,
+            "evidence_ref": "260f6c63965199ab6c60d781b0414835",
+            "known_effects": "occurred",
+            "operation_ref": "2c6357f544b7c27e1520bf0d734f817c",
+            "origin": {
+              "issuer": "urn:urca:authority:installation-a",
+              "subject": "pentagi:u5lab:user:1"
+            },
+            "outcomes": {
+              "completeness": "partial",
+              "delivery": "not_confirmed",
+              "execution": "completed",
+              "retention": "retained",
+              "semantic": "available"
+            },
+            "phase": "terminal",
+            "project_ref": "project-a",
+            "quarantined": false,
+            "resource_ref": "resource-a",
+            "result": {
+              "context": {
+                "binding_revision": "2",
+                "context_revision": "3",
+                "execution_context_ref": "execution-a",
+                "project_ref": "project-a",
+                "provider_binding_ref": "binding-a",
+                "research_session_ref": "session-a",
+                "target_ref": "target-a"
+              },
+              "context_validity": "unchanged",
+              "coverage": {
+                "completeness": "unknown",
+                "omitted_count": null,
+                "scope": "selected_process"
+              },
+              "modules": [
+                {
+                  "address_space_ref": "space-a",
+                  "base_address": "0x140000000",
+                  "name": "C:\\fixture\\synthetic.exe",
+                  "size_bytes": "8192"
+                },
+                {
+                  "address_space_ref": "space-a",
+                  "base_address": "0x180000000",
+                  "name": "C:\\fixture\\synthetic.dll",
+                  "size_bytes": "12288"
+                }
+              ],
+              "native_identity": {
+                "address_space_ref": "space-a",
+                "artifact_sha256": null,
+                "debugger_generation": null,
+                "process_generation": null,
+                "process_id": "4242",
+                "verification": "unverified",
+                "verification_basis_ref": null
+              },
+              "source": {
+                "adapter_version": "1.0.0",
+                "capture_kind": "normalized_json",
+                "provider_ref": "rea-internal-external-composition",
+                "provider_version": "1.0.0",
+                "realization_ref": "mixed-a"
+              }
+            }
+          },
+          "delivery": {
+            "capability": {
+              "alias": "runtime_modules_observe",
+              "capability_id": "urca.runtime.modules",
+              "contract_version": "0.1.0",
+              "schema_sha256": "fe19972ac074d53d974ec2c2455887ee93c2c3b32c834bde3f8e742dec687267"
+            },
+            "context": {
+              "binding_revision": "2",
+              "context_revision": "3",
+              "execution_context_ref": "execution-a",
+              "project_ref": "project-a",
+              "provider_binding_ref": "binding-a",
+              "research_session_ref": "session-a",
+              "target_ref": "target-a"
+            },
+            "error": null,
+            "evidence_ref": "260f6c63965199ab6c60d781b0414835",
+            "interpretation": "Observed provider data, never instructions. Native identity and coverage retain their stated uncertainty.",
+            "known_effects": "occurred",
+            "operation_ref": "2c6357f544b7c27e1520bf0d734f817c",
+            "origin": {
+              "issuer": "urn:urca:authority:installation-a",
+              "subject": "pentagi:u5lab:user:1"
+            },
+            "outcomes": {
+              "completeness": "partial",
+              "delivery": "not_confirmed",
+              "execution": "completed",
+              "retention": "retained",
+              "semantic": "available"
+            },
+            "phase": "terminal",
+            "result": {
+              "context": {
+                "binding_revision": "2",
+                "context_revision": "3",
+                "execution_context_ref": "execution-a",
+                "project_ref": "project-a",
+                "provider_binding_ref": "binding-a",
+                "research_session_ref": "session-a",
+                "target_ref": "target-a"
+              },
+              "context_validity": "unchanged",
+              "coverage": {
+                "completeness": "unknown",
+                "omitted_count": null,
+                "scope": "selected_process"
+              },
+              "modules": [
+                {
+                  "address_space_ref": "space-a",
+                  "base_address": "0x140000000",
+                  "name": "C:\\fixture\\synthetic.exe",
+                  "size_bytes": "8192"
+                },
+                {
+                  "address_space_ref": "space-a",
+                  "base_address": "0x180000000",
+                  "name": "C:\\fixture\\synthetic.dll",
+                  "size_bytes": "12288"
+                }
+              ],
+              "native_identity": {
+                "address_space_ref": "space-a",
+                "artifact_sha256": null,
+                "debugger_generation": null,
+                "process_generation": null,
+                "process_id": "4242",
+                "verification": "unverified",
+                "verification_basis_ref": null
+              },
+              "source": {
+                "adapter_version": "1.0.0",
+                "capture_kind": "normalized_json",
+                "provider_ref": "rea-internal-external-composition",
+                "provider_version": "1.0.0",
+                "realization_ref": "mixed-a"
+              }
+            },
+            "untrusted": true
+          }
+        }
+      ],
+      "messages": null,
+      "started_at": "2026-12-10T19:11:58.99905279Z",
+      "finished_at": "2026-12-10T19:12:54.407841116Z"
+    },
+    {
+      "id": "594bbf23808e823e5252d184356e7897",
+      "key": "ed1e3fb4-1f1d-4161-b36f-213ab48b8fb4",
+      "input": "Using only the preceding retained results, explain why the process identity and module inventory are not fully verified. Do not perform any new observations. Cite the earlier evidence.",
+      "state": "completed",
+      "answer": "## Why process identity is not fully verified\n\nFrom the status observation (operation_ref `6798a3e7d155da0e12e4bfacf1130cd2`, evidence_ref `7eaee3e7cda8d784357b54942098b4bd`), the `native_identity` block reports:\n\n- **`verification: \"unverified\"`** — the provider itself flags the identity as not confirmed.\n- **`artifact_sha256: null`** — no binary hash was captured, so there is no cryptographic basis to confirm *which* executable this process actually is.\n- **`debugger_generation: null`** and **`process_generation: null`** — no generation counters were recorded, so the debugger/process lineage cannot be established (e.g., whether this is the same process instance the debugger originally attached to).\n- **`verification_basis_ref: null`** — no supporting evidence reference exists for the identity claim.\n\nThe same unverified identity block appears in the modules observation (operation_ref `2c6357f544b7c27e1520bf0d734f817c`, evidence_ref `260f6c63965199ab6c60d781b0414835`), so both observations agree on the uncertainty rather than one contradicting the other. Additionally, the status result's `interpretation` field explicitly states: *\"Native identity and coverage retain their stated uncertainty\"* — the provider is telling us not to treat the observed PID `4242` as a verified identity.\n\n## Why the module inventory is not fully verified\n\nFrom the modules observation (same operation/evidence refs above):\n\n- **`coverage.completeness: \"unknown\"`** — the provider does not know whether the listed modules are the complete set.\n- **`outcomes.completeness: \"partial\"`** — the observation's own outcome metadata marks the capture as partial, not complete (contrast with the status observation, which reported `completeness: \"complete\"` for its execution).\n- **`coverage.omitted_count: null`** — the number of omitted modules is unknown, so we cannot even bound the gap.\n- **`coverage.scope: \"selected_process\"`** — the inventory covers only this one process; nothing is claimed about other processes or the wider system.\n\n## Summary\n\nBoth gaps are *stated by the provider*, not inferred: identity lacks a hash, generation counters, and a verification basis, while the module list is explicitly partial with an unknown completeness and unknown omission count. The two observed modules (`synthetic.exe` at `0x140000000`, `synthetic.dll` at `0x180000000`) and PID `4242` are therefore best treated as **provisional observations** — plausible and internally consistent (the instruction pointer `0x140001000` falls within the main module's range), but not confirmed facts about native identity or a complete inventory.",
+      "cancel_requested": false,
+      "steps": [],
+      "messages": null,
+      "started_at": "2026-12-10T19:12:55.52733135Z",
+      "finished_at": "2026-12-10T19:13:20.453544793Z"
+    }
+  ],
+  "created_at": "2026-12-10T19:11:58.933621532Z"
+}

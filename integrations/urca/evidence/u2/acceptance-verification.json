@@ -1,0 +1,14 @@
+{
+  "status": "passed_saved_u2_acceptance",
+  "units": 8,
+  "race_packages": 6,
+  "primary_tests": 23,
+  "deliberate_faults_detected": 33,
+  "protected_files": 43,
+  "local_binaries_verified": [
+    "urcad",
+    "urcactl",
+    "generic-probe"
+  ],
+  "scope": "saved identities and evidence; no live observation replayed"
+}

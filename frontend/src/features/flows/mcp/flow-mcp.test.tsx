@@ -64,6 +64,39 @@ afterEach(() => {
 });
 
 describe('FlowMCP', () => {
+    it('keeps the REA lab readiness distinct and exposes only explicit lab controls', async () => {
+        mocks.get.mockResolvedValue(success(state({ disclosure: 'rea_mock', readiness: 'approval_required' })));
+        const view = render(panel());
+        expect(await screen.findByRole('button', { name: 'Prepare REA lab' })).toBeEnabled();
+        expect(screen.getByRole('button', { name: 'Investigate mock modules' })).toBeDisabled();
+        expect(screen.getByText(/Native identity and inventory completeness remain unverified/)).toBeInTheDocument();
+        view.unmount();
+        mocks.get.mockResolvedValue(success(state({ disclosure: 'rea_mock', readiness: 'rea_mock_ready' })));
+        render(panel());
+        expect(await screen.findByRole('button', { name: 'Observe debugger status' })).toBeEnabled();
+        expect(screen.getByRole('button', { name: 'Investigate mock modules' })).toBeEnabled();
+        expect(screen.queryByRole('button', { name: 'Run mock investigation' })).not.toBeInTheDocument();
+    });
+
+    it.each(['approval_required', 'rea_mock_ready', 'rea_lab_ready'])(
+        'routes the real lab controls only under matching %s readiness',
+        async (readiness) => {
+            mocks.get.mockResolvedValue(success(state({ disclosure: 'rea_lab', readiness })));
+            render(panel());
+            expect(await screen.findByRole('button', { name: 'Prepare real x64dbg lab' })).toBeEnabled();
+            const investigate = screen.getByRole('button', { name: 'Investigate loaded modules' });
+
+            if (readiness === 'rea_lab_ready') {
+                expect(investigate).toBeEnabled();
+            } else {
+                expect(investigate).toBeDisabled();
+            }
+
+            expect(screen.getByText(/connection is unencrypted/)).toBeInTheDocument();
+            expect(screen.queryByRole('button', { name: 'Investigate mock modules' })).not.toBeInTheDocument();
+        },
+    );
+
     it('shows truthful status and renders retained bytes without parsing numbers or HTML', async () => {
         const raw = '{"untrusted":true,"address":18446744073709551615,"text":"<img src=x onerror=alert(1)>"}';
         mocks.getText.mockResolvedValue(raw);
@@ -143,7 +176,7 @@ it('retains delivery identity and uncertainty through refresh until an action is
     fireEvent.click(run);
     await screen.findByText(/Delivery was not confirmed/);
     fireEvent.click(screen.getByRole('button', { name: 'Refresh' }));
-    await waitFor(() => expect(mocks.get).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(mocks.get.mock.calls.filter(([url]) => url === '/flows/41/mcp')).toHaveLength(2));
     expect(screen.getByText(/Delivery was not confirmed/)).toBeInTheDocument();
     view.unmount();
     view = render(panel());

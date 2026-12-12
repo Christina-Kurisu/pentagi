@@ -1,0 +1,16 @@
+{
+  "status": "passed_with_measured_limitations",
+  "profile": "capture",
+  "cases": 4,
+  "accepted_operations": 1,
+  "counted_provider_effects": 1,
+  "marker_bytes_sha256": "940a89de8aecc2b317cabcd9eee6104feb6c0b7f7bc412695f043275427172d1",
+  "selected_admin_surfaces": "six reachable without authentication inside owned namespace",
+  "body_capture_sinks": [
+    "stdout",
+    "OTLP logs",
+    "OTLP traces"
+  ],
+  "sessions_in_metadata": true,
+  "owned_cleanup_verified": true
+}

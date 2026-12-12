@@ -1,0 +1,6 @@
+--- FAIL: TestClient_New_QualifiedCatalogPrivateCredentialAndCurrentOwner (0.01s)
+    --- FAIL: TestClient_New_QualifiedCatalogPrivateCredentialAndCurrentOwner/wrong-server (0.00s)
+        client_test.go:51: invalid profile accepted
+FAIL
+FAIL	urca/internal/adapters/rea	0.153s
+FAIL

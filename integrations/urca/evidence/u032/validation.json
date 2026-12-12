@@ -1,0 +1,232 @@
+{
+  "status": "passed_with_limitations",
+  "schema_decode_limitation": {
+    "owner": "Go MCP SDK v1.9.0 Tool.InputSchema decoding",
+    "wire_minimum": -9223372036854775808,
+    "wire_maximum": 18446744073709551615,
+    "sdk_reserialized_minimum": -9223372036854776000,
+    "sdk_reserialized_maximum": 18446744073709552000,
+    "disposition": "Do not use decoded schema numbers as exact integer constraints; retain raw schemas or qualify a lossless decoder before any such use"
+  },
+  "checks": [
+    {
+      "route": "direct",
+      "protocol": "2025-11-25",
+      "server_info": {
+        "name": "urca-counted-fixture",
+        "version": "u032-1"
+      },
+      "tool_pages": 5,
+      "resource_pages": 2,
+      "observations": 4,
+      "dispatch_delta": {
+        "evidence.read": 15,
+        "fixture.error": 1,
+        "modules.list": 2,
+        "status.observe": 3,
+        "wire.echo": 1
+      },
+      "unknown_tool_error": {
+        "code": -32602,
+        "message": "unknown tool \"fixture.unknown\""
+      },
+      "result": "passed",
+      "cache_metadata": [
+        {
+          "method": "tools/list",
+          "wire_hints": {
+            "ttlMs": 0,
+            "cacheScope": "public"
+          },
+          "content_type": "application/json"
+        },
+        {
+          "method": "tools/list",
+          "wire_hints": {
+            "ttlMs": 0,
+            "cacheScope": "public"
+          },
+          "content_type": "application/json"
+        },
+        {
+          "method": "tools/list",
+          "wire_hints": {
+            "ttlMs": 0,
+            "cacheScope": "public"
+          },
+          "content_type": "application/json"
+        },
+        {
+          "method": "tools/list",
+          "wire_hints": {
+            "ttlMs": 0,
+            "cacheScope": "public"
+          },
+          "content_type": "application/json"
+        },
+        {
+          "method": "tools/list",
+          "wire_hints": {
+            "ttlMs": 0,
+            "cacheScope": "public"
+          },
+          "content_type": "application/json"
+        },
+        {
+          "method": "resources/list",
+          "wire_hints": {
+            "ttlMs": 0,
+            "cacheScope": "public"
+          },
+          "content_type": "application/json"
+        },
+        {
+          "method": "resources/list",
+          "wire_hints": {
+            "ttlMs": 0,
+            "cacheScope": "public"
+          },
+          "content_type": "application/json"
+        },
+        {
+          "method": "resources/templates/list",
+          "wire_hints": {
+            "ttlMs": 0,
+            "cacheScope": "public"
+          },
+          "content_type": "application/json"
+        },
+        {
+          "method": "resources/read",
+          "wire_hints": {
+            "ttlMs": 0,
+            "cacheScope": "public"
+          },
+          "content_type": "application/json"
+        },
+        {
+          "method": "resources/read",
+          "wire_hints": {
+            "ttlMs": 0,
+            "cacheScope": "public"
+          },
+          "content_type": "application/json"
+        }
+      ]
+    },
+    {
+      "route": "gateway",
+      "protocol": "2025-11-25",
+      "server_info": {
+        "name": "urca-counted-fixture",
+        "version": "u032-1"
+      },
+      "tool_pages": 5,
+      "resource_pages": 2,
+      "observations": 4,
+      "dispatch_delta": {
+        "evidence.read": 15,
+        "fixture.error": 1,
+        "modules.list": 2,
+        "status.observe": 3,
+        "wire.echo": 1
+      },
+      "unknown_tool_error": {
+        "code": -32602,
+        "message": "unknown tool \"fixture.unknown\""
+      },
+      "result": "passed",
+      "cache_metadata": [
+        {
+          "method": "tools/list",
+          "wire_hints": {},
+          "content_type": "text/event-stream"
+        },
+        {
+          "method": "tools/list",
+          "wire_hints": {},
+          "content_type": "text/event-stream"
+        },
+        {
+          "method": "tools/list",
+          "wire_hints": {},
+          "content_type": "text/event-stream"
+        },
+        {
+          "method": "tools/list",
+          "wire_hints": {},
+          "content_type": "text/event-stream"
+        },
+        {
+          "method": "tools/list",
+          "wire_hints": {},
+          "content_type": "text/event-stream"
+        },
+        {
+          "method": "resources/list",
+          "wire_hints": {},
+          "content_type": "text/event-stream"
+        },
+        {
+          "method": "resources/list",
+          "wire_hints": {},
+          "content_type": "text/event-stream"
+        },
+        {
+          "method": "resources/templates/list",
+          "wire_hints": {},
+          "content_type": "text/event-stream"
+        },
+        {
+          "method": "resources/read",
+          "wire_hints": {},
+          "content_type": "text/event-stream"
+        },
+        {
+          "method": "resources/read",
+          "wire_hints": {},
+          "content_type": "text/event-stream"
+        }
+      ]
+    }
+  ],
+  "upstream_initializations": [
+    {
+      "offered": "2025-11-25",
+      "negotiated": "2025-11-25",
+      "server_info": {
+        "name": "urca-counted-fixture",
+        "version": "u032-1"
+      },
+      "client_info": {
+        "name": "urca-wire-probe",
+        "version": "u032-1"
+      },
+      "client_capabilities": {
+        "roots": {
+          "listChanged": true
+        }
+      }
+    },
+    {
+      "offered": "2025-11-25",
+      "negotiated": "2025-11-25",
+      "server_info": {
+        "name": "urca-counted-fixture",
+        "version": "u032-1"
+      },
+      "client_info": {
+        "name": "urca-wire-probe",
+        "version": "u032-1"
+      },
+      "client_capabilities": {}
+    }
+  ],
+  "limits": [
+    "one fixture target; synthetic unauthenticated loopback namespace",
+    "no authority/cache/revocation/fault/cancellation/sink qualification",
+    "gateway changes JSON response framing to SSE and omits ttlMs/cacheScope on legacy catalog/resource replies; upstream client capabilities differ",
+    "JSON semantics and retained fixture bytes; no transparent transport byte claim",
+    "fixture adapters only; no real provider interchangeability or domain implementation decision"
+  ]
+}

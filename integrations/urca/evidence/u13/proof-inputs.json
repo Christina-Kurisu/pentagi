@@ -1,0 +1,19 @@
+{
+  "scope": "Final qualified source/schema copies used for public assertion mutation and package controls; verify.py checks saved identities only",
+  "source_and_contract_sha256": {
+    "integrations/urca/authorization/cases.py": "78198c3c79710586d456a56c0bef2323e33790c09c439722be9e725140d0beca",
+    "integrations/urca/authorization/check.py": "9b725fe203b94e4ee39c92e58e58deb91ad280a076dd485e5beb26ba5d66396b",
+    "integrations/urca/authorization/check_mutations.py": "fb45e46b6aaf9b3663dcc5aebefd38a73fcbdd66e9b2f9cb6285fbd1cf6bf03d",
+    "integrations/urca/authorization/contracts.py": "2a3e49e777accef21c8dc04830a3489eab43c64083de3ac3eabb3825f0e0dbb4",
+    "integrations/urca/authorization/contracts_test.py": "a116407aa44e1a181a27441ddb3c61490734bf564ae277f993454a79386def2e",
+    "integrations/urca/authorization/reference.py": "bfa6ed7c3d881aa34634b20c118d72ca33e68932853edf0048a05d9766983daa",
+    "integrations/urca/authorization/reference_test.py": "dc56ce52394f1f7ea46e4860554785e913b8261ae8c6c00103a484f3174a37b2",
+    "integrations/urca/authorization/verify.py": "997a2a6c5b34c1d5316435cc3a2625d4b4cbc9d0d2ba5f8e175c026ea52f10ef",
+    "urca/contracts/v0/authority-and-management.md": "c0d3cf3e2d84a44341bfd7fb7b38975ad5b1fcbe035b35f8880c68c7fd3cd02d",
+    "urca/contracts/v0/authority-manifest.json": "2dff92389ba81b8f4ee240c94ca0c775414d4a4f73faad76d4ccc27d60eb3f99",
+    "urca/contracts/v0/authority.schema.json": "8b900743da40123d1eed73b961ef7a497e15d64a13f4a6f34ec2af8ba89c422f",
+    "urca/contracts/v0/fixtures/authority-registry.json": "2d0afb26b4b93f7c1d6bc6782e5a85f37ff16f1ce7a2536d6c8db84f4dcd2a3a",
+    "urca/contracts/v0/fixtures/authority-vectors.json": "ca88e94070775974a9004c59d98136b1a479f6f0b36db50b2465aed767bac351",
+    "urca/contracts/v0/management.schema.json": "e40f1906bc1cb9897919e4f232b00485f8972ef4e9f498436625b50108798e0a"
+  }
+}

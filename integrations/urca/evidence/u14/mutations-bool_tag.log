@@ -1,0 +1,32 @@
+..FFF....
+======================================================================
+FAIL: test_codec_encode_value_literal_grammar (codec_test.CodecTest.test_codec_encode_value_literal_grammar) [true]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-1amljjxy/integrations/urca/submission/codec_test.py", line 20, in test_codec_encode_value_literal_grammar
+    self.assertEqual(encoded, bytes.fromhex(case['expected_hex']))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'f' != b't'
+
+======================================================================
+FAIL: test_codec_encode_value_literal_grammar (codec_test.CodecTest.test_codec_encode_value_literal_grammar) [false]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-1amljjxy/integrations/urca/submission/codec_test.py", line 20, in test_codec_encode_value_literal_grammar
+    self.assertEqual(encoded, bytes.fromhex(case['expected_hex']))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b't' != b'f'
+
+======================================================================
+FAIL: test_codec_encode_value_literal_grammar (codec_test.CodecTest.test_codec_encode_value_literal_grammar) [key-order]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-1amljjxy/integrations/urca/submission/codec_test.py", line 20, in test_codec_encode_value_literal_grammar
+    self.assertEqual(encoded, bytes.fromhex(case['expected_hex']))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'o2:s1:afs1:zt' != b'o2:s1:ats1:zf'
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.157s
+
+FAILED (failures=3)

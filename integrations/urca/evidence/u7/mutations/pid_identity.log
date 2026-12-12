@@ -1,0 +1,15 @@
+test_matches_refuses_reused_pid_identity_and_only_accepts_owned_live_process (supervisor_test.TestSupervisor.test_matches_refuses_reused_pid_identity_and_only_accepts_owned_live_process) ... FAIL
+
+======================================================================
+FAIL: test_matches_refuses_reused_pid_identity_and_only_accepts_owned_live_process (supervisor_test.TestSupervisor.test_matches_refuses_reused_pid_identity_and_only_accepts_owned_live_process)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u7-faults-v_s6_yhn/pentagi/integrations/urca/adoption/supervisor_test.py", line 49, in test_matches_refuses_reused_pid_identity_and_only_accepts_owned_live_process
+    row = identity(child.pid); self.assertTrue(matches(row)); row['start_ticks'] = '0'; self.assertFalse(matches(row))
+                                                                                        ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

@@ -1,0 +1,62 @@
+{
+  "config": {
+    "adminAddr": "off",
+    "statsAddr": "off",
+    "readinessAddr": "off",
+    "enableIpv6": false,
+    "workerThreads": 2,
+    "mcp": {
+      "sessionTtl": "60s"
+    },
+    "logging": {
+      "level": "warn",
+      "database": {
+        "enabled": false
+      }
+    }
+  },
+  "frontendPolicies": {
+    "accessLog": {
+      "filter": "false"
+    }
+  },
+  "gateways": {
+    "urca": {
+      "port": 43655,
+      "bindAddress": "127.0.0.1"
+    }
+  },
+  "routes": [
+    {
+      "name": "r3-canonical-file-http",
+      "matches": [
+        {
+          "path": {
+            "exact": "/mcp"
+          }
+        }
+      ],
+      "policies": {
+        "timeout": {
+          "requestTimeout": "10s",
+          "backendRequestTimeout": "10s",
+          "responseIdleTimeout": "10s"
+        },
+        "retry": {
+          "attempts": 0
+        },
+        "backendAuth": {
+          "passthrough": {}
+        }
+      },
+      "backends": [
+        {
+          "host": "127.0.0.1:54273"
+        }
+      ],
+      "gateways": [
+        "urca"
+      ]
+    }
+  ]
+}

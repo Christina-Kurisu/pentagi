@@ -1,0 +1,17 @@
+test_compose_refuses_output_in_application_data (manage_test.TestManage.test_compose_refuses_output_in_application_data) ... FAIL
+
+======================================================================
+FAIL: test_compose_refuses_output_in_application_data (manage_test.TestManage.test_compose_refuses_output_in_application_data)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u7-faults-v_s6_yhn/pentagi/integrations/urca/adoption/manage_test.py", line 58, in test_compose_refuses_output_in_application_data
+    refused = f.command('compose', '--generation', generation, '--output', f.instance / 'appdata' / 'compose.json', success=False)
+  File "/tmp/urca-u7-faults-v_s6_yhn/pentagi/integrations/urca/adoption/fixtures.py", line 46, in command
+    assert (result.returncode == 0) == success, result.stderr.decode()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+----------------------------------------------------------------------
+Ran 1 test in 0.257s
+
+FAILED (failures=1)

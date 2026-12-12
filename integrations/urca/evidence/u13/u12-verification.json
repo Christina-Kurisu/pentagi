@@ -1,0 +1,11 @@
+{
+  "status": "passed_for_U1.2_contract_reference_only",
+  "definitions": 14,
+  "schema_cases": 41,
+  "semantic_cases": 71,
+  "mutations_detected": 26,
+  "package_controls_detected": 6,
+  "protected_modified_files_unchanged": 43,
+  "full_contract_released": false,
+  "next_at_U1.2_exit": "U1.3 authority, grants and private management"
+}

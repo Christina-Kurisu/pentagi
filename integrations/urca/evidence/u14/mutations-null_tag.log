@@ -1,0 +1,23 @@
+..FF....
+======================================================================
+FAIL: test_codec_encode_value_literal_grammar (codec_test.CodecTest.test_codec_encode_value_literal_grammar) [null]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-svnrdxl1/integrations/urca/submission/codec_test.py", line 20, in test_codec_encode_value_literal_grammar
+    self.assertEqual(encoded, bytes.fromhex(case['expected_hex']))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'N' != b'n'
+
+======================================================================
+FAIL: test_codec_encode_value_literal_grammar (codec_test.CodecTest.test_codec_encode_value_literal_grammar) [nested]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-svnrdxl1/integrations/urca/submission/codec_test.py", line 20, in test_codec_encode_value_literal_grammar
+    self.assertEqual(encoded, bytes.fromhex(case['expected_hex']))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'o2:s1:ai-2;s1:bo1:s1:xN' != b'o2:s1:ai-2;s1:bo1:s1:xn'
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.169s
+
+FAILED (failures=2)

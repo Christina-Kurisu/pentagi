@@ -1,0 +1,206 @@
+[
+  {
+    "case": "baseline",
+    "exit_code": 0,
+    "expected_assertion_failure": false,
+    "baseline_passed": true
+  },
+  {
+    "case": "codec_prefix",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "codec_utf8_bytes",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "codec_order",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "codec_default",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "strict_duplicates",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "writer_lock",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "durable_commit",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "signature",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "audience",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "grant_revision",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "key_revocation",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "principal_namespace",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "fence_revalidation",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "current_right",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "intent_capacity",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "retention_quota",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "historical_digest",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "restart_quarantine",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "new_key_quarantine",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "provider_normalization",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "schema_number_boundary",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "management_cas",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "management_audit",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "original_headers",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "provider_result_schema",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "durable_fence",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "pending_cancel",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "terminal_failure",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "known_key_replay",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "catalog_identity",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "clock_watermark",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "fenced_effects",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "recovery_shape",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  }
+]

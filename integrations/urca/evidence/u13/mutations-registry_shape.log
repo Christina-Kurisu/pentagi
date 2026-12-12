@@ -1,0 +1,16 @@
+..F
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R100-malformed-current-grant]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-6n6y0cfx/integrations/urca/authorization/reference_test.py", line 14, in test_reference_evaluate_authority_and_management
+    self.assertEqual(evaluate(case['kind'], value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': True, 'code': 'authority_eligible'} != {'eligible': False, 'code': 'registry_shape_invalid'}
+- {'code': 'authority_eligible', 'eligible': True}
++ {'code': 'registry_shape_invalid', 'eligible': False}
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.249s
+
+FAILED (failures=1)

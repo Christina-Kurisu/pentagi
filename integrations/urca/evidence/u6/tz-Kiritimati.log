@@ -1,0 +1,5 @@
+ok  	urca/cmd/urcaextend	2.882s
+ok  	urca/internal/adapters/component	1.298s
+ok  	urca/internal/adapters/composition	1.400s
+ok  	urca/internal/adapters/registration	1.006s
+ok  	urca/internal/adapters/rea	1.460s

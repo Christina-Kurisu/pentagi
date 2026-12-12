@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "scope": "Operator-requested direct downstream read-only smoke test; not the host REA adapter or full PentAGI workflow",
+  "recorded_at": "2026-12-09T04:01:02.686364+00:00",
+  "endpoint": "http://127.0.0.1:9094/",
+  "transport": "direct_qemu_tcp_forwarding_unencrypted",
+  "activation": "disabled",
+  "native_identity": "unverified",
+  "mutating_or_execution_control_calls": 0,
+  "calls": [
+    {
+      "method": "initialize",
+      "outcome": "returned",
+      "http_status": 200,
+      "response_bytes": 2158,
+      "response_sha256": "27b4676f7c5e1ec13e30d69e01ccfd65a7a173c1b07300eed280cf69b0e286d7"
+    },
+    {
+      "method": "notifications/initialized",
+      "outcome": "acknowledged",
+      "http_status": 202,
+      "response_bytes": 0,
+      "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "method": "tools/list",
+      "outcome": "returned",
+      "http_status": 200,
+      "response_bytes": 29494,
+      "response_sha256": "5ba26faf072b21acb3b61b670349f671ce96c273571329cf44807a18410d23fb"
+    },
+    {
+      "method": "tools/call",
+      "tool": "GetDebugState",
+      "outcome": "returned",
+      "http_status": 200,
+      "response_bytes": 855,
+      "response_sha256": "c1435f3c699d72c64eeb5be2aaa50bfec1770085ce3cd70f4ca6b8653499fa9d"
+    }
+  ],
+  "limitations": [
+    "PID and module labels do not attest process start, debugger generation or guest artifact digest.",
+    "Module inventory completeness is not attested by this producer.",
+    "Tool replies may drain the plugin event queue.",
+    "The host REA and northbound application path are not exercised."
+  ],
+  "before": {
+    "state": "locked",
+    "pid": "6084"
+  },
+  "outcome": "blocked_target_not_paused",
+  "native_calls_attempted": 1,
+  "native_replies_received": 1,
+  "private_evidence_file": "integrations/x64dbg/.local/evidence/native-observation-20261209T040102Z.json",
+  "private_evidence_sha256": "3ffdf961cc9b11f9db1ce8b0879fb661e1b04ba8f4e635d902ddea2586199f4a"
+}

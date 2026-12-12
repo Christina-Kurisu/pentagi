@@ -1,0 +1,10 @@
+{
+  "operation": {
+    "error": {
+      "code": "history_only",
+      "retryable": false
+    }
+  },
+  "requested_key": "r4-new-history-intent",
+  "lookup_only": false
+}

@@ -1,0 +1,205 @@
+..FFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R001-valid-current-origin]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-r1j03_vq/integrations/urca/authorization/reference_test.py", line 15, in test_reference_evaluate_authority_and_management
+    self.assertEqual(value, before)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: {'ins[2312 chars]e': 'revoked', 'scope': {'project_ref': 'proje[1608 chars]ue}}} != {'ins[2312 chars]e': 'active', 'scope': {'project_ref': 'projec[1607 chars]ue}}}
+Diff is 6730 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R052-last-valid-second]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-r1j03_vq/integrations/urca/authorization/reference_test.py", line 15, in test_reference_evaluate_authority_and_management
+    self.assertEqual(value, before)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: {'ins[2312 chars]e': 'revoked', 'scope': {'project_ref': 'proje[1608 chars]ue}}} != {'ins[2312 chars]e': 'active', 'scope': {'project_ref': 'projec[1607 chars]ue}}}
+Diff is 6730 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R053-exact-not-before]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-r1j03_vq/integrations/urca/authorization/reference_test.py", line 15, in test_reference_evaluate_authority_and_management
+    self.assertEqual(value, before)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: {'ins[2312 chars]e': 'revoked', 'scope': {'project_ref': 'proje[1608 chars]ue}}} != {'ins[2312 chars]e': 'active', 'scope': {'project_ref': 'projec[1607 chars]ue}}}
+Diff is 6730 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R054-maximum-token-wire]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-r1j03_vq/integrations/urca/authorization/reference_test.py", line 15, in test_reference_evaluate_authority_and_management
+    self.assertEqual(value, before)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: {'ins[2312 chars]e': 'revoked', 'scope': {'project_ref': 'proje[1608 chars]ue}}} != {'ins[2312 chars]e': 'active', 'scope': {'project_ref': 'projec[1607 chars]ue}}}
+Diff is 6730 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R055-new-provisioned-key-overlap]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-r1j03_vq/integrations/urca/authorization/reference_test.py", line 15, in test_reference_evaluate_authority_and_management
+    self.assertEqual(value, before)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: {'ins[2312 chars]e': 'revoked', 'scope': {'project_ref': 'proje[1608 chars]ue}}} != {'ins[2312 chars]e': 'active', 'scope': {'project_ref': 'projec[1607 chars]ue}}}
+Diff is 6730 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R056-runtime_status_observe]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-r1j03_vq/integrations/urca/authorization/reference_test.py", line 15, in test_reference_evaluate_authority_and_management
+    self.assertEqual(value, before)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: {'ins[2312 chars]e': 'revoked', 'scope': {'project_ref': 'proje[1608 chars]ue}}} != {'ins[2312 chars]e': 'active', 'scope': {'project_ref': 'projec[1607 chars]ue}}}
+Diff is 6730 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R059-runtime_modules_observe]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-r1j03_vq/integrations/urca/authorization/reference_test.py", line 15, in test_reference_evaluate_authority_and_management
+    self.assertEqual(value, before)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: {'ins[2312 chars]e': 'revoked', 'scope': {'project_ref': 'proje[1609 chars]ue}}} != {'ins[2312 chars]e': 'active', 'scope': {'project_ref': 'projec[1608 chars]ue}}}
+Diff is 6731 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R062-attenuated-unneeded-effects]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-r1j03_vq/integrations/urca/authorization/reference_test.py", line 15, in test_reference_evaluate_authority_and_management
+    self.assertEqual(value, before)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: {'ins[2313 chars]e': 'revoked', 'scope': {'project_ref': 'proje[1609 chars]ue}}} != {'ins[2313 chars]e': 'active', 'scope': {'project_ref': 'projec[1608 chars]ue}}}
+Diff is 6732 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R063-catalog-current]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-r1j03_vq/integrations/urca/authorization/reference_test.py", line 15, in test_reference_evaluate_authority_and_management
+    self.assertEqual(value, before)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: {'ins[2309 chars]e': 'revoked', 'scope': {'project_ref': 'proje[1608 chars]ue}}} != {'ins[2309 chars]e': 'active', 'scope': {'project_ref': 'projec[1607 chars]ue}}}
+Diff is 6727 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R066-queued-current]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-r1j03_vq/integrations/urca/authorization/reference_test.py", line 15, in test_reference_evaluate_authority_and_management
+    self.assertEqual(value, before)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: {'ins[2317 chars]e': 'revoked', 'scope': {'project_ref': 'proje[1608 chars]ue}}} != {'ins[2317 chars]e': 'active', 'scope': {'project_ref': 'projec[1607 chars]ue}}}
+Diff is 6735 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R071-evidence_read-without-live]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-r1j03_vq/integrations/urca/authorization/reference_test.py", line 15, in test_reference_evaluate_authority_and_management
+    self.assertEqual(value, before)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: {'ins[2055 chars]e': 'revoked', 'scope': {'project_ref': 'proje[900 chars]None} != {'ins[2055 chars]e': 'active', 'scope': {'project_ref': 'projec[899 chars]None}
+Diff is 4783 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R076-evidence_read-owned-record]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-r1j03_vq/integrations/urca/authorization/reference_test.py", line 15, in test_reference_evaluate_authority_and_management
+    self.assertEqual(value, before)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: {'ins[2055 chars]e': 'revoked', 'scope': {'project_ref': 'proje[900 chars]None} != {'ins[2055 chars]e': 'active', 'scope': {'project_ref': 'projec[899 chars]None}
+Diff is 4783 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R078-operation_get-without-live]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-r1j03_vq/integrations/urca/authorization/reference_test.py", line 15, in test_reference_evaluate_authority_and_management
+    self.assertEqual(value, before)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: {'ins[2055 chars]e': 'revoked', 'scope': {'project_ref': 'proje[900 chars]None} != {'ins[2055 chars]e': 'active', 'scope': {'project_ref': 'projec[899 chars]None}
+Diff is 4783 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R083-operation_get-owned-record]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-r1j03_vq/integrations/urca/authorization/reference_test.py", line 15, in test_reference_evaluate_authority_and_management
+    self.assertEqual(value, before)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: {'ins[2055 chars]e': 'revoked', 'scope': {'project_ref': 'proje[900 chars]None} != {'ins[2055 chars]e': 'active', 'scope': {'project_ref': 'projec[899 chars]None}
+Diff is 4783 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R085-operation_cancel-without-live]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-r1j03_vq/integrations/urca/authorization/reference_test.py", line 15, in test_reference_evaluate_authority_and_management
+    self.assertEqual(value, before)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: {'ins[2055 chars]e': 'revoked', 'scope': {'project_ref': 'proje[903 chars]None} != {'ins[2055 chars]e': 'active', 'scope': {'project_ref': 'projec[902 chars]None}
+Diff is 4786 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R090-operation_cancel-owned-record]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-r1j03_vq/integrations/urca/authorization/reference_test.py", line 15, in test_reference_evaluate_authority_and_management
+    self.assertEqual(value, before)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: {'ins[2055 chars]e': 'revoked', 'scope': {'project_ref': 'proje[903 chars]None} != {'ins[2055 chars]e': 'active', 'scope': {'project_ref': 'projec[902 chars]None}
+Diff is 4786 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R093-cancel-does-not-need-native-effects]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-r1j03_vq/integrations/urca/authorization/reference_test.py", line 15, in test_reference_evaluate_authority_and_management
+    self.assertEqual(value, before)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: {'ins[2061 chars]e': 'revoked', 'scope': {'project_ref': 'proje[903 chars]None} != {'ins[2061 chars]e': 'active', 'scope': {'project_ref': 'projec[902 chars]None}
+Diff is 4792 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R094-delivery-current-read]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-r1j03_vq/integrations/urca/authorization/reference_test.py", line 15, in test_reference_evaluate_authority_and_management
+    self.assertEqual(value, before)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: {'ins[2053 chars]e': 'revoked', 'scope': {'project_ref': 'proje[900 chars]None} != {'ins[2053 chars]e': 'active', 'scope': {'project_ref': 'projec[899 chars]None}
+Diff is 4781 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R097-read-catalog-needs-no-record]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-r1j03_vq/integrations/urca/authorization/reference_test.py", line 15, in test_reference_evaluate_authority_and_management
+    self.assertEqual(value, before)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: {'ins[2052 chars]e': 'revoked', 'scope': {'project_ref': 'proje[757 chars]None} != {'ins[2052 chars]e': 'active', 'scope': {'project_ref': 'projec[756 chars]None}
+Diff is 4595 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R104-historical-record-pin-current]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-r1j03_vq/integrations/urca/authorization/reference_test.py", line 15, in test_reference_evaluate_authority_and_management
+    self.assertEqual(value, before)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: {'ins[2061 chars]e': 'revoked', 'scope': {'project_ref': 'proje[906 chars]None} != {'ins[2061 chars]e': 'active', 'scope': {'project_ref': 'projec[905 chars]None}
+Diff is 4795 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.324s
+
+FAILED (failures=20)

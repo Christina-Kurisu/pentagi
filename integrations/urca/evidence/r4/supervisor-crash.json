@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "release_id": "787b3ec0dc27fca666f942fef0baff10a66a0e31acbeea2c1afef8657610a4f9",
+  "stale_readiness_refused": true,
+  "restart_with_orphans_refused": true,
+  "recorded_orphans_stopped": true,
+  "state_unchanged": true,
+  "new_analysis_submitted": false,
+  "owned_services_stopped": true,
+  "vm_or_provider_stopped": false
+}

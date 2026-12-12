@@ -1,0 +1,20 @@
+......F
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R029-duplicate-index-rows]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-1jcy2wjv/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'existing_operation', 'operation_ref': 'op[95 chars]ey']} != {'decision': 'intent_store_inconsistent', 'intent_slots[70 chars]ey']}
+- {'decision': 'existing_operation',
++ {'decision': 'intent_store_inconsistent',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+-  'operation_ref': 'operation-a',
+   'provider_calls': 0}
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.155s
+
+FAILED (failures=1)

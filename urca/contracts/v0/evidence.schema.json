@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:urca:contracts:0.1.0:evidence:1",
+  "$defs": {
+    "Representation": {
+      "type": "object",
+      "properties": {
+        "evidence_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "representation_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "project_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "operation_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "attempt_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "captured_context": {
+          "$ref": "urn:urca:contracts:0.1.0:context:1#/$defs/LiveContext"
+        },
+        "source": {
+          "$ref": "urn:urca:contracts:0.1.0:provenance:1#/$defs/Source"
+        },
+        "availability": {
+          "enum": [
+            "retained",
+            "unavailable",
+            "external_reference"
+          ]
+        },
+        "content_sha256": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DigestSha256"
+        },
+        "byte_length": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DecimalU64"
+        }
+      },
+      "required": [
+        "evidence_ref",
+        "representation_ref",
+        "project_ref",
+        "operation_ref",
+        "attempt_ref",
+        "captured_context",
+        "source",
+        "availability",
+        "content_sha256",
+        "byte_length"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "not": {}
+}

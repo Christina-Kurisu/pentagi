@@ -1,0 +1,1255 @@
+{
+  "recorded_at_utc": "2026-12-10T09:14:28.816752+00:00",
+  "milestone": "U1.3",
+  "status": "complete_for_authority_and_private_management_contracts",
+  "major_stage": "U1 in progress",
+  "full_contract_released": false,
+  "next_unit": "U1.4 submission and immutable intent codec",
+  "scope": "Closed authority/grant and private-management schemas plus deterministic synthetic-fact eligibility reference; no real cryptography, socket, durable store, revocation races, native/provider runtime or model disclosure qualification",
+  "deliverables": [
+    "urca/contracts/v0/authority.schema.json",
+    "urca/contracts/v0/management.schema.json",
+    "urca/contracts/v0/authority-and-management.md"
+  ],
+  "component": {
+    "id": "urca-authority-management",
+    "revision": "1",
+    "schema_ids": [
+      "urn:urca:contracts:0.1.0:authority:1",
+      "urn:urca:contracts:0.1.0:management:1"
+    ],
+    "authority_definitions": 15,
+    "management_definitions": 24,
+    "manifest_sha256": "2dff92389ba81b8f4ee240c94ca0c775414d4a4f73faad76d4ccc27d60eb3f99",
+    "imports": {
+      "manifest.json": "1086dcecb6f8782ec95e18bda90e003ceba06b026e9818e5b584274615004c9a",
+      "common.schema.json": "de237be8fd621ad68569b4aaf154ee83c820426a02eec0bcbde65c8cff4bc17e",
+      "context-manifest.json": "e984637296d24bd27a122eef73b27998be75a737913047107673bb3141a4ec12",
+      "context.schema.json": "7148c1760d7418051a72fb4276134f51fb2295664cbe9356ed273d03926c0aca"
+    },
+    "full_release_target": "0.1.0 after U1.11; not released here"
+  },
+  "selected_tools": {
+    "python_jsonschema": "4.26.0",
+    "referencing": "0.37.0",
+    "sdk": "github.com/modelcontextprotocol/go-sdk v1.9.0",
+    "go_schema_engine": "github.com/google/jsonschema-go v0.4.3",
+    "reused_U1.1_race_instrumented_diagnostic_sha256": "c22fbbecf451f9397d3e160012a5b03cadd2fc0e11b4a475a10d457125e03d0e",
+    "no_new_go_module_or_runtime": true
+  },
+  "measurement": {
+    "status": "passed_for_U1.3_contract_reference_only",
+    "schema_cases": 128,
+    "semantic_cases": 146,
+    "cross_engine_schema_decisions": 128,
+    "authority_schema_sha256": "8b900743da40123d1eed73b961ef7a497e15d64a13f4a6f34ec2af8ba89c422f",
+    "management_schema_sha256": "e40f1906bc1cb9897919e4f232b00485f8972ef4e9f498436625b50108798e0a",
+    "manifest_sha256": "2dff92389ba81b8f4ee240c94ca0c775414d4a4f73faad76d4ccc27d60eb3f99",
+    "sdk_binary_sha256": "c22fbbecf451f9397d3e160012a5b03cadd2fc0e11b4a475a10d457125e03d0e",
+    "sdk_bundle_sha256": "b5443f7ecea3f043e767d31a1883190767b9ec26aeafd6ed8d97064191df0765",
+    "sdk_projection": {
+      "cases": 128,
+      "external_schema_loader": "disabled; Resolve(nil)",
+      "raw_artifact_sha256": "b5443f7ecea3f043e767d31a1883190767b9ec26aeafd6ed8d97064191df0765",
+      "schema_values_preserved": true,
+      "sdk_projection_sha256": "482d3805d67d290bec994ba5103a51b19300b99077b953874476309843915031"
+    },
+    "semantic_results": [
+      {
+        "id": "R001-valid-current-origin",
+        "eligible": true,
+        "code": "authority_eligible"
+      },
+      {
+        "id": "R002-verification.signature_valid",
+        "eligible": false,
+        "code": "signature_invalid"
+      },
+      {
+        "id": "R003-verification.verified_kid",
+        "eligible": false,
+        "code": "signature_invalid"
+      },
+      {
+        "id": "R004-verification.rsa_bits",
+        "eligible": false,
+        "code": "signature_invalid"
+      },
+      {
+        "id": "R005-verification.rsa_bits",
+        "eligible": false,
+        "code": "signature_invalid"
+      },
+      {
+        "id": "R006-verification.compact_bytes",
+        "eligible": false,
+        "code": "token_encoding_invalid"
+      },
+      {
+        "id": "R007-verification.strict_compact_encoding",
+        "eligible": false,
+        "code": "token_encoding_invalid"
+      },
+      {
+        "id": "R008-claims.iss",
+        "eligible": false,
+        "code": "wrong_authority"
+      },
+      {
+        "id": "R009-claims.aud",
+        "eligible": false,
+        "code": "wrong_authority"
+      },
+      {
+        "id": "R010-claims.installation_ref",
+        "eligible": false,
+        "code": "wrong_authority"
+      },
+      {
+        "id": "R011-header.jku",
+        "eligible": false,
+        "code": "token_shape_invalid"
+      },
+      {
+        "id": "R012-header.alg",
+        "eligible": false,
+        "code": "token_shape_invalid"
+      },
+      {
+        "id": "R013-header.alg",
+        "eligible": false,
+        "code": "token_shape_invalid"
+      },
+      {
+        "id": "R014-claims.aud",
+        "eligible": false,
+        "code": "token_shape_invalid"
+      },
+      {
+        "id": "R015-claims.act",
+        "eligible": false,
+        "code": "token_shape_invalid"
+      },
+      {
+        "id": "R016-clock_healthy",
+        "eligible": false,
+        "code": "clock_unavailable"
+      },
+      {
+        "id": "R017-now",
+        "eligible": false,
+        "code": "token_not_current"
+      },
+      {
+        "id": "R018-now",
+        "eligible": false,
+        "code": "token_not_current"
+      },
+      {
+        "id": "R019-claims.exp",
+        "eligible": false,
+        "code": "token_interval_invalid"
+      },
+      {
+        "id": "R020-claims.exp",
+        "eligible": false,
+        "code": "token_interval_invalid"
+      },
+      {
+        "id": "R021-claims.nbf",
+        "eligible": false,
+        "code": "token_interval_invalid"
+      },
+      {
+        "id": "R022-claims.nbf",
+        "eligible": false,
+        "code": "token_not_current"
+      },
+      {
+        "id": "R023-revoked_jtis",
+        "eligible": false,
+        "code": "token_revoked"
+      },
+      {
+        "id": "R024-key.state",
+        "eligible": false,
+        "code": "key_revoked"
+      },
+      {
+        "id": "R025-key.kid",
+        "eligible": false,
+        "code": "key_not_trusted"
+      },
+      {
+        "id": "R026-key.jwk.kid",
+        "eligible": false,
+        "code": "key_not_trusted"
+      },
+      {
+        "id": "R027-key.iss",
+        "eligible": false,
+        "code": "key_not_trusted"
+      },
+      {
+        "id": "R028-principal.sub",
+        "eligible": false,
+        "code": "principal_mismatch"
+      },
+      {
+        "id": "R029-principal.state",
+        "eligible": false,
+        "code": "principal_not_current"
+      },
+      {
+        "id": "R030-principal.principal_revision",
+        "eligible": false,
+        "code": "principal_not_current"
+      },
+      {
+        "id": "R031-grant.sub",
+        "eligible": false,
+        "code": "principal_mismatch"
+      },
+      {
+        "id": "R032-grant.grant_ref",
+        "eligible": false,
+        "code": "grant_not_current"
+      },
+      {
+        "id": "R033-grant.grant_revision",
+        "eligible": false,
+        "code": "grant_not_current"
+      },
+      {
+        "id": "R034-grant.state",
+        "eligible": false,
+        "code": "grant_not_current"
+      },
+      {
+        "id": "R035-grant.scope.project_ref",
+        "eligible": false,
+        "code": "project_denied"
+      },
+      {
+        "id": "R036-request.project_ref",
+        "eligible": false,
+        "code": "project_denied"
+      },
+      {
+        "id": "R037-grant.scope.rights.observe_runtime_status",
+        "eligible": false,
+        "code": "scope_widened"
+      },
+      {
+        "id": "R038-grant.scope.effects.mutate_provider_state_possible",
+        "eligible": false,
+        "code": "scope_widened"
+      },
+      {
+        "id": "R039-grant.scope.record_scope",
+        "eligible": false,
+        "code": "scope_widened"
+      },
+      {
+        "id": "R040-grant.scope.record_ref",
+        "eligible": false,
+        "code": "scope_widened"
+      },
+      {
+        "id": "R041-request.alias",
+        "eligible": false,
+        "code": "alias_unsupported"
+      },
+      {
+        "id": "R042-request.alias",
+        "eligible": false,
+        "code": "alias_unsupported"
+      },
+      {
+        "id": "R043-stage",
+        "eligible": false,
+        "code": "stage_unsupported"
+      },
+      {
+        "id": "R044-request.live.context.binding_revision",
+        "eligible": false,
+        "code": "live_scope_denied"
+      },
+      {
+        "id": "R045-request.live.context.context_revision",
+        "eligible": false,
+        "code": "live_scope_denied"
+      },
+      {
+        "id": "R046-request.live.resource_ref",
+        "eligible": false,
+        "code": "live_scope_denied"
+      },
+      {
+        "id": "R047-request.live",
+        "eligible": false,
+        "code": "live_scope_invalid"
+      },
+      {
+        "id": "R048-realization.qualified",
+        "eligible": false,
+        "code": "realization_unqualified"
+      },
+      {
+        "id": "R049-realization.effects.launch_process",
+        "eligible": false,
+        "code": "realization_unqualified"
+      },
+      {
+        "id": "R050-request.sink.kind",
+        "eligible": false,
+        "code": "sink_denied"
+      },
+      {
+        "id": "R051-request.sink.operator_sink_ref",
+        "eligible": false,
+        "code": "sink_denied"
+      },
+      {
+        "id": "R052-last-valid-second",
+        "eligible": true,
+        "code": "authority_eligible"
+      },
+      {
+        "id": "R053-exact-not-before",
+        "eligible": true,
+        "code": "authority_eligible"
+      },
+      {
+        "id": "R054-maximum-token-wire",
+        "eligible": true,
+        "code": "authority_eligible"
+      },
+      {
+        "id": "R055-new-provisioned-key-overlap",
+        "eligible": true,
+        "code": "authority_eligible"
+      },
+      {
+        "id": "R056-runtime_status_observe",
+        "eligible": true,
+        "code": "authority_eligible"
+      },
+      {
+        "id": "R057-runtime_status_observe-right-denied",
+        "eligible": false,
+        "code": "right_denied"
+      },
+      {
+        "id": "R058-runtime_status_observe-actual-effect-denied",
+        "eligible": false,
+        "code": "effect_denied"
+      },
+      {
+        "id": "R059-runtime_modules_observe",
+        "eligible": true,
+        "code": "authority_eligible"
+      },
+      {
+        "id": "R060-runtime_modules_observe-right-denied",
+        "eligible": false,
+        "code": "right_denied"
+      },
+      {
+        "id": "R061-runtime_modules_observe-actual-effect-denied",
+        "eligible": false,
+        "code": "effect_denied"
+      },
+      {
+        "id": "R062-attenuated-unneeded-effects",
+        "eligible": true,
+        "code": "authority_eligible"
+      },
+      {
+        "id": "R063-catalog-current",
+        "eligible": true,
+        "code": "authority_eligible"
+      },
+      {
+        "id": "R064-catalog-discovery-denied",
+        "eligible": false,
+        "code": "catalog_denied"
+      },
+      {
+        "id": "R065-warm-catalog-does-not-authorize",
+        "eligible": false,
+        "code": "grant_not_current"
+      },
+      {
+        "id": "R066-queued-current",
+        "eligible": true,
+        "code": "authority_eligible"
+      },
+      {
+        "id": "R067-queued-revoked",
+        "eligible": false,
+        "code": "grant_not_current"
+      },
+      {
+        "id": "R068-queued-key-revoked",
+        "eligible": false,
+        "code": "key_revoked"
+      },
+      {
+        "id": "R069-queued-expired",
+        "eligible": false,
+        "code": "token_not_current"
+      },
+      {
+        "id": "R070-delivery-requires-read",
+        "eligible": false,
+        "code": "delivery_requires_read_alias"
+      },
+      {
+        "id": "R071-evidence_read-without-live",
+        "eligible": true,
+        "code": "authority_eligible"
+      },
+      {
+        "id": "R072-evidence_read-right-denied",
+        "eligible": false,
+        "code": "right_denied"
+      },
+      {
+        "id": "R073-evidence_read-foreign-record",
+        "eligible": false,
+        "code": "record_not_accessible"
+      },
+      {
+        "id": "R074-evidence_read-missing-record",
+        "eligible": false,
+        "code": "record_not_accessible"
+      },
+      {
+        "id": "R075-evidence_read-record-pin",
+        "eligible": false,
+        "code": "record_not_accessible"
+      },
+      {
+        "id": "R076-evidence_read-owned-record",
+        "eligible": true,
+        "code": "authority_eligible"
+      },
+      {
+        "id": "R077-evidence_read-foreign-owner",
+        "eligible": false,
+        "code": "record_not_accessible"
+      },
+      {
+        "id": "R078-operation_get-without-live",
+        "eligible": true,
+        "code": "authority_eligible"
+      },
+      {
+        "id": "R079-operation_get-right-denied",
+        "eligible": false,
+        "code": "right_denied"
+      },
+      {
+        "id": "R080-operation_get-foreign-record",
+        "eligible": false,
+        "code": "record_not_accessible"
+      },
+      {
+        "id": "R081-operation_get-missing-record",
+        "eligible": false,
+        "code": "record_not_accessible"
+      },
+      {
+        "id": "R082-operation_get-record-pin",
+        "eligible": false,
+        "code": "record_not_accessible"
+      },
+      {
+        "id": "R083-operation_get-owned-record",
+        "eligible": true,
+        "code": "authority_eligible"
+      },
+      {
+        "id": "R084-operation_get-foreign-owner",
+        "eligible": false,
+        "code": "record_not_accessible"
+      },
+      {
+        "id": "R085-operation_cancel-without-live",
+        "eligible": true,
+        "code": "authority_eligible"
+      },
+      {
+        "id": "R086-operation_cancel-right-denied",
+        "eligible": false,
+        "code": "right_denied"
+      },
+      {
+        "id": "R087-operation_cancel-foreign-record",
+        "eligible": false,
+        "code": "record_not_accessible"
+      },
+      {
+        "id": "R088-operation_cancel-missing-record",
+        "eligible": false,
+        "code": "record_not_accessible"
+      },
+      {
+        "id": "R089-operation_cancel-record-pin",
+        "eligible": false,
+        "code": "record_not_accessible"
+      },
+      {
+        "id": "R090-operation_cancel-owned-record",
+        "eligible": true,
+        "code": "authority_eligible"
+      },
+      {
+        "id": "R091-operation_cancel-foreign-owner",
+        "eligible": false,
+        "code": "record_not_accessible"
+      },
+      {
+        "id": "R092-evidence-effect-denied",
+        "eligible": false,
+        "code": "effect_denied"
+      },
+      {
+        "id": "R093-cancel-does-not-need-native-effects",
+        "eligible": true,
+        "code": "authority_eligible"
+      },
+      {
+        "id": "R094-delivery-current-read",
+        "eligible": true,
+        "code": "authority_eligible"
+      },
+      {
+        "id": "R095-delivery-revoked",
+        "eligible": false,
+        "code": "grant_not_current"
+      },
+      {
+        "id": "R096-control-not-queued",
+        "eligible": false,
+        "code": "queued_dispatch_requires_observation"
+      },
+      {
+        "id": "R097-read-catalog-needs-no-record",
+        "eligible": true,
+        "code": "authority_eligible"
+      },
+      {
+        "id": "R098-original-token-subject-cannot-be-header-asserted",
+        "eligible": false,
+        "code": "principal_mismatch"
+      },
+      {
+        "id": "R099-session-possession-does-not-revive-grant",
+        "eligible": false,
+        "code": "grant_not_current"
+      },
+      {
+        "id": "R100-malformed-current-grant",
+        "eligible": false,
+        "code": "registry_shape_invalid"
+      },
+      {
+        "id": "R101-malformed-current-key",
+        "eligible": false,
+        "code": "key_invalid"
+      },
+      {
+        "id": "R102-live-project-must-match",
+        "eligible": false,
+        "code": "live_scope_denied"
+      },
+      {
+        "id": "R103-grant-narrow-live-mismatch",
+        "eligible": false,
+        "code": "live_scope_denied"
+      },
+      {
+        "id": "R104-historical-record-pin-current",
+        "eligible": true,
+        "code": "authority_eligible"
+      },
+      {
+        "id": "R105-duplicate-header",
+        "eligible": false,
+        "code": "duplicate_key"
+      },
+      {
+        "id": "R106-duplicate-claims",
+        "eligible": false,
+        "code": "duplicate_key"
+      },
+      {
+        "id": "R107-fractional-numeric-date",
+        "eligible": false,
+        "code": "number_lexeme"
+      },
+      {
+        "id": "R108-trusted-local-management",
+        "eligible": true,
+        "code": "management_eligible"
+      },
+      {
+        "id": "R109-peer_uid",
+        "eligible": false,
+        "code": "management_not_authorized"
+      },
+      {
+        "id": "R110-socket_profile_valid",
+        "eligible": false,
+        "code": "management_not_authorized"
+      },
+      {
+        "id": "R111-method",
+        "eligible": false,
+        "code": "management_wire_invalid"
+      },
+      {
+        "id": "R112-path",
+        "eligible": false,
+        "code": "management_wire_invalid"
+      },
+      {
+        "id": "R113-content_type",
+        "eligible": false,
+        "code": "management_wire_invalid"
+      },
+      {
+        "id": "R114-header_bytes",
+        "eligible": false,
+        "code": "management_wire_invalid"
+      },
+      {
+        "id": "R115-chunked",
+        "eligible": false,
+        "code": "management_wire_invalid"
+      },
+      {
+        "id": "R116-content_encoding",
+        "eligible": false,
+        "code": "management_wire_invalid"
+      },
+      {
+        "id": "R117-current_revision",
+        "eligible": false,
+        "code": "revision_conflict"
+      },
+      {
+        "id": "R118-current_revision",
+        "eligible": false,
+        "code": "revision_conflict"
+      },
+      {
+        "id": "R119-request.command.expected_revision",
+        "eligible": false,
+        "code": "revision_conflict"
+      },
+      {
+        "id": "R120-request.command.action",
+        "eligible": false,
+        "code": "management_shape_invalid"
+      },
+      {
+        "id": "R121-request.command.token",
+        "eligible": false,
+        "code": "management_shape_invalid"
+      },
+      {
+        "id": "R122-transition_valid",
+        "eligible": false,
+        "code": "transition_unsupported"
+      },
+      {
+        "id": "R123-unix-peer-not-bearer",
+        "eligible": false,
+        "code": "management_not_authorized"
+      },
+      {
+        "id": "R124-create-only",
+        "eligible": true,
+        "code": "management_eligible"
+      },
+      {
+        "id": "R125-put_project",
+        "eligible": true,
+        "code": "management_eligible"
+      },
+      {
+        "id": "R126-put_target",
+        "eligible": true,
+        "code": "management_eligible"
+      },
+      {
+        "id": "R127-put_execution_context",
+        "eligible": true,
+        "code": "management_eligible"
+      },
+      {
+        "id": "R128-put_research_session",
+        "eligible": true,
+        "code": "management_eligible"
+      },
+      {
+        "id": "R129-put_provider_binding",
+        "eligible": true,
+        "code": "management_eligible"
+      },
+      {
+        "id": "R130-put_resource",
+        "eligible": true,
+        "code": "management_eligible"
+      },
+      {
+        "id": "R131-put_artifact",
+        "eligible": true,
+        "code": "management_eligible"
+      },
+      {
+        "id": "R132-put_coordination_policy",
+        "eligible": true,
+        "code": "management_eligible"
+      },
+      {
+        "id": "R133-put_principal",
+        "eligible": true,
+        "code": "management_eligible"
+      },
+      {
+        "id": "R134-put_grant",
+        "eligible": true,
+        "code": "management_eligible"
+      },
+      {
+        "id": "R135-put_public_key",
+        "eligible": true,
+        "code": "management_eligible"
+      },
+      {
+        "id": "R136-invalid-rsa-material",
+        "eligible": false,
+        "code": "public_key_invalid"
+      },
+      {
+        "id": "R137-mismatched-jwk-kid",
+        "eligible": false,
+        "code": "public_key_invalid"
+      },
+      {
+        "id": "R138-revoke_grant",
+        "eligible": true,
+        "code": "management_eligible"
+      },
+      {
+        "id": "R139-revoke_public_key",
+        "eligible": true,
+        "code": "management_eligible"
+      },
+      {
+        "id": "R140-revoke_token",
+        "eligible": true,
+        "code": "management_eligible"
+      },
+      {
+        "id": "R141-status",
+        "eligible": true,
+        "code": "management_eligible"
+      },
+      {
+        "id": "R142-request_reconciliation_review",
+        "eligible": true,
+        "code": "review_only_no_quarantine_release"
+      },
+      {
+        "id": "R143-duplicate-management-field",
+        "eligible": false,
+        "code": "duplicate_key"
+      },
+      {
+        "id": "R144-trailing-management-value",
+        "eligible": false,
+        "code": "syntax"
+      },
+      {
+        "id": "R145-exact-management-body-limit",
+        "eligible": true,
+        "code": "management_eligible"
+      },
+      {
+        "id": "R146-over-management-body-limit",
+        "eligible": false,
+        "code": "management_body_too_large"
+      }
+    ],
+    "cryptography_socket_or_revocation_races_qualified": false,
+    "full_contract_released": false
+  },
+  "proof": {
+    "public_entry": "reference.evaluate(kind, scene)",
+    "unit_test_log": "integrations/urca/evidence/u13/tests.log",
+    "mutation_baseline_passed": true,
+    "mutations_detected": 46,
+    "package_controls_detected": 8,
+    "source_and_contract_bindings": "integrations/urca/evidence/u13/proof-inputs.json",
+    "disposable_trees_only": true,
+    "address_space_bytes": 536870912,
+    "cpu_seconds_per_child": 20,
+    "wall_seconds_per_child": 30,
+    "owned_process_groups_killed_on_timeout": true
+  },
+  "authority_decisions": [
+    "RS256 local public-key allowlist; original token passthrough; no token-supplied URLs or shared backend identity",
+    "One exact installation issuer/audience; integer NumericDates; <=300-second lifetime and zero leeway",
+    "Current key/JTI/principal/grant and revisions checked per catalog/call/read/control/queued dispatch",
+    "Explicit per-tool rights and actual qualified effect upper bounds; token scope only narrows current grants",
+    "Historical project/record access independent of native readiness; cancellation is not native stop",
+    "Serialized revocation/fence ordering and fresh result/page read/sink authority remain runtime obligations",
+    "First result sink is one configured authorized operator; no model/memory/telemetry or unrelated-conversation disclosure"
+  ],
+  "management_decisions": [
+    "Private Linux Unix socket; 0700 directory, 0600 socket, verified filesystem ownership and same dedicated UID SO_PEERCRED",
+    "POST /v1/commands; original headers <=8192 bytes, body <=16384 bytes, reply <=65536 bytes; no chunking/compression/streaming",
+    "Closed provision/revoke/status/reconciliation-review commands; signing key and token issuance stay outside domain",
+    "Create-only/null or exact expected revision; store transition and durability validation later",
+    "Reconciliation review never releases quarantine or proves native idle"
+  ],
+  "trusted_synthetic_facts": [
+    "Signature validity, compact encoding and RSA modulus checks",
+    "Current clock health and authority records selected by the trusted adapter",
+    "Unix peer and filesystem-profile validation",
+    "Complete store-transition invariants and native/realization qualification"
+  ],
+  "preservation": {
+    "protected_modified_files_unchanged": 43,
+    "frozen_U0_U1_1_U1_2_inputs_unchanged": true,
+    "runtime_server_or_go_module_created": false,
+    "signing_keys_tokens_sockets_database_or_native_resources_created": false,
+    "existing_credentials_or_lab_state_used": false,
+    "active_plan_documents_excluded_from_frozen_artifact_hashes": true
+  },
+  "unqualified": [
+    "Actual RS256 verification and clock rollback handling",
+    "Original-wire HTTP and Unix filesystem/peer enforcement",
+    "Atomic authority/context/effect/resource checks with durable dispatch fence",
+    "Revocation under concurrent sessions, warm catalogs, queues, delivery and restart",
+    "Full management transition, immutable association, key provisioning and durable CAS behavior",
+    "Native identity/effects/ownership/cleanup and safe quarantine disposition",
+    "Host token broker/delegation and model destination binding",
+    "Full 0.1.0 contract and future canonical errors/submission/lifecycle"
+  ],
+  "documents_checked": [
+    "URCA_U1_3_AUTHORITY.md",
+    "URCA_U1_MILESTONES.md",
+    "URCA_IMPLEMENTATION_PLAN.md",
+    "PROJECT_GUIDE.md",
+    "URCA_v0.4_REVIEW_NOTES.md",
+    "URCA_U0_MILESTONES.md",
+    "URCA_GATEWAY_COMPATIBILITY.md",
+    "urca/contracts/v0/authority-and-management.md",
+    "integrations/urca/authorization/README.md"
+  ],
+  "input_sha256": {
+    "URCA_CONTRACT_BASELINE.json": "d4d131fef4865070f457fdfbb784378d71c10f695b7091bf398b409a4ccd33ee",
+    "URCA_IMPLEMENTATION_DECISIONS.md": "b9d933aa6f5307e5c7d2c3b62570e7f43b39b32fbc4f17ae424358fd9f182d7b",
+    "URCA_IMPLEMENTATION_DECISIONS_VALIDATION.json": "e6a334e73930298a3eabdd396bb34bd51bc942967b53c622852967f0c196371c",
+    "URCA_INITIAL_CONTRACT_DRAFT.md": "e6c4c520a0f9adea04c744a1f6820ad3da93ff3e89495fe8078a24dde7b92fc4",
+    "URCA_INITIAL_CONTRACT_EXAMPLES.json": "bc652c2324201d973a72a26cdde0918f8178672c9ffaf9cec08ef00e48458286",
+    "URCA_SOURCE_REUSE_INVENTORY.md": "6e3e427b52e4a66ac926a52bfcd9c416345c9812b7f8ba790d975095aad81f46",
+    "URCA_SOURCE_REUSE_INVENTORY_MANIFEST.json": "87dd647943f8c8c6ef56cb91fb103d384cb8af98bd0fd3ae3996b60476f78af5",
+    "URCA_U0_COMPLETION_VALIDATION.json": "b39aa57af9b9c9dd6d6a2f454d11e5a1336fcce981bc59bef552ef24ca128d27",
+    "URCA_U1_1_VALIDATION.json": "5726f785c691dd842dd951f2c9d01f35d377a8da338326b6e7b104a554b56ad7",
+    "URCA_U1_1_VOCABULARY.md": "c8b9d7d583846ce9bc64b7d8050d9303bc75d39513edaf723849af14d77441e9",
+    "URCA_U1_2_CONTEXT.md": "2a0afeab66de2c04e22b4b400c355c4ef4933c231e5ebebef62101dd455ee657",
+    "URCA_U1_2_VALIDATION.json": "275e1492c9cd8d0da24b5c11c4dbe6918bb83f3212d2441ddc916491b24d2199",
+    "integrations/urca/context/README.md": "efde1f4a39fb6532597a20be8f309dd32dd7de231b3c9929984c100d2197e016",
+    "integrations/urca/context/cases.py": "dd62e76279d4134cf26b59de869a81c534dc65a7c579b7236a54b67a633c1296",
+    "integrations/urca/context/check.py": "a9f086a7815f7837a1b4017eb2f98a71b3897c908893141233c2d72e8cbd484f",
+    "integrations/urca/context/check_mutations.py": "cd9e86c589b7ab418b6d539cb0779c34f1ae4826511ea67026c8fa8bcc5f9f1c",
+    "integrations/urca/context/check_packages.py": "8238fc12bd1d7ea357299905e16ec05788bc068838cfe63291aa4afb9de0e748",
+    "integrations/urca/context/contracts.py": "137f9d948e8f05db94a33567808642fd8b181d0472d7ffdf4da59b142e5b3062",
+    "integrations/urca/context/contracts_test.py": "e42882fd19f40c98725b87b76a0d80fb0fa477293fae4d000854130ad0327155",
+    "integrations/urca/context/reference.py": "b98ed6aea4052f6fff6e40989c4bd3f0e968cfe414a9208774fda40c6989da54",
+    "integrations/urca/context/reference_test.py": "2b1c692ce73ac269113e315adab9d2274674d145398afe3d3ed994495d0297c9",
+    "integrations/urca/context/verify.py": "7cef8ba093bb4b452ce562622200e2d5cd35d8bfe805dd394617bd49a662a642",
+    "integrations/urca/evidence/u12/checks.json": "c2e63d193852586e10ebf6f10ae590e908b0f672d675205978340e7349ac30c7",
+    "integrations/urca/evidence/u12/context-sdk-bundle.json": "2f0020f2ad2bf3a34dbd2a80e32ae417b7ab7c70fc4041b98cac36942ba91e69",
+    "integrations/urca/evidence/u12/mutations-baseline.log": "04c5707cb97381638d9fd2b7b246ffbefae1e5f3bcf1b3b69947e4e60f1ec893",
+    "integrations/urca/evidence/u12/mutations-binding_revision.log": "0f6a7d16100242f0a6761099ca6baca90ae021c7546279683e652b5b166d1649",
+    "integrations/urca/evidence/u12/mutations-binding_scope.log": "c5096b0b94505851d33844dd7ebfa28a4f7bc59a2889979c71b0e7403d91332b",
+    "integrations/urca/evidence/u12/mutations-context_revision.log": "9021222c4e9426670ba102a104fc4c9a2563823d275ed6d7e7641f6f13ca1edb",
+    "integrations/urca/evidence/u12/mutations-correspondence_currentness.log": "c2cbf0a7c53e5b927361c377906b5c7c716657aba989607637cd1dcbb4957c25",
+    "integrations/urca/evidence/u12/mutations-current_access.log": "438c7d69a29d582225298a342d4026b7ad0393b489d164afd9cf0a24915c7236",
+    "integrations/urca/evidence/u12/mutations-descriptor_dependencies.log": "fd1e272b8c8e2d8e562f32ae4f14d2a0c8d6c5daddb8809948c5370f0b4399ca",
+    "integrations/urca/evidence/u12/mutations-historical_assertion.log": "e9693d0239f22a2615fcfdfc66a4805fcf69844bd62468af5dad2625e072babd",
+    "integrations/urca/evidence/u12/mutations-historical_live_lookup.log": "4f6e71bf5bf33b889846d23ec21463cbf11c1a29af27305af8cc3f1df5c262da",
+    "integrations/urca/evidence/u12/mutations-historical_required_project.log": "cc1e905b8c7479e606faa52eae480375c1dea1abcd95b5fdabc954f36c928892",
+    "integrations/urca/evidence/u12/mutations-historical_scope.log": "4abe4d08130a0dccf96e9861ade18ddca6779bd4707812879f424793b7de7774",
+    "integrations/urca/evidence/u12/mutations-known_artifact_mismatch.log": "f5156ad4db331fdc1b3b1f6d9d13efb13d826cf91778152ba37ebd9355fc45cc",
+    "integrations/urca/evidence/u12/mutations-library_root.log": "c0bcd3961d7bd843299729b2fa061c7632b95b6fdaeb3810fce767469ef8de65",
+    "integrations/urca/evidence/u12/mutations-live_unknown_control.log": "3f620e00e35c065465b8761eb99b005cdc1ca5bf7b2679b88daace6a2610a92d",
+    "integrations/urca/evidence/u12/mutations-native_attestation.log": "39d770ebfe41c7001e5a262389ed0c3b78da82938e0754e8238fdc6a01de326d",
+    "integrations/urca/evidence/u12/mutations-native_coordination_claim.log": "238254f09d556e0de353e714022fff3fa526a3be01a311e6e8dd4b6a0da419f8",
+    "integrations/urca/evidence/u12/mutations-native_currentness.log": "8ba5f5211db690a2afab5d4a581f03bddb63cefd39dc9d482dbcd5b54b8c88c1",
+    "integrations/urca/evidence/u12/mutations-native_exclusivity.log": "2f3bf17946b28f4278f245d6673db9042fa562ae3d16fc9bbe161f0f77a6bde7",
+    "integrations/urca/evidence/u12/mutations-ownership_mutation.log": "89dd93da89808ecc43ed6cac05eb66e9313c489825bd7bc808dcf2b404c64843",
+    "integrations/urca/evidence/u12/mutations-partition_basis.log": "9ab0ae0e49b0cf4a5964300963ff5b21f0747b185e7832d3dea85bc6312fb5d4",
+    "integrations/urca/evidence/u12/mutations-registry_shape.log": "b927f2c1f2e98dfaeeb6340b2094ca9ccae1de42653be9447ec5ee672a1369bd",
+    "integrations/urca/evidence/u12/mutations-resource_busy.log": "12e700871a0c48a4a71da07f2d57bded8905c4011385442ec7b4276ade3362fa",
+    "integrations/urca/evidence/u12/mutations-resource_quarantine.log": "1fcb4204e4b34a5a52d3061b678b68367fd571dfea5ededadfb98d0b188694a2",
+    "integrations/urca/evidence/u12/mutations-revision_vocabulary.log": "df3b7dc7411e3b170ca059af3b1d91fb935211347769a18cf97acc717a6bac32",
+    "integrations/urca/evidence/u12/mutations-unknown_partition.log": "db525440e7f3b268cf7095632271ed20cc14d6ce0d6f00f5534e649a006511b4",
+    "integrations/urca/evidence/u12/mutations-unverified_permission.log": "e1c4ebae0a6929a4da7d2daf4ece276cb23d0fd390e02cf951a401a51521c955",
+    "integrations/urca/evidence/u12/mutations-verified_nullable_generation.log": "50d00183553858d003453a0d52e97a58454bc47133347ee7fb232638e563c20a",
+    "integrations/urca/evidence/u12/mutations.json": "1d2a27343b1621668d041feeb8d70f2d4c736cc3d7a47bd3193e849304b4341d",
+    "integrations/urca/evidence/u12/package-controls-common_import_drift.log": "583d1d8eda55c5ce1c39dcfaef5f78873988ee05773f0791129d9e83316c401a",
+    "integrations/urca/evidence/u12/package-controls-common_profile_weakening.log": "e4a3ca03bd9143fcfff3eb0f853196c04deb89d87bd8e6a589f7f77334ae3ea8",
+    "integrations/urca/evidence/u12/package-controls-context_reference_cycle.log": "fa39890bb3beb5ca96ffafcf6883d25d4d9b7b3a71a88ed1fc86e036f3a62254",
+    "integrations/urca/evidence/u12/package-controls-context_whitespace.log": "0f68220dfaebec09d146e58208b730c87ac79cf2fa9da5d9eac0111926f38153",
+    "integrations/urca/evidence/u12/package-controls-duplicate_schema_identity.log": "6c64067a3b263919041e9d207ecf5b16eae4dd5e4b2087eb11500f5249086969",
+    "integrations/urca/evidence/u12/package-controls-remote_context_reference.log": "8491a2358714f83db95fb1a8040ffb31edcebbdb75fa0c3649026ca0ecc04c05",
+    "integrations/urca/evidence/u12/package-controls.json": "d5289abab66eb0399356a78c40c79828190019bb5422d9af122ca202f11abdcb",
+    "integrations/urca/evidence/u12/proof-inputs.json": "41c0fc6dc04db168e89d684cded91a4ef32e1ad7edf69c2d3d1cb71f0a33b884",
+    "integrations/urca/evidence/u12/protected-inputs.json": "8ab8495e43b0c24b8397c422ce031db3fd8232d901fa56f27cbcd5de0fee0862",
+    "integrations/urca/evidence/u12/tests.log": "e52eb051fde8d259b64caf4263be3fd85ca446aaeb5a928315c6e3e6904a58d5",
+    "integrations/urca/evidence/u12/u11-verification.json": "d17e1a6f9d16d6db03d5804d2f9671c69b1b960d887f3aaa480782b69dabc56e",
+    "integrations/urca/vocabulary/check.py": "3e31186755d687fcb23b88b2c49060c2a8eacc715bccc26778d006210bcb315e",
+    "integrations/urca/vocabulary/wire.py": "2db12b423d3649a3995cde6fde5d4f1202f703b00095afe6b9e2e3c12353c4f6",
+    "urca/contracts/v0/common.schema.json": "de237be8fd621ad68569b4aaf154ee83c820426a02eec0bcbde65c8cff4bc17e",
+    "urca/contracts/v0/compatibility.md": "9ae0cfa13126ede8346027699150cbde81ac625dfc5164eb103c0e33a2cff5f8",
+    "urca/contracts/v0/context-and-ownership.md": "9b9ec54f8d7b868902baac711a298e687caa81a1be183591d9bbbf790a9e1f08",
+    "urca/contracts/v0/context-manifest.json": "e984637296d24bd27a122eef73b27998be75a737913047107673bb3141a4ec12",
+    "urca/contracts/v0/context.schema.json": "7148c1760d7418051a72fb4276134f51fb2295664cbe9356ed273d03926c0aca",
+    "urca/contracts/v0/fixtures/context-registry.json": "fc178c5ad8c063c7988f9af055de9386728652cafc8721c8ea590eb32d0cc7bc",
+    "urca/contracts/v0/fixtures/context-vectors.json": "4952eed57b8bec2c074674f8ea393a19038ac5cc85fda6fa5a4dc253effdb144",
+    "urca/contracts/v0/fixtures/vocabulary-vectors.json": "02d4f4e2b92a74236c5a3d60a7f9e7a7485d5747c61c3bba3c32c4389ea21af0",
+    "urca/contracts/v0/json-profile.json": "40dd8c2a24d6e1cfa20e87a4a348712291d8480cc02606c18ab7b5474f778f52",
+    "urca/contracts/v0/manifest.json": "1086dcecb6f8782ec95e18bda90e003ceba06b026e9818e5b584274615004c9a"
+  },
+  "artifact_sha256": {
+    "URCA_U1_3_AUTHORITY.md": {
+      "bytes": 6683,
+      "sha256": "8c04783a7a53c8bcabffa49eaf881a0012b28772a8e1207569087b6f7e931e8a"
+    },
+    "integrations/urca/authorization/README.md": {
+      "bytes": 3740,
+      "sha256": "364b554c6c110cdaa31f8c9636ff96b456c54e1df8c127490e7bcc8d66e9d561"
+    },
+    "integrations/urca/authorization/cases.py": {
+      "bytes": 574,
+      "sha256": "78198c3c79710586d456a56c0bef2323e33790c09c439722be9e725140d0beca"
+    },
+    "integrations/urca/authorization/check.py": {
+      "bytes": 6193,
+      "sha256": "9b725fe203b94e4ee39c92e58e58deb91ad280a076dd485e5beb26ba5d66396b"
+    },
+    "integrations/urca/authorization/check_mutations.py": {
+      "bytes": 12012,
+      "sha256": "fb45e46b6aaf9b3663dcc5aebefd38a73fcbdd66e9b2f9cb6285fbd1cf6bf03d"
+    },
+    "integrations/urca/authorization/contracts.py": {
+      "bytes": 1117,
+      "sha256": "2a3e49e777accef21c8dc04830a3489eab43c64083de3ac3eabb3825f0e0dbb4"
+    },
+    "integrations/urca/authorization/contracts_test.py": {
+      "bytes": 597,
+      "sha256": "a116407aa44e1a181a27441ddb3c61490734bf564ae277f993454a79386def2e"
+    },
+    "integrations/urca/authorization/reference.py": {
+      "bytes": 7405,
+      "sha256": "bfa6ed7c3d881aa34634b20c118d72ca33e68932853edf0048a05d9766983daa"
+    },
+    "integrations/urca/authorization/reference_test.py": {
+      "bytes": 495,
+      "sha256": "dc56ce52394f1f7ea46e4860554785e913b8261ae8c6c00103a484f3174a37b2"
+    },
+    "integrations/urca/authorization/verify.py": {
+      "bytes": 3785,
+      "sha256": "997a2a6c5b34c1d5316435cc3a2625d4b4cbc9d0d2ba5f8e175c026ea52f10ef"
+    },
+    "integrations/urca/evidence/u13/authority-sdk-bundle.json": {
+      "bytes": 46646,
+      "sha256": "b5443f7ecea3f043e767d31a1883190767b9ec26aeafd6ed8d97064191df0765"
+    },
+    "integrations/urca/evidence/u13/checks.json": {
+      "bytes": 17770,
+      "sha256": "2346bc73f3437f7042398508e3712a093eeb6164335cb84829c96ed9d69632f8"
+    },
+    "integrations/urca/evidence/u13/mutations-actual_effects.log": {
+      "bytes": 1850,
+      "sha256": "7f23966a9f8721ac7e343b3c0774a6d945b5568f597cfc8fd5c5f975f332c873"
+    },
+    "integrations/urca/evidence/u13/mutations-attenuation.log": {
+      "bytes": 1928,
+      "sha256": "4814ff61e7e9d158119dda48e77886d70521c81b826826e83791bb296d2ec179"
+    },
+    "integrations/urca/evidence/u13/mutations-baseline.log": {
+      "bytes": 101,
+      "sha256": "716b4437091e9ad3fef6cf8e9a69166230a2d2b1b423180f39dc6aece75f38d8"
+    },
+    "integrations/urca/evidence/u13/mutations-cancel_right_required.log": {
+      "bytes": 801,
+      "sha256": "a12e16a500ecf72cce2348e045f0ed1aa58f430815bd3858bc7d50a935280afd"
+    },
+    "integrations/urca/evidence/u13/mutations-catalog.log": {
+      "bytes": 966,
+      "sha256": "166337982a9622789d24d3c551fd7f56f45a999caa76628c223ed5205862a395"
+    },
+    "integrations/urca/evidence/u13/mutations-clock.log": {
+      "bytes": 961,
+      "sha256": "74f0ed04b624f87aa6221070dd5fdf4cb0233ed96f0d482f429d7f3fa0cdd099"
+    },
+    "integrations/urca/evidence/u13/mutations-compact_encoding.log": {
+      "bytes": 1861,
+      "sha256": "1fd7fd1f40fd7bce58e1122cfa9779ed098e844a678ad52d169a96dc593c0dbd"
+    },
+    "integrations/urca/evidence/u13/mutations-grant_currentness.log": {
+      "bytes": 6081,
+      "sha256": "821c08e98776c473d85dced6094a0c2df8028d113f2a3aaa129dbfbcaa1716ec"
+    },
+    "integrations/urca/evidence/u13/mutations-issuer_audience.log": {
+      "bytes": 2935,
+      "sha256": "1f9945f2222ab405ea51bfcde0fb3273be3d0636564a110c7e664b7c0185aa68"
+    },
+    "integrations/urca/evidence/u13/mutations-jti_revocation.log": {
+      "bytes": 952,
+      "sha256": "0020763cf239269810bd5065d625ddac126f59ca2b7a91ed6b0819e3a9be544e"
+    },
+    "integrations/urca/evidence/u13/mutations-key_material_validation.log": {
+      "bytes": 1825,
+      "sha256": "774ea7e30d0ed1808a64b49354d641d41c6872c69f952fcdda3606e0377a8df2"
+    },
+    "integrations/urca/evidence/u13/mutations-key_revocation.log": {
+      "bytes": 1782,
+      "sha256": "ca6583b48807c8967964f481c243081996b8c500069bcd71a14f3d6a20cb7d24"
+    },
+    "integrations/urca/evidence/u13/mutations-key_scope.log": {
+      "bytes": 2623,
+      "sha256": "ef965cbaa0c12d1aa13760bbfa078b995bc7d6349e70e1ff4ef48c243e336845"
+    },
+    "integrations/urca/evidence/u13/mutations-key_shape.log": {
+      "bytes": 957,
+      "sha256": "3e0c40494ae12c3408421e11d020810f3ca69e266283a21d552bc4ac651b4fd9"
+    },
+    "integrations/urca/evidence/u13/mutations-library_root.log": {
+      "bytes": 802,
+      "sha256": "488313dfea76ddc048941e3f259f13f4ddc3169911fa9627ea96edd9b225815f"
+    },
+    "integrations/urca/evidence/u13/mutations-lifetime.log": {
+      "bytes": 2735,
+      "sha256": "5aba8f3073a4a02b0288a11f97ad023f155aeafc8ad46d076d472a147bba5ae9"
+    },
+    "integrations/urca/evidence/u13/mutations-live_scope.log": {
+      "bytes": 4420,
+      "sha256": "7141c1f75c77f34af2bc7ae9cc2280c649bcf2da6cf3db522872b56b664cfa50"
+    },
+    "integrations/urca/evidence/u13/mutations-management_bytes.log": {
+      "bytes": 1040,
+      "sha256": "9a45c46435879b973a298f21d91c6c5703438f68d3a8d04620fa7da3fe597036"
+    },
+    "integrations/urca/evidence/u13/mutations-management_cas.log": {
+      "bytes": 2681,
+      "sha256": "59eb36e93d474cd53e609b9dcfd47d792cc12f2dbabf5444fce2c53890fff2bb"
+    },
+    "integrations/urca/evidence/u13/mutations-management_headers.log": {
+      "bytes": 3008,
+      "sha256": "102675cb3b39a5a5daaa7aa1c4201370fea11225eb7038db0dce7bbf78eee94f"
+    },
+    "integrations/urca/evidence/u13/mutations-management_route.log": {
+      "bytes": 2995,
+      "sha256": "791ee8de621106a77301fa7814253c719cc5509e0d551874dfef1405dcc744f3"
+    },
+    "integrations/urca/evidence/u13/mutations-management_shape.log": {
+      "bytes": 2070,
+      "sha256": "d8c55a94dd0befebcf870a1f0af140c1ea49a78b504a8e76b7e5a626f20bc49c"
+    },
+    "integrations/urca/evidence/u13/mutations-management_transition.log": {
+      "bytes": 976,
+      "sha256": "53e470fc2d82c29a60351c4f8f55ac95eb666d0a882b1d1d0e0ac44099635a2f"
+    },
+    "integrations/urca/evidence/u13/mutations-management_unknown_control.log": {
+      "bytes": 1781,
+      "sha256": "19cc99a16684ba4ae51e121a891d0c9e7186fa8c0c87f3654e6e49536e05190a"
+    },
+    "integrations/urca/evidence/u13/mutations-principal_currentness.log": {
+      "bytes": 1838,
+      "sha256": "d6fc43c5d159baf1057c838e472c79366c7401662770d6f7cc5c16f3ee1588f4"
+    },
+    "integrations/urca/evidence/u13/mutations-principal_scope.log": {
+      "bytes": 2686,
+      "sha256": "06bfa3aae40410362a6e13e5b08cde3b961d6b4064a98391526c403f9fecc770"
+    },
+    "integrations/urca/evidence/u13/mutations-private_jwk.log": {
+      "bytes": 1476,
+      "sha256": "98b2c353ccbf4d44a2df1ec35d9f18ea477a4c2c3a831d204423c2447f36704f"
+    },
+    "integrations/urca/evidence/u13/mutations-project.log": {
+      "bytes": 1854,
+      "sha256": "8f5052417857dad44348f21b748ab5e915ae6534a322126d7270f0b6d5751306"
+    },
+    "integrations/urca/evidence/u13/mutations-qualification.log": {
+      "bytes": 2456,
+      "sha256": "94698b7a6b32ff7cb3e8a9cdd3c7c1937cc1a18ad5a920498d04c31b9e11a6b8"
+    },
+    "integrations/urca/evidence/u13/mutations-reconciliation_is_review_only.log": {
+      "bytes": 1009,
+      "sha256": "b2b5f8674423952747e89c64647b31e286f5863b13ddfe990eb054719e56c712"
+    },
+    "integrations/urca/evidence/u13/mutations-record_owner.log": {
+      "bytes": 2718,
+      "sha256": "c853aca9b9f1dba1d97328752b4756b6f2ee4367466d165fcaf7d1c53dc2a282"
+    },
+    "integrations/urca/evidence/u13/mutations-record_pin.log": {
+      "bytes": 2709,
+      "sha256": "f4e85a7eef7c3f1559754321c1883b78689c323a7d0f8132bda0c9a9c4e35242"
+    },
+    "integrations/urca/evidence/u13/mutations-record_pin_attenuation.log": {
+      "bytes": 962,
+      "sha256": "337e901d0879e3972487aebf2417da8460297511689c8f97f87bb1ec5d123e19"
+    },
+    "integrations/urca/evidence/u13/mutations-record_project.log": {
+      "bytes": 5325,
+      "sha256": "8bdca80ebac4dda94044ef433df92f0d392eae18cd3571fc820d3f6513366d86"
+    },
+    "integrations/urca/evidence/u13/mutations-record_scope_attenuation.log": {
+      "bytes": 964,
+      "sha256": "300b7190fa24a86929a1d78e6348485015ee760bf67c975c1ad17ea54f67e52a"
+    },
+    "integrations/urca/evidence/u13/mutations-registry_shape.log": {
+      "bytes": 981,
+      "sha256": "ae4b3e67f23d3a91daf177d11e169422b75739876d2d59d0dda916d2b4712ac9"
+    },
+    "integrations/urca/evidence/u13/mutations-retained_effect.log": {
+      "bytes": 962,
+      "sha256": "5f2717e372cd608e6410482d4c59cf814b2a7baceddfe7491c7aa25ab41beb28"
+    },
+    "integrations/urca/evidence/u13/mutations-signature.log": {
+      "bytes": 3536,
+      "sha256": "d249005775cde1575212db8b2ac77b8756e99c6be4efab975405f315de91a41e"
+    },
+    "integrations/urca/evidence/u13/mutations-sink_scope.log": {
+      "bytes": 966,
+      "sha256": "51a73fef9fc916f922cd1448d17576b8b02f3bf858e74e253892e3265340038b"
+    },
+    "integrations/urca/evidence/u13/mutations-sink_shape.log": {
+      "bytes": 953,
+      "sha256": "66418fd1cc782898be6683b7683729522c977ab9df773e86759fee1cdfe33ab8"
+    },
+    "integrations/urca/evidence/u13/mutations-state_preservation.log": {
+      "bytes": 16392,
+      "sha256": "6d5413bae4301e926482597e23de6ce7fdb86280c5600e0d80214a3c79cc2033"
+    },
+    "integrations/urca/evidence/u13/mutations-token_currentness.log": {
+      "bytes": 3471,
+      "sha256": "8efc8877af2f9da1644ea6c8fcf8c0a035bc4e3c75ee40b21d730bcfa13b4c92"
+    },
+    "integrations/urca/evidence/u13/mutations-token_shape.log": {
+      "bytes": 4400,
+      "sha256": "cdce0de97a08310e3ba7261c734bd6488e787bacdd0337e958131b1a8e528906"
+    },
+    "integrations/urca/evidence/u13/mutations-tool_right.log": {
+      "bytes": 4374,
+      "sha256": "8b61e59ab4fb2eedce521c36ea83625653858d5f5501a7f07642f272f6dfcf1d"
+    },
+    "integrations/urca/evidence/u13/mutations-unix_peer.log": {
+      "bytes": 2712,
+      "sha256": "cb83cd6143e147ee90ea8ad64dd78f6124294188213e9e8de9dbae0c29bf5c75"
+    },
+    "integrations/urca/evidence/u13/mutations-unknown_claim.log": {
+      "bytes": 2331,
+      "sha256": "eb60a9098d8b667dee15a2929af80ae416da0255b8fff907f7ad944587f5985e"
+    },
+    "integrations/urca/evidence/u13/mutations-unknown_key_url.log": {
+      "bytes": 5067,
+      "sha256": "18bca1d377de7ef368dc09ff53d9480b23b45844ad29f0d31ddc9ce2640005a4"
+    },
+    "integrations/urca/evidence/u13/mutations.json": {
+      "bytes": 4563,
+      "sha256": "2195bd8e5376d502b6aa780cb28778bba628ce49bf9357507889328720263b3d"
+    },
+    "integrations/urca/evidence/u13/package-controls-authority_whitespace.log": {
+      "bytes": 973,
+      "sha256": "ce07c7ff626199483576987261eebf3a2f42d2609c37c07e454fae8d07e6ec57"
+    },
+    "integrations/urca/evidence/u13/package-controls-common_import.log": {
+      "bytes": 788,
+      "sha256": "20d2df4770009dc47b744ece3d6604e932c1f2bda6c7764af35958c2c0fe863e"
+    },
+    "integrations/urca/evidence/u13/package-controls-context_import.log": {
+      "bytes": 556,
+      "sha256": "7f27cb9fdea0e3dfd0637f7a64a9973f9502d21adc11903147d2e45e616dde30"
+    },
+    "integrations/urca/evidence/u13/package-controls-context_payload.log": {
+      "bytes": 1094,
+      "sha256": "eb398d470b24a65aee43732ebc14c9a6e2cb7645a3d8b9b64b4eff431d6ebb53"
+    },
+    "integrations/urca/evidence/u13/package-controls-duplicate_identity.log": {
+      "bytes": 1494,
+      "sha256": "84b71428a90c2ce6d14cc918cb9dc9db4da1413fbc5dc6035d9d8dbb612ea01e"
+    },
+    "integrations/urca/evidence/u13/package-controls-management_whitespace.log": {
+      "bytes": 974,
+      "sha256": "9ce093c67fe0dbef1bbb33542fcae040e6dfe2d300fc08437e61ec19cd5fde7a"
+    },
+    "integrations/urca/evidence/u13/package-controls-reference_cycle.log": {
+      "bytes": 1090,
+      "sha256": "ceb24058bf99b4af6be64e390b1d95c181bbb4db284b0359b54bf937a8ce7b63"
+    },
+    "integrations/urca/evidence/u13/package-controls-remote_reference.log": {
+      "bytes": 1202,
+      "sha256": "7e9a3d2cf7168f10b372decbdf6f21a5110eb922473dd09c295cccb41c5939ef"
+    },
+    "integrations/urca/evidence/u13/package-controls.json": {
+      "bytes": 799,
+      "sha256": "91052217e23ee9c7f4f47f2d2dc5b02c13d810fccbff6e4ae081a85320e05901"
+    },
+    "integrations/urca/evidence/u13/proof-inputs.json": {
+      "bytes": 1873,
+      "sha256": "a59065abd323c95cee44fa7617e6d0bfaf7ad0f4a5c8a10364fe1862aca8bf55"
+    },
+    "integrations/urca/evidence/u13/protected-inputs.json": {
+      "bytes": 6439,
+      "sha256": "8ab8495e43b0c24b8397c422ce031db3fd8232d901fa56f27cbcd5de0fee0862"
+    },
+    "integrations/urca/evidence/u13/tests.log": {
+      "bytes": 460,
+      "sha256": "90de4c2de431a97398da24136f34e631a9c7eef42c997a613a1b6392e3e51fc6"
+    },
+    "integrations/urca/evidence/u13/u11-verification.json": {
+      "bytes": 373,
+      "sha256": "d17e1a6f9d16d6db03d5804d2f9671c69b1b960d887f3aaa480782b69dabc56e"
+    },
+    "integrations/urca/evidence/u13/u12-verification.json": {
+      "bytes": 338,
+      "sha256": "e5ec5f5d83b1cc7873fad65357f6c0a3252fadc9b89eaeae523a133c981922c4"
+    },
+    "urca/contracts/v0/authority-and-management.md": {
+      "bytes": 17880,
+      "sha256": "c0d3cf3e2d84a44341bfd7fb7b38975ad5b1fcbe035b35f8880c68c7fd3cd02d"
+    },
+    "urca/contracts/v0/authority-manifest.json": {
+      "bytes": 1516,
+      "sha256": "2dff92389ba81b8f4ee240c94ca0c775414d4a4f73faad76d4ccc27d60eb3f99"
+    },
+    "urca/contracts/v0/authority.schema.json": {
+      "bytes": 10065,
+      "sha256": "8b900743da40123d1eed73b961ef7a497e15d64a13f4a6f34ec2af8ba89c422f"
+    },
+    "urca/contracts/v0/fixtures/authority-registry.json": {
+      "bytes": 7539,
+      "sha256": "2d0afb26b4b93f7c1d6bc6782e5a85f37ff16f1ce7a2536d6c8db84f4dcd2a3a"
+    },
+    "urca/contracts/v0/fixtures/authority-vectors.json": {
+      "bytes": 209402,
+      "sha256": "ca88e94070775974a9004c59d98136b1a479f6f0b36db50b2465aed767bac351"
+    },
+    "urca/contracts/v0/management.schema.json": {
+      "bytes": 18149,
+      "sha256": "e40f1906bc1cb9897919e4f232b00485f8972ef4e9f498436625b50108798e0a"
+    }
+  }
+}

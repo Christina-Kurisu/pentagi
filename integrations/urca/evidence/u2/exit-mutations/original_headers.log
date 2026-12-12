@@ -1,0 +1,5 @@
+--- FAIL: TestManagement_Management_RealPeerBoundsAuditAndStaleSocket (0.01s)
+    management_test.go:91: oversized original headers reached management
+FAIL
+FAIL	urca/internal/platform	0.014s
+FAIL

@@ -1,0 +1,192 @@
+[
+  {
+    "name": "operation_get",
+    "arguments": {
+      "context": {
+        "project_ref": "r2-owned-fixture",
+        "artifact_ref": "r2-observe-x64",
+        "environment_ref": "r2-windows-vm",
+        "provider_binding_ref": "r2-rea-ida",
+        "binding_revision": "1"
+      },
+      "selector": {
+        "client_operation_key": "r2-fixture-analysis-1"
+      }
+    },
+    "label": "initial",
+    "sdk_result_sha256": "058df16dd85b3596ff5e74a5a8a67059a0b54fa755946742564ae7e4129f233d"
+  },
+  {
+    "name": "evidence_read",
+    "arguments": {
+      "context": {
+        "project_ref": "r2-owned-fixture",
+        "artifact_ref": "r2-observe-x64",
+        "environment_ref": "r2-windows-vm",
+        "provider_binding_ref": "r2-rea-ida",
+        "binding_revision": "1"
+      },
+      "evidence_ref": "fe-a0b1d8a5a8148ebf3b4f29e6ee34c855fa1e758286b314b04bb80dc9fb40a529",
+      "offset": 0,
+      "limit": 16384,
+      "expected_sha256": "a0b1d8a5a8148ebf3b4f29e6ee34c855fa1e758286b314b04bb80dc9fb40a529"
+    },
+    "label": "evidence-0",
+    "sdk_result_sha256": "b2572479237736ff017a50f6d84bb8f2a29295a345dd84be8597f51117206466"
+  },
+  {
+    "name": "evidence_read",
+    "arguments": {
+      "context": {
+        "project_ref": "r2-owned-fixture",
+        "artifact_ref": "r2-observe-x64",
+        "environment_ref": "r2-windows-vm",
+        "provider_binding_ref": "r2-rea-ida",
+        "binding_revision": "1"
+      },
+      "evidence_ref": "fe-a0b1d8a5a8148ebf3b4f29e6ee34c855fa1e758286b314b04bb80dc9fb40a529",
+      "offset": 16384,
+      "limit": 16384,
+      "expected_sha256": "a0b1d8a5a8148ebf3b4f29e6ee34c855fa1e758286b314b04bb80dc9fb40a529"
+    },
+    "label": "evidence-1",
+    "sdk_result_sha256": "389d674791c7b7a2eb3dc302ee5ea8b0d27579d5caafbdb72c0f3290646de261"
+  },
+  {
+    "name": "evidence_read",
+    "arguments": {
+      "context": {
+        "project_ref": "r2-owned-fixture",
+        "artifact_ref": "r2-observe-x64",
+        "environment_ref": "r2-windows-vm",
+        "provider_binding_ref": "r2-rea-ida",
+        "binding_revision": "1"
+      },
+      "evidence_ref": "fe-a0b1d8a5a8148ebf3b4f29e6ee34c855fa1e758286b314b04bb80dc9fb40a529",
+      "offset": 32768,
+      "limit": 16384,
+      "expected_sha256": "a0b1d8a5a8148ebf3b4f29e6ee34c855fa1e758286b314b04bb80dc9fb40a529"
+    },
+    "label": "evidence-2",
+    "sdk_result_sha256": "9b732d9e4198e5b4dd2bc0bae65990983b04ddf9b578f9a39e490acd4b9b381f"
+  },
+  {
+    "name": "evidence_read",
+    "arguments": {
+      "context": {
+        "project_ref": "r2-owned-fixture",
+        "artifact_ref": "r2-observe-x64",
+        "environment_ref": "r2-windows-vm",
+        "provider_binding_ref": "r2-rea-ida",
+        "binding_revision": "1"
+      },
+      "evidence_ref": "fe-a0b1d8a5a8148ebf3b4f29e6ee34c855fa1e758286b314b04bb80dc9fb40a529",
+      "offset": 49152,
+      "limit": 16384,
+      "expected_sha256": "a0b1d8a5a8148ebf3b4f29e6ee34c855fa1e758286b314b04bb80dc9fb40a529"
+    },
+    "label": "evidence-3",
+    "sdk_result_sha256": "866eadc0c4f8ffb4b51b69b3f2b3d21717ef74b0ed9d2c72ca94c18be47a68ad"
+  },
+  {
+    "name": "artifact_inspect",
+    "arguments": {
+      "profile_id": "urca-file-analysis-v1",
+      "intent_codec": "urca-file-intent-v1",
+      "client_operation_key": "r2-fixture-analysis-1",
+      "capability": {
+        "alias": "artifact_inspect",
+        "capability_id": "urca.artifact.inspect",
+        "contract_version": "1.0.0",
+        "schema_sha256": "c79a6b8297e1e8ad04c248f158ad8ddb86333bcdb0b0e86b8367d6db88ce706e"
+      },
+      "context": {
+        "project_ref": "r2-owned-fixture",
+        "artifact_ref": "r2-observe-x64",
+        "environment_ref": "r2-windows-vm",
+        "provider_binding_ref": "r2-rea-ida",
+        "binding_revision": "1"
+      },
+      "arguments": {
+        "procedure": "FixtureProbe"
+      },
+      "bounds": {
+        "operation_timeout_ms": 180000,
+        "max_inline_bytes": 16384
+      },
+      "delivery": {
+        "wait_ms": 0
+      }
+    },
+    "label": "duplicate",
+    "sdk_result_sha256": "058df16dd85b3596ff5e74a5a8a67059a0b54fa755946742564ae7e4129f233d"
+  },
+  {
+    "name": "artifact_inspect",
+    "arguments": {
+      "profile_id": "urca-file-analysis-v1",
+      "intent_codec": "urca-file-intent-v1",
+      "client_operation_key": "r2-fixture-analysis-1",
+      "capability": {
+        "alias": "artifact_inspect",
+        "capability_id": "urca.artifact.inspect",
+        "contract_version": "1.0.0",
+        "schema_sha256": "c79a6b8297e1e8ad04c248f158ad8ddb86333bcdb0b0e86b8367d6db88ce706e"
+      },
+      "context": {
+        "project_ref": "r2-owned-fixture",
+        "artifact_ref": "r2-observe-x64",
+        "environment_ref": "r2-windows-vm",
+        "provider_binding_ref": "r2-rea-ida",
+        "binding_revision": "1"
+      },
+      "arguments": {
+        "procedure": "OtherFunction"
+      },
+      "bounds": {
+        "operation_timeout_ms": 180000,
+        "max_inline_bytes": 16384
+      },
+      "delivery": {
+        "wait_ms": 20000
+      }
+    },
+    "label": "conflict",
+    "sdk_result_sha256": "c47c5389ef27c24ddab1b3015cbf5f9c4c7556c9f21af75c8f03387826b825cf"
+  },
+  {
+    "name": "operation_get",
+    "arguments": {
+      "context": {
+        "project_ref": "r2-owned-fixture",
+        "artifact_ref": "another-artifact",
+        "environment_ref": "r2-windows-vm",
+        "provider_binding_ref": "r2-rea-ida",
+        "binding_revision": "1"
+      },
+      "selector": {
+        "client_operation_key": "r2-fixture-analysis-1"
+      }
+    },
+    "label": "wrong-context",
+    "sdk_result_sha256": "36da88794562c28cac40e785152f137f940d4727fea1d768571a2d3254a06ad9"
+  },
+  {
+    "name": "evidence_read",
+    "arguments": {
+      "context": {
+        "project_ref": "r2-owned-fixture",
+        "artifact_ref": "r2-observe-x64",
+        "environment_ref": "r2-windows-vm",
+        "provider_binding_ref": "r2-rea-ida",
+        "binding_revision": "1"
+      },
+      "evidence_ref": "fe-a0b1d8a5a8148ebf3b4f29e6ee34c855fa1e758286b314b04bb80dc9fb40a529",
+      "offset": 0,
+      "limit": 100,
+      "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "label": "wrong-digest",
+    "sdk_result_sha256": "3510918da8ba8ae1c3a63c78c9a5cca1c0e4778d29cb92b38d5580f38aa91050"
+  }
+]

@@ -1,0 +1,423 @@
+[
+  {
+    "name": "URCA_NATIVE_MARKER_capture",
+    "tool": "operation.observe",
+    "port": 18732,
+    "alias": "alice",
+    "arguments": {
+      "project_ref": "project-a",
+      "research_session_ref": "research-a",
+      "context_revision": "1",
+      "binding_revision": "1",
+      "version": "1",
+      "client_key": "URCA_NATIVE_MARKER_capture",
+      "payload": "URCA_ARGUMENT_MARKER_capture",
+      "budget_ms": 5000,
+      "wait": true
+    },
+    "response": {
+      "status": 200,
+      "curl_exit": 0,
+      "headers": {
+        "content-type": "text/event-stream",
+        "cache-control": "no-cache",
+        "transfer-encoding": "chunked",
+        "date": "Thu, 10 Dec 2026 04:30:30 GMT"
+      },
+      "body": "event: message\ndata: {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"admitted_grant_revision\\\":\\\"1\\\",\\\"attempt_ref\\\":\\\"op-0001-attempt-1\\\",\\\"cancellation_requested\\\":false,\\\"client_key\\\":\\\"URCA_NATIVE_MARKER_capture\\\",\\\"context_revision\\\":\\\"1\\\",\\\"deadline_utc\\\":\\\"2026-12-10T04:30:35.716837802Z\\\",\\\"duplicate\\\":false,\\\"effects\\\":\\\"confirmed\\\",\\\"evidence_ref\\\":\\\"evidence-op-0001\\\",\\\"evidence_sha256\\\":\\\"940a89de8aecc2b317cabcd9eee6104feb6c0b7f7bc412695f043275427172d1\\\",\\\"execution\\\":\\\"completed\\\",\\\"intent_sha256\\\":\\\"6c42314efbe1ce55642723c72c5081d25873139109ba94a0a04e5ef893474c7f\\\",\\\"native_stop\\\":\\\"unverified\\\",\\\"operation_ref\\\":\\\"op-0001\\\",\\\"principal\\\":\\\"alice\\\",\\\"project_ref\\\":\\\"project-a\\\",\\\"provider_counter\\\":\\\"1\\\",\\\"research_session_ref\\\":\\\"research-a\\\",\\\"response_delivery\\\":\\\"prepared\\\",\\\"retention\\\":\\\"retained\\\",\\\"semantic\\\":\\\"success\\\",\\\"state\\\":\\\"terminal\\\"}\"}],\"structuredContent\":{\"admitted_grant_revision\":\"1\",\"attempt_ref\":\"op-0001-attempt-1\",\"cancellation_requested\":false,\"client_key\":\"URCA_NATIVE_MARKER_capture\",\"context_revision\":\"1\",\"deadline_utc\":\"2026-12-10T04:30:35.716837802Z\",\"duplicate\":false,\"effects\":\"confirmed\",\"evidence_ref\":\"evidence-op-0001\",\"evidence_sha256\":\"940a89de8aecc2b317cabcd9eee6104feb6c0b7f7bc412695f043275427172d1\",\"execution\":\"completed\",\"intent_sha256\":\"6c42314efbe1ce55642723c72c5081d25873139109ba94a0a04e5ef893474c7f\",\"native_stop\":\"unverified\",\"operation_ref\":\"op-0001\",\"principal\":\"alice\",\"project_ref\":\"project-a\",\"provider_counter\":\"1\",\"research_session_ref\":\"research-a\",\"response_delivery\":\"prepared\",\"retention\":\"retained\",\"semantic\":\"success\",\"state\":\"terminal\"}}}\n\n",
+      "json": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"admitted_grant_revision\":\"1\",\"attempt_ref\":\"op-0001-attempt-1\",\"cancellation_requested\":false,\"client_key\":\"URCA_NATIVE_MARKER_capture\",\"context_revision\":\"1\",\"deadline_utc\":\"2026-12-10T04:30:35.716837802Z\",\"duplicate\":false,\"effects\":\"confirmed\",\"evidence_ref\":\"evidence-op-0001\",\"evidence_sha256\":\"940a89de8aecc2b317cabcd9eee6104feb6c0b7f7bc412695f043275427172d1\",\"execution\":\"completed\",\"intent_sha256\":\"6c42314efbe1ce55642723c72c5081d25873139109ba94a0a04e5ef893474c7f\",\"native_stop\":\"unverified\",\"operation_ref\":\"op-0001\",\"principal\":\"alice\",\"project_ref\":\"project-a\",\"provider_counter\":\"1\",\"research_session_ref\":\"research-a\",\"response_delivery\":\"prepared\",\"retention\":\"retained\",\"semantic\":\"success\",\"state\":\"terminal\"}"
+            }
+          ],
+          "structuredContent": {
+            "admitted_grant_revision": "1",
+            "attempt_ref": "op-0001-attempt-1",
+            "cancellation_requested": false,
+            "client_key": "URCA_NATIVE_MARKER_capture",
+            "context_revision": "1",
+            "deadline_utc": "2026-12-10T04:30:35.716837802Z",
+            "duplicate": false,
+            "effects": "confirmed",
+            "evidence_ref": "evidence-op-0001",
+            "evidence_sha256": "940a89de8aecc2b317cabcd9eee6104feb6c0b7f7bc412695f043275427172d1",
+            "execution": "completed",
+            "intent_sha256": "6c42314efbe1ce55642723c72c5081d25873139109ba94a0a04e5ef893474c7f",
+            "native_stop": "unverified",
+            "operation_ref": "op-0001",
+            "principal": "alice",
+            "project_ref": "project-a",
+            "provider_counter": "1",
+            "research_session_ref": "research-a",
+            "response_delivery": "prepared",
+            "retention": "retained",
+            "semantic": "success",
+            "state": "terminal"
+          }
+        }
+      },
+      "request_bytes": 332
+    },
+    "before": {
+      "attempts": {},
+      "operations": 0,
+      "provider": {
+        "active": 0,
+        "effects": {},
+        "request_context_done": {},
+        "requests": {},
+        "total_effects": 0
+      },
+      "provisioned_bindings": 2,
+      "quarantined_bindings": {},
+      "rpc_requests": {
+        "initialize": 3,
+        "notifications/initialized": 3
+      },
+      "wait_cancellations": 0,
+      "wire_faults": {},
+      "workers": 0
+    },
+    "after": {
+      "attempts": {
+        "alice|project-a|URCA_NATIVE_MARKER_capture|operation.observe": 1
+      },
+      "operations": 1,
+      "provider": {
+        "active": 0,
+        "effects": {
+          "op-0001": 1
+        },
+        "request_context_done": {
+          "op-0001": false
+        },
+        "requests": {
+          "op-0001": 1
+        },
+        "total_effects": 1
+      },
+      "provisioned_bindings": 2,
+      "quarantined_bindings": {},
+      "rpc_requests": {
+        "initialize": 3,
+        "notifications/initialized": 3,
+        "tools/call": 1
+      },
+      "wait_cancellations": 0,
+      "wire_faults": {},
+      "workers": 0
+    }
+  },
+  {
+    "name": "read-marker",
+    "tool": "evidence.read",
+    "port": 18732,
+    "alias": "alice",
+    "arguments": {
+      "project_ref": "project-a",
+      "research_session_ref": "research-a",
+      "context_revision": "1",
+      "binding_revision": "1",
+      "version": "1",
+      "client_key": "read-marker",
+      "payload": "synthetic",
+      "budget_ms": 5000,
+      "wait": true,
+      "operation_ref": "op-0001"
+    },
+    "response": {
+      "status": 200,
+      "curl_exit": 0,
+      "headers": {
+        "content-type": "text/event-stream",
+        "cache-control": "no-cache",
+        "transfer-encoding": "chunked",
+        "date": "Thu, 10 Dec 2026 04:30:30 GMT"
+      },
+      "body": "event: message\ndata: {\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"content_sha256\\\":\\\"940a89de8aecc2b317cabcd9eee6104feb6c0b7f7bc412695f043275427172d1\\\",\\\"data_base64\\\":\\\"c3ludGhldGljLXByb3ZpZGVyOmFsaWNlOlVSQ0FfTkFUSVZFX01BUktFUl9jYXB0dXJlOjE=\\\"}\"}],\"structuredContent\":{\"content_sha256\":\"940a89de8aecc2b317cabcd9eee6104feb6c0b7f7bc412695f043275427172d1\",\"data_base64\":\"c3ludGhldGljLXByb3ZpZGVyOmFsaWNlOlVSQ0FfTkFUSVZFX01BUktFUl9jYXB0dXJlOjE=\"}}}\n\n",
+      "json": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"content_sha256\":\"940a89de8aecc2b317cabcd9eee6104feb6c0b7f7bc412695f043275427172d1\",\"data_base64\":\"c3ludGhldGljLXByb3ZpZGVyOmFsaWNlOlVSQ0FfTkFUSVZFX01BUktFUl9jYXB0dXJlOjE=\"}"
+            }
+          ],
+          "structuredContent": {
+            "content_sha256": "940a89de8aecc2b317cabcd9eee6104feb6c0b7f7bc412695f043275427172d1",
+            "data_base64": "c3ludGhldGljLXByb3ZpZGVyOmFsaWNlOlVSQ0FfTkFUSVZFX01BUktFUl9jYXB0dXJlOjE="
+          }
+        }
+      },
+      "request_bytes": 320
+    },
+    "before": {
+      "attempts": {
+        "alice|project-a|URCA_NATIVE_MARKER_capture|operation.observe": 1
+      },
+      "operations": 1,
+      "provider": {
+        "active": 0,
+        "effects": {
+          "op-0001": 1
+        },
+        "request_context_done": {
+          "op-0001": false
+        },
+        "requests": {
+          "op-0001": 1
+        },
+        "total_effects": 1
+      },
+      "provisioned_bindings": 2,
+      "quarantined_bindings": {},
+      "rpc_requests": {
+        "initialize": 3,
+        "notifications/initialized": 3,
+        "tools/call": 1
+      },
+      "wait_cancellations": 0,
+      "wire_faults": {},
+      "workers": 0
+    },
+    "after": {
+      "attempts": {
+        "alice|project-a|URCA_NATIVE_MARKER_capture|operation.observe": 1,
+        "alice|project-a|read-marker|evidence.read": 1
+      },
+      "operations": 1,
+      "provider": {
+        "active": 0,
+        "effects": {
+          "op-0001": 1
+        },
+        "request_context_done": {
+          "op-0001": false
+        },
+        "requests": {
+          "op-0001": 1
+        },
+        "total_effects": 1
+      },
+      "provisioned_bindings": 2,
+      "quarantined_bindings": {},
+      "rpc_requests": {
+        "initialize": 3,
+        "notifications/initialized": 3,
+        "tools/call": 2
+      },
+      "wait_cancellations": 0,
+      "wire_faults": {},
+      "workers": 0
+    }
+  },
+  {
+    "name": "cross-scope-read",
+    "tool": "evidence.read",
+    "port": 18732,
+    "alias": "bob",
+    "arguments": {
+      "project_ref": "project-b",
+      "research_session_ref": "research-b",
+      "context_revision": "1",
+      "binding_revision": "1",
+      "version": "1",
+      "client_key": "cross-scope-read",
+      "payload": "synthetic",
+      "budget_ms": 5000,
+      "wait": true,
+      "operation_ref": "op-0001"
+    },
+    "response": {
+      "status": 200,
+      "curl_exit": 0,
+      "headers": {
+        "content-type": "text/event-stream",
+        "cache-control": "no-cache",
+        "transfer-encoding": "chunked",
+        "date": "Thu, 10 Dec 2026 04:30:31 GMT"
+      },
+      "body": "event: message\ndata: {\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"operation_not_accessible\"}],\"structuredContent\":{\"admission\":\"rejected\",\"code\":\"operation_not_accessible\",\"effects\":\"none\",\"execution\":\"not_started\"},\"isError\":true}}\n\n",
+      "json": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "operation_not_accessible"
+            }
+          ],
+          "structuredContent": {
+            "admission": "rejected",
+            "code": "operation_not_accessible",
+            "effects": "none",
+            "execution": "not_started"
+          },
+          "isError": true
+        }
+      },
+      "request_bytes": 325
+    },
+    "before": {
+      "attempts": {
+        "alice|project-a|URCA_NATIVE_MARKER_capture|operation.observe": 1,
+        "alice|project-a|read-marker|evidence.read": 1
+      },
+      "operations": 1,
+      "provider": {
+        "active": 0,
+        "effects": {
+          "op-0001": 1
+        },
+        "request_context_done": {
+          "op-0001": false
+        },
+        "requests": {
+          "op-0001": 1
+        },
+        "total_effects": 1
+      },
+      "provisioned_bindings": 2,
+      "quarantined_bindings": {},
+      "rpc_requests": {
+        "initialize": 3,
+        "notifications/initialized": 3,
+        "tools/call": 2
+      },
+      "wait_cancellations": 0,
+      "wire_faults": {},
+      "workers": 0
+    },
+    "after": {
+      "attempts": {
+        "alice|project-a|URCA_NATIVE_MARKER_capture|operation.observe": 1,
+        "alice|project-a|read-marker|evidence.read": 1,
+        "bob|project-b|cross-scope-read|evidence.read": 1
+      },
+      "operations": 1,
+      "provider": {
+        "active": 0,
+        "effects": {
+          "op-0001": 1
+        },
+        "request_context_done": {
+          "op-0001": false
+        },
+        "requests": {
+          "op-0001": 1
+        },
+        "total_effects": 1
+      },
+      "provisioned_bindings": 2,
+      "quarantined_bindings": {},
+      "rpc_requests": {
+        "initialize": 3,
+        "notifications/initialized": 3,
+        "tools/call": 3
+      },
+      "wait_cancellations": 0,
+      "wire_faults": {},
+      "workers": 0
+    }
+  },
+  {
+    "name": "unauthenticated-marker",
+    "tool": "operation.observe",
+    "port": 18732,
+    "alias": "expired",
+    "arguments": {
+      "project_ref": "project-a",
+      "research_session_ref": "research-a",
+      "context_revision": "1",
+      "binding_revision": "1",
+      "version": "1",
+      "client_key": "unauthenticated-marker",
+      "payload": "URCA_ARGUMENT_MARKER_capture",
+      "budget_ms": 5000,
+      "wait": true
+    },
+    "response": {
+      "status": 401,
+      "curl_exit": 0,
+      "headers": {
+        "www-authenticate": "Bearer error=\"invalid_token\", error_description=\"The bearer token has expired\"",
+        "content-type": "text/plain",
+        "content-length": "21",
+        "date": "Thu, 10 Dec 2026 04:30:31 GMT"
+      },
+      "body": "authentication failed",
+      "json": null,
+      "request_bytes": 328
+    },
+    "before": {
+      "attempts": {
+        "alice|project-a|URCA_NATIVE_MARKER_capture|operation.observe": 1,
+        "alice|project-a|read-marker|evidence.read": 1,
+        "bob|project-b|cross-scope-read|evidence.read": 1
+      },
+      "operations": 1,
+      "provider": {
+        "active": 0,
+        "effects": {
+          "op-0001": 1
+        },
+        "request_context_done": {
+          "op-0001": false
+        },
+        "requests": {
+          "op-0001": 1
+        },
+        "total_effects": 1
+      },
+      "provisioned_bindings": 2,
+      "quarantined_bindings": {},
+      "rpc_requests": {
+        "initialize": 3,
+        "notifications/initialized": 3,
+        "tools/call": 3
+      },
+      "wait_cancellations": 0,
+      "wire_faults": {},
+      "workers": 0
+    },
+    "after": {
+      "attempts": {
+        "alice|project-a|URCA_NATIVE_MARKER_capture|operation.observe": 1,
+        "alice|project-a|read-marker|evidence.read": 1,
+        "bob|project-b|cross-scope-read|evidence.read": 1
+      },
+      "operations": 1,
+      "provider": {
+        "active": 0,
+        "effects": {
+          "op-0001": 1
+        },
+        "request_context_done": {
+          "op-0001": false
+        },
+        "requests": {
+          "op-0001": 1
+        },
+        "total_effects": 1
+      },
+      "provisioned_bindings": 2,
+      "quarantined_bindings": {},
+      "rpc_requests": {
+        "initialize": 3,
+        "notifications/initialized": 3,
+        "tools/call": 3
+      },
+      "wait_cancellations": 0,
+      "wire_faults": {},
+      "workers": 0
+    }
+  }
+]

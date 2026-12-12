@@ -1,0 +1,92 @@
+[
+  {
+    "name": "binary_session",
+    "arguments": {
+      "detail": "complete",
+      "refresh_candidates": false
+    },
+    "label": "before",
+    "state": "response_received",
+    "elapsed_ms": 38,
+    "response_sha256": "2458191fc8080c1aaf0b90fb82059836fc3bc103cadbe9a3077892ec201bc6f2"
+  },
+  {
+    "name": "open_binary",
+    "arguments": {
+      "path": "C:\\Users\\test\\Downloads\\pentagi-rea-observe-x64.exe",
+      "provider_id": "ida"
+    },
+    "label": "open",
+    "state": "response_received",
+    "elapsed_ms": 35,
+    "response_sha256": "2ec99bd61d6d89c18a463aa76aae5f674aef37f8980ceec33e0f7d3d1ae02005"
+  },
+  {
+    "name": "binary_session",
+    "arguments": {
+      "detail": "complete",
+      "refresh_candidates": false
+    },
+    "label": "opened",
+    "state": "response_received",
+    "elapsed_ms": 33,
+    "response_sha256": "c1467a7f4c1073249e2db3f64ddb0807f4c00566cee12da9760da9eea61aeeaf"
+  },
+  {
+    "name": "analyze_function",
+    "arguments": {
+      "procedure": "FixtureProbe",
+      "detail": "complete"
+    },
+    "label": "analysis",
+    "state": "response_received",
+    "elapsed_ms": 2335,
+    "response_sha256": "8d3b88ec681c3f83bacbecaa139a4eedd36775e60d77fa8cccd41b49038db5d8"
+  },
+  {
+    "name": "inspect_analysis_view",
+    "arguments": {
+      "source": {
+        "kind": "retained-evidence",
+        "evidence_id": "ev_877dc9a3b572e5dd818dfc5bd4aa2f3de5c225ee42e48f1a409f937ec7ceab7a"
+      },
+      "view": {
+        "kind": "summary"
+      }
+    },
+    "label": "retained-summary",
+    "state": "response_received",
+    "elapsed_ms": 11,
+    "response_sha256": "5c12900050f13ba10acd8853bc8f88f103ce97d94debcd598c37894b8bd0eb52"
+  },
+  {
+    "name": "binary_session",
+    "arguments": {
+      "detail": "complete",
+      "refresh_candidates": false
+    },
+    "label": "before-cleanup",
+    "state": "response_received",
+    "elapsed_ms": 38,
+    "response_sha256": "47feeca86c6313c5dc81b2fe6b45edf3cbee784617d4e3f4c98b1aeded2c180c"
+  },
+  {
+    "name": "close_binary",
+    "arguments": {},
+    "label": "close",
+    "state": "response_received",
+    "elapsed_ms": 352,
+    "response_sha256": "9463735a2e525ec1da38019cf263529b02e027d63c906b26b9cb3795102489ad"
+  },
+  {
+    "name": "binary_session",
+    "arguments": {
+      "detail": "complete",
+      "refresh_candidates": false
+    },
+    "label": "after",
+    "state": "response_received",
+    "elapsed_ms": 40,
+    "response_sha256": "fe17022b4869ee492dab8004cfb6c5ee185d5e74a20f7c43f6a5597829cf7072"
+  }
+]

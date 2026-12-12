@@ -1,0 +1,16 @@
+..F
+======================================================================
+FAIL: test_evaluate_context_eligibility (reference_test.ReferenceTest.test_evaluate_context_eligibility) [R09-stale-correspondence]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u12-mutant-r09i0wd6/integrations/urca/context/reference_test.py", line 16, in test_evaluate_context_eligibility
+    self.assertEqual({k: result[k] for k in ("eligible", "code")}, vector["expected"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': True, 'code': 'context_eligible'} != {'eligible': False, 'code': 'resource_correspondence_stale'}
+- {'code': 'context_eligible', 'eligible': True}
++ {'code': 'resource_correspondence_stale', 'eligible': False}
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.110s
+
+FAILED (failures=1)

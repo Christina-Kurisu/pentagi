@@ -1,0 +1,47 @@
+[
+  {
+    "case": "baseline",
+    "exit_code": 0,
+    "passed": true
+  },
+  {
+    "case": "restart_fenced",
+    "exit_code": 1,
+    "passed": true
+  },
+  {
+    "case": "pending_cancel",
+    "exit_code": 1,
+    "passed": true
+  },
+  {
+    "case": "retention_axis",
+    "exit_code": 1,
+    "passed": true
+  },
+  {
+    "case": "delivery_axis",
+    "exit_code": 1,
+    "passed": true
+  },
+  {
+    "case": "unsafe_fence",
+    "exit_code": 1,
+    "passed": true
+  },
+  {
+    "case": "page_digest",
+    "exit_code": 1,
+    "passed": true
+  },
+  {
+    "case": "page_offset",
+    "exit_code": 1,
+    "passed": true
+  },
+  {
+    "case": "eof",
+    "exit_code": 1,
+    "passed": true
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "case": "context_whitespace",
+    "expected_failure_observed": true,
+    "reason": "context artifact drift"
+  },
+  {
+    "case": "common_import_drift",
+    "expected_failure_observed": true,
+    "reason": "common import drift"
+  },
+  {
+    "case": "common_profile_weakening",
+    "expected_failure_observed": true,
+    "reason": "raw artifact digest: json-profile.json"
+  },
+  {
+    "case": "remote_context_reference",
+    "expected_failure_observed": true,
+    "reason": "unapproved context reference"
+  },
+  {
+    "case": "context_reference_cycle",
+    "expected_failure_observed": true,
+    "reason": "cyclic common reference"
+  },
+  {
+    "case": "duplicate_schema_identity",
+    "expected_failure_observed": true,
+    "reason": "duplicate_key"
+  }
+]

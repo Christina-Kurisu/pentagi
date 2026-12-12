@@ -1,0 +1,8 @@
+test_contracts_validate_closed_shapes (contracts_test.ContractsTest.test_contracts_validate_closed_shapes) ... ok
+test_registry_refuses_unknown_schema (contracts_test.ContractsTest.test_registry_refuses_unknown_schema) ... ok
+test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.294s
+
+OK

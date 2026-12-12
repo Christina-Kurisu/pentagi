@@ -1,0 +1,326 @@
+{
+  "recorded_at_utc": "2026-12-10T05:39:51.449542+00:00",
+  "milestone": "U1.1",
+  "status": "complete_for_common_vocabulary",
+  "major_stage": "U1 in progress",
+  "full_contract_released": false,
+  "next_unit": "U1.2 research context and shared-resource ownership",
+  "scope": "Freezes a common JSON vocabulary/profile and component identity only; no capability/server/store/provider/gateway runtime qualification",
+  "deliverables": [
+    "urca/contracts/v0/manifest.json",
+    "urca/contracts/v0/common.schema.json",
+    "urca/contracts/v0/compatibility.md"
+  ],
+  "component": {
+    "id": "urca-common-vocabulary",
+    "revision": "1",
+    "json_profile": "urca-json-v1",
+    "schema_dialect": "https://json-schema.org/draft/2020-12/schema",
+    "schema_id": "urn:urca:contracts:0.1.0:common:1",
+    "definitions": [
+      "DomainRef",
+      "ClientOperationKey",
+      "DecimalU64",
+      "DecimalI64",
+      "Revision",
+      "HexU64",
+      "DigestSha256",
+      "SafeInteger",
+      "UnicodeText",
+      "SemanticVersion",
+      "CapabilityIdentity",
+      "ServerProtocolIdentity"
+    ],
+    "raw_common_schema_sha256": "de237be8fd621ad68569b4aaf154ee83c820426a02eec0bcbde65c8cff4bc17e",
+    "package_manifest_sha256": "1086dcecb6f8782ec95e18bda90e003ceba06b026e9818e5b584274615004c9a",
+    "release_target": "0.1.0; full release pending U1.11",
+    "reserved_capability_aliases": [
+      "runtime_status_observe",
+      "runtime_modules_observe",
+      "evidence_read",
+      "operation_get",
+      "operation_cancel"
+    ],
+    "all_aliases_registered": false
+  },
+  "selected_tools": {
+    "go": "1.26.5 linux/amd64",
+    "sdk": "github.com/modelcontextprotocol/go-sdk v1.9.0",
+    "go_schema_engine": "github.com/google/jsonschema-go v0.4.3",
+    "python": "3.14.10",
+    "jsonschema": "4.26.0",
+    "referencing": "0.37.0",
+    "diagnostic_binary_sha256": "c22fbbecf451f9397d3e160012a5b03cadd2fc0e11b4a475a10d457125e03d0e",
+    "diagnostic_built_and_exercised_with_race_detector": true
+  },
+  "measurement": {
+    "status": "passed_for_U1.1_vocabulary_only",
+    "literal_vectors": 103,
+    "raw_profile_rejections": 24,
+    "range_sweep_samples": 904,
+    "cross_engine_schema_decisions": 1887,
+    "python_jsonschema": "4.26.0",
+    "go_schema_engine": "github.com/google/jsonschema-go v0.4.3",
+    "sdk": "github.com/modelcontextprotocol/go-sdk v1.9.0",
+    "sdk_binary_sha256": "c22fbbecf451f9397d3e160012a5b03cadd2fc0e11b4a475a10d457125e03d0e",
+    "sdk_projection": {
+      "cases": 1887,
+      "external_schema_loader": "disabled; Resolve(nil)",
+      "raw_artifact_sha256": "de237be8fd621ad68569b4aaf154ee83c820426a02eec0bcbde65c8cff4bc17e",
+      "schema_values_preserved": true,
+      "sdk_projection_sha256": "8cc4a8cb55e4d5a49ef5ce8d499f760b7db450ae0082fba966de5a0c6d5a2e5e"
+    },
+    "manifest_sha256": "1086dcecb6f8782ec95e18bda90e003ceba06b026e9818e5b584274615004c9a",
+    "full_contract_released": false,
+    "server_or_gateway_runtime_qualified": false
+  },
+  "verification": {
+    "public_byte_entry_test": "integrations/urca/vocabulary/wire_test.py",
+    "baseline": "integrations/urca/evidence/u11/baseline.log",
+    "mutation_record": "integrations/urca/evidence/u11/mutations.json",
+    "wire_and_schema_mutants_detected": 15,
+    "package_control_record": "integrations/urca/evidence/u11/package-controls.json",
+    "package_controls_detected": 6,
+    "go_vet": "integrations/urca/evidence/u11/go-vet.json",
+    "source_changes_mutated_only_in_disposable_copies": true,
+    "bounds_per_child": {
+      "address_space_bytes": 536870912,
+      "cpu_seconds": 20,
+      "wall_seconds": 30,
+      "owned_process_group_killed_on_timeout": true
+    },
+    "timezone": "Tests do not use dates, zones or local time",
+    "prior_U0_preserved": "integrations/urca/evidence/u11/u0-verification.json",
+    "protected_modified_application_files": 43
+  },
+  "preservation": {
+    "urca_directory_contains_contract_files_only": true,
+    "urca_go_module_or_runtime_created": false,
+    "actual_server_gateway_provider_model_sessions_exercised": false,
+    "local_schema_diagnostic_executed": true,
+    "new_live_resources_or_credentials": false,
+    "owned_temporary_source_and_package_copies_removed": true,
+    "retained": "Public contract/proof/source files and ignored reusable diagnostic executable/caches"
+  },
+  "input_sha256": {
+    "URCA_U0_COMPLETION_VALIDATION.json": "b39aa57af9b9c9dd6d6a2f454d11e5a1336fcce981bc59bef552ef24ca128d27",
+    "URCA_CONTRACT_BASELINE.json": "d4d131fef4865070f457fdfbb784378d71c10f695b7091bf398b409a4ccd33ee",
+    "URCA_CONTRACT_BASELINE.md": "daf1237c08dfd1cf58558df906e8974e0de6694daec0b3ff9eb3dc5042a3dbc9",
+    "URCA_IMPLEMENTATION_DECISIONS.md": "b9d933aa6f5307e5c7d2c3b62570e7f43b39b32fbc4f17ae424358fd9f182d7b",
+    "URCA_IMPLEMENTATION_DECISIONS_VALIDATION.json": "e6a334e73930298a3eabdd396bb34bd51bc942967b53c622852967f0c196371c",
+    "URCA_INITIAL_CONTRACT_DRAFT.md": "e6c4c520a0f9adea04c744a1f6820ad3da93ff3e89495fe8078a24dde7b92fc4",
+    "URCA_INITIAL_CONTRACT_EXAMPLES.json": "bc652c2324201d973a72a26cdde0918f8178672c9ffaf9cec08ef00e48458286",
+    "URCA_GATEWAY_COMPATIBILITY_VALIDATION.json": "164402c5dc623251833f38cc09d5c10c32d5463719768d1f8d1d3d3d2c0af0c1",
+    "URCA_GATEWAY_SINKS_VALIDATION.json": "465f1580accdbedda3c093da7c7dc7e24f44212302933b263086626bafbc6c0b",
+    "backend/pkg/mcp/schema.go": "2907546f1ff501c85d181e23e8ac3a08da89a757bb37efe1c59b5cc860c45d4c"
+  },
+  "documents_checked": [
+    "URCA_U1_1_VOCABULARY.md",
+    "urca/contracts/v0/compatibility.md",
+    "integrations/urca/vocabulary/README.md",
+    "URCA_U1_MILESTONES.md",
+    "URCA_U0_MILESTONES.md",
+    "URCA_IMPLEMENTATION_PLAN.md",
+    "URCA_GATEWAY_COMPATIBILITY.md",
+    "PROJECT_GUIDE.md",
+    "URCA_v0.4_REVIEW_NOTES.md"
+  ],
+  "active_execution_documents_excluded_from_frozen_hashes": [
+    "URCA_U1_MILESTONES.md",
+    "URCA_U0_MILESTONES.md",
+    "URCA_IMPLEMENTATION_PLAN.md",
+    "URCA_GATEWAY_COMPATIBILITY.md",
+    "PROJECT_GUIDE.md",
+    "URCA_v0.4_REVIEW_NOTES.md"
+  ],
+  "unqualified": [
+    "full 0.1.0 contract/capability schemas, actual registrations and aggregate release",
+    "Go runtime raw-token admission and original-client gateway rejection",
+    "context/authority/intent/lifecycle/provider/evidence semantics and complete response/quota accounting",
+    "server deployment, SQLite/CGO durability and crash/concurrent recovery",
+    "actual catalog/artifact binding, callbacks/sampling/roots/session/cache/credential/telemetry behavior",
+    "native/provider identity/stop/cleanup, host/model disclosure and migration"
+  ],
+  "artifact_sha256": {
+    "URCA_U1_1_VOCABULARY.md": {
+      "bytes": 6911,
+      "sha256": "c8b9d7d583846ce9bc64b7d8050d9303bc75d39513edaf723849af14d77441e9"
+    },
+    "integrations/urca/evidence/u11/alias_mapping.log": {
+      "bytes": 1325,
+      "sha256": "b68f0fb31147b93826019ea0d07071f3faf60e04c84aa761fc56b8f6b71d12ca"
+    },
+    "integrations/urca/evidence/u11/baseline.log": {
+      "bytes": 101,
+      "sha256": "42a1a7f1a3ee9b0c876975d82ccf82a283789458bbb6368cba5bbf1771bff02f"
+    },
+    "integrations/urca/evidence/u11/body_bound.log": {
+      "bytes": 682,
+      "sha256": "84c3cd01cb2461e5fa25813c581fce0e99e1f5a9340deeddb0c9395e7fd0ff63"
+    },
+    "integrations/urca/evidence/u11/checks.json": {
+      "bytes": 927,
+      "sha256": "35efbf90b302091dc66c2a37aaeafb023cafb5041c0cf8b9d6c0b1a63a4aa77c"
+    },
+    "integrations/urca/evidence/u11/constant.log": {
+      "bytes": 1768,
+      "sha256": "33922ef2bcd17610c80fa5e792892803567025ee46ef4c9e3e5e4ce99579e867"
+    },
+    "integrations/urca/evidence/u11/contract_version.log": {
+      "bytes": 3722,
+      "sha256": "e23680349a31856646d1628233e3e1ac204d946294405c1f7dc306a4bf0debbf"
+    },
+    "integrations/urca/evidence/u11/decoded_duplicate.log": {
+      "bytes": 1786,
+      "sha256": "80890d483043e33672fd56410e8d234639f9b324e05869fd70144137c10bc767"
+    },
+    "integrations/urca/evidence/u11/depth_bound.log": {
+      "bytes": 684,
+      "sha256": "9b8f9d13cddddc8a854096f9885c2130515a2bd96deeb402912632ec01cc7878"
+    },
+    "integrations/urca/evidence/u11/fraction.log": {
+      "bytes": 1769,
+      "sha256": "ebd205813d4f2015fbdfc324203b2da9fb7f70106eec7e405e892cfb73cce204"
+    },
+    "integrations/urca/evidence/u11/go-vet.json": {
+      "bytes": 246,
+      "sha256": "12191d97f4a3db16d0d93d7083e083f2c9a1f9711adee623aa66233062f62e89"
+    },
+    "integrations/urca/evidence/u11/hex_canonicality.log": {
+      "bytes": 722,
+      "sha256": "e286593d7f3989e923203462ef0f5a5cb18c312b50e82609c1476551a04afc8c"
+    },
+    "integrations/urca/evidence/u11/library_root.log": {
+      "bytes": 725,
+      "sha256": "b9f668dda42caf0ba399a46f995394350d5105938a9645af71b25c15dad56ebf"
+    },
+    "integrations/urca/evidence/u11/mutations.json": {
+      "bytes": 1517,
+      "sha256": "0c0a0f54fb51cd6146fb17b4fbe16f2d8aef5d3ad02121f23cf3e449a966d9de"
+    },
+    "integrations/urca/evidence/u11/negative_zero.log": {
+      "bytes": 671,
+      "sha256": "02cb7aadb4c0a66a19762a48920652724dd01e1c75abad99063d34a50db3b3d8"
+    },
+    "integrations/urca/evidence/u11/node_bound.log": {
+      "bytes": 682,
+      "sha256": "dbe49365b8afc536e4f9d384f1a2fbfb34a4946c5704b184018180bd8ef6f428"
+    },
+    "integrations/urca/evidence/u11/package-controls.json": {
+      "bytes": 722,
+      "sha256": "f944f2e0c1f41e6629c0db76992cea3f3803666584deb1251d7ca800a5874c4a"
+    },
+    "integrations/urca/evidence/u11/protected-inputs.json": {
+      "bytes": 6456,
+      "sha256": "dee37ce16e35909b260f7bc2213f22857457419ebff580f7c244be68a9f3de81"
+    },
+    "integrations/urca/evidence/u11/raw_schema_whitespace.log": {
+      "bytes": 726,
+      "sha256": "13383abb603663a3051c91f27dd39dd06906dfcc6c878a73b07f9c340c3319a7"
+    },
+    "integrations/urca/evidence/u11/reference_cycle.log": {
+      "bytes": 1158,
+      "sha256": "27c495ce117d74413a0eb8741b32384ccc2980ac23d355e575a913f3e9571974"
+    },
+    "integrations/urca/evidence/u11/regex_extension.log": {
+      "bytes": 1240,
+      "sha256": "270f405a507ae4c30e9982af4a09971233fe4f2eeadd522c9c6a0d2941e1356d"
+    },
+    "integrations/urca/evidence/u11/remote_reference.log": {
+      "bytes": 1184,
+      "sha256": "d5a54bdb17769170df0b9c0ee404f75e0b9decd3f1abc1b350425b31a54e383b"
+    },
+    "integrations/urca/evidence/u11/sdk-build-info.json": {
+      "bytes": 1649,
+      "sha256": "c86569aa4b3daac73869eaf5e29fe3d1acfc71b97527a4fdc3286dfbdd60b7f0"
+    },
+    "integrations/urca/evidence/u11/standards.json": {
+      "bytes": 688,
+      "sha256": "0ea8cf594a1cdebdb4d394fc855a15417b6edd23854dc12bc7d030a36c7a2f3b"
+    },
+    "integrations/urca/evidence/u11/u0-verification.json": {
+      "bytes": 508,
+      "sha256": "b1822fd5609410ab63a32e58f58aa380752b6749eaaaac0f69091c6194333d2b"
+    },
+    "integrations/urca/evidence/u11/uint64_bound.log": {
+      "bytes": 3122,
+      "sha256": "cb893e568d921e5c382b355bbdc65824cfafe17e677a819b21e4a74fe898cecf"
+    },
+    "integrations/urca/evidence/u11/unicode_scalar.log": {
+      "bytes": 2329,
+      "sha256": "cec6a4736d97321d2af12e24888e8c6edc7f90b434bf3f3b8205bb2d8e35b657"
+    },
+    "integrations/urca/evidence/u11/unknown_control.log": {
+      "bytes": 730,
+      "sha256": "e9ddb9ee073e8a615ebfaa1a0c13112a57791763c3ab1c0517f4040d74faac15"
+    },
+    "integrations/urca/evidence/u11/unknown_keyword.log": {
+      "bytes": 1158,
+      "sha256": "3782e951c60b982c4f18c9c231aa8948aa3cdbe54b15dbdf8499c24a4133c5ca"
+    },
+    "integrations/urca/evidence/u11/unsafe_number.log": {
+      "bytes": 1236,
+      "sha256": "06627c661e24db9b3239caf0f9924f8002b5488913d17c336c5567b96d00aa9f"
+    },
+    "integrations/urca/evidence/u11/unsafe_schema_number.log": {
+      "bytes": 1453,
+      "sha256": "758774101fb5c370890865475a02cd60d26c3149126351e75b8c501be59619c6"
+    },
+    "integrations/urca/vocabulary/README.md": {
+      "bytes": 2712,
+      "sha256": "3ee6ca18a5de29feb85afd2b309690beb94d21d37e0079d1665726d62692cf5e"
+    },
+    "integrations/urca/vocabulary/check.py": {
+      "bytes": 7669,
+      "sha256": "3e31186755d687fcb23b88b2c49060c2a8eacc715bccc26778d006210bcb315e"
+    },
+    "integrations/urca/vocabulary/check_mutations.py": {
+      "bytes": 6953,
+      "sha256": "a0733d9f80a2f11beb04e09e1fe59d777f553e86ce09bff88ea0e7cc93e38ff9"
+    },
+    "integrations/urca/vocabulary/go.mod": {
+      "bytes": 468,
+      "sha256": "f7c028a38e41e32f1367b58c0cf7b7c887dfbdf60a55b9fa781ec8524ebad94b"
+    },
+    "integrations/urca/vocabulary/go.sum": {
+      "bytes": 2028,
+      "sha256": "1e6f6d18745bd5b6b0bc9316989a607688eb60e52be72ead8449e361f6c084f5"
+    },
+    "integrations/urca/vocabulary/sdk_check.go": {
+      "bytes": 2411,
+      "sha256": "cb0091b50652c4d8cfc76d332929de9953ae5d7da6260f1829f6620d6cdfbd96"
+    },
+    "integrations/urca/vocabulary/verify.py": {
+      "bytes": 3335,
+      "sha256": "b51d46a3ff1ffabf35afaf8de38c854af91c7b8a45560df533cbdb75092ffdae"
+    },
+    "integrations/urca/vocabulary/wire.py": {
+      "bytes": 2003,
+      "sha256": "2db12b423d3649a3995cde6fde5d4f1202f703b00095afe6b9e2e3c12353c4f6"
+    },
+    "integrations/urca/vocabulary/wire_test.py": {
+      "bytes": 3361,
+      "sha256": "7c9146d429dd87927a12420ca47814156e3a668dffeee77db79bb33d110892c3"
+    },
+    "urca/contracts/v0/common.schema.json": {
+      "bytes": 5352,
+      "sha256": "de237be8fd621ad68569b4aaf154ee83c820426a02eec0bcbde65c8cff4bc17e"
+    },
+    "urca/contracts/v0/compatibility.md": {
+      "bytes": 10368,
+      "sha256": "9ae0cfa13126ede8346027699150cbde81ac625dfc5164eb103c0e33a2cff5f8"
+    },
+    "urca/contracts/v0/fixtures/vocabulary-vectors.json": {
+      "bytes": 18641,
+      "sha256": "02d4f4e2b92a74236c5a3d60a7f9e7a7485d5747c61c3bba3c32c4389ea21af0"
+    },
+    "urca/contracts/v0/json-profile.json": {
+      "bytes": 1511,
+      "sha256": "40dd8c2a24d6e1cfa20e87a4a348712291d8480cc02606c18ab7b5474f778f52"
+    },
+    "urca/contracts/v0/manifest.json": {
+      "bytes": 2327,
+      "sha256": "1086dcecb6f8782ec95e18bda90e003ceba06b026e9818e5b584274615004c9a"
+    }
+  }
+}

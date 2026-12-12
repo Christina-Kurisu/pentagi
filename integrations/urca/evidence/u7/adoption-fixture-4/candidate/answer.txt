@@ -1,0 +1,90 @@
+Both observations completed successfully. Here's what the provider reported:
+
+
+
+Debugger status
+
+
+
+(operation_ref 6798a3e7d155da0e12e4bfacf1130cd2, evidence_ref 7eaee3e7cda8d784357b54942098b4bd)
+
+
+
+
+
+Process ID: 4242
+
+
+State: paused (phase: terminal, target present: true)
+
+
+Instruction pointer: 0x140001000 — consistent with the main module's address range below
+
+
+Execution outcome: completed, retention retained, semantic available, but delivery is not_confirmed
+
+
+
+
+Loaded modules
+
+
+
+(operation_ref 2c6357f544b7c27e1520bf0d734f817c, evidence_ref 260f6c63965199ab6c60d781b0414835)
+
+
+
+Module	Base address	Size
+C:\fixture\synthetic.exe	0x140000000	8192 bytes
+C:\fixture\synthetic.dll	0x180000000	12288 bytes
+
+
+
+Both modules live in address space space-a, matching the status observation's address space ref.
+
+
+
+Native identity limitations
+
+
+
+The native identity block in both results reports verification: "unverified" with:
+
+
+
+
+
+artifact_sha256: null — no binary hash to confirm the executable's identity
+
+
+debugger_generation: null and process_generation: null — no generation counters to confirm the debugger/process lineage
+
+
+verification_basis_ref: null — no basis recorded for the identity claim
+
+
+
+
+
+So the process ID 4242 and module names are observed provider data, not verified native identity. The fixture-style paths (C:\fixture\...) also suggest a synthetic/test target rather than a confirmed production process.
+
+
+
+Inventory coverage limitations
+
+
+
+
+Coverage completeness is unknown and the outcome completeness is partial — the module list may be incomplete.
+
+
+omitted_count: null — we cannot say how many modules were omitted, if any.
+
+
+Scope is selected_process only — nothing is claimed about other processes or the full system.
+
+
+
+
+
+Bottom line: the target is a paused process (PID 4242) with two observed modules, but identity is unverified and the module inventory is partial — treat both as provisional observations rather than confirmed facts.

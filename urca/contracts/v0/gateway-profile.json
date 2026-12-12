@@ -1,0 +1,20 @@
+{
+  "profile_id": "urca-private-single-host-v1",
+  "mcp_protocol": "2025-11-25",
+  "canonical_target_count": 1,
+  "stateful": true,
+  "conditional_prefixing": true,
+  "original_token_passthrough": true,
+  "automatic_retries": 0,
+  "fallback_list_cache": false,
+  "server_cache_ttl_seconds": 0,
+  "listeners": "namespace_loopback_only",
+  "management": "private_unix_only",
+  "body_logging": false,
+  "request_log_database": false,
+  "otlp": false,
+  "admin_listeners": false,
+  "raw_provider_catalog": false,
+  "callbacks_sampling_roots": false,
+  "gateway_runtime_qualified": false
+}

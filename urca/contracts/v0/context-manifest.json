@@ -1,0 +1,30 @@
+{
+  "component": "urca-research-context",
+  "component_revision": "1",
+  "status": "context_contract_frozen_full_release_pending",
+  "contract_release_target": "0.1.0",
+  "full_contract_released": false,
+  "schema_id": "urn:urca:contracts:0.1.0:context:1",
+  "json_profile": "urca-json-v1",
+  "common_schema_id": "urn:urca:contracts:0.1.0:common:1",
+  "common_schema_sha256": "de237be8fd621ad68569b4aaf154ee83c820426a02eec0bcbde65c8cff4bc17e",
+  "common_manifest_sha256": "1086dcecb6f8782ec95e18bda90e003ceba06b026e9818e5b584274615004c9a",
+  "artifacts": {
+    "context.schema.json": {
+      "bytes": 15971,
+      "sha256": "7148c1760d7418051a72fb4276134f51fb2295664cbe9356ed273d03926c0aca"
+    },
+    "context-and-ownership.md": {
+      "bytes": 15004,
+      "sha256": "9b9ec54f8d7b868902baac711a298e687caa81a1be183591d9bbbf790a9e1f08"
+    },
+    "fixtures/context-registry.json": {
+      "bytes": 4931,
+      "sha256": "fc178c5ad8c063c7988f9af055de9386728652cafc8721c8ea590eb32d0cc7bc"
+    },
+    "fixtures/context-vectors.json": {
+      "bytes": 101257,
+      "sha256": "4952eed57b8bec2c074674f8ea393a19038ac5cc85fda6fa5a4dc253effdb144"
+    }
+  }
+}

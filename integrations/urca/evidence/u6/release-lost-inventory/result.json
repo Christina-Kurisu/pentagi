@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "mode": "lost-inventory",
+  "cases": [
+    {
+      "case": "unchanged_canonical_catalog",
+      "passed": true
+    },
+    {
+      "case": "known-before-fault_completed",
+      "passed": true,
+      "outcomes": {
+        "completeness": "complete",
+        "delivery": "not_confirmed",
+        "execution": "completed",
+        "retention": "retained",
+        "semantic": "available"
+      }
+    },
+    {
+      "case": "known-before-fault_deduplicated",
+      "passed": true,
+      "before": 0,
+      "after": 1
+    },
+    {
+      "case": "lost_contributor_quarantines_shared_group",
+      "passed": true
+    },
+    {
+      "case": "no_alternate_provider_after_uncertainty",
+      "passed": true
+    },
+    {
+      "case": "different_principal_session_realization_cannot_bypass_quarantine",
+      "passed": true
+    },
+    {
+      "case": "uncertain_key_is_not_replayed",
+      "passed": true
+    },
+    {
+      "case": "restart_retains_unknown_without_dispatch",
+      "passed": true
+    },
+    {
+      "case": "restart_preserves_shared_quarantine",
+      "passed": true
+    },
+    {
+      "case": "known_contributor_sources_survive_failed_composition",
+      "passed": true
+    }
+  ],
+  "native_reads": 4,
+  "native_control_calls": 0,
+  "native_identity": "unverified",
+  "binary_sha256": "461a42c1116ce40f683f5bd7a0dfe7695fe70eee99a7b07b956ed1aa41488bee"
+}

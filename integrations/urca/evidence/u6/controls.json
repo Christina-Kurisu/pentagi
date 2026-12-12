@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "baseline_before_and_after": true,
+  "cases": [
+    {
+      "case": "canonical_schema",
+      "rejected": true,
+      "reason": "unchanged schema"
+    },
+    {
+      "case": "native_count",
+      "rejected": true,
+      "reason": "independent native count"
+    },
+    {
+      "case": "context",
+      "rejected": true,
+      "reason": "registration context"
+    },
+    {
+      "case": "registered_identity",
+      "rejected": true,
+      "reason": "registered identity"
+    },
+    {
+      "case": "original_producer",
+      "rejected": true,
+      "reason": "original producer"
+    },
+    {
+      "case": "record_bytes",
+      "rejected": true,
+      "reason": "record digest"
+    },
+    {
+      "case": "source_links",
+      "rejected": true,
+      "reason": "complete source links"
+    },
+    {
+      "case": "capture_boundary",
+      "rejected": true,
+      "reason": "capture boundary"
+    },
+    {
+      "case": "coverage",
+      "rejected": true,
+      "reason": "truthful coverage"
+    },
+    {
+      "case": "cleanup",
+      "rejected": true,
+      "reason": ""
+    }
+  ]
+}

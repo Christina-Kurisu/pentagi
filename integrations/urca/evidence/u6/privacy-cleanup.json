@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "files_checked": 406,
+  "private_marker_hits": 0,
+  "compact_jwt_hits": 0,
+  "user_processes_and_configuration_preserved": true,
+  "user_native_binding_unchanged": "8480",
+  "listeners": {
+    "18443": true,
+    "18740": true,
+    "18741": true,
+    "18742": true,
+    "19443": false,
+    "19740": false,
+    "19741": false,
+    "19742": false
+  },
+  "owned_extension_listeners_stopped": true,
+  "private_root_archived": false,
+  "native_control_attempted": false
+}

@@ -1,0 +1,27 @@
+..FF
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R006-verification.compact_bytes]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-tahd_8pt/integrations/urca/authorization/reference_test.py", line 14, in test_reference_evaluate_authority_and_management
+    self.assertEqual(evaluate(case['kind'], value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': True, 'code': 'authority_eligible'} != {'eligible': False, 'code': 'token_encoding_invalid'}
+- {'code': 'authority_eligible', 'eligible': True}
++ {'code': 'token_encoding_invalid', 'eligible': False}
+
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R007-verification.strict_compact_encoding]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-tahd_8pt/integrations/urca/authorization/reference_test.py", line 14, in test_reference_evaluate_authority_and_management
+    self.assertEqual(evaluate(case['kind'], value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': True, 'code': 'authority_eligible'} != {'eligible': False, 'code': 'token_encoding_invalid'}
+- {'code': 'authority_eligible', 'eligible': True}
++ {'code': 'token_encoding_invalid', 'eligible': False}
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.304s
+
+FAILED (failures=2)

@@ -1,0 +1,265 @@
+{
+  "server": {
+    "name": "rea",
+    "version": "7.1.0"
+  },
+  "endpoint": "http://127.0.0.1:8765/mcp",
+  "target": "C:\\Users\\test\\Downloads\\pentagi-rea-observe-x64.exe",
+  "expected_sha256": "623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1",
+  "sdk_version": "2.4.0",
+  "selected_tools": [
+    {
+      "name": "binary_session",
+      "title": "Binary Session",
+      "description": "Inspect current target, provider capabilities, analysis and server identity without starting analysis. Default summary reports Ghidra checkpoint/ephemeral mode in capabilities[].shared_limitations; detail complete adds diagnostics, candidate capabilities and tool flags. Set refresh_candidates true to recheck provider readiness without changing the active engine. analysis_provider_candidates_observed distinguishes fresh observations from selection-time facts. open_binary with provider_id can replace the engine and discard ephemeral edits; reopening without it reuses the route. release_verification is optional reported-version evidence, not executable authentication. omitted_fields names facts left out of summary.\n\nDefaults: detail=\"summary\", refresh_candidates=false.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "detail": {
+            "type": "string",
+            "description": "Start with summary (default): it keeps open state, the binding, current-route capabilities (including selected Ghidra checkpoint mode), each provider candidate's selection source, availability and target-support status, code and reason with its rejection codes, and every tool's availability, reason and remediation; omitted_fields lists what it leaves out. Request complete only when you need unavailable-candidate remediation, provider or rejection diagnostics, candidate capabilities or static tool surface, effect and annotation flags.",
+            "enum": [
+              "summary",
+              "complete"
+            ]
+          },
+          "refresh_candidates": {
+            "type": "boolean"
+          },
+          "expected_package_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected_catalog_digest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "expected_server_path": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?:[\\x2f\\\\]|[A-Za-z]:[\\x2f\\\\])[^\\x00]*$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "io.github.morluto/rea": {
+          "family": "session"
+        }
+      }
+    },
+    {
+      "name": "open_binary",
+      "title": "Open Binary",
+      "description": "Open a validated local artifact or analysis database and bind its analysis provider. Switching target/provider can discard ephemeral Ghidra edits even if the later open fails; retained investigation Evidence does not restore them. Reopening the same target/profile retains the engine and edits. provider_id selects a provider or deterministic auto routing, with no failure fallback. Omitted format uses headers; format dos-com admits 1..65280 headerless bytes, while raw-binary requires architecture and entry_point and maps file offset 0 there; an ARM M-profile image may instead give architecture_variant and base_address to read Reset from its vector table. Optional snapshots must match target, provider and analysis profile; close/reopen before importing into a mutated engine. For Ghidra cross-process edits, set a private absolute REA_GHIDRA_CHECKPOINT_DIR at startup (stock ELF/PE/Mach-O on Linux/macOS); normal opens/closes restore/save metadata. Failed opens report selection_at_failure and target/provider at completion; use binary_session for current state. close_binary releases engine resources; reset_investigation clears retained records.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?:[\\x2f\\\\]|[A-Za-z]:[\\x2f\\\\])[^\\x00]*$"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "dos-com",
+              "raw-binary",
+              "gamecube-dol",
+              "esp-flash-image",
+              "esp8266-image"
+            ]
+          },
+          "architecture": {
+            "type": "string",
+            "enum": [
+              "6502",
+              "8051",
+              "x86",
+              "x86_64",
+              "arm",
+              "arm64",
+              "m68k"
+            ]
+          },
+          "entry_point": {
+            "type": "string",
+            "pattern": "^0x[0-9A-Fa-f]{1,16}$"
+          },
+          "base_address": {
+            "type": "string",
+            "pattern": "^0x[0-9A-Fa-f]{1,16}$"
+          },
+          "architecture_variant": {
+            "type": "string",
+            "enum": [
+              "armv6-m",
+              "armv7-m",
+              "armv7e-m",
+              "armv8-m.base",
+              "armv8-m.main",
+              "armv8.1-m.main"
+            ]
+          },
+          "vector_table_address": {
+            "type": "string",
+            "pattern": "^0x[0-9A-Fa-f]{1,16}$"
+          },
+          "flash_offset": {
+            "type": "string",
+            "pattern": "^0x[0-9A-Fa-f]{1,8}$"
+          },
+          "partition_table_offset": {
+            "type": "string",
+            "pattern": "^0x[0-9A-Fa-f]{1,8}$"
+          },
+          "provider_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "auto"
+                ]
+              },
+              {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[a-z][\\-0-9a-z]*$"
+              }
+            ],
+            "type": "string"
+          },
+          "snapshot_path": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?:[\\x2f\\\\]|[A-Za-z]:[\\x2f\\\\])[^\\x00]*$"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "io.github.morluto/rea": {
+          "family": "session"
+        }
+      }
+    },
+    {
+      "name": "analyze_function",
+      "title": "Analyze Function",
+      "description": "Inspect one native function by symbol or provider-returned address. Default summary returns identity, pseudocode size, facet counts and value-flow availability while retaining the complete dossier. Read selected facts with inspect_analysis_view using normalized_result.parent_evidence_id; detail complete returns everything inline. Facets include pseudocode, assembly, body ranges, comments, calls, references, strings/names, CFG and native API observations. Extents reflect provider analysis; limitations report unknown ranges and possible Ghidra terminal-call truncation. Needs an open target: call open_binary first.\n\nDefaults: detail=\"summary\".",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "procedure": {
+            "type": "string",
+            "minLength": 1
+          },
+          "detail": {
+            "type": "string",
+            "description": "summary (default) returns a compact dossier and retains the complete analyze_function Evidence in this session; page pseudocode, references and value-flow through normalized_result.parent_evidence_id with inspect_analysis_view. complete returns the full dossier inline.",
+            "enum": [
+              "complete",
+              "summary"
+            ]
+          }
+        },
+        "required": [
+          "procedure"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "io.github.morluto/rea": {
+          "family": "enhanced"
+        }
+      }
+    },
+    {
+      "name": "inspect_analysis_view",
+      "title": "Inspect Analysis View",
+      "description": "Read summaries, selected facts, or pages from completed Evidence without rerunning analysis. Use the producing tool’s retained-view handoff for compatible selectors; the examples here are not exhaustive. Copy normalized_result.parent_evidence_id from a summary into source: {kind: \"retained-evidence\", evidence_id: \"<parent_evidence_id>\"}. Other sources are {kind: \"inline\", evidence: <complete Evidence>} or {kind: \"evidence-file\", path: \"<absolute JSON path>\", evidence_id?: \"<record ID>\"}; select an ID for a multi-record bundle. For native pseudocode use {source: {kind: \"retained-evidence\", evidence_id: \"<parent_evidence_id>\"}, view: {kind: \"native\", facet: \"pseudocode\", offset: 0, limit: 128}}; procedure_pseudo_code parents support this text facet, while other native function facets require analyze_function. Common views: {kind: \"summary\"} has no facet; {kind: \"inventory\", collection: \"occurrences\", logical_paths: [\"package.json\"], offset: 0, limit: 64} selects artifact paths, path_globs: [\"lib/*/*.so\"] selects by whole-path glob, artifact_kinds: [\"native-addon\"] selects recognized kinds, and order_by: {field: \"declared_size\", direction: \"descending\"} ranks rows by size before paging; {kind: \"capture\", detail: \"preview\", offset: 0, limit: 20} pages saved network records; {kind: \"managed-members\", collection: \"methods\", offset: 0, limit: 64} pages managed members. Use the producer’s named kind for other families; compact schemas may omit nested shapes, so do not invent selectors. For evidence-json on a retained source, set retain_page: false on every page to read without adding a page record to the investigation. Text offsets/limits use UTF-16 code units; row pages count the selected retained collection. Preserve parent identity, null/unavailable values, source coverage, limitations and unknowns; exhausting pages does not prove complete discovery, runtime use or absence. Smaller pages can resolve delivery limits without repeating analysis; complete parent Evidence remains available for export.\n\nAdvertised in reduced form by the compact input schema profile; the server still validates complete canonical inputs. Example arguments: {\"source\":{\"kind\":\"retained-evidence\",\"evidence_id\":\"ev_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},\"view\":{\"kind\":\"summary\"}}",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "object"
+          },
+          "view": {
+            "type": "object"
+          },
+          "retain_page": {
+            "type": "boolean",
+            "description": "Set false to read an evidence-json page of a retained record without keeping the page as new Evidence. Defaults to true."
+          }
+        },
+        "required": [
+          "source",
+          "view"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "io.github.morluto/rea": {
+          "family": "application"
+        }
+      }
+    },
+    {
+      "name": "close_binary",
+      "title": "Close Binary",
+      "description": "Release the active engine and owned resources while retaining investigation Evidence and complete Unknown history in memory. Drains earlier requests and queues later ones. If cleanup fails, keep this connection and retry close_binary without snapshot_path after the reported condition settles. Optional snapshot_path saves a target-bound snapshot first; resource-only sessions have no snapshot binding, existing files require overwrite, and failed saves keep the engine open. Metadata edits prevent immutable snapshot saves until recreation. Ghidra checkpoint mode saves metadata on normal close and retains the Program for retry if saving fails; after a save refused because another session published first, the next close releases the edits unsaved and reports checkpoint.status discarded. Closing does not persist investigation records: export_evidence_bundle to save them, or reset_investigation to clear them.\n\nDefaults: overwrite=false.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "snapshot_path": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?:[\\x2f\\\\]|[A-Za-z]:[\\x2f\\\\])[^\\x00]*$"
+          },
+          "overwrite": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "io.github.morluto/rea": {
+          "family": "session"
+        }
+      }
+    }
+  ]
+}

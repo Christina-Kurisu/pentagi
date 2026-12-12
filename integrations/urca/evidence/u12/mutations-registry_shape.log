@@ -1,0 +1,32 @@
+..EF
+======================================================================
+ERROR: test_evaluate_context_eligibility (reference_test.ReferenceTest.test_evaluate_context_eligibility) [R06-verified-correspondence-without-basis]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u12-mutant-19r8w3qj/integrations/urca/context/reference_test.py", line 14, in test_evaluate_context_eligibility
+    result = evaluate(value)
+  File "/tmp/urca-u12-mutant-19r8w3qj/integrations/urca/context/reference.py", line 118, in evaluate
+    code = historical(registry, request, scene) if mode == "historical" else live(registry, request, scene, project)
+                                                                             ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/urca-u12-mutant-19r8w3qj/integrations/urca/context/reference.py", line 75, in live
+    basis = registry.get("correspondence_attestations", resource["correspondence_basis_ref"])
+  File "/tmp/urca-u12-mutant-19r8w3qj/integrations/urca/context/reference.py", line 15, in get
+    self.lookups.append(table + ":" + key)
+                        ~~~~~~~~~~~~^~~~~
+TypeError: can only concatenate str (not "NoneType") to str
+
+======================================================================
+FAIL: test_evaluate_context_eligibility (reference_test.ReferenceTest.test_evaluate_context_eligibility) [L24-malformed-registry-record]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u12-mutant-19r8w3qj/integrations/urca/context/reference_test.py", line 16, in test_evaluate_context_eligibility
+    self.assertEqual({k: result[k] for k in ("eligible", "code")}, vector["expected"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': True, 'code': 'context_eligible'} != {'eligible': False, 'code': 'registry_shape_invalid'}
+- {'code': 'context_eligible', 'eligible': True}
++ {'code': 'registry_shape_invalid', 'eligible': False}
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.048s
+
+FAILED (failures=1, errors=1)

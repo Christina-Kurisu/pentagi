@@ -1,0 +1,65 @@
+...FFFFF..F
+======================================================================
+FAIL: test_contracts_valid_closed_submissions (contracts_test.ContractsTest.test_contracts_valid_closed_submissions) [S022-unknown-StatusSubmission]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-g5yw5nr7/integrations/urca/submission/contracts_test.py", line 12, in test_contracts_valid_closed_submissions
+    self.assertEqual(valid('submission', case['definition'], case['value']), case['valid'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_contracts_valid_closed_submissions (contracts_test.ContractsTest.test_contracts_valid_closed_submissions) [S070-invalid-issuer]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-g5yw5nr7/integrations/urca/submission/contracts_test.py", line 12, in test_contracts_valid_closed_submissions
+    self.assertEqual(valid('submission', case['definition'], case['value']), case['valid'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_contracts_valid_closed_submissions (contracts_test.ContractsTest.test_contracts_valid_closed_submissions) [S071-invalid-provider_url]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-g5yw5nr7/integrations/urca/submission/contracts_test.py", line 12, in test_contracts_valid_closed_submissions
+    self.assertEqual(valid('submission', case['definition'], case['value']), case['valid'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_contracts_valid_closed_submissions (contracts_test.ContractsTest.test_contracts_valid_closed_submissions) [S072-invalid-credentials]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-g5yw5nr7/integrations/urca/submission/contracts_test.py", line 12, in test_contracts_valid_closed_submissions
+    self.assertEqual(valid('submission', case['definition'], case['value']), case['valid'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_contracts_valid_closed_submissions (contracts_test.ContractsTest.test_contracts_valid_closed_submissions) [S073-invalid-operation_ref]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-g5yw5nr7/integrations/urca/submission/contracts_test.py", line 12, in test_contracts_valid_closed_submissions
+    self.assertEqual(valid('submission', case['definition'], case['value']), case['valid'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R034-closed-control-request.credentials]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-g5yw5nr7/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'existing_operation', 'operation_ref': 'op[95 chars]ey']} != {'decision': 'submission_shape_invalid', 'intent_slots_[69 chars]ey']}
+- {'decision': 'existing_operation',
++ {'decision': 'submission_shape_invalid',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+-  'operation_ref': 'operation-a',
+   'provider_calls': 0}
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.153s
+
+FAILED (failures=6)

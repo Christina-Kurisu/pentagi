@@ -1,0 +1,12 @@
+--- FAIL: TestComponent_Observe_SealsUnknownAndRetainsKnownFailure (0.01s)
+    --- FAIL: TestComponent_Observe_SealsUnknownAndRetainsKnownFailure/bad_parent (0.00s)
+        component_test.go:74: lost known completion: unknown
+    --- FAIL: TestComponent_Observe_SealsUnknownAndRetainsKnownFailure/missing_source (0.00s)
+        component_test.go:74: lost known completion: unknown
+    --- FAIL: TestComponent_Observe_SealsUnknownAndRetainsKnownFailure/native_mismatch (0.00s)
+        component_test.go:74: lost known completion: unknown
+    --- FAIL: TestComponent_Observe_SealsUnknownAndRetainsKnownFailure/bad_original (0.00s)
+        component_test.go:74: lost known completion: unknown
+FAIL
+FAIL	urca/internal/adapters/component	0.015s
+FAIL

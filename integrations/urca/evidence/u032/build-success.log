@@ -1,0 +1,5 @@
+   Compiling agent-llm v0.0.0 (/source/crates/llm)
+   Compiling agentgateway-app v0.0.0 (/source/crates/agentgateway-app)
+warning: agentgateway-app@0.0.0: ui/dist not found; building without the UI
+   Compiling agentgateway v0.0.0 (/source/crates/agentgateway)
+    Finished `release` profile [optimized] target(s) in 13m 17s

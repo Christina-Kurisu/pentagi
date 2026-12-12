@@ -1,0 +1,52 @@
+[
+  {
+    "case": "baseline",
+    "expected_assertion_failure": false,
+    "expected_result_observed": true
+  },
+  {
+    "case": "extra_native_read",
+    "expected_assertion_failure": true,
+    "expected_result_observed": true
+  },
+  {
+    "case": "source_byte_change",
+    "expected_assertion_failure": true,
+    "expected_result_observed": true
+  },
+  {
+    "case": "missing_source",
+    "expected_assertion_failure": true,
+    "expected_result_observed": true
+  },
+  {
+    "case": "false_native_identity",
+    "expected_assertion_failure": true,
+    "expected_result_observed": true
+  },
+  {
+    "case": "false_cleanup",
+    "expected_assertion_failure": true,
+    "expected_result_observed": true
+  },
+  {
+    "case": "body_logging",
+    "expected_assertion_failure": true,
+    "expected_result_observed": true
+  },
+  {
+    "case": "promoted_coverage",
+    "expected_assertion_failure": true,
+    "expected_result_observed": true
+  },
+  {
+    "case": "missing_checkpoint",
+    "expected_assertion_failure": true,
+    "expected_result_observed": true
+  },
+  {
+    "case": "native_control",
+    "expected_assertion_failure": true,
+    "expected_result_observed": true
+  }
+]

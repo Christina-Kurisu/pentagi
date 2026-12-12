@@ -1,0 +1,26 @@
+.F
+======================================================================
+FAIL: test_reference_transition_lifecycle_and_independent_outcomes (reference_test.ReferenceTest.test_reference_transition_lifecycle_and_independent_outcomes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-close-mutant-dp1uxkvb/integrations/urca/contracts/reference_test.py", line 20, in test_reference_transition_lifecycle_and_independent_outcomes
+    self.assertEqual(transition(completed,'delivery_lost'),completed)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'pha[26 chars]n': 'not_started', 'semantic': 'available', 'r[81 chars]None} != {'pha[26 chars]n': 'completed', 'semantic': 'available', 'ret[79 chars]None}
+  {'cancel_requested': False,
+   'error': None,
+-  'execution': 'not_started',
+?                ^ ^^^^^^
+
++  'execution': 'completed',
+?                ^ ^^^^
+
+   'phase': 'terminal',
+   'quarantined': False,
+   'retention': 'retained',
+   'semantic': 'available'}
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (failures=1)

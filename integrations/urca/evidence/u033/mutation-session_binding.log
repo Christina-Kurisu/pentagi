@@ -1,0 +1,5 @@
+--- FAIL: TestFixture_Handle_RejectsAuthorityAndContext (0.09s)
+    fixture_test.go:105: session binding: map[body:map[id:9001 jsonrpc:2.0 result:map[content:[map[text:{"context_revision":"1","evidence_ref":"evidence-bob-2","execution":"completed","native_identity":"synthetic_unverified","operation_ref":"op-bob-2","principal":"bob","project_ref":"project-b","research_session_ref":"research-b","retention":"retained"} type:text]] structuredContent:map[context_revision:1 evidence_ref:evidence-bob-2 execution:completed native_identity:synthetic_unverified operation_ref:op-bob-2 principal:bob project_ref:project-b research_session_ref:research-b retention:retained]]] content_type:application/json http_status:200]
+FAIL
+FAIL	pentagi-urca-authority-probe	0.099s
+FAIL

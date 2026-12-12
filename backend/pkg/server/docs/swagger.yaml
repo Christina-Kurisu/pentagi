@@ -58,6 +58,31 @@ definitions:
         example: ""
         type: string
     type: object
+  controller.MCPModelState:
+    properties:
+      advertised_models:
+        items:
+          type: string
+        type: array
+      binding_revision:
+        type: string
+      endpoint:
+        type: string
+      mode:
+        type: string
+      preserve_reasoning:
+        type: boolean
+      provider:
+        type: string
+      requested_model:
+        type: string
+      result_reasoning:
+        type: boolean
+      status:
+        type: string
+      tool_protocol:
+        type: string
+    type: object
   controller.MCPState:
     properties:
       bound:
@@ -89,6 +114,8 @@ definitions:
         items:
           $ref: '#/definitions/controller.MCPInvocationState'
         type: array
+      model:
+        $ref: '#/definitions/controller.MCPModelState'
       native_cancellation:
         type: string
       native_readiness:
@@ -109,6 +136,64 @@ definitions:
       unknown_work:
         type: boolean
       workspace_id:
+        type: string
+    type: object
+  controller.MCPWebRequest:
+    properties:
+      arguments_json:
+        type: string
+      catalog_revision:
+        type: string
+      contract_sha256:
+        type: string
+      generation:
+        example: "1"
+        type: string
+      instance_id:
+        type: string
+      message:
+        type: string
+      mode:
+        type: string
+      model_binding:
+        type: string
+      policy_revision:
+        example: "1"
+        type: string
+      request_id:
+        example: 304ca0d5-1d51-4d13-9cc9-10e2ef0baeed
+        type: string
+      tool:
+        type: string
+    type: object
+  controller.MCPWebResponse:
+    properties:
+      call_id:
+        type: string
+      duplicate:
+        type: boolean
+      generation:
+        type: string
+      message:
+        type: string
+      outcome:
+        $ref: '#/definitions/mcp.Outcome'
+      result_retained:
+        type: boolean
+      semantic:
+        type: string
+    type: object
+  controller.MCPWebTool:
+    properties:
+      catalog_revision:
+        type: string
+      contract_sha256:
+        type: string
+      description:
+        type: string
+      input_schema:
+        type: object
+      name:
         type: string
     type: object
   gqlerror.Error:
@@ -149,9 +234,7 @@ definitions:
   graphql.Response:
     properties:
       data:
-        items:
-          type: integer
-        type: array
+        type: object
       errors:
         items:
           $ref: '#/definitions/gqlerror.Error'
@@ -4552,6 +4635,51 @@ paths:
       summary: Reconcile sealed MCP invocation metadata with native logs
       tags:
       - MCP
+  /flows/{flowID}/mcp/requests:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Flow ID
+        in: path
+        name: flowID
+        required: true
+        type: integer
+      - description: Request and expected workspace version
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/controller.MCPWebRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/controller.MCPWebResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Submit one chat-planned or direct approved MCP request
+      tags:
+      - MCP
   /flows/{flowID}/mcp/results/{callID}:
     get:
       parameters:
@@ -4621,6 +4749,37 @@ paths:
       security:
       - BearerAuth: []
       summary: Run one owned local-mock MCP step
+      tags:
+      - MCP
+  /flows/{flowID}/mcp/tools:
+    get:
+      parameters:
+      - description: Flow ID
+        in: path
+        name: flowID
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/controller.MCPWebTool'
+                  type: array
+              type: object
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: List approved tools for the owned MCP workspace
       tags:
       - MCP
   /flows/{flowID}/msglogs/:

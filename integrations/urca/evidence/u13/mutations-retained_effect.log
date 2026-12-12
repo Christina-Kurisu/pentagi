@@ -1,0 +1,16 @@
+..F
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R092-evidence-effect-denied]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-rjabdrau/integrations/urca/authorization/reference_test.py", line 14, in test_reference_evaluate_authority_and_management
+    self.assertEqual(evaluate(case['kind'], value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': True, 'code': 'authority_eligible'} != {'eligible': False, 'code': 'effect_denied'}
+- {'code': 'authority_eligible', 'eligible': True}
++ {'code': 'effect_denied', 'eligible': False}
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.320s
+
+FAILED (failures=1)

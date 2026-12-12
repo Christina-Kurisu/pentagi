@@ -1,0 +1,7 @@
+--- FAIL: TestClient_New_QualifiedCatalogPrivateCredentialAndCurrentOwner (0.01s)
+    --- FAIL: TestClient_New_QualifiedCatalogPrivateCredentialAndCurrentOwner/immutable (0.00s)
+        fixtures_test.go:90: wrong fixed owner
+        client_test.go:44: provider scope mutated through caller alias {map[] [] unknown unknown} rea_call_unknown
+FAIL
+FAIL	urca/internal/adapters/rea	0.135s
+FAIL

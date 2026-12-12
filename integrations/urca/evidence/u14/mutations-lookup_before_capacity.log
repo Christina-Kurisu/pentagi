@@ -1,0 +1,65 @@
+......FFFF
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R003-existing-at-capacity]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-j2deb_nx/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'intent_capacity_exhausted', 'intent_slots[42 chars]: []} != {'decision': 'existing_operation', 'intent_slots_delta'[95 chars]n-a'}
+- {'decision': 'intent_capacity_exhausted',
++ {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+-  'lookups': [],
++  'lookups': ['issuer_subject_project_key'],
++  'operation_ref': 'operation-a',
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R004-new-at-capacity]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-j2deb_nx/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dec[62 chars]'provider_calls': 0, 'lookups': []} != {'dec[62 chars]'provider_calls': 0, 'lookups': ['issuer_subject_project_key']}
+  {'decision': 'intent_capacity_exhausted',
+   'intent_slots_delta': 0,
+-  'lookups': [],
++  'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R052-all-64-reservations-full]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-j2deb_nx/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dec[62 chars]'provider_calls': 0, 'lookups': []} != {'dec[62 chars]'provider_calls': 0, 'lookups': ['issuer_subject_project_key']}
+  {'decision': 'intent_capacity_exhausted',
+   'intent_slots_delta': 0,
+-  'lookups': [],
++  'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R053-known-key-at-all-64-reservations]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-j2deb_nx/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'intent_capacity_exhausted', 'intent_slots[42 chars]: []} != {'decision': 'existing_operation', 'intent_slots_delta'[95 chars]n-a'}
+- {'decision': 'intent_capacity_exhausted',
++ {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+-  'lookups': [],
++  'lookups': ['issuer_subject_project_key'],
++  'operation_ref': 'operation-a',
+   'provider_calls': 0}
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.148s
+
+FAILED (failures=4)

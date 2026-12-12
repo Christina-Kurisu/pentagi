@@ -1,0 +1,177 @@
+{
+  "scope": "Pre-existing tracked application and deployment modifications; read-only baseline for this documentation milestone",
+  "files": [
+    {
+      "path": ".dockerignore",
+      "sha256": "23d40a72e3c912834295fa05f1f49ba2b9c12172bfeb07f730ed8ed12f1e1efe"
+    },
+    {
+      "path": ".env.example",
+      "sha256": "b1bf1a5aabe5f803dd43934ac87ea0b8b0fa97b8a21b44b95c0f70663566f453"
+    },
+    {
+      "path": "IMPLEMENTATION_PLAN.md",
+      "sha256": "21162295fb2e20edf88bdb0ce3dab79f85bd030051811b639209d3dc0db53978"
+    },
+    {
+      "path": "INTEGRATION_ARCHITECTURE.md",
+      "sha256": "c5d6f46ba6011d729b5f8c5049188052b80176cb1340d7357a25010ae0381c45"
+    },
+    {
+      "path": "backend/cmd/pentagi/main.go",
+      "sha256": "408d56a511829d58bc18630ff4a70d5bd3bbfd3e291be090aeb28c5ac9b1268b"
+    },
+    {
+      "path": "backend/docs/mcp-deployment.md",
+      "sha256": "d7cffd92fea24dbfc9acaa471e85f0c4dc1500645cd907b2fab8a359f44486fb"
+    },
+    {
+      "path": "backend/docs/mcp-disclosure.md",
+      "sha256": "6438f0355957151b5220f7a869055d30a0a895c62f530642f72b15bf7213fd86"
+    },
+    {
+      "path": "backend/docs/mcp-runtime.md",
+      "sha256": "0ab883db594d9c3c286e99a4e3f94cb06b20e131d2c0163f93c3d7be595a574e"
+    },
+    {
+      "path": "backend/pkg/config/config.go",
+      "sha256": "b7341ee5de408a5543ccaf6e90ce1067ba8eb72a8df72e03674317af73759ee7"
+    },
+    {
+      "path": "backend/pkg/config/config_test.go",
+      "sha256": "4788e00cd213d64101a3fcdad0b078fb57041166696ed10a63f827781370bef9"
+    },
+    {
+      "path": "backend/pkg/controller/fixtures_test.go",
+      "sha256": "71a32052434fbcc94a01b9c0bc30ab756566b09d4faa096244341a8bf56b389b"
+    },
+    {
+      "path": "backend/pkg/controller/mcp.go",
+      "sha256": "42949fc986967a3e04386e2c6da838dce37d924cfe960ec8a8bce177b8d5cdda"
+    },
+    {
+      "path": "backend/pkg/controller/mcp_linux_test.go",
+      "sha256": "07faad9439f9d109bfb5e3d04fdc3d1ca6f1c51b69340389721885443f739a62"
+    },
+    {
+      "path": "backend/pkg/mcp/deployment.go",
+      "sha256": "5de9b46cc11c02c6108ec9663067aba3e8eb0a129a390a491a098d7aafe842b5"
+    },
+    {
+      "path": "backend/pkg/mcp/deployment_linux_test.go",
+      "sha256": "ecc2048193077449d744c59ef9ddd3d0e16dcb1f91ca4f58d747c6f5334f7573"
+    },
+    {
+      "path": "backend/pkg/mcp/disclosure/policy.go",
+      "sha256": "12d1fcc619f4d0fe00ceb9afe497c1bab2d015765e359e584e6501286fa383f6"
+    },
+    {
+      "path": "backend/pkg/mcp/disclosure/policy_test.go",
+      "sha256": "d34a20f08790f9354bdcfd6483b62c5e8944322004b77bd6a7294f9bd4bc36a0"
+    },
+    {
+      "path": "backend/pkg/mcp/fixtures_test.go",
+      "sha256": "7abb7a7e48f9f1ebcd1a707db533147c49da8610d9256ef28470a5626b848842"
+    },
+    {
+      "path": "backend/pkg/mcp/http_test.go",
+      "sha256": "b776bfa4996463e427eb90b5b8453659e0f4451180778d00cb5b3ed4b3414a0f"
+    },
+    {
+      "path": "backend/pkg/mcp/invocation.go",
+      "sha256": "d467842d5f2dee412ea96681550e4f31acef362713913e4d0cfca08c8b49e6e4"
+    },
+    {
+      "path": "backend/pkg/mcp/invocation_linux_test.go",
+      "sha256": "f0afe6a17870f1af768a638783da09a3eb1880abe5839252d010265fbbe1dbbb"
+    },
+    {
+      "path": "backend/pkg/mcp/operator.go",
+      "sha256": "7a8f8876b74876f553869f2df14ebb2e0aa381f48e737640675badcfdfa07adf"
+    },
+    {
+      "path": "backend/pkg/mcp/operator_linux_test.go",
+      "sha256": "7b27ea1a0816d550bc66a9ae3fb5b450b96ecee4523470d680559e11f9644bb7"
+    },
+    {
+      "path": "backend/pkg/mcp/results.go",
+      "sha256": "be9477f6d3f2009b8c98474a015184adc963319ff0107e2754cb1ea8659a2d78"
+    },
+    {
+      "path": "backend/pkg/mcp/results_linux_test.go",
+      "sha256": "2139ac2d4cc9bf5dc621b136a4adc8e1de64da487e798e610b6d932308c3cd65"
+    },
+    {
+      "path": "backend/pkg/providers/custom/custom.go",
+      "sha256": "196005c792de6c87ac1c082c934212f3b9a9c198ae56640fc2fbb26f47968b64"
+    },
+    {
+      "path": "backend/pkg/providers/custom/custom_test.go",
+      "sha256": "a2110d56b0988177aa2e6c2d30156c077d34e0dfeda3aafff34f400884be5fd1"
+    },
+    {
+      "path": "backend/pkg/providers/mcp_runtime.go",
+      "sha256": "54b4af6246d34c7cd6c7328f30582b76630550f5bc59959ddeb1230a7fd9f828"
+    },
+    {
+      "path": "backend/pkg/server/docs/docs.go",
+      "sha256": "904802a2e36fb626d156b01139e7333b8e6ed5d8d7944eb5d4b425a9127ecbe4"
+    },
+    {
+      "path": "backend/pkg/server/docs/swagger.json",
+      "sha256": "f392d91eb7e3fe86b844a9be8c791bb2bda7be1761e862ee1313ae4a0b63f79e"
+    },
+    {
+      "path": "backend/pkg/server/docs/swagger.yaml",
+      "sha256": "08ad173cf91d5c4d19b7cecd5e576e9513e3ff6dce13d431274305e0457d516e"
+    },
+    {
+      "path": "backend/pkg/server/services/fixtures_test.go",
+      "sha256": "c0d877efe342587e4ef96e4b399d4c9c673180f29c651d7a999bf6d587a18ea0"
+    },
+    {
+      "path": "backend/pkg/server/services/mcp.go",
+      "sha256": "85e14faac41898b970d402f316a73ee44cb7849f9ad03cc09e954e203b3abfd8"
+    },
+    {
+      "path": "backend/pkg/server/services/mcp_test.go",
+      "sha256": "e16aadaffc1aafe9ddeb5d40777c5d18f6dac9d32d4061abf9f2b27d8baf392c"
+    },
+    {
+      "path": "backend/pkg/tools/executor.go",
+      "sha256": "ac8b617b22659d07f7aadb66a87c05e7c1f7b9474f699c766896dfd44734d298"
+    },
+    {
+      "path": "backend/pkg/tools/mcp.go",
+      "sha256": "2a49a961995c43a9e18a3c68b0181a4fdcbf0785c384f20356769af8b0780149"
+    },
+    {
+      "path": "backend/pkg/tools/mcp_execution.go",
+      "sha256": "50ce87cc515b85728af175a97a554d71dbe671769ef84d64314d63b736b4a2c7"
+    },
+    {
+      "path": "backend/pkg/tools/mcp_linux_test.go",
+      "sha256": "98e44a760a8d3a5d4e4a628125c4ef859e0e0ecbec4a49ddf576356c01175b84"
+    },
+    {
+      "path": "docker-compose.yml",
+      "sha256": "a28a6e12f5018f9c4838ab410579a8da0c67488f46c3e9eb8d9c10183a33b82e"
+    },
+    {
+      "path": "frontend/src/features/flows/mcp/flow-mcp.test.tsx",
+      "sha256": "492a38c054ad7347e280aa384ee1d4a5506afe2682702170575fa4829c82a086"
+    },
+    {
+      "path": "frontend/src/features/flows/mcp/flow-mcp.tsx",
+      "sha256": "9d90aff421b029603535f22cac6194a21a906e41325c02b5a5f6678cb0a2b7f2"
+    },
+    {
+      "path": "frontend/src/features/flows/messages/flow-assistant-messages.tsx",
+      "sha256": "323832dec1c40d98dad18d9fb7bc0922dd613a26994c825f434545ce6c22da20"
+    },
+    {
+      "path": "frontend/src/providers/mcp-provider.tsx",
+      "sha256": "1c8c26bfa94f796c2442799fdd87a48640bab160af5bbb1861ee5a884ece08f8"
+    }
+  ]
+}

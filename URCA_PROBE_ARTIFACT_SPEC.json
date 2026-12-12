@@ -1,0 +1,126 @@
+{
+  "recorded_at_utc": "2026-12-10T02:06:09.444561+00:00",
+  "milestone": "U0.3.1",
+  "status": "recipe selected; source archive prepared; builder metadata verified; gateway not built or run",
+  "scope": "isolated feasibility probe artifact only; domain implementation technology undecided",
+  "source": {
+    "checkout": "../agentgateway",
+    "revision": "51882729b20d7b99d4197551457bce75c2ba89dc",
+    "working_tree_clean_at_selection": true,
+    "archive_reference": "integrations/urca/.local/u031/agentgateway-source-51882729b20d.tar",
+    "archive_bytes": 31918080,
+    "archive_sha256": "b3aea0c9a4812abb437f3940cf109a71c933ccb3c3d3788912bdd9641d1a9647",
+    "archive_method": "git archive --format=tar <exact revision>; no .git or ignored local files",
+    "required_input_sha256": {
+      "Cargo.toml": "99452195578083edea2fc62b388f9cee3ae5334e784bc9632237e10017621e23",
+      "Cargo.lock": "7097d7aa5e4b2a41c6353be9bcc39de59fa996611beb2b6c5a61fa00dc3e8886",
+      "rust-toolchain.toml": "edbf40cb5c5a1fe7b376214833bc3225d939d795498acc989d3f3165073d1dc1",
+      ".cargo/config.toml": "d4ba59edaed7da6ab499c0c285ebcb33a8a9f001d2b07f29c75dad39dab35212",
+      "crates/agentgateway-app/Cargo.toml": "5f0b4f5dd42d249fcbb2e39ee2794fc669d55f2f562e174f7f36534392cdc578",
+      "crates/agentgateway-app/build.rs": "06c09850677bbfae8c1942325b7ee61d8a6762717310376c3948576e4fd855d4",
+      "crates/core/build.rs": "cee6768d278dec14f30f5cf49cc1ca8a9a35b92dd266c0b5b18d5c14eb7c6a3d",
+      "crates/core/src/version.rs": "7a5dbf8f71ef1dc3100d61a6e5498cedd55cc18e1bc2bea7147f0f44c0c67552",
+      "tools/report_build_info.sh": "52607bab79dbabd362f9cb95f1a9c5127684b7cb58b2fe6ea7ec051915460fbc"
+    },
+    "git_dependency_sources": [
+      "git+https://github.com/howardjohn/async-openai?rev=f9822ada1d7fc076b56193631f97794ad0acbd27#f9822ada1d7fc076b56193631f97794ad0acbd27",
+      "git+https://github.com/howardjohn/schemars?rev=f3e45a59786debf49e67d6bd6d8dcffc004d39ff#f3e45a59786debf49e67d6bd6d8dcffc004d39ff",
+      "git+https://github.com/howardjohn/wiremock-rs?rev=79e5f488d8bc3bce2f7b397b5791b5caef5129e6#79e5f488d8bc3bce2f7b397b5791b5caef5129e6",
+      "git+https://github.com/howardjohn/yaml-serde-edit?rev=683e137f6760f47bb0db3d124c211433a4819f54#683e137f6760f47bb0db3d124c211433a4819f54",
+      "git+https://github.com/hyperium/hyper-util?rev=f6ecbd4c2db0603f2f251206fd4a54316f1a9dbc#f6ecbd4c2db0603f2f251206fd4a54316f1a9dbc",
+      "git+https://gitlab.com/howardjohn/http-serde?rev=c2e482be0ddf029895ba72ef8749b9f94b388fc7#c2e482be0ddf029895ba72ef8749b9f94b388fc7"
+    ]
+  },
+  "builder": {
+    "registry_reference": "docker.io/library/rust:1.100.0-trixie@sha256:1e626a07e55b67d7fe19de7a590519e0cf4b75cf3788b058fa75cf4d599d9b5a",
+    "immutable_reference": "docker.io/library/rust@sha256:1e626a07e55b67d7fe19de7a590519e0cf4b75cf3788b058fa75cf4d599d9b5a",
+    "platform": "linux/amd64",
+    "manifest_digest": "sha256:1e626a07e55b67d7fe19de7a590519e0cf4b75cf3788b058fa75cf4d599d9b5a",
+    "manifest_bytes": 1934,
+    "manifest_raw_digest_verified": true,
+    "config_digest": "sha256:6f003ec4dad72fca66a93831de8874d887d18170984c110a259638595699f4fa",
+    "registry_response_sha256": "85764fc0b01861a5c9bc5690bc4d14fb8dbe1f2748cb14b39cdcfc0c5d031fc5",
+    "image_pulled": false,
+    "image_executed": false,
+    "selected_rust": "1.100.0",
+    "available_host_rust": "1.100.1; not silently substituted"
+  },
+  "build_recipe": {
+    "source_mount": "read-only /source, extracted only from the committed archive",
+    "work_mount": "writable private /work for caches, target, temporary files and artifact output",
+    "working_directory": "/source",
+    "run_user": "1000:1000 or actual nonroot owner mapped explicitly",
+    "read_only_root": true,
+    "cap_drop": [
+      "ALL"
+    ],
+    "no_new_privileges": true,
+    "host_docker_socket_mounted": false,
+    "environment": {
+      "VERSION": "urca-probe-51882729b20d",
+      "GIT_REVISION": "51882729b20d7b99d4197551457bce75c2ba89dc",
+      "CARGO_HOME": "/work/cargo",
+      "CARGO_TARGET_DIR": "/work/target",
+      "TMPDIR": "/work/tmp"
+    },
+    "command": [
+      "cargo",
+      "+1.100.0",
+      "build",
+      "--locked",
+      "--release",
+      "--package",
+      "agentgateway-app",
+      "--bin",
+      "agentgateway",
+      "--target",
+      "x86_64-unknown-linux-gnu",
+      "--jobs",
+      "2"
+    ],
+    "features": "agentgateway-app default jemalloc,mimalloc,crypto-aws-lc; no ui feature; not a FIPS qualification",
+    "ui_dist": "must be absent in the source snapshot so no ambient UI is embedded",
+    "lockfile_writes": "forbidden; no dependency updates",
+    "output": "/work/target/x86_64-unknown-linux-gnu/release/agentgateway",
+    "limits": {
+      "cpus": 2,
+      "memory_bytes": 4294967296,
+      "pids": 256,
+      "build_deadline_seconds": 1800,
+      "free_work_disk_preflight_bytes": 12884901888
+    },
+    "network": "dependency acquisition only during build; no host credentials inherited; actual route probe network separately owned",
+    "fetched_dependencies": "831 lock entries, 7 git-sourced packages from 6 exact Git sources; retrieval/build still unverified"
+  },
+  "preflight_before_build": [
+    "validate archive and selected source hashes and clean export",
+    "resolve/pull exact builder digest; verify platform and compiler/cargo identity",
+    "ensure explicit user/cache/target ownership and resource/disk bounds",
+    "confirm absent ui/dist, no host socket, no production mounts and only explicit build environment",
+    "record network/acquisition failures; do not fall back to latest or another compiler silently"
+  ],
+  "required_output_acceptance": {
+    "binary_sha256": null,
+    "binary_version_output": null,
+    "expected_reported_revision": "51882729b20d7b99d4197551457bce75c2ba89dc",
+    "expected_reported_rust": "1.100.0",
+    "expected_reported_target": "x86_64-unknown-linux-gnu",
+    "expected_reported_profile": "release",
+    "source_and_lock_unchanged": null,
+    "runtime_loader_compatibility": "verify in a qualified runtime; using selected builder as temporary probe runtime is allowed but not production packaging",
+    "source_build_completed": false,
+    "gateway_listener_started": false
+  },
+  "probe_tools": {
+    "primary": "isolated Go client and fixture using github.com/modelcontextprotocol/go-sdk v1.9.0 directly",
+    "go_toolchain": "existing private go1.26.5 linux/amd64",
+    "sdk_module_sum": "h1:XVjBrIMg82x7ff2bqwSPgRThLp4TC1lGTX74Ofaie1g=",
+    "sdk_go_mod_sum": "h1:dL7u98E/zjJTGzEq+j30jQ8K2k1mb6LeAH4inEcSGts=",
+    "minimum_sdk_go": "1.25.0",
+    "baseline_protocol": "2025-11-25 explicitly selected on client/server; do not use SDK default silently",
+    "sdk_source_default": "2026-07-28 observed in cached SDK source; separate profile if tested",
+    "host_wrapper": "do not import PentAGI REA-only qualification as a generic fixture client",
+    "secondary": "Node MCP client/server 2.4.0 cross-SDK fixture remains an optional later comparison, not qualified by cache presence"
+  },
+  "handoff": "U0.3.2 obtains/builds/identifies the executable, implements the minimal fixture/client/config and measures direct versus gateway behavior; missing build output is not gateway compatibility evidence"
+}

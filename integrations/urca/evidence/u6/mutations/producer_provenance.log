@@ -1,0 +1,5 @@
+--- FAIL: TestComponent_ComponentFacts_ReusesNativeInterpretationWithExplicitProducer (0.00s)
+    component_test.go:16: component producer or native interpretation changed
+FAIL
+FAIL	urca/internal/adapters/rea	0.003s
+FAIL

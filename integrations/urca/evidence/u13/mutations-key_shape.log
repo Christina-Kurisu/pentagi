@@ -1,0 +1,16 @@
+..F
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R101-malformed-current-key]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-4tccq_sy/integrations/urca/authorization/reference_test.py", line 14, in test_reference_evaluate_authority_and_management
+    self.assertEqual(evaluate(case['kind'], value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': True, 'code': 'authority_eligible'} != {'eligible': False, 'code': 'key_invalid'}
+- {'code': 'authority_eligible', 'eligible': True}
++ {'code': 'key_invalid', 'eligible': False}
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.286s
+
+FAILED (failures=1)

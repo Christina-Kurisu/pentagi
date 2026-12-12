@@ -1,0 +1,49 @@
+PentAGI
+ce
+Dashboard
+Flows
+Templates
+Resources
+Knowledges
+Recent Flows
+6
+Docker compat check
+5
+Docker printf check
+4
+Docker compat check
+3
+Printf Docker check
+2
+Docker printf check
+Settings
+admin
+admin@pentagi.com
+Toggle Sidebar
+Docker compat check
+1/8
+Automation
+Assistant
+Dashboard
+Assistant mode 
+Existing assistant
+URCA research
+Execution target
+Docker assistant
+MCP server
+1
+
+Use your terminal tool once to execute exactly: printf 'PENTAGI_U7_DOCKER_QUALIFIED_20261211\n'. Then explain that the command succeeded only after reading its actual output. This is an isolated benign Docker compatibility check. Do not browse, install tools, contact other hosts or delegate to agents.
+
+02:32:45
+17
+custom
+Use Agents
+Terminal
+MCP
+Tasks
+Agents
+Searches
+Vector Store
+Files
+Screenshots

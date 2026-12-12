@@ -1,0 +1,31 @@
+..FF
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R035-grant.scope.project_ref]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-74uscsji/integrations/urca/authorization/reference_test.py", line 14, in test_reference_evaluate_authority_and_management
+    self.assertEqual(evaluate(case['kind'], value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': True, 'code': 'authority_eligible'} != {'eligible': False, 'code': 'project_denied'}
+- {'code': 'authority_eligible', 'eligible': True}
++ {'code': 'project_denied', 'eligible': False}
+
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R036-request.project_ref]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-74uscsji/integrations/urca/authorization/reference_test.py", line 14, in test_reference_evaluate_authority_and_management
+    self.assertEqual(evaluate(case['kind'], value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': False, 'code': 'live_scope_denied'} != {'eligible': False, 'code': 'project_denied'}
+- {'code': 'live_scope_denied', 'eligible': False}
+?           ^^^ -- ^^^
+
++ {'code': 'project_denied', 'eligible': False}
+?           ^^^^  ^
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.290s
+
+FAILED (failures=2)

@@ -1,0 +1,7 @@
+--- FAIL: TestStore_Update_PrivateWriterAtomicityAndReopen (0.00s)
+    store_test.go:80: map[]
+--- FAIL: TestStore_Update_CommitConstraintAndReadOnlyFailuresRollback (0.00s)
+    store_test.go:120: <nil>
+FAIL
+FAIL	urca/internal/adapters/sqlite	0.004s
+FAIL

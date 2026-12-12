@@ -1,0 +1,233 @@
+......FFFFFFFFFFFF
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R002-identical-existing]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-p_xzaxhj/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dec[26 chars]n', 'operation_ref': 'overwritten', 'intent_sl[73 chars]ey']} != {'dec[26 chars]n', 'intent_slots_delta': 0, 'provider_calls':[73 chars]n-a'}
+  {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+-  'operation_ref': 'overwritten',
+?                     ^  ^^ ^^^
+
++  'operation_ref': 'operation-a',
+?                     ^  ^^ ^ ++
+
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R003-existing-at-capacity]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-p_xzaxhj/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dec[26 chars]n', 'operation_ref': 'overwritten', 'intent_sl[73 chars]ey']} != {'dec[26 chars]n', 'intent_slots_delta': 0, 'provider_calls':[73 chars]n-a'}
+  {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+-  'operation_ref': 'overwritten',
+?                     ^  ^^ ^^^
+
++  'operation_ref': 'operation-a',
+?                     ^  ^^ ^ ++
+
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R005-old-live-unavailable-read-current]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-p_xzaxhj/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dec[26 chars]n', 'operation_ref': 'overwritten', 'intent_sl[73 chars]ey']} != {'dec[26 chars]n', 'intent_slots_delta': 0, 'provider_calls':[73 chars]n-a'}
+  {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+-  'operation_ref': 'overwritten',
+?                     ^  ^^ ^^^
+
++  'operation_ref': 'operation-a',
+?                     ^  ^^ ^ ++
+
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R009-wait-change]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-p_xzaxhj/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dec[26 chars]n', 'operation_ref': 'overwritten', 'intent_sl[73 chars]ey']} != {'dec[26 chars]n', 'intent_slots_delta': 0, 'provider_calls':[73 chars]n-a'}
+  {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+-  'operation_ref': 'overwritten',
+?                     ^  ^^ ^^^
+
++  'operation_ref': 'operation-a',
+?                     ^  ^^ ^ ++
+
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R010-transport-and-credential-rotation]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-p_xzaxhj/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dec[26 chars]n', 'operation_ref': 'overwritten', 'intent_sl[73 chars]ey']} != {'dec[26 chars]n', 'intent_slots_delta': 0, 'provider_calls':[73 chars]n-a'}
+  {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+-  'operation_ref': 'overwritten',
+?                     ^  ^^ ^^^
+
++  'operation_ref': 'operation-a',
+?                     ^  ^^ ^ ++
+
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R011-explicit-defaults-match]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-p_xzaxhj/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dec[26 chars]n', 'operation_ref': 'overwritten', 'intent_sl[73 chars]ey']} != {'dec[26 chars]n', 'intent_slots_delta': 0, 'provider_calls':[73 chars]n-a'}
+  {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+-  'operation_ref': 'overwritten',
+?                     ^  ^^ ^^^
+
++  'operation_ref': 'operation-a',
+?                     ^  ^^ ^ ++
+
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R030-retired-capability-still-readable]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-p_xzaxhj/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dec[26 chars]n', 'operation_ref': 'overwritten', 'intent_sl[73 chars]ey']} != {'dec[26 chars]n', 'intent_slots_delta': 0, 'provider_calls':[73 chars]n-a'}
+  {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+-  'operation_ref': 'overwritten',
+?                     ^  ^^ ^^^
+
++  'operation_ref': 'operation-a',
+?                     ^  ^^ ^ ++
+
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R050-exact-body-bound]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-p_xzaxhj/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dec[26 chars]n', 'operation_ref': 'overwritten', 'intent_sl[73 chars]ey']} != {'dec[26 chars]n', 'intent_slots_delta': 0, 'provider_calls':[73 chars]n-a'}
+  {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+-  'operation_ref': 'overwritten',
+?                     ^  ^^ ^^^
+
++  'operation_ref': 'operation-a',
+?                     ^  ^^ ^ ++
+
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R053-known-key-at-all-64-reservations]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-p_xzaxhj/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dec[26 chars]n', 'operation_ref': 'overwritten', 'intent_sl[73 chars]ey']} != {'dec[26 chars]n', 'intent_slots_delta': 0, 'provider_calls':[73 chars]n-a'}
+  {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+-  'operation_ref': 'overwritten',
+?                     ^  ^^ ^^^
+
++  'operation_ref': 'operation-a',
+?                     ^  ^^ ^ ++
+
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R054-escaped-key-same-value]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-p_xzaxhj/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dec[26 chars]n', 'operation_ref': 'overwritten', 'intent_sl[73 chars]ey']} != {'dec[26 chars]n', 'intent_slots_delta': 0, 'provider_calls':[73 chars]n-a'}
+  {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+-  'operation_ref': 'overwritten',
+?                     ^  ^^ ^^^
+
++  'operation_ref': 'operation-a',
+?                     ^  ^^ ^ ++
+
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R057-known-modules-default]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-p_xzaxhj/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dec[26 chars]n', 'operation_ref': 'overwritten', 'intent_sl[73 chars]ey']} != {'dec[26 chars]n', 'intent_slots_delta': 0, 'provider_calls':[73 chars]n-a'}
+  {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+-  'operation_ref': 'overwritten',
+?                     ^  ^^ ^^^
+
++  'operation_ref': 'operation-a',
+?                     ^  ^^ ^ ++
+
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R058-known-modules-explicit-default]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-p_xzaxhj/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dec[26 chars]n', 'operation_ref': 'overwritten', 'intent_sl[73 chars]ey']} != {'dec[26 chars]n', 'intent_slots_delta': 0, 'provider_calls':[73 chars]n-a'}
+  {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+-  'operation_ref': 'overwritten',
+?                     ^  ^^ ^^^
+
++  'operation_ref': 'operation-a',
+?                     ^  ^^ ^ ++
+
+   'provider_calls': 0}
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.157s
+
+FAILED (failures=12)

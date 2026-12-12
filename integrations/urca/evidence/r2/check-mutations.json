@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "faults": [
+    {
+      "fault": "execution",
+      "assertion_failure": true
+    },
+    {
+      "fault": "retention",
+      "assertion_failure": true
+    },
+    {
+      "fault": "cleanup",
+      "assertion_failure": true
+    },
+    {
+      "fault": "known result",
+      "assertion_failure": true
+    }
+  ],
+  "disposable_copies_only": true,
+  "semantic_controls_recompute_response_hashes": true,
+  "per_process_address_space_bytes": 536870912,
+  "per_process_cpu_seconds": 15,
+  "per_process_wall_seconds": 20
+}

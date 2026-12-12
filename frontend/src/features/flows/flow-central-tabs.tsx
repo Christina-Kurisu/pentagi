@@ -1,8 +1,8 @@
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import FlowDashboard from '@/features/flows/dashboard/flow-dashboard';
-import FlowAssistantMessages from '@/features/flows/messages/flow-assistant-messages';
 import FlowAutomationMessages from '@/features/flows/messages/flow-automation-messages';
+import FlowAssistantMessages from '@/features/flows/urca/flow-urca-assistant';
 import { useFlowTabDetection } from '@/hooks/use-flow-tab-detection';
 
 function FlowCentralTabs() {

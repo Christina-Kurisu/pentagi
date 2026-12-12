@@ -1,0 +1,72 @@
+{
+  "component": "urca-common-vocabulary",
+  "component_revision": "1",
+  "status": "common_vocabulary_frozen_full_release_pending",
+  "contract_release_target": "0.1.0",
+  "full_contract_released": false,
+  "server_identity": "urca-research-domain",
+  "mcp_protocol_version": "2025-11-25",
+  "json_profile": "urca-json-v1",
+  "schema_dialect": "https://json-schema.org/draft/2020-12/schema",
+  "common_schema_id": "urn:urca:contracts:0.1.0:common:1",
+  "sdk_baseline": "github.com/modelcontextprotocol/go-sdk v1.9.0",
+  "validator_baseline": "github.com/google/jsonschema-go v0.4.3",
+  "capabilities": [
+    {
+      "capability_id": "urca.runtime.status",
+      "alias": "runtime_status_observe",
+      "state": "reserved_not_registered_or_schema_frozen"
+    },
+    {
+      "capability_id": "urca.runtime.modules",
+      "alias": "runtime_modules_observe",
+      "state": "reserved_not_registered_or_schema_frozen"
+    },
+    {
+      "capability_id": "urca.evidence.read",
+      "alias": "evidence_read",
+      "state": "reserved_not_registered_or_schema_frozen"
+    },
+    {
+      "capability_id": "urca.operation.get",
+      "alias": "operation_get",
+      "state": "reserved_not_registered_or_schema_frozen"
+    },
+    {
+      "capability_id": "urca.operation.cancel",
+      "alias": "operation_cancel",
+      "state": "reserved_not_registered_or_schema_frozen"
+    }
+  ],
+  "identity_axes": [
+    "capability semantic ID",
+    "contract version",
+    "alias",
+    "raw schema artifact SHA-256",
+    "MCP protocol",
+    "server implementation version",
+    "JSON profile",
+    "intent codec version",
+    "store schema version",
+    "gateway configuration/profile identity",
+    "provider and adapter qualification identities"
+  ],
+  "artifacts": {
+    "common.schema.json": {
+      "bytes": 5352,
+      "sha256": "de237be8fd621ad68569b4aaf154ee83c820426a02eec0bcbde65c8cff4bc17e"
+    },
+    "json-profile.json": {
+      "bytes": 1511,
+      "sha256": "40dd8c2a24d6e1cfa20e87a4a348712291d8480cc02606c18ab7b5474f778f52"
+    },
+    "compatibility.md": {
+      "bytes": 10368,
+      "sha256": "9ae0cfa13126ede8346027699150cbde81ac625dfc5164eb103c0e33a2cff5f8"
+    },
+    "fixtures/vocabulary-vectors.json": {
+      "bytes": 18641,
+      "sha256": "02d4f4e2b92a74236c5a3d60a7f9e7a7485d5747c61c3bba3c32c4389ea21af0"
+    }
+  }
+}

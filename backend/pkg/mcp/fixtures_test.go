@@ -376,3 +376,88 @@ func newInvocationRig(t *testing.T, options mcptest.Options) (boundFixture, *Dep
 	deployment := &Deployment{registry: fixture.registry, entries: map[string]*deploymentEntry{"fixture": {binding: fixture.binding, owner: fixture.owner, config: fixture.config, identity: fixture.identity, authority: fixture.authority, roles: map[string]bool{"pentester": true}}}}
 	return fixture, deployment, request, path
 }
+
+func newREAQualificationRig(t *testing.T, fault string) (*Deployment, WorkspaceOwner, WorkspaceCaller, *wireFixture, CatalogTool, string) {
+	t.Helper()
+	peer := newWireFixture(t, func(w http.ResponseWriter, r *http.Request, request wireRequest) bool {
+		for key, value := range map[string]string{"X-Pentagi-Workspace-Profile": "fixed-owner-v1", "X-Pentagi-Tenant": "lab", "X-Pentagi-User": "7", "X-Pentagi-Flow": "41", "X-Pentagi-Workspace": "mock-workspace-001", "X-Pentagi-Instance": "mock-instance-001", "X-Pentagi-Generation": "1"} {
+			w.Header().Set(key, value)
+		}
+		if request.Method == "initialize" {
+			name := "rea"
+			if fault == "identity" {
+				name = "different-server"
+			}
+			data, _ := json.Marshal(map[string]any{"protocolVersion": "2025-11-25", "capabilities": map[string]any{"tools": map[string]any{}}, "serverInfo": map[string]string{"name": name, "version": "7.0.0"}})
+			writeWireResult(w, request, string(data))
+			return true
+		}
+		if request.Method == "tools/list" {
+			tools := []any{}
+			for _, name := range []string{"observe_debugger_status", "observe_debugger_modules", "read_debugger_evidence"} {
+				shape := map[string]any{"type": "object", "properties": map[string]any{}, "additionalProperties": false}
+				if name == "read_debugger_evidence" {
+					shape["properties"] = map[string]any{"evidence_id": map[string]string{"type": "string"}, "offset": map[string]string{"type": "number"}, "limit": map[string]string{"type": "number"}}
+					shape["required"] = []string{"evidence_id", "offset", "limit"}
+				}
+				if fault == "schema" && name == "observe_debugger_status" {
+					shape["properties"] = map[string]any{"extra": map[string]string{"type": "string"}}
+				}
+				tools = append(tools, map[string]any{"name": name, "inputSchema": shape})
+			}
+			data, _ := json.Marshal(map[string]any{"tools": tools})
+			writeWireResult(w, request, string(data))
+			return true
+		}
+		return false
+	})
+	token := filepath.Join(t.TempDir(), "token")
+	if err := os.WriteFile(token, []byte("fixture-secret-token"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	document := deploymentDocumentJSON(peer.server.URL, token)
+	deploymentScope(document)["disclosure"] = "rea_mock"
+	server := document["servers"].([]any)[0].(map[string]any)
+	server["max_result_bytes"] = 16777216
+	if fault == "budget" {
+		server["max_result_bytes"] = 4096
+	}
+	state := filepath.Join(t.TempDir(), "state")
+	registry, err := CreateDurableWorkspaceRegistry(state)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = registry.Shutdown(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	deployment, err := OpenDeployment(true, writeDeployment(t, document), state, "lab")
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = deployment.Shutdown(context.Background()) })
+	owner := WorkspaceOwner{TenantID: "lab", UserID: 7, FlowID: 41}
+	name, caller, err := deployment.OwnerRoute(owner)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = deployment.Connect(context.Background(), name, caller); err != nil {
+		t.Fatal(err)
+	}
+	catalog, err := deployment.RefreshCatalog(context.Background(), name, caller, CatalogOptions{Profile: PortableObjectV1})
+	if err != nil {
+		t.Fatal(err)
+	}
+	policy := AuthorizationPolicy{Enabled: true}
+	var status CatalogTool
+	for _, tool := range catalog.Tools {
+		policy.Approvals = append(policy.Approvals, ScopedToolApproval{ToolApproval: ToolApproval{Server: name, RawName: tool.RawName, ContractSHA256: tool.ContractSHA256}, Principals: []Principal{caller.Principal}})
+		if tool.RawName == "observe_debugger_status" {
+			status = tool
+		}
+	}
+	if _, err = deployment.ReplacePolicy(name, 1, policy); err != nil {
+		t.Fatal(err)
+	}
+	caller.PolicyRevision = 2
+	return deployment, owner, caller, peer, status, catalog.Revision
+}

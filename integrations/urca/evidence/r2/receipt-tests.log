@@ -1,0 +1,7 @@
+test_actual_canonical_result_survives_process_restart (verify_test.TestVerify.test_actual_canonical_result_survives_process_restart) ... ok
+test_false_outcomes_and_analysis_facts_are_rejected (verify_test.TestVerify.test_false_outcomes_and_analysis_facts_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.010s
+
+OK

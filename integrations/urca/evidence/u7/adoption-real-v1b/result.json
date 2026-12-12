@@ -1,0 +1,142 @@
+{
+  "passed": true,
+  "native_source": "actual_x64dbg",
+  "actual_native": true,
+  "actual_local_model": true,
+  "actual_docker_host": true,
+  "actual_ordinary_docker_assistant": true,
+  "release_id": "22cce0441794f6202fe0faf4bca9a8ff2b1628433e0b755f19665a577a3e93f5",
+  "image_id": "sha256:c864baf311af473fc365d2988ef739440cd0e9df571f44b3f061365142d1a4ba",
+  "model_binding": {
+    "sha256": "1c7221fd8c38efdc6c7753b2d787a9720ebddbfb70a3f3a58384856a98d9d834",
+    "qualification_sha256": "82b91093bd15a41351a96afad0d32dcb49b097b9081df89fc5384bfb78ff0d14",
+    "timeout_seconds": 120,
+    "max_output_tokens": 2048
+  },
+  "cases": [
+    {
+      "case": "fresh_install_and_private_generation",
+      "passed": true
+    },
+    {
+      "case": "unqualified_promotion_refused",
+      "passed": true
+    },
+    {
+      "case": "packaged_native_host_model_composition",
+      "passed": true
+    },
+    {
+      "case": "canonical_catalog_and_exact_contributor_bytes",
+      "passed": true
+    },
+    {
+      "case": "refresh_history_without_observation",
+      "passed": true
+    },
+    {
+      "case": "owned_host_exit_stops_stack_without_restart",
+      "passed": true
+    },
+    {
+      "case": "interruption_restart_reads_history_without_replay",
+      "passed": true
+    },
+    {
+      "case": "candidate_drained",
+      "passed": true
+    },
+    {
+      "case": "adopted_history_without_replay",
+      "passed": true
+    },
+    {
+      "case": "opt_in_compose_resolves_without_secret_output",
+      "passed": true
+    },
+    {
+      "case": "docker_image_preserves_exact_history",
+      "passed": true
+    },
+    {
+      "case": "cutover_preserves_canonical_records",
+      "passed": true
+    },
+    {
+      "case": "docker_adoption_without_observation",
+      "passed": true
+    },
+    {
+      "case": "rollback_preserves_exact_history_without_replay",
+      "passed": true
+    },
+    {
+      "case": "changed_certificate_requires_new_qualification",
+      "passed": true
+    },
+    {
+      "case": "rotated_certificate_trusted_by_new_ca",
+      "passed": true,
+      "tls": "TLSv1.3"
+    },
+    {
+      "case": "old_certificate_trust_rejected",
+      "passed": true
+    },
+    {
+      "case": "certificate_rotation_preserves_history_without_replay",
+      "passed": true
+    },
+    {
+      "case": "in_place_gateway_change_stops_stack_without_replay",
+      "passed": true
+    },
+    {
+      "case": "changed_gateway_cannot_reuse_qualification",
+      "passed": true
+    },
+    {
+      "case": "unqualified_gateway_key_denies_before_dispatch",
+      "passed": true,
+      "status": 503,
+      "gateway_status": 401
+    },
+    {
+      "case": "configuration_rollback_restores_original_profile_without_replay",
+      "passed": true
+    }
+  ],
+  "native_reads": null,
+  "native_control_calls": 0,
+  "native_identity": "unverified",
+  "generation_a": "ef781eb57508a523659c178ef4599cd46e731281992eb0eec53908b0a00abd5f",
+  "generation_b": "57da4738cebb8e30f33ff4040b4d70aecb249368a9128c94313e6811046105d7",
+  "history": {
+    "sha256": "9602af3a34dcb40862b632c2f4e56bd9e12f1344b1e3367bd03086bf8ca552c7",
+    "counts": {
+      "artifact": 1,
+      "audit": 11,
+      "clock": 1,
+      "coordination_policy": 1,
+      "counter": 1,
+      "dispatch": 2,
+      "evidence": 2,
+      "execution_context": 1,
+      "grant": 1,
+      "group": 1,
+      "intent": 2,
+      "operation": 2,
+      "principal": 1,
+      "project": 1,
+      "provider_binding": 1,
+      "public_key": 1,
+      "research_session": 1,
+      "resource": 1,
+      "target": 1,
+      "blob": 2,
+      "conversation": 1
+    },
+    "drained": false
+  },
+  "private_state_preserved_in_original_directory": "/tmp/urca7-real-v1b"
+}

@@ -1,0 +1,5 @@
+--- FAIL: TestFixture_Handle_RejectsAuthorityAndContext (0.13s)
+    fixture_test.go:121: revoked status.observe: map[body:map[id:9001 jsonrpc:2.0 result:map[content:[map[text:{"context_revision":"1","evidence_ref":"evidence-alice-2","execution":"completed","native_identity":"synthetic_unverified","operation_ref":"op-alice-2","principal":"alice","project_ref":"project-a","research_session_ref":"research-a","retention":"retained"} type:text]] structuredContent:map[context_revision:1 evidence_ref:evidence-alice-2 execution:completed native_identity:synthetic_unverified operation_ref:op-alice-2 principal:alice project_ref:project-a research_session_ref:research-a retention:retained]]] content_type:application/json http_status:200]
+FAIL
+FAIL	pentagi-urca-authority-probe	0.136s
+FAIL

@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "containers": [
+    {
+      "name": "u5lab-pentagi-terminal-4",
+      "id": "d527f2cc95ba07a2010fa9f8876daca7b0b0ae9298bb4ff5fe10f9b26abc1008",
+      "image_id": "sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2",
+      "running_after": false
+    },
+    {
+      "name": "u5lab-pentagi-terminal-5",
+      "id": "6e26ba8a72087783df8bec6a5921fc1c5fcae7bc1558d8caab59f3049c22de08",
+      "image_id": "sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2",
+      "running_after": false
+    },
+    {
+      "name": "u5lab-pentagi-terminal-6",
+      "id": "790f670d15789b6993be1d4ea8fc736726e956a944aa8e427e0cc4e0f3db7744",
+      "image_id": "sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2",
+      "running_after": false
+    }
+  ],
+  "preexisting_flows_1_2_3_untouched": true
+}

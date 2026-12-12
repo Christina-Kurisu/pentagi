@@ -1,0 +1,12 @@
+{
+  "status": "passed_for_U1.1_vocabulary_only",
+  "definitions": 12,
+  "literal_vectors": 103,
+  "cross_engine_decisions": 1887,
+  "mutations_detected": 15,
+  "package_controls_detected": 6,
+  "protected_modified_files_unchanged": 43,
+  "U1": "in_progress",
+  "full_contract_released": false,
+  "next_at_U1.1_exit": "U1.2 research context and shared-resource ownership"
+}

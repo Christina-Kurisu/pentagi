@@ -1,0 +1,23 @@
+
+ RUN  v5.1.2 /home/awkwardly/Projects/modified_source/pentagi/.s4-audit-work/rea
+
+ ✓ |adapters| src/providers/x64dbg/X64dbgMcpConnection.test.ts (21 tests) 754ms
+   ✓ expires an unanswered read without replaying it 507ms
+ ✓ |adapters| src/server/createDebuggerObservationServer.test.ts (9 tests) 646ms
+   ✓ advertises named portable inputs and returns complete native Evidence through real HTTP 346ms
+ ✓ |adapters| src/main/DebuggerObservationRuntime.test.ts (17 tests) 1104ms
+   ✓ fixed-owner debugger runtime (15)
+     ✓ retains references across session replacement and denies stale or foreign access 348ms
+ ✓ |adapters| src/providers/x64dbg/X64dbgObservationAdapter.test.ts (17 tests) 270ms
+ ✓ |adapters| src/server/http/integratedAdmission.test.ts (24 tests) 240ms
+ ✓ |adapters| src/providers/x64dbg/parseX64dbgObservation.test.ts (13 tests) 23ms
+ ✓ |adapters| src/server/retainedEvidenceResource.test.ts (2 tests) 494ms
+   ✓ offers an advertised exact reader when the debugger resource exceeds one response 491ms
+ ✓ |services| src/application/DebuggerCheckpoint.test.ts (7 tests) 183ms
+ ✓ |services| src/application/JsonInputFileRefusal.test.ts (3 tests) 27ms
+
+ Test Files  9 passed (9)
+      Tests  113 passed (113)
+   Start at  09:49:36
+   Duration  8.82s (import 45%, transform 31%, tests 23%, worker 1%)
+

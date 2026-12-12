@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "actual_vm_file_analysis": true,
+  "successful_reconnect_fact": "32-bit argument XOR 0x51a1",
+  "pre_dispatch_failure_retained": true,
+  "duplicate_not_replayed": true,
+  "replacement_identity_refused_before_analysis": true,
+  "replacement_mode": "injected metadata at owned relay; not a real REA restart",
+  "lost_response_execution": "unknown",
+  "lost_response_cleanup": "confirmed",
+  "quarantine_survives_restart": true,
+  "history_only_provider_calls": 0,
+  "actual_provider_analysis_calls": 2,
+  "vm_power_state_changed": false,
+  "fault_boundary": "owned HTTP relay only",
+  "operation_refs": {
+    "offline": "fo-ff95f7b5be3ea13a48567fac31fe7c52",
+    "success": "fo-e22c0619a855c5337886907e71100428",
+    "lost": "fo-a962bbc236fd128e53e1d0efce2bac78"
+  }
+}

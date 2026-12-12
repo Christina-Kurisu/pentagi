@@ -1,0 +1,151 @@
+{
+  "scope": "Synthetic trusted registry/access/qualification snapshots for a contract reference procedure; not records accepted from an MCP caller or proof of real native identity",
+  "baseline": {
+    "installation_ref": "installation-a",
+    "mode": "live",
+    "request": {
+      "project_ref": "project-a",
+      "target_ref": "target-a",
+      "execution_context_ref": "execution-a",
+      "research_session_ref": "session-a",
+      "provider_binding_ref": "binding-a",
+      "context_revision": "3",
+      "binding_revision": "2"
+    },
+    "record_ref": "record-a",
+    "access": {
+      "project_ref": "project-a",
+      "can_observe": true,
+      "can_read_record": true,
+      "allow_unverified_native": true
+    },
+    "policy": {
+      "require_verified_native": false,
+      "require_native_exclusive": false
+    },
+    "coordination_policy": {
+      "installation_ref": "installation-a",
+      "unverified_coordination_domain_ref": "coordination-unknown"
+    },
+    "native_identity": {
+      "verification": "unverified",
+      "process_id": "4242",
+      "process_generation": null,
+      "debugger_generation": null,
+      "artifact_sha256": null,
+      "address_space_ref": null,
+      "verification_basis_ref": null
+    },
+    "native_assessment_current": false,
+    "registry": {
+      "projects": {
+        "project-a": {
+          "installation_ref": "installation-a",
+          "project_ref": "project-a",
+          "project_revision": "1",
+          "state": "active"
+        }
+      },
+      "artifacts": {
+        "artifact-a": {
+          "project_ref": "project-a",
+          "artifact_ref": "artifact-a",
+          "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "availability": "external_reference"
+        }
+      },
+      "targets": {
+        "target-a": {
+          "project_ref": "project-a",
+          "target_ref": "target-a",
+          "target_revision": "4",
+          "artifact_ref": "artifact-a",
+          "enabled": true
+        }
+      },
+      "executions": {
+        "execution-a": {
+          "project_ref": "project-a",
+          "target_ref": "target-a",
+          "execution_context_ref": "execution-a",
+          "environment_ref": "environment-a",
+          "execution_revision": "7",
+          "address_space_ref": "space-a"
+        }
+      },
+      "sessions": {
+        "session-a": {
+          "project_ref": "project-a",
+          "target_ref": "target-a",
+          "execution_context_ref": "execution-a",
+          "research_session_ref": "session-a",
+          "context_revision": "3",
+          "target_revision_snapshot": "4",
+          "execution_revision_snapshot": "7",
+          "state": "active"
+        }
+      },
+      "bindings": {
+        "binding-a": {
+          "project_ref": "project-a",
+          "target_ref": "target-a",
+          "execution_context_ref": "execution-a",
+          "research_session_ref": "session-a",
+          "provider_binding_ref": "binding-a",
+          "resource_ref": "resource-a",
+          "realization_ref": "fixture-a",
+          "qualification_ref": "qualification-a",
+          "binding_revision": "2",
+          "state": "active"
+        }
+      },
+      "resources": {
+        "resource-a": {
+          "installation_ref": "installation-a",
+          "resource_ref": "resource-a",
+          "coordination_domain_ref": "coordination-unknown",
+          "owner_ref": "operator-a",
+          "resource_revision": "1",
+          "owner_kind": "operator",
+          "cleanup_authority": "explicit_owner_only",
+          "coordination_scope": "domain_requests_only",
+          "native_correspondence": "unverified",
+          "correspondence_basis_ref": null,
+          "reconciliation_state": "clear",
+          "active_operation_ref": null,
+          "partition_basis_ref": null
+        }
+      },
+      "native_attestations": {},
+      "correspondence_attestations": {},
+      "partition_attestations": {},
+      "retained_records": {
+        "record-a": {
+          "project_ref": "project-a",
+          "record_ref": "record-a",
+          "producing_operation_ref": "operation-a",
+          "producing_attempt_ref": "attempt-a",
+          "producing_resource_ref": "resource-a",
+          "captured_context": {
+            "project_ref": "project-a",
+            "target_ref": "target-a",
+            "execution_context_ref": "execution-a",
+            "research_session_ref": "session-a",
+            "provider_binding_ref": "binding-a",
+            "context_revision": "3",
+            "binding_revision": "2"
+          },
+          "native_identity": {
+            "verification": "unverified",
+            "process_id": "4242",
+            "process_generation": null,
+            "debugger_generation": null,
+            "artifact_sha256": null,
+            "address_space_ref": null,
+            "verification_basis_ref": null
+          }
+        }
+      }
+    }
+  }
+}

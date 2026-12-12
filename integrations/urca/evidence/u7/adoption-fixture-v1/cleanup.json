@@ -1,0 +1,41 @@
+{
+  "owned_children_stopped": true,
+  "owned_stack": {
+    "generation_id": "04134ced2352e00151827496a38082bcf67b634e1046af505f455581480c1f11",
+    "native_control_attempted": false,
+    "owned_processes_stopped": true,
+    "processes": {
+      "domain": {
+        "pid": 464046,
+        "start_ticks": "2768100",
+        "uid": 1000
+      },
+      "gateway": {
+        "pid": 464073,
+        "start_ticks": "2768147",
+        "uid": 1000
+      },
+      "host": {
+        "pid": 464087,
+        "start_ticks": "2768152",
+        "uid": 1000
+      },
+      "rea-rea-a": {
+        "pid": 464029,
+        "start_ticks": "2767948",
+        "uid": 1000
+      }
+    },
+    "qualification_only": true,
+    "state": "stopped",
+    "supervisor": {
+      "pid": 463986,
+      "start_ticks": "2767856",
+      "uid": 1000
+    },
+    "version": 1
+  },
+  "native_control_attempted": false,
+  "user_u5_untouched": true,
+  "private_state_archived": false
+}

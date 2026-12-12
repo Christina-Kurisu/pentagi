@@ -1,0 +1,5 @@
+--- FAIL: TestOperations_Submit_NarrowedRightsAndBoundedPresentation (0.11s)
+    operations_ext_test.go:356: <nil>
+FAIL
+FAIL	urca/internal/application	0.112s
+FAIL

@@ -1,0 +1,6 @@
+--- FAIL: TestFixture_Observe_IndependentShapesAndBoundedCoverage (0.00s)
+    --- FAIL: TestFixture_Observe_IndependentShapesAndBoundedCoverage/fixture-b (0.00s)
+        fixture_test.go:21: map[context:map[binding_revision:2 context_revision:3 execution_context_ref:execution-a project_ref:project-a provider_binding_ref:binding-a research_session_ref:session-a target_ref:target-a] context_validity:unchanged instruction_pointer:0x18446603336221200384 native_identity:map[address_space_ref:space-a artifact_sha256:<nil> debugger_generation:<nil> process_generation:<nil> process_id:4242 verification:unverified verification_basis_ref:<nil>] source:map[adapter_version:1.0.0 capture_kind:supplied_fixture provider_ref:provider-b provider_version:1.0.0 realization_ref:fixture-b] state:paused target_present:true]
+FAIL
+FAIL	urca/internal/adapters/providers	0.002s
+FAIL

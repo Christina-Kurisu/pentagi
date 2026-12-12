@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-9vz0ldfx/integrations/urca/submission/check.py", line 125, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/urca-u14-proof-9vz0ldfx/integrations/urca/submission/check.py", line 82, in main
+    verify_package()
+    ~~~~~~~~~~~~~~^^
+  File "/tmp/urca-u14-proof-9vz0ldfx/integrations/urca/submission/check.py", line 64, in verify_package
+    component('authority-manifest.json', ['authority.schema.json','management.schema.json','authority-and-management.md','fixtures/authority-registry.json','fixtures/authority-vectors.json'])
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/urca-u14-proof-9vz0ldfx/integrations/urca/submission/check.py", line 57, in component
+    assert sha(path) == entry['sha256'] and path.stat().st_size == entry['bytes'], 'artifact drift: ' + name
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: artifact drift: management.schema.json

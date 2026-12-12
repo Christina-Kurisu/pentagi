@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "id": "duty1g-v1.9-x64-observation-v1",
+  "repository": "https://github.com/duty1g/x64dbg-mcp-server",
+  "tag": "v1.9",
+  "commit": "31c05bc0e3aca39322288bc089d6e2b9062b7141",
+  "source_tree": {
+    "files": 21,
+    "bytes": 2058707,
+    "sha256": "7b0393e61c27ae92f76e4422d92bb114b34b91d41a43e37f381159d62a623b1e"
+  },
+  "files": {
+    ".github/FUNDING.yml": {
+      "bytes": 15,
+      "sha256": "2e932f9ba7ca64717e84f98cbda4d526fa245fa67bee3b90bdb70ba8b8361308",
+      "git_blob": "33e03f0ad1c61dbb53fefd5c1f49d05624addb18"
+    },
+    ".github/workflows/ci.yml": {
+      "bytes": 634,
+      "sha256": "2cb6369a29f243ff310697ebc9f75c0586a9d9caf51b833e158e4ac75b2463de",
+      "git_blob": "568816bfba28031a1912b7d50c5d2fb3abb2a759"
+    },
+    ".gitignore": {
+      "bytes": 131,
+      "sha256": "ea0ae5456dd310f5b40d5fc0ed8e2b09ec9e82c159bd18ba8ac259f79ed352bc",
+      "git_blob": "892abbd6e72ffd2a94091ea374f99eb347d9d3c4"
+    },
+    "LICENSE": {
+      "bytes": 1063,
+      "sha256": "ddd66e8f371e804a85157c4b3ba15dcdc8d285c61156ca45253c420172d09cff",
+      "git_blob": "ee518a772ba66b123e32709788b031bdf321c416"
+    },
+    "README.md": {
+      "bytes": 13335,
+      "sha256": "a54d89c839f86c8def835ca7c5c83c4d1571547caa5562a484a3d1e2e46b03b9",
+      "git_blob": "2de7906274eb4658a7f61bd12ee889bbbac5cf82"
+    },
+    "SKILL.md": {
+      "bytes": 14817,
+      "sha256": "d15cfc0d27f1c89ea582e2c46036473b1779ca7f7f08d6e3f5b76274ce716c50",
+      "git_blob": "9cc6e5ad0946bce2053958833ef284ec5baff33a"
+    },
+    "build.zig": {
+      "bytes": 2632,
+      "sha256": "5c4c8bf09c6f39fb82c854f131120392937252dda5643b2ca397681f92a5db5d",
+      "git_blob": "f7898505387830e04f94a515b01f4eba9c79a7b6"
+    },
+    "build.zig.zon": {
+      "bytes": 261,
+      "sha256": "cff9220c94800e8dcfaaa1fe24d78c282a7c1862746f295b42e5e2b45dc02777",
+      "git_blob": "f231cf59b9246ad5d73288f9c5cc3f12a43fa7d4"
+    },
+    "logo.png": {
+      "bytes": 1723577,
+      "sha256": "f921eef9dd5b6e68b6d2d8cd441752cd620ae0e6ebdd7391659e41e8bae87dac",
+      "git_blob": "6bdc509878ce08e87527c81dc91b0c1540aa39f5"
+    },
+    "src/core/bridge.zig": {
+      "bytes": 17027,
+      "sha256": "9ae5c422e9d3796bf9cd04ae63dcf4ed3f682040ad11807530d3b0631d6d92bf",
+      "git_blob": "0520242565852d94da432e2c4eb68e0a92f82c2e"
+    },
+    "src/core/config.zig": {
+      "bytes": 33111,
+      "sha256": "0944ea57f62a9b9d2ca828333e6ed6e0873fcc1aac3a63b82940ffa2e2f4f36a",
+      "git_blob": "d24e043bbeaeb86d8125c5192e28d87c2a64d9dd"
+    },
+    "src/core/mcp_server.zig": {
+      "bytes": 33913,
+      "sha256": "516d05e37546ec8ac612a7d358ca3fb77be13fc83d20e2ac436c1828c0c17f03",
+      "git_blob": "75ff6d55ea38d6e89c0cfff35de3629df91d26b5"
+    },
+    "src/main.zig": {
+      "bytes": 17201,
+      "sha256": "32ad923627497771bcca7a519e178fcb6098e37f24c69dde171b8742b705fc0a",
+      "git_blob": "4b1e47d949bab4d0eac1b0d6575f55a68c9731f5"
+    },
+    "src/mcp/json.zig": {
+      "bytes": 13299,
+      "sha256": "75e4054bf7f5bd8a1dd07f8c40113246f5ac175fe6d1237981077412c9380e3e",
+      "git_blob": "5cc07b774b9c3bb23f8c1d72f8bc2210ec74eb0b"
+    },
+    "src/mcp/tools.zig": {
+      "bytes": 182440,
+      "sha256": "45dad493697b723360ed86edb581c9dade092db7327fd544fd289375df69e5f5",
+      "git_blob": "5f10c0399e5dc7f9d23d4fe1f6130dfb1b25f28d"
+    },
+    "src/resources/icons.zig": {
+      "bytes": 338,
+      "sha256": "6873c5f137f62de8208fc1fc22a17fd8ce4d8f95e22041925e3c85540fb33d60",
+      "git_blob": "aac4aa452e2feeed422875cb5d46668ec4812a58"
+    },
+    "src/resources/info.png": {
+      "bytes": 1199,
+      "sha256": "94055c5f31a2758c58759538e29df5943972bf95e79ae7cc829bacdaf47016e4",
+      "git_blob": "d8d0402b6ace4a3342f2b16c25854a8280dfe312"
+    },
+    "src/resources/mcp.png": {
+      "bytes": 527,
+      "sha256": "14b3581be604a73878fae92747dcea9c04e1874b408aaea649132c8823861277",
+      "git_blob": "145236bf8451d300c376ab9649ca128529459d26"
+    },
+    "src/resources/play.png": {
+      "bytes": 1069,
+      "sha256": "b2fbd41d24ded17fbac2611361de257bcc3757de18fc396b4791f41879fb1463",
+      "git_blob": "214dda2d15b0d6aa1bbf1de85b41fbe46c70c8bb"
+    },
+    "src/resources/settings.png": {
+      "bytes": 1447,
+      "sha256": "44f050cce8c770f8bad7f688862b99b751839620716742e7e9292679beda1c2e",
+      "git_blob": "43d28e5b17b22cf6e6ffcfb758ccc14adb62c58f"
+    },
+    "src/resources/stop.png": {
+      "bytes": 671,
+      "sha256": "47c2525062ba990d3a179378acd829ee3d5fc0998603993677d3650530e7416f",
+      "git_blob": "7832f46c712caffad06a0cdc613ca22f31cca5ad"
+    }
+  },
+  "release": {
+    "url": "https://github.com/duty1g/x64dbg-mcp-server/releases/download/v1.9/x64dbg-MCP-Server-v1.9.zip",
+    "bytes": 756367,
+    "sha256": "b7d46284190ace5bde7071b98a2aeda970c9588aee5a31ef3e6be1630d34f8ee"
+  },
+  "plugin": {
+    "name": "x64/plugins/x64dbg-MCP-Server.dp64",
+    "bytes": 1061888,
+    "sha256": "562dbf08c9cf4148711e0eed359553440e53d6db07faa96a7997c2adb2e60c27"
+  },
+  "fixture": {
+    "id": "pentagi-rea-observe-x64-v1",
+    "name": "pentagi-rea-observe-x64.exe",
+    "bytes": 2560,
+    "sha256": "623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1",
+    "machine": "0x8664",
+    "entry_rva": 4112,
+    "preferred_base": "0x140000000",
+    "image_bytes": 16384
+  },
+  "server": {
+    "name": "x64dbg-MCP Server",
+    "version": "1.9",
+    "protocol": "2024-11-05"
+  },
+  "read_tools": [
+    "GetDebugState",
+    "ListModules"
+  ],
+  "license": "MIT",
+  "binary_source_correspondence": "unverified",
+  "native_runtime": "not_tested",
+  "plugin_build_toolchain": "unqualified; README says Zig 0.16-dev, package minimum says 0.14.0"
+}

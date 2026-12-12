@@ -1,0 +1,36 @@
+{
+  "processes": {
+    "rea": {
+      "pid": 291103,
+      "alive": true,
+      "start_ticks": "1654949"
+    },
+    "domain": {
+      "pid": 291143,
+      "alive": true,
+      "start_ticks": "1655142"
+    },
+    "gateway": {
+      "pid": 291169,
+      "alive": true,
+      "start_ticks": "1655156"
+    },
+    "web": {
+      "pid": 291644,
+      "alive": true,
+      "start_ticks": "1658489"
+    }
+  },
+  "config_sha256": {
+    "provider.json": "d0fb6a283e1764ad39d844ab885c4b44ce06546c098ba0d15336d174f77dd306",
+    "host.json": "84d0a5bee7d6b485032622bcfd2b35e77e49503bc219ea5f69772f5267f5f072",
+    "model.json": "df6a84a3ebea771329a4db234d1d5d441440e04ff1a4f18df5bbe8bff2d3f523",
+    "gateway.json": "7efdd110d3a1d835d9ac6fd8f28cf38fac3db7a8fe9314737b2da6ccae538bbb",
+    "jwks.json": "39717938e6ef8e12682fd383b7c62d94da84a97a717969ab94b377df1c778a92",
+    "issuer.pem": "4e6a05606695346118fe86d6fc316d10d5d4100d6a4ce12ccc51c0d06c533c39",
+    "server.crt": "caba5d421999796c0e20413b8f0e8b040c1a42e0fb3c3c366a416d558a67eaaa",
+    "server.key": "51d2131fb3909cbd1ff43eda7e3a6a817329e956c30bc71d3383515b5ca08411"
+  },
+  "native_binding_not_rewritten": "8480",
+  "private_root_archived": false
+}

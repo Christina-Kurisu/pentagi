@@ -1,0 +1,17 @@
+test_install_refuses_existing_unmanaged_data_without_modifying_it (manage_test.TestManage.test_install_refuses_existing_unmanaged_data_without_modifying_it) ... FAIL
+
+======================================================================
+FAIL: test_install_refuses_existing_unmanaged_data_without_modifying_it (manage_test.TestManage.test_install_refuses_existing_unmanaged_data_without_modifying_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u7-faults-v_s6_yhn/pentagi/integrations/urca/adoption/manage_test.py", line 36, in test_install_refuses_existing_unmanaged_data_without_modifying_it
+    refused = f.command('install', '--release', f.release, '--expected-id', f.release_id, success=False)
+  File "/tmp/urca-u7-faults-v_s6_yhn/pentagi/integrations/urca/adoption/fixtures.py", line 46, in command
+    assert (result.returncode == 0) == success, result.stderr.decode()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+----------------------------------------------------------------------
+Ran 1 test in 0.096s
+
+FAILED (failures=1)

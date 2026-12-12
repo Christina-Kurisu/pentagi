@@ -1,0 +1,10 @@
+{
+  "status": "passed_for_decision_record",
+  "decisions": 12,
+  "gateway_gaps_dispositioned": 7,
+  "protected_modified_files_unchanged": 43,
+  "input_identities_verified": 24,
+  "runtime_qualification": "not performed by U0.4",
+  "U0": "in_progress",
+  "next": "U0.5 contract reconciliation and U1 milestone plan"
+}

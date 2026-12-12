@@ -1,0 +1,13 @@
+{
+  "status": "complete_for_selected_local_vm_file_analysis_profile",
+  "milestones": 5,
+  "actual_vm_file_analysis": true,
+  "generic_canonical_mcp_client": true,
+  "retained_after_process_restart": true,
+  "known_fact": "32-bit argument XOR 0x51a1",
+  "owned_cleanup_confirmed_by_provider": true,
+  "source_faults_detected": 20,
+  "model_ui_static_analysis_implemented": false,
+  "encrypted_remote_transport_qualified": false,
+  "scope": "saved artifacts only; no provider, model, VM control or new analysis"
+}

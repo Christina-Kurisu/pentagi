@@ -1,0 +1,78 @@
+{
+  "attempt_ref": "7a36ac4cda513b64174faa3a972a1cc4",
+  "cancel_requested": false,
+  "capability": {
+    "alias": "runtime_status_observe",
+    "capability_id": "urca.runtime.status",
+    "contract_version": "0.1.0",
+    "schema_sha256": "e770a149f05441a89b2229a019dc85f94513c4fe25081a35c7ca27139b53bdeb"
+  },
+  "client_operation_key": "mixed-runtime_status_observe",
+  "context": {
+    "binding_revision": "2",
+    "context_revision": "3",
+    "execution_context_ref": "execution-a",
+    "project_ref": "project-a",
+    "provider_binding_ref": "binding-a",
+    "research_session_ref": "session-a",
+    "target_ref": "target-a"
+  },
+  "coordination_domain_ref": "coordination-unknown",
+  "declared_effects": {
+    "access_provider_transport": true,
+    "mutate_provider_state_possible": true,
+    "observe_target": true,
+    "read_retained_evidence": true,
+    "write_research_records": true
+  },
+  "error": null,
+  "evidence_ref": "9a4d062353ee9b0fb3238ab421389233",
+  "known_effects": "occurred",
+  "operation_ref": "b7e763f1b9f382cdafba57ca43d1bf19",
+  "origin": {
+    "issuer": "urn:urca:authority:installation-a",
+    "subject": "pentagi:u5lab:user:1"
+  },
+  "outcomes": {
+    "completeness": "partial",
+    "delivery": "not_confirmed",
+    "execution": "completed",
+    "retention": "retained",
+    "semantic": "available"
+  },
+  "phase": "terminal",
+  "project_ref": "project-a",
+  "quarantined": false,
+  "resource_ref": "resource-a",
+  "result": {
+    "context": {
+      "binding_revision": "2",
+      "context_revision": "3",
+      "execution_context_ref": "execution-a",
+      "project_ref": "project-a",
+      "provider_binding_ref": "binding-a",
+      "research_session_ref": "session-a",
+      "target_ref": "target-a"
+    },
+    "context_validity": "changed",
+    "instruction_pointer": null,
+    "native_identity": {
+      "address_space_ref": "space-a",
+      "artifact_sha256": null,
+      "debugger_generation": null,
+      "process_generation": null,
+      "process_id": null,
+      "verification": "unverified",
+      "verification_basis_ref": null
+    },
+    "source": {
+      "adapter_version": "1.0.0",
+      "capture_kind": "normalized_json",
+      "provider_ref": "rea-internal-external-composition",
+      "provider_version": "1.0.0",
+      "realization_ref": "mixed-a"
+    },
+    "state": "no_target",
+    "target_present": false
+  }
+}

@@ -1,0 +1,6 @@
+services:
+  pentagi-urca:
+    profiles: [urca]
+    extends:
+      file: ${URCA_COMPOSE_FILE:?Generate a private measured compose file with the URCA adoption tool}
+      service: pentagi-urca

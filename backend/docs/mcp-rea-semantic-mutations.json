@@ -1,0 +1,1327 @@
+{
+  "scope": "S4.4",
+  "date": "2026-12-08",
+  "mutation_limits": {
+    "seconds": 60,
+    "family_rss_bytes": 1073741824,
+    "sequential": true,
+    "copy_ownership": "throwaway hardlinks with atomic replacement of every edited file",
+    "tree": "/home/awkwardly/Projects/modified_source/pentagi/.s44-work/mutants-uht05aex"
+  },
+  "source_sha256": {
+    "backend/internal/reaqual/qualifier_linux.go": "0895efb7d1d52d08debe5e5bb0aaf01660aeca60d454520b4daeae6afbf652e6",
+    "backend/internal/reaqual/qualifier_linux_test.go": "d31d64485e79862d8584c77be90307243c9a23ae1ac91f5a9ba369213293fa98",
+    "backend/internal/reaqual/integrated_linux_test.go": "7819b36411bf3de4a07f9db1d0e9fb16129b31954985e1216da27bce6025095c",
+    "backend/internal/reaqual/integrated_linux.go": "c6302d12e941cc2ba2f9842f30eb586d587395e83cac167dd183cbdbac201baf",
+    "backend/internal/reaqual/semantic_linux.go": "0ad849fee9a8d0cea2b69a02be6dcff638e94f785e5a71e4469886b9ecd0aa7f",
+    "backend/internal/reaqual/host_linux.go": "887bc9501eab127a592907e4f4ac8e6523b4467200ededf9e7968edf3025ce67",
+    "backend/internal/reaqual/profile_linux_test.go": "644de964ba1131a2e888aab7c910567bf785fe9dc4acea76de4a74d7536d201d",
+    "backend/internal/reaqual/profile.go": "8548ca69cbc6aad8778025185fab9e4ba1c79255d2294f7028743493f7e56c98",
+    "backend/internal/reaqual/semantic_live_test.go": "5b0896949f4154ce60b94ec926a99c13eea9ea51bd4fb33d4c14850dd9a7d748",
+    "backend/internal/reaqual/qualifier_live_test.go": "317d5ab697f4f6ae7b58aa7841a27ded81274008e9b5319218596a6570770de9",
+    "backend/internal/reaqual/host_linux_test.go": "3b3156468bfc3fe2b057e75ff19c9ba917d15235287fbbbed756604af01225bd",
+    "backend/internal/reaqual/integrated_live_test.go": "5eb514bdb295f710843d9a43f6e10078cfdabc7c5422b1a510cf36a77fb25b0b",
+    "backend/internal/reaqual/testdata/semantic-profile.json": "9f6feb74f564a3813f432256e0a50b929c00a67efc2893e0b2cf2f2e388f3722",
+    "backend/internal/reaqual/testdata/integrated-profile.json": "f5349f5d6feadf439ba41b0f9872537f1099766f2b7743017c04af19508a6a35",
+    "backend/internal/reaqual/testdata/profile.json": "dd179ffd0d43f6bdc6d4ae19c8812b9e702b31e4e8e17b6f98e8a3ddb257c0ec",
+    "backend/internal/reaqual/testdata/x64dbg-profile.json": "9dc1a6edeb4dcbac17ffa263f26480ceaf18366209954f1812a6b35094b7ee46",
+    "backend/internal/reaqual/testdata/artifact.txt": "7d26a531a66b8af9dd1e3b30caa2612608410c0e0c0b6c6b158b281ac739f2a6",
+    "integrations/rea/semantic-v1.patch": "1cf53db34c77c0e86ecb708f6054e1771a58a3e1ef12c08d414589feff8caaa8",
+    "integrations/rea/fixed-owner-v1.patch": "fe1d7944b88e98c477fc01fbb7de8e52868001ac220116e757fb8dfa189a83d7",
+    "integrations/rea/README.md": "98d605b167e1a839aa2c045c31198052046096fe275b15dab6b1b1ab894641c6",
+    "integrations/rea/apply.py": "ddea0e576529d256cdeea51929c52d5e88d679d2b76f483a57f776e454e9215b",
+    "integrations/rea/semantic-overlay/src/contracts/debuggerObservationContracts.ts": "56045fac2c9b60cddcb60c1500684204b59d57e32bd770eae428416e8df9e689",
+    "integrations/rea/semantic-overlay/src/server/createDebuggerObservationServer.ts": "cf419729fb5f5bb2230158c36394311bc4f576dd773167c37254ef3c24c4fd81",
+    "integrations/rea/semantic-overlay/src/server/createDebuggerObservationServer.test.ts": "5c64751432b22cc2421172c7b1182931759bb0792cb764cf17156518b7097fd1",
+    "integrations/rea/semantic-overlay/src/server/contractToolBindings.test.ts": "f3b1ee424f7790474114db95aa4ca3c572a5370464db078f588da13ab7755394",
+    "integrations/rea/semantic-overlay/src/application/DebuggerObservationService.test.ts": "68d523466119b539b3f337b47db8a92c7fbf3e2294e463f93e5344feef8bc9d3",
+    "integrations/rea/semantic-overlay/src/application/DebuggerObservationService.ts": "e1161e07d5e9ec35602222cd19ac1ed068abab3d7bc3cb0f36ecf135b393313f",
+    "integrations/rea/semantic-overlay/tests/fixtures/debuggerSemantic.ts": "7b5828ed4e0ce94c76163be0a06555dd9fe539d3b02fffac800bd195f42d8fc4",
+    "integrations/rea/semantic-overlay/tests/boundary/mcp/debuggerSemantic.test.ts": "9fff7842a5780e02348ef82d0d695521d0a1f3d5c10163ca3a05101ed7d8602f",
+    "integrations/rea/overlay/src/server/http/integratedAdmission.ts": "0256d8f1e89351315a17a20eff4f7d576273479d5d02ddedd9a1244327350e08",
+    "integrations/rea/overlay/src/server/http/integratedAdmission.test.ts": "176708e81248d0b5db8787b2e7fa1bfe687845eb4e600ba96a7c1f9c7f34e38f",
+    "integrations/rea/x64dbg-overlay/src/domain/debuggerObservation.ts": "f0bdfa9e54a2ebc75c6be14342fc2fff1c90976ff53b36bced00150339cb49cb",
+    "integrations/rea/x64dbg-overlay/src/ports/DebuggerObservationPort.ts": "8398c7a5403a117c1ca2fcccc19abf64b281b5bd5f203ae883934a8fd4921f5d",
+    "integrations/rea/x64dbg-overlay/src/providers/x64dbg/X64dbgMcpConnection.test.ts": "8f597bce7f9203f202fd6ac6ee312119ec47777e2f02612c8dc84e5463a8deb8",
+    "integrations/rea/x64dbg-overlay/src/providers/x64dbg/parseX64dbgObservation.ts": "ac2654fd4d17d29714dee574b5769a86be854c1806776f7114feb24ff6f27817",
+    "integrations/rea/x64dbg-overlay/src/providers/x64dbg/X64dbgObservationAdapter.test.ts": "cca13edc749daeba38a7ad367d0b7cd28701762aa686504c7b4be06d8a46dc0e",
+    "integrations/rea/x64dbg-overlay/src/providers/x64dbg/X64dbgMcpConnection.ts": "0a0e178e97e981b29c8245db92366d0a77586ad5ac774daff5b12c720a61c5f7",
+    "integrations/rea/x64dbg-overlay/src/providers/x64dbg/parseX64dbgObservation.test.ts": "80ebb39877587f78e92cdd1d38c68aafd4a155e0a56d7e0a09f4331cd0510963",
+    "integrations/rea/x64dbg-overlay/src/providers/x64dbg/X64dbgObservationAdapter.ts": "8015aaa27ab50097f464d3a430fc4b45c70d3d21a49d14ffb69239f1067c8b1f",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbgMcp.ts": "9fb99b3db4146589627c01f67863007057368aaef0c8e356481a79ed026038ec",
+    "integrations/rea/x64dbg-overlay/tests/boundary/mcp/x64dbgObservationAdapter.test.ts": "da71a236bbe66b4ac0f94ef3d7f359acdf39ab10ec62002e2f2c3d6f210bbcaa",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/modules-partial.json": "4c09bb0771160b82451abf497436bfd18de1b9b3ef0dde649ffb65c0f92204eb",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/modules-events-state.json": "76778bf0c9c31098a4de4b8a2c044adb5ba3649352481071c1101b80595b2f5a",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/status-paused.json": "3831e48007530e1c895e0c467f3f204a2b0e8c83426bf7de6caf603fb4550d18",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/status-locked.json": "15f508045be4d7d23d82e1ca943073871b18cbf1624e71a79dbeaa4314e6eb5a",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/status-no-target.json": "dd5170a41627f57b717304337f4dd1076c7d216d24a3a18d4914a4b5a10d859f",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/malformed-json.json": "6ef6b9252675b41929b24f4f39620026583c05530858c784aa2d2093daa13e57",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/modules-no-target.json": "7fb0c8233f01c1df7529542b7c4527efd43840949c444fe0899902e599ac7515",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/malformed-content.json": "cc20ccba70af3f58391e984244185989a57304532e80514eea9246f800c69642",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/status-running.json": "c34eb82fed86385222b40b954e1a44112919fc209a460f165f0f069dd83ef2df",
+    "backend/internal/mcptest/testdata/manifest.json": "7fbccdc70194c86e5548df90d89fd6717923ef498ae1e7c8073304e8b9097199",
+    "backend/internal/mcptest/testdata/artifact.txt": "7d26a531a66b8af9dd1e3b30caa2612608410c0e0c0b6c6b158b281ac739f2a6",
+    "backend/internal/mcptest/testdata/x64dbg/modules-partial.json": "4c09bb0771160b82451abf497436bfd18de1b9b3ef0dde649ffb65c0f92204eb",
+    "backend/internal/mcptest/testdata/x64dbg/modules-events-state.json": "76778bf0c9c31098a4de4b8a2c044adb5ba3649352481071c1101b80595b2f5a",
+    "backend/internal/mcptest/testdata/x64dbg/status-paused.json": "3831e48007530e1c895e0c467f3f204a2b0e8c83426bf7de6caf603fb4550d18",
+    "backend/internal/mcptest/testdata/x64dbg/status-locked.json": "15f508045be4d7d23d82e1ca943073871b18cbf1624e71a79dbeaa4314e6eb5a",
+    "backend/internal/mcptest/testdata/x64dbg/status-no-target.json": "dd5170a41627f57b717304337f4dd1076c7d216d24a3a18d4914a4b5a10d859f",
+    "backend/internal/mcptest/testdata/x64dbg/malformed-json.json": "6ef6b9252675b41929b24f4f39620026583c05530858c784aa2d2093daa13e57",
+    "backend/internal/mcptest/testdata/x64dbg/modules-no-target.json": "7fb0c8233f01c1df7529542b7c4527efd43840949c444fe0899902e599ac7515",
+    "backend/internal/mcptest/testdata/x64dbg/malformed-content.json": "cc20ccba70af3f58391e984244185989a57304532e80514eea9246f800c69642",
+    "backend/internal/mcptest/testdata/x64dbg/status-running.json": "c34eb82fed86385222b40b954e1a44112919fc209a460f165f0f069dd83ef2df",
+    "backend/internal/mcptest/testdata/northbound/tool-error.json": "ad9e03a3b85e4a33e39b618169e6c4f78036c45547c55fce48dbea0f4acb2ecd",
+    "backend/internal/mcptest/testdata/northbound/page-one.json": "cfff771e726053b1c559b9041f26cd3c90aaabac47f0d35f2e91e8a5a4bdb597",
+    "backend/internal/mcptest/testdata/northbound/duplicate.json": "b75dc282dfdad133eb8258702d304238587b8071d33682c3f2cebe16bf76e40d",
+    "backend/internal/mcptest/testdata/northbound/disclosure.json": "c5219c900e905df98e1d4ccdd6bcd842fbfcbc05b5a3c62c88cb575a21f7184d",
+    "backend/internal/mcptest/testdata/northbound/summary.json": "b7ecd982ee79363c01e671be7221b6485caa3f4b0d9a3d82ee901affd684cfd4",
+    "backend/internal/mcptest/testdata/northbound/catalog.json": "8c9edf4e330c2d8046a936aa24515e681ab90bb2c4038a5f1e6f18a029002431",
+    "backend/internal/mcptest/testdata/northbound/invalid-schema.json": "75752e1679cf5b97f0e1e50888724bfd449596378a50939aba435ad932c3d51d",
+    "backend/internal/mcptest/testdata/northbound/page-two.json": "6c152a8250c5139554e0e52d40b3f4468e45041680ad2e401ce09e51ae9e093d",
+    "backend/internal/mcptest/testdata/northbound/metadata.json": "f4a66ee74c90fbf36ff70fc7990e707831168a6e206202c34c0d212b802dd084",
+    "backend/internal/mcptest/testdata/northbound/cycle.json": "fdd8da9a3aac7ff821413acbd0ca03161cba032879d9b18bc5486707dc68f51d"
+  },
+  "mutations": [
+    {
+      "name": "original_raw_discarded",
+      "kind": "application",
+      "command": [
+        "/tmp/pentagi-rea-node/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "services",
+        "--maxWorkers",
+        "1",
+        "src/application/DebuggerObservationService.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 0.898,
+      "peak_family_rss_bytes": 419610624,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "retains original status with external authority and unknown subject",
+        "retains the module parent and three original ordered sources without promoting coverage"
+      ],
+      "passing_tests": [
+        "preserves blocked module disposition and sources",
+        "preserves partial module disposition and sources",
+        "preserves changed module disposition and sources",
+        "retains failed final status diagnostics as partial Evidence without replay",
+        "pages exact retained JSON including Unicode and refuses unavailable records"
+      ],
+      "output_sha256": "0653c3bb5af766b1e92c4fa22c0844d5165de7deef053b3a0a956166bcf94ab5",
+      "native_report_sha256": "df94761f16d63f0f3b784b6286139434e5cdca363714da071f94468e6a483576",
+      "mutated_source": "src/application/DebuggerObservationService.ts",
+      "edits": [
+        {
+          "old": "rawResult: scoped.observation.rawResult",
+          "new": "rawResult: null",
+          "sites": 2
+        }
+      ]
+    },
+    {
+      "name": "authority_promoted",
+      "kind": "application",
+      "command": [
+        "/tmp/pentagi-rea-node/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "services",
+        "--maxWorkers",
+        "1",
+        "src/application/DebuggerObservationService.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 0.905,
+      "peak_family_rss_bytes": 413827072,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "retains original status with external authority and unknown subject",
+        "retains the module parent and three original ordered sources without promoting coverage"
+      ],
+      "passing_tests": [
+        "preserves blocked module disposition and sources",
+        "preserves partial module disposition and sources",
+        "preserves changed module disposition and sources",
+        "retains failed final status diagnostics as partial Evidence without replay",
+        "pages exact retained JSON including Unicode and refuses unavailable records"
+      ],
+      "output_sha256": "0653c3bb5af766b1e92c4fa22c0844d5165de7deef053b3a0a956166bcf94ab5",
+      "native_report_sha256": "863d0439d66df4b49bc6dd359d797bc86cab9e8d77a2ccc06d5bdc1f8c50e498",
+      "mutated_source": "src/application/DebuggerObservationService.ts",
+      "edits": [
+        {
+          "old": "authority: \"external-service\"",
+          "new": "authority: \"shipped-artifact\"",
+          "sites": 4
+        }
+      ]
+    },
+    {
+      "name": "parent_sources_discarded",
+      "kind": "application",
+      "command": [
+        "/tmp/pentagi-rea-node/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "services",
+        "--maxWorkers",
+        "1",
+        "src/application/DebuggerObservationService.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 0.903,
+      "peak_family_rss_bytes": 416604160,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "retains the module parent and three original ordered sources without promoting coverage",
+        "preserves blocked module disposition and sources",
+        "preserves partial module disposition and sources",
+        "preserves changed module disposition and sources"
+      ],
+      "passing_tests": [
+        "retains original status with external authority and unknown subject",
+        "retains failed final status diagnostics as partial Evidence without replay",
+        "pages exact retained JSON including Unicode and refuses unavailable records"
+      ],
+      "output_sha256": "0653c3bb5af766b1e92c4fa22c0844d5165de7deef053b3a0a956166bcf94ab5",
+      "native_report_sha256": "861d5dd57ea3639b1cb424aeeb1c8c58d5b30ce2e6149ef9c39cd8ffdce7cb7f",
+      "mutated_source": "src/application/DebuggerObservationService.ts",
+      "edits": [
+        {
+          "old": "evidenceLinks: sources",
+          "new": "evidenceLinks: []",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "parent_confidence_promoted",
+      "kind": "application",
+      "command": [
+        "/tmp/pentagi-rea-node/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "services",
+        "--maxWorkers",
+        "1",
+        "src/application/DebuggerObservationService.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 0.904,
+      "peak_family_rss_bytes": 417673216,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "retains the module parent and three original ordered sources without promoting coverage"
+      ],
+      "passing_tests": [
+        "retains original status with external authority and unknown subject",
+        "preserves blocked module disposition and sources",
+        "preserves partial module disposition and sources",
+        "preserves changed module disposition and sources",
+        "retains failed final status diagnostics as partial Evidence without replay",
+        "pages exact retained JSON including Unicode and refuses unavailable records"
+      ],
+      "output_sha256": "0653c3bb5af766b1e92c4fa22c0844d5165de7deef053b3a0a956166bcf94ab5",
+      "native_report_sha256": "10581891b28044461fb9b595b3f914d2af62ae6acb95c6c13f1abcfa95b786cf",
+      "mutated_source": "src/application/DebuggerObservationService.ts",
+      "edits": [
+        {
+          "old": "confidence: \"derived\"",
+          "new": "confidence: \"observed\"",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "source_raw_discarded",
+      "kind": "application",
+      "command": [
+        "/tmp/pentagi-rea-node/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "services",
+        "--maxWorkers",
+        "1",
+        "src/application/DebuggerObservationService.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 0.905,
+      "peak_family_rss_bytes": 416452608,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "retains the module parent and three original ordered sources without promoting coverage"
+      ],
+      "passing_tests": [
+        "retains original status with external authority and unknown subject",
+        "preserves blocked module disposition and sources",
+        "preserves partial module disposition and sources",
+        "preserves changed module disposition and sources",
+        "retains failed final status diagnostics as partial Evidence without replay",
+        "pages exact retained JSON including Unicode and refuses unavailable records"
+      ],
+      "output_sha256": "0653c3bb5af766b1e92c4fa22c0844d5165de7deef053b3a0a956166bcf94ab5",
+      "native_report_sha256": "6b17196f7a2f2b78cfb0407142e42dbc0a4463a999423013a9985fb55846f03a",
+      "mutated_source": "src/application/DebuggerObservationService.ts",
+      "edits": [
+        {
+          "old": "rawResult: observation.rawResult",
+          "new": "rawResult: null",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "capture_occurrence_collapsed",
+      "kind": "application",
+      "command": [
+        "/tmp/pentagi-rea-node/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "services",
+        "--maxWorkers",
+        "1",
+        "src/application/DebuggerObservationService.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 0.895,
+      "peak_family_rss_bytes": 416735232,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "retains original status with external authority and unknown subject"
+      ],
+      "passing_tests": [
+        "retains the module parent and three original ordered sources without promoting coverage",
+        "preserves blocked module disposition and sources",
+        "preserves partial module disposition and sources",
+        "preserves changed module disposition and sources",
+        "retains failed final status diagnostics as partial Evidence without replay",
+        "pages exact retained JSON including Unicode and refuses unavailable records"
+      ],
+      "output_sha256": "0653c3bb5af766b1e92c4fa22c0844d5165de7deef053b3a0a956166bcf94ab5",
+      "native_report_sha256": "3d0aa2bba0ebea41a47082f3325ec4dcafa238165281686c9d944c10d7c79fb3",
+      "mutated_source": "src/application/DebuggerObservationService.ts",
+      "edits": [
+        {
+          "old": "const capture = randomUUID();",
+          "new": "const capture = \"one-capture\";",
+          "sites": 2
+        }
+      ]
+    },
+    {
+      "name": "partial_failure_not_retained",
+      "kind": "application",
+      "command": [
+        "/tmp/pentagi-rea-node/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "services",
+        "--maxWorkers",
+        "1",
+        "src/application/DebuggerObservationService.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 0.902,
+      "peak_family_rss_bytes": 417361920,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "retains failed final status diagnostics as partial Evidence without replay"
+      ],
+      "passing_tests": [
+        "retains original status with external authority and unknown subject",
+        "retains the module parent and three original ordered sources without promoting coverage",
+        "preserves blocked module disposition and sources",
+        "preserves partial module disposition and sources",
+        "preserves changed module disposition and sources",
+        "pages exact retained JSON including Unicode and refuses unavailable records"
+      ],
+      "output_sha256": "0653c3bb5af766b1e92c4fa22c0844d5165de7deef053b3a0a956166bcf94ab5",
+      "native_report_sha256": "a77aa9272115c4005e86ef9d02109237e9ed3fba37acd25c376a917fdf2d0b48",
+      "mutated_source": "src/application/DebuggerObservationService.ts",
+      "edits": [
+        {
+          "old": "error.retainPartialObservation(evidence)",
+          "new": "error.retainPartialObservation({ kind: \"omitted-observation\", reason: \"recovery-input-invalid\" })",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "failure_original_diagnostics_lost",
+      "kind": "application",
+      "command": [
+        "/tmp/pentagi-rea-node/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "services",
+        "--maxWorkers",
+        "1",
+        "src/application/DebuggerObservationService.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 0.903,
+      "peak_family_rss_bytes": 429252608,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "retains failed final status diagnostics as partial Evidence without replay"
+      ],
+      "passing_tests": [
+        "retains original status with external authority and unknown subject",
+        "retains the module parent and three original ordered sources without promoting coverage",
+        "preserves blocked module disposition and sources",
+        "preserves partial module disposition and sources",
+        "preserves changed module disposition and sources",
+        "pages exact retained JSON including Unicode and refuses unavailable records"
+      ],
+      "output_sha256": "0653c3bb5af766b1e92c4fa22c0844d5165de7deef053b3a0a956166bcf94ab5",
+      "native_report_sha256": "54313da86c03ea691d22e2f19f835ac8cf839b1ab64bfc17a9461d35de100c31",
+      "mutated_source": "src/application/DebuggerObservationService.ts",
+      "edits": [
+        {
+          "old": "rawResult: error.diagnostics ?? null",
+          "new": "rawResult: null",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "paging_skips_code_unit",
+      "kind": "application",
+      "command": [
+        "/tmp/pentagi-rea-node/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "services",
+        "--maxWorkers",
+        "1",
+        "src/application/DebuggerObservationService.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 0.898,
+      "peak_family_rss_bytes": 417812480,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "pages exact retained JSON including Unicode and refuses unavailable records"
+      ],
+      "passing_tests": [
+        "retains original status with external authority and unknown subject",
+        "retains the module parent and three original ordered sources without promoting coverage",
+        "preserves blocked module disposition and sources",
+        "preserves partial module disposition and sources",
+        "preserves changed module disposition and sources",
+        "retains failed final status diagnostics as partial Evidence without replay"
+      ],
+      "output_sha256": "0653c3bb5af766b1e92c4fa22c0844d5165de7deef053b3a0a956166bcf94ab5",
+      "native_report_sha256": "d6b486136189e6cca64b6e262a08edfd6db805b34b72db11388f2659973c61fe",
+      "mutated_source": "src/application/DebuggerObservationService.ts",
+      "edits": [
+        {
+          "old": "part.slice(start, start + remaining)",
+          "new": "part.slice(start + 1, start + remaining)",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "paging_continuation_ends_early",
+      "kind": "application",
+      "command": [
+        "/tmp/pentagi-rea-node/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "services",
+        "--maxWorkers",
+        "1",
+        "src/application/DebuggerObservationService.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 0.839,
+      "peak_family_rss_bytes": 418590720,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "pages exact retained JSON including Unicode and refuses unavailable records"
+      ],
+      "passing_tests": [
+        "retains original status with external authority and unknown subject",
+        "retains the module parent and three original ordered sources without promoting coverage",
+        "preserves blocked module disposition and sources",
+        "preserves partial module disposition and sources",
+        "preserves changed module disposition and sources",
+        "retains failed final status diagnostics as partial Evidence without replay"
+      ],
+      "output_sha256": "0653c3bb5af766b1e92c4fa22c0844d5165de7deef053b3a0a956166bcf94ab5",
+      "native_report_sha256": "2c759bc7c95bbe2b9e637d2057c960bf06b78fbd8542c2421c29a4f15323ff36",
+      "mutated_source": "src/application/DebuggerObservationService.ts",
+      "edits": [
+        {
+          "old": "next_offset: more ? offset + text.length : null",
+          "new": "next_offset: null",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "tool_inputs_not_strict",
+      "kind": "server",
+      "command": [
+        "/tmp/pentagi-rea-node/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "adapters",
+        "--maxWorkers",
+        "1",
+        "src/server/createDebuggerObservationServer.test.ts",
+        "src/server/contractToolBindings.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 4.4,
+      "peak_family_rss_bytes": 787406848,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "advertises named portable inputs and returns complete native Evidence through real HTTP"
+      ],
+      "passing_tests": [
+        "refuses a duplicate explicit local contract registry before serving",
+        "refuses a unbound explicit local contract registry before serving",
+        "enforces canonical paging constraints for {\"evidence_id\":\"\",\"offset\":0,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"offset\":0,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":-1,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0.5,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":9007199254740992,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0,\"limit\":16385}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0,\"limit\":1.5}",
+        "delivers original failed observation Evidence with untrusted provenance"
+      ],
+      "output_sha256": "0653c3bb5af766b1e92c4fa22c0844d5165de7deef053b3a0a956166bcf94ab5",
+      "native_report_sha256": "54cc20c4fb31d24859eda290e20dcdd756cb8a27c2f9953506b9341b479c75be",
+      "mutated_source": "src/contracts/debuggerObservationContracts.ts",
+      "edits": [
+        {
+          "old": "const inputSchema = z.strictObject({});",
+          "new": "const inputSchema = z.object({});",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "paging_id_bounds_ignored",
+      "kind": "server",
+      "command": [
+        "/tmp/pentagi-rea-node/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "adapters",
+        "--maxWorkers",
+        "1",
+        "src/server/createDebuggerObservationServer.test.ts",
+        "src/server/contractToolBindings.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 4.454,
+      "peak_family_rss_bytes": 762314752,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "enforces canonical paging constraints for {\"evidence_id\":\"\",\"offset\":0,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"offset\":0,\"limit\":10}"
+      ],
+      "passing_tests": [
+        "refuses a duplicate explicit local contract registry before serving",
+        "refuses a unbound explicit local contract registry before serving",
+        "advertises named portable inputs and returns complete native Evidence through real HTTP",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":-1,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0.5,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":9007199254740992,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0,\"limit\":16385}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0,\"limit\":1.5}",
+        "delivers original failed observation Evidence with untrusted provenance"
+      ],
+      "output_sha256": "0653c3bb5af766b1e92c4fa22c0844d5165de7deef053b3a0a956166bcf94ab5",
+      "native_report_sha256": "05750d4d3322778a0a5bbee86634fa66afc022fdecdcf53f9f2890a14f6c5fb0",
+      "mutated_source": "src/contracts/debuggerObservationContracts.ts",
+      "edits": [
+        {
+          "old": "value.length >= 1 && value.length <= 128",
+          "new": "true",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "paging_offset_bounds_ignored",
+      "kind": "server",
+      "command": [
+        "/tmp/pentagi-rea-node/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "adapters",
+        "--maxWorkers",
+        "1",
+        "src/server/createDebuggerObservationServer.test.ts",
+        "src/server/contractToolBindings.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 4.302,
+      "peak_family_rss_bytes": 774545408,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":-1,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0.5,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":9007199254740992,\"limit\":10}"
+      ],
+      "passing_tests": [
+        "refuses a duplicate explicit local contract registry before serving",
+        "refuses a unbound explicit local contract registry before serving",
+        "advertises named portable inputs and returns complete native Evidence through real HTTP",
+        "enforces canonical paging constraints for {\"evidence_id\":\"\",\"offset\":0,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"offset\":0,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0,\"limit\":16385}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0,\"limit\":1.5}",
+        "delivers original failed observation Evidence with untrusted provenance"
+      ],
+      "output_sha256": "0653c3bb5af766b1e92c4fa22c0844d5165de7deef053b3a0a956166bcf94ab5",
+      "native_report_sha256": "be06d215c8307dab71d8560f9e7b4451000a9e5d5a6b2187d2e9bbf7918f0a1e",
+      "mutated_source": "src/contracts/debuggerObservationContracts.ts",
+      "edits": [
+        {
+          "old": "Number.isSafeInteger(value) && value >= 0",
+          "new": "true",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "paging_limit_bounds_ignored",
+      "kind": "server",
+      "command": [
+        "/tmp/pentagi-rea-node/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "adapters",
+        "--maxWorkers",
+        "1",
+        "src/server/createDebuggerObservationServer.test.ts",
+        "src/server/contractToolBindings.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 4.278,
+      "peak_family_rss_bytes": 764071936,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0,\"limit\":16385}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0,\"limit\":1.5}"
+      ],
+      "passing_tests": [
+        "refuses a duplicate explicit local contract registry before serving",
+        "refuses a unbound explicit local contract registry before serving",
+        "advertises named portable inputs and returns complete native Evidence through real HTTP",
+        "enforces canonical paging constraints for {\"evidence_id\":\"\",\"offset\":0,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"offset\":0,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":-1,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0.5,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":9007199254740992,\"limit\":10}",
+        "delivers original failed observation Evidence with untrusted provenance"
+      ],
+      "output_sha256": "0653c3bb5af766b1e92c4fa22c0844d5165de7deef053b3a0a956166bcf94ab5",
+      "native_report_sha256": "56690b36235d6d777f6fa9e53e1995ecce4db02454806a118864776c0b9ef2a7",
+      "mutated_source": "src/contracts/debuggerObservationContracts.ts",
+      "edits": [
+        {
+          "old": "Number.isSafeInteger(value) && value >= 1 && value <= 16384",
+          "new": "true",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "event_drain_marked_idempotent",
+      "kind": "server",
+      "command": [
+        "/tmp/pentagi-rea-node/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "adapters",
+        "--maxWorkers",
+        "1",
+        "src/server/createDebuggerObservationServer.test.ts",
+        "src/server/contractToolBindings.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 4.374,
+      "peak_family_rss_bytes": 766758912,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "advertises named portable inputs and returns complete native Evidence through real HTTP"
+      ],
+      "passing_tests": [
+        "refuses a duplicate explicit local contract registry before serving",
+        "refuses a unbound explicit local contract registry before serving",
+        "enforces canonical paging constraints for {\"evidence_id\":\"\",\"offset\":0,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"offset\":0,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":-1,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0.5,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":9007199254740992,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0,\"limit\":16385}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0,\"limit\":1.5}",
+        "delivers original failed observation Evidence with untrusted provenance"
+      ],
+      "output_sha256": "0653c3bb5af766b1e92c4fa22c0844d5165de7deef053b3a0a956166bcf94ab5",
+      "native_report_sha256": "9b0d743141968c0caf750687c7fcc8192b122c5fcfbf13c970efaf1a584033f8",
+      "mutated_source": "src/contracts/debuggerObservationContracts.ts",
+      "edits": [
+        {
+          "old": "idempotent: false",
+          "new": "idempotent: true",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "named_status_routes_to_modules",
+      "kind": "server",
+      "command": [
+        "/tmp/pentagi-rea-node/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "adapters",
+        "--maxWorkers",
+        "1",
+        "src/server/createDebuggerObservationServer.test.ts",
+        "src/server/contractToolBindings.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 4.212,
+      "peak_family_rss_bytes": 787505152,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "advertises named portable inputs and returns complete native Evidence through real HTTP",
+        "delivers original failed observation Evidence with untrusted provenance"
+      ],
+      "passing_tests": [
+        "refuses a duplicate explicit local contract registry before serving",
+        "refuses a unbound explicit local contract registry before serving",
+        "enforces canonical paging constraints for {\"evidence_id\":\"\",\"offset\":0,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"offset\":0,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":-1,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0.5,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":9007199254740992,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0,\"limit\":16385}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0,\"limit\":1.5}"
+      ],
+      "output_sha256": "0653c3bb5af766b1e92c4fa22c0844d5165de7deef053b3a0a956166bcf94ab5",
+      "native_report_sha256": "32ab9a7d245bc4cc639f5cebd3937fb1d98835c298a79ca81f4b24f2a58416cf",
+      "mutated_source": "src/server/serviceToolBindings.ts",
+      "edits": [
+        {
+          "old": "service.status(options.signal)",
+          "new": "service.modules(options.signal)",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "local_registry_ignored",
+      "kind": "server",
+      "command": [
+        "/tmp/pentagi-rea-node/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "adapters",
+        "--maxWorkers",
+        "1",
+        "src/server/createDebuggerObservationServer.test.ts",
+        "src/server/contractToolBindings.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 4.114,
+      "peak_family_rss_bytes": 770920448,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "advertises named portable inputs and returns complete native Evidence through real HTTP",
+        "enforces canonical paging constraints for {\"evidence_id\":\"\",\"offset\":0,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"offset\":0,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":-1,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0.5,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":9007199254740992,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0,\"limit\":16385}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0,\"limit\":1.5}",
+        "delivers original failed observation Evidence with untrusted provenance"
+      ],
+      "passing_tests": [
+        "refuses a duplicate explicit local contract registry before serving",
+        "refuses a unbound explicit local contract registry before serving"
+      ],
+      "output_sha256": "0653c3bb5af766b1e92c4fa22c0844d5165de7deef053b3a0a956166bcf94ab5",
+      "native_report_sha256": "bc25e913e5225f1a7d6676d8f7eded1ea1f3aae12ed941aab421af64a1a008cd",
+      "mutated_source": "src/server/contractToolBindings.ts",
+      "edits": [
+        {
+          "old": "localEntries.get(name)",
+          "new": "toolContractEntry(name)",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "duplicate_local_names_accepted",
+      "kind": "server",
+      "command": [
+        "/tmp/pentagi-rea-node/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "adapters",
+        "--maxWorkers",
+        "1",
+        "src/server/createDebuggerObservationServer.test.ts",
+        "src/server/contractToolBindings.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 4.287,
+      "peak_family_rss_bytes": 782553088,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "refuses a duplicate explicit local contract registry before serving"
+      ],
+      "passing_tests": [
+        "refuses a unbound explicit local contract registry before serving",
+        "advertises named portable inputs and returns complete native Evidence through real HTTP",
+        "enforces canonical paging constraints for {\"evidence_id\":\"\",\"offset\":0,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"offset\":0,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":-1,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0.5,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":9007199254740992,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0,\"limit\":16385}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0,\"limit\":1.5}",
+        "delivers original failed observation Evidence with untrusted provenance"
+      ],
+      "output_sha256": "0653c3bb5af766b1e92c4fa22c0844d5165de7deef053b3a0a956166bcf94ab5",
+      "native_report_sha256": "9e14aefd4f1715035dd31e693127f7c97692dd30842ca71f74de37d8b5ce289e",
+      "mutated_source": "src/server/contractToolBindings.ts",
+      "edits": [
+        {
+          "old": "if (localEntries !== undefined && localEntries.size !== contracts?.length)",
+          "new": "if (false && localEntries !== undefined && localEntries.size !== contracts?.length)",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "unbound_local_name_accepted",
+      "kind": "server",
+      "command": [
+        "/tmp/pentagi-rea-node/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "adapters",
+        "--maxWorkers",
+        "1",
+        "src/server/createDebuggerObservationServer.test.ts",
+        "src/server/contractToolBindings.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 4.404,
+      "peak_family_rss_bytes": 783360000,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "refuses a unbound explicit local contract registry before serving"
+      ],
+      "passing_tests": [
+        "refuses a duplicate explicit local contract registry before serving",
+        "advertises named portable inputs and returns complete native Evidence through real HTTP",
+        "enforces canonical paging constraints for {\"evidence_id\":\"\",\"offset\":0,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"offset\":0,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":-1,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0.5,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":9007199254740992,\"limit\":10}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0,\"limit\":16385}",
+        "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0,\"limit\":1.5}",
+        "delivers original failed observation Evidence with untrusted provenance"
+      ],
+      "output_sha256": "0653c3bb5af766b1e92c4fa22c0844d5165de7deef053b3a0a956166bcf94ab5",
+      "native_report_sha256": "3b188e37da2c387f4c469663721cafbc4962fe718266c511536c874bf84721ba",
+      "mutated_source": "src/server/contractToolBindings.ts",
+      "edits": [
+        {
+          "old": "if (unbound.length > 0)",
+          "new": "if (false && unbound.length > 0)",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "compiled_original_raw_discarded",
+      "kind": "compiled",
+      "command": [
+        "/tmp/pentagi-rea-node/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "mcp-boundary",
+        "--maxWorkers",
+        "1",
+        "tests/boundary/mcp/debuggerSemantic.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 3.159,
+      "peak_family_rss_bytes": 829337600,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "routes individually approved Go workspace tools through compiled REA to the plugin-shaped peer"
+      ],
+      "passing_tests": [],
+      "output_sha256": "0653c3bb5af766b1e92c4fa22c0844d5165de7deef053b3a0a956166bcf94ab5",
+      "native_report_sha256": "7652f78cd0e89dbeafed41b9577ce7a6c146421ff35c878b453c56fc77cd93ff",
+      "mutated_source": "dist/application/DebuggerObservationService.js",
+      "edits": [
+        {
+          "old": "rawResult: scoped.observation.rawResult",
+          "new": "rawResult: null",
+          "sites": 2
+        }
+      ]
+    },
+    {
+      "name": "semantic_profile_revision_changed",
+      "kind": "go",
+      "command": [
+        "/tmp/pentagi-go-toolchain/go/bin/go",
+        "test",
+        "-p",
+        "1",
+        "-race",
+        "-json",
+        "-count=1",
+        "-timeout=40s",
+        "-run",
+        "TestProfile_",
+        "./internal/reaqual"
+      ],
+      "returncode": 1,
+      "seconds": 0.735,
+      "peak_family_rss_bytes": 198991872,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "TestProfile_PinnedProfile_PreservesIndependentInputsAndCopies"
+      ],
+      "passing_tests": [
+        "TestProfile_VerifyInputs_RefusesDriftAndCancellation/valid",
+        "TestProfile_VerifyInputs_RefusesDriftAndCancellation/missing",
+        "TestProfile_VerifyInputs_RefusesDriftAndCancellation/changed",
+        "TestProfile_VerifyInputs_RefusesDriftAndCancellation/symlink",
+        "TestProfile_VerifyInputs_RefusesDriftAndCancellation/relative",
+        "TestProfile_VerifyInputs_RefusesDriftAndCancellation/cancelled",
+        "TestProfile_VerifyInputs_RefusesDriftAndCancellation/tree_valid",
+        "TestProfile_VerifyInputs_RefusesDriftAndCancellation/tree_changed",
+        "TestProfile_VerifyInputs_RefusesDriftAndCancellation/tree_extra",
+        "TestProfile_VerifyInputs_RefusesDriftAndCancellation"
+      ],
+      "output_sha256": "ae184e14611ce5da63e0aa6ae6a224360487aa0936f7579f1c765a8d0ca2f50a",
+      "native_report_sha256": null,
+      "mutated_source": "internal/reaqual/testdata/semantic-profile.json",
+      "edits": [
+        {
+          "old": "+ debugger-semantic-v1",
+          "new": "+ debugger-semantic-v2",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "go_native_readiness_promoted",
+      "kind": "golive",
+      "command": [
+        "/bin/bash",
+        "-c",
+        "/tmp/pentagi-go-toolchain/go/bin/go test -p 1 -race -tags rea -c -o \"$PENTAGI_REA_SEMANTIC_GO_TEST\" ./internal/reaqual && cd ../rea && /tmp/pentagi-rea-node/node-v24.22.1-linux-x64/bin/node node_modules/vitest/vitest.mjs run --project mcp-boundary --maxWorkers 1 tests/boundary/mcp/debuggerSemantic.test.ts --reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 4.052,
+      "peak_family_rss_bytes": 810729472,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "routes individually approved Go workspace tools through compiled REA to the plugin-shaped peer"
+      ],
+      "passing_tests": [],
+      "output_sha256": "0653c3bb5af766b1e92c4fa22c0844d5165de7deef053b3a0a956166bcf94ab5",
+      "native_report_sha256": "769907e6a947a3d1c173b045ed4263faf09bf947d905d9073c8dbbed66422d1b",
+      "mutated_source": "internal/reaqual/semantic_linux.go",
+      "edits": [
+        {
+          "old": "\"disabled\", \"unverified\"",
+          "new": "\"disabled\", \"verified\"",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "go_denial_audit_lost",
+      "kind": "golive",
+      "command": [
+        "/bin/bash",
+        "-c",
+        "/tmp/pentagi-go-toolchain/go/bin/go test -p 1 -race -tags rea -c -o \"$PENTAGI_REA_SEMANTIC_GO_TEST\" ./internal/reaqual && cd ../rea && /tmp/pentagi-rea-node/node-v24.22.1-linux-x64/bin/node node_modules/vitest/vitest.mjs run --project mcp-boundary --maxWorkers 1 tests/boundary/mcp/debuggerSemantic.test.ts --reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 4.052,
+      "peak_family_rss_bytes": 814637056,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "routes individually approved Go workspace tools through compiled REA to the plugin-shaped peer"
+      ],
+      "passing_tests": [],
+      "output_sha256": "0653c3bb5af766b1e92c4fa22c0844d5165de7deef053b3a0a956166bcf94ab5",
+      "native_report_sha256": "6d636ab42dc494e85fee1d5c14418ea149770e1a4bd589607c31f8cab9865ba3",
+      "mutated_source": "internal/reaqual/semantic_linux.go",
+      "edits": [
+        {
+          "old": "report.Denied = append(report.Denied, label)",
+          "new": "report.Denied = append(report.Denied, \"wrong-denial\")",
+          "sites": 1
+        }
+      ]
+    }
+  ],
+  "application_baseline": {
+    "name": "application_baseline",
+    "kind": "application",
+    "command": [
+      "/tmp/pentagi-rea-node/node-v24.22.1-linux-x64/bin/node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "--project",
+      "services",
+      "--maxWorkers",
+      "1",
+      "src/application/DebuggerObservationService.test.ts",
+      "--reporter=json"
+    ],
+    "returncode": 0,
+    "seconds": 1.409,
+    "peak_family_rss_bytes": 481882112,
+    "limit_exceeded": null,
+    "failing_tests": [],
+    "passing_tests": [
+      "retains original status with external authority and unknown subject",
+      "retains the module parent and three original ordered sources without promoting coverage",
+      "preserves blocked module disposition and sources",
+      "preserves partial module disposition and sources",
+      "preserves changed module disposition and sources",
+      "retains failed final status diagnostics as partial Evidence without replay",
+      "pages exact retained JSON including Unicode and refuses unavailable records"
+    ],
+    "output_sha256": "0653c3bb5af766b1e92c4fa22c0844d5165de7deef053b3a0a956166bcf94ab5",
+    "native_report_sha256": "1bc2ac2f601d54b8068dd50368237243e51a8eb1edd7216cdb7983362e352c70"
+  },
+  "server_baseline": {
+    "name": "server_baseline",
+    "kind": "server",
+    "command": [
+      "/tmp/pentagi-rea-node/node-v24.22.1-linux-x64/bin/node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "--project",
+      "adapters",
+      "--maxWorkers",
+      "1",
+      "src/server/createDebuggerObservationServer.test.ts",
+      "src/server/contractToolBindings.test.ts",
+      "--reporter=json"
+    ],
+    "returncode": 0,
+    "seconds": 9.29,
+    "peak_family_rss_bytes": 922427392,
+    "limit_exceeded": null,
+    "failing_tests": [],
+    "passing_tests": [
+      "refuses a duplicate explicit local contract registry before serving",
+      "refuses a unbound explicit local contract registry before serving",
+      "advertises named portable inputs and returns complete native Evidence through real HTTP",
+      "enforces canonical paging constraints for {\"evidence_id\":\"\",\"offset\":0,\"limit\":10}",
+      "enforces canonical paging constraints for {\"evidence_id\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"offset\":0,\"limit\":10}",
+      "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":-1,\"limit\":10}",
+      "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0.5,\"limit\":10}",
+      "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":9007199254740992,\"limit\":10}",
+      "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0,\"limit\":16385}",
+      "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0,\"limit\":1.5}",
+      "delivers original failed observation Evidence with untrusted provenance"
+    ],
+    "output_sha256": "0653c3bb5af766b1e92c4fa22c0844d5165de7deef053b3a0a956166bcf94ab5",
+    "native_report_sha256": "84c91df1b5ddcc6ca996c053f61efc20f14bc3b67272da168800b4c741a904ff"
+  },
+  "compiled_baseline": {
+    "name": "compiled_baseline",
+    "kind": "compiled",
+    "command": [
+      "/tmp/pentagi-rea-node/node-v24.22.1-linux-x64/bin/node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "--project",
+      "mcp-boundary",
+      "--maxWorkers",
+      "1",
+      "tests/boundary/mcp/debuggerSemantic.test.ts",
+      "--reporter=json"
+    ],
+    "returncode": 0,
+    "seconds": 8.746,
+    "peak_family_rss_bytes": 940216320,
+    "limit_exceeded": null,
+    "failing_tests": [],
+    "passing_tests": [
+      "routes individually approved Go workspace tools through compiled REA to the plugin-shaped peer"
+    ],
+    "output_sha256": "0653c3bb5af766b1e92c4fa22c0844d5165de7deef053b3a0a956166bcf94ab5",
+    "native_report_sha256": "30c3f4446ef7358acc3093d7e37facaf7575f79b756970c89b1ca780033f5e22"
+  },
+  "go_baseline": {
+    "name": "go_baseline",
+    "kind": "go",
+    "command": [
+      "/tmp/pentagi-go-toolchain/go/bin/go",
+      "test",
+      "-p",
+      "1",
+      "-race",
+      "-json",
+      "-count=1",
+      "-timeout=40s",
+      "-run",
+      "TestProfile_",
+      "./internal/reaqual"
+    ],
+    "returncode": 0,
+    "seconds": 2.377,
+    "peak_family_rss_bytes": 214999040,
+    "limit_exceeded": null,
+    "failing_tests": [],
+    "passing_tests": [
+      "TestProfile_PinnedProfile_PreservesIndependentInputsAndCopies",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/valid",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/missing",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/changed",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/symlink",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/relative",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/cancelled",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/tree_valid",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/tree_changed",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/tree_extra",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation"
+    ],
+    "output_sha256": "ebbf0d09225372adfaa8b2145dbc10a1ac56ec82f709358d27c92b40396b0075",
+    "native_report_sha256": null
+  },
+  "golive_baseline": {
+    "name": "golive_baseline",
+    "kind": "golive",
+    "command": [
+      "/bin/bash",
+      "-c",
+      "/tmp/pentagi-go-toolchain/go/bin/go test -p 1 -race -tags rea -c -o \"$PENTAGI_REA_SEMANTIC_GO_TEST\" ./internal/reaqual && cd ../rea && /tmp/pentagi-rea-node/node-v24.22.1-linux-x64/bin/node node_modules/vitest/vitest.mjs run --project mcp-boundary --maxWorkers 1 tests/boundary/mcp/debuggerSemantic.test.ts --reporter=json"
+    ],
+    "returncode": 0,
+    "seconds": 5.098,
+    "peak_family_rss_bytes": 823644160,
+    "limit_exceeded": null,
+    "failing_tests": [],
+    "passing_tests": [
+      "routes individually approved Go workspace tools through compiled REA to the plugin-shaped peer"
+    ],
+    "output_sha256": "0653c3bb5af766b1e92c4fa22c0844d5165de7deef053b3a0a956166bcf94ab5",
+    "native_report_sha256": "70085c4f64ca715e646109408d2076abb19e0a87d1864c794a04c3f106681ef3"
+  },
+  "application_restored": {
+    "name": "application_restored",
+    "kind": "application",
+    "command": [
+      "/tmp/pentagi-rea-node/node-v24.22.1-linux-x64/bin/node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "--project",
+      "services",
+      "--maxWorkers",
+      "1",
+      "src/application/DebuggerObservationService.test.ts",
+      "--reporter=json"
+    ],
+    "returncode": 0,
+    "seconds": 0.915,
+    "peak_family_rss_bytes": 426393600,
+    "limit_exceeded": null,
+    "failing_tests": [],
+    "passing_tests": [
+      "retains original status with external authority and unknown subject",
+      "retains the module parent and three original ordered sources without promoting coverage",
+      "preserves blocked module disposition and sources",
+      "preserves partial module disposition and sources",
+      "preserves changed module disposition and sources",
+      "retains failed final status diagnostics as partial Evidence without replay",
+      "pages exact retained JSON including Unicode and refuses unavailable records"
+    ],
+    "output_sha256": "0653c3bb5af766b1e92c4fa22c0844d5165de7deef053b3a0a956166bcf94ab5",
+    "native_report_sha256": "8a3905eef06d94c1dffd05b9b79c4036b8feea3062dd6b5d41369701b00366d7"
+  },
+  "server_restored": {
+    "name": "server_restored",
+    "kind": "server",
+    "command": [
+      "/tmp/pentagi-rea-node/node-v24.22.1-linux-x64/bin/node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "--project",
+      "adapters",
+      "--maxWorkers",
+      "1",
+      "src/server/createDebuggerObservationServer.test.ts",
+      "src/server/contractToolBindings.test.ts",
+      "--reporter=json"
+    ],
+    "returncode": 0,
+    "seconds": 4.403,
+    "peak_family_rss_bytes": 769396736,
+    "limit_exceeded": null,
+    "failing_tests": [],
+    "passing_tests": [
+      "refuses a duplicate explicit local contract registry before serving",
+      "refuses a unbound explicit local contract registry before serving",
+      "advertises named portable inputs and returns complete native Evidence through real HTTP",
+      "enforces canonical paging constraints for {\"evidence_id\":\"\",\"offset\":0,\"limit\":10}",
+      "enforces canonical paging constraints for {\"evidence_id\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"offset\":0,\"limit\":10}",
+      "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":-1,\"limit\":10}",
+      "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0.5,\"limit\":10}",
+      "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":9007199254740992,\"limit\":10}",
+      "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0,\"limit\":16385}",
+      "enforces canonical paging constraints for {\"evidence_id\":\"missing\",\"offset\":0,\"limit\":1.5}",
+      "delivers original failed observation Evidence with untrusted provenance"
+    ],
+    "output_sha256": "0653c3bb5af766b1e92c4fa22c0844d5165de7deef053b3a0a956166bcf94ab5",
+    "native_report_sha256": "ad4552469a8ce9916bb7ac0ca4e879b3a40b182e947797e503b944d95351c9b5"
+  },
+  "compiled_restored": {
+    "name": "compiled_restored",
+    "kind": "compiled",
+    "command": [
+      "/tmp/pentagi-rea-node/node-v24.22.1-linux-x64/bin/node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "--project",
+      "mcp-boundary",
+      "--maxWorkers",
+      "1",
+      "tests/boundary/mcp/debuggerSemantic.test.ts",
+      "--reporter=json"
+    ],
+    "returncode": 0,
+    "seconds": 4.248,
+    "peak_family_rss_bytes": 819970048,
+    "limit_exceeded": null,
+    "failing_tests": [],
+    "passing_tests": [
+      "routes individually approved Go workspace tools through compiled REA to the plugin-shaped peer"
+    ],
+    "output_sha256": "0653c3bb5af766b1e92c4fa22c0844d5165de7deef053b3a0a956166bcf94ab5",
+    "native_report_sha256": "e8bc4ff6e8d4eaa3f60c65097256b745fbbe69a445f7b7c616664a46ef63427c"
+  },
+  "go_restored": {
+    "name": "go_restored",
+    "kind": "go",
+    "command": [
+      "/tmp/pentagi-go-toolchain/go/bin/go",
+      "test",
+      "-p",
+      "1",
+      "-race",
+      "-json",
+      "-count=1",
+      "-timeout=40s",
+      "-run",
+      "TestProfile_",
+      "./internal/reaqual"
+    ],
+    "returncode": 0,
+    "seconds": 1.438,
+    "peak_family_rss_bytes": 214106112,
+    "limit_exceeded": null,
+    "failing_tests": [],
+    "passing_tests": [
+      "TestProfile_PinnedProfile_PreservesIndependentInputsAndCopies",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/valid",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/missing",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/changed",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/symlink",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/relative",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/cancelled",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/tree_valid",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/tree_changed",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/tree_extra",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation"
+    ],
+    "output_sha256": "866de52a9399f35c183c2f7ae2a6af42965990f83260aee797b3cb40e409fe8c",
+    "native_report_sha256": null
+  },
+  "golive_restored": {
+    "name": "golive_restored",
+    "kind": "golive",
+    "command": [
+      "/bin/bash",
+      "-c",
+      "/tmp/pentagi-go-toolchain/go/bin/go test -p 1 -race -tags rea -c -o \"$PENTAGI_REA_SEMANTIC_GO_TEST\" ./internal/reaqual && cd ../rea && /tmp/pentagi-rea-node/node-v24.22.1-linux-x64/bin/node node_modules/vitest/vitest.mjs run --project mcp-boundary --maxWorkers 1 tests/boundary/mcp/debuggerSemantic.test.ts --reporter=json"
+    ],
+    "returncode": 0,
+    "seconds": 5.109,
+    "peak_family_rss_bytes": 821293056,
+    "limit_exceeded": null,
+    "failing_tests": [],
+    "passing_tests": [
+      "routes individually approved Go workspace tools through compiled REA to the plugin-shaped peer"
+    ],
+    "output_sha256": "0653c3bb5af766b1e92c4fa22c0844d5165de7deef053b3a0a956166bcf94ab5",
+    "native_report_sha256": "f499fe8722e47464bb441fbf1a125ad650fd66ba302f8c327e6ee970a945fbca"
+  },
+  "sources_unchanged": true,
+  "post_run_documentation_changes": {
+    "integrations/rea/README.md": {
+      "before_sha256": "98d605b167e1a839aa2c045c31198052046096fe275b15dab6b1b1ab894641c6",
+      "after_sha256": "4c7c59594d3a07868bb77836bf1d34653118978ca8928e64738786d91d442051"
+    }
+  }
+}

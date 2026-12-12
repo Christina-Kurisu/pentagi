@@ -1,0 +1,5 @@
+--- FAIL: TestComposition_Observe_UnionsEffectsAndPreservesContributors (0.01s)
+    composition_test.go:53: contributor not privately retained
+FAIL
+FAIL	urca/internal/adapters/composition	0.009s
+FAIL

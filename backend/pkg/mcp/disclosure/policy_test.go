@@ -11,7 +11,7 @@ func TestPolicy_Restrict_EnforcesMountedDestinationsAndCannotWidenInheritedScope
 		name, profile           string
 		results, metadata, body bool
 	}{
-		{"default", "", false, false, false}, {"operator", "operator_only", false, false, false}, {"local metadata", "local_mock", false, true, false}, {"local results", "local_mock", true, true, true},
+		{"default", "", false, false, false}, {"operator", "operator_only", false, false, false}, {"local metadata", "local_mock", false, true, false}, {"local results", "local_mock", true, true, true}, {"rea metadata", "rea_mock", false, true, false}, {"rea results", "rea_mock", true, true, true}, {"real lab metadata", "rea_lab", false, true, false}, {"real lab results", "rea_lab", true, true, true},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			policy, err := NewPolicy(tc.profile, tc.results)

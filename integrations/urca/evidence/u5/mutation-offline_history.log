@@ -1,0 +1,5 @@
+--- FAIL: TestURCAAssistant_NewURCAAssistant_RetainsHistoryWhenModelCannotOpen (0.21s)
+    urca_assistant_test.go:66: unavailable model did not provide a read-only history host
+FAIL
+FAIL	pentagi/pkg/controller	0.226s
+FAIL

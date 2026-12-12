@@ -1,0 +1,5 @@
+--- FAIL: TestServer_New_GenericMCPClientAndOriginalBodyGates (0.05s)
+    server_test.go:120: missing committed capability identity
+FAIL
+FAIL	urca/internal/adapters/mcp	0.055s
+FAIL

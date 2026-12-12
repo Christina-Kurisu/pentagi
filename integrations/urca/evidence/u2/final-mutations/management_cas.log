@@ -1,0 +1,5 @@
+--- FAIL: TestManagement_Manage_RevisionAuditAndImmutableKey (0.10s)
+    management_ext_test.go:21: <nil>
+FAIL
+FAIL	urca/internal/application	0.104s
+FAIL

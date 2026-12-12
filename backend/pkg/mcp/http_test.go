@@ -69,8 +69,21 @@ func TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay(t *testing.T) {
 				t.Fatal("uncertain connection remained ready")
 			}
 			_, err = client.CallTool(context.Background(), "inspect", json.RawMessage(`{}`))
-			if !errors.Is(err, ErrUnusable) || len(fixture.snapshot()) != 3 {
-				t.Fatalf("connection reused or operation replayed: %v, requests = %d", err, len(fixture.snapshot()))
+			if !errors.Is(err, ErrUnusable) {
+				t.Fatalf("uncertain connection accepted work: %v", err)
+			}
+			cleanup, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+			defer cancel()
+			_ = client.Close(cleanup)
+			methods := map[string]int{}
+			for _, request := range fixture.snapshot() {
+				if request.Verb == http.MethodDelete || request.Method == "notifications/cancelled" {
+					continue
+				}
+				methods[request.Method]++
+			}
+			if len(methods) != 3 || methods["initialize"] != 1 || methods["notifications/initialized"] != 1 || methods["tools/call"] != 1 {
+				t.Fatalf("connection reused or operation replayed: methods = %v", methods)
 			}
 		})
 	}

@@ -1,0 +1,287 @@
+{
+  "version": 1,
+  "revision": "e77c419922491173d9566151d8a949d2f3a12a97 + fixed-owner-v1 + x64dbg-observation-v1 + debugger-semantic-v1 + debugger-lifecycle-v1",
+  "package_version": "7.0.0",
+  "node_version": "24.22.1",
+  "package_manager": "npm@11.21.3",
+  "sdk_server": "2.4.0",
+  "sdk_client": "2.4.0",
+  "protocol": "2025-11-25",
+  "families": "local-debugger-observation-factory",
+  "files": {
+    "package.json": {
+      "bytes": 30680,
+      "sha256": "1ba164a008b05a65b0cbc40bd4096cb79f1d539fbcee19b7e048abb19c1745f9"
+    },
+    "package-lock.json": {
+      "bytes": 476069,
+      "sha256": "3fd8461a852b3f973f765680be567ca42c7cdb972f0bb3e8184f3c5653f07358"
+    },
+    ".nvmrc": {
+      "bytes": 8,
+      "sha256": "d9f318747a126ce2247661af67852b185def7789492eabfad7bba322be087c33"
+    },
+    "src/main.ts": {
+      "bytes": 8457,
+      "sha256": "3d68e2ef18b8f030487b6dff244ef840fa42bffef13e840bb8abb1dc99f91f99"
+    },
+    "src/main/transport.ts": {
+      "bytes": 8668,
+      "sha256": "5f6670425ffe9a9697d994a277d3ec32eb7f74418eae56f4d87b298d9aba2c62"
+    },
+    "src/main/eagerRuntime.ts": {
+      "bytes": 6412,
+      "sha256": "28cf2f8a22158b0dc55e32cf4cab3f0f46153f9cd2c275e213f7db3ec263d8d9"
+    },
+    "src/identity.ts": {
+      "bytes": 1086,
+      "sha256": "156c4e40d47105b12e89ae8bc2f2b6651bb81e018fc8e565d062862febbfeb1a"
+    },
+    "src/generatedPackageMetadata.ts": {
+      "bytes": 417,
+      "sha256": "487d78339d29675ba82e66a444fac52dbdd502823157e57df617299fa7ea75c9"
+    },
+    "src/server/createServer.ts": {
+      "bytes": 23363,
+      "sha256": "f402ddd6c65199a7d2dc27075395d12804184e76a61e6941491910f4c45fc265"
+    },
+    "src/server/http/serveStreamableHttp.ts": {
+      "bytes": 31076,
+      "sha256": "6b923e6d9410fed60a92cfe2cc617780cbbb751a98943ba400447c13867a4d0f"
+    },
+    "src/server/http/NodeHttpRequestOwner.ts": {
+      "bytes": 5882,
+      "sha256": "0a44f1284fe1c90f9493596dbfed1125b7bd19c62917f316ece7ad24855f6ef3"
+    },
+    "src/server/EvidenceMcpServerCore.ts": {
+      "bytes": 22946,
+      "sha256": "e594daade2b336ea5ba23ec4fa2584744225b275df2262e44a19990679307ccd"
+    },
+    "src/server/toolResult.ts": {
+      "bytes": 5157,
+      "sha256": "93f7febc1be54fb807096f2e02092acc876fbf51e0586dd5a412605498d6dd74"
+    },
+    "src/contracts/toolFamilyIds.ts": {
+      "bytes": 1586,
+      "sha256": "1aeef1e6f98ac307c1196ec4f9dce8bf5ebd6c3a59998a5fc5399c11b0eec121"
+    },
+    "src/contracts/sessionToolContracts.ts": {
+      "bytes": 18249,
+      "sha256": "3e7818e1c79a51ec0e030a1717eb0ce56f65a488a018279521f5e19e7aab475b"
+    },
+    "src/contracts/sessionStatusContract.ts": {
+      "bytes": 2425,
+      "sha256": "6efea8a4c40d943bef505833cd55f2f73eebbebba9e1c4bd08e7b0e89bc6cdbf"
+    },
+    "src/contracts/artifactToolContracts.ts": {
+      "bytes": 11354,
+      "sha256": "4f184072be5fcca0ba4ee09c594f1a73d851451345fa98cacca15f20c347d503"
+    },
+    "src/domain/evidence.ts": {
+      "bytes": 34428,
+      "sha256": "8b99fa4b9fccf61478a340488e0eb269463a16a297f6bfc089efc896f629f7e3"
+    },
+    "src/application/EvidenceInputResolver.ts": {
+      "bytes": 9452,
+      "sha256": "b57eaa62527a06eb57da091d57480d7b3e0c67af827eb89aabcd5a5eed2f805d"
+    },
+    "scripts/rea.mjs": {
+      "bytes": 8950,
+      "sha256": "bb35930aaac6a885f9c7dd94fcff7b54d9c3ec720bcb74da9da94682e2604e67"
+    },
+    "scripts/lib/cli-compiled-runtime.mjs": {
+      "bytes": 849,
+      "sha256": "447af31d4d6b08b7098c49b1fea4e11281e98ad23b61fb5c052dc304fd1f5c46"
+    },
+    "scripts/lib/runtime-admission.mjs": {
+      "bytes": 2240,
+      "sha256": "b4313a13c0abfab49494957d0c624cb0273ebce84a85a78ec908da6626df486e"
+    },
+    "tsconfig.build.json": {
+      "bytes": 252,
+      "sha256": "c33e9ea974296537065635a30b0a887370f7ad275bb43e75b048ebcb765e5b8b"
+    },
+    "src/server/http/integratedAdmission.ts": {
+      "bytes": 5776,
+      "sha256": "50f0424c896f17f4c88dbb09ab58795c4bdcac307754239bf9a8d612778b4b50"
+    },
+    "src/server/http/integratedAdmission.test.ts": {
+      "bytes": 13891,
+      "sha256": "176708e81248d0b5db8787b2e7fa1bfe687845eb4e600ba96a7c1f9c7f34e38f"
+    },
+    "src/providers/x64dbg/X64dbgMcpConnection.test.ts": {
+      "bytes": 9192,
+      "sha256": "8f597bce7f9203f202fd6ac6ee312119ec47777e2f02612c8dc84e5463a8deb8"
+    },
+    "src/providers/x64dbg/parseX64dbgObservation.ts": {
+      "bytes": 7164,
+      "sha256": "ac2654fd4d17d29714dee574b5769a86be854c1806776f7114feb24ff6f27817"
+    },
+    "src/providers/x64dbg/X64dbgObservationAdapter.test.ts": {
+      "bytes": 8600,
+      "sha256": "cca13edc749daeba38a7ad367d0b7cd28701762aa686504c7b4be06d8a46dc0e"
+    },
+    "src/providers/x64dbg/X64dbgMcpConnection.ts": {
+      "bytes": 13842,
+      "sha256": "0a0e178e97e981b29c8245db92366d0a77586ad5ac774daff5b12c720a61c5f7"
+    },
+    "src/providers/x64dbg/parseX64dbgObservation.test.ts": {
+      "bytes": 3615,
+      "sha256": "80ebb39877587f78e92cdd1d38c68aafd4a155e0a56d7e0a09f4331cd0510963"
+    },
+    "src/providers/x64dbg/X64dbgObservationAdapter.ts": {
+      "bytes": 6061,
+      "sha256": "8015aaa27ab50097f464d3a430fc4b45c70d3d21a49d14ffb69239f1067c8b1f"
+    },
+    "src/domain/debuggerObservation.ts": {
+      "bytes": 1699,
+      "sha256": "f0bdfa9e54a2ebc75c6be14342fc2fff1c90976ff53b36bced00150339cb49cb"
+    },
+    "src/ports/DebuggerObservationPort.ts": {
+      "bytes": 765,
+      "sha256": "8398c7a5403a117c1ca2fcccc19abf64b281b5bd5f203ae883934a8fd4921f5d"
+    },
+    "tests/fixtures/x64dbgMcp.ts": {
+      "bytes": 5682,
+      "sha256": "9fb99b3db4146589627c01f67863007057368aaef0c8e356481a79ed026038ec"
+    },
+    "tests/boundary/mcp/x64dbgObservationAdapter.test.ts": {
+      "bytes": 2054,
+      "sha256": "da71a236bbe66b4ac0f94ef3d7f359acdf39ab10ec62002e2f2c3d6f210bbcaa"
+    },
+    "tests/fixtures/x64dbg/modules-partial.json": {
+      "bytes": 125,
+      "sha256": "4c09bb0771160b82451abf497436bfd18de1b9b3ef0dde649ffb65c0f92204eb"
+    },
+    "tests/fixtures/x64dbg/modules-events-state.json": {
+      "bytes": 372,
+      "sha256": "76778bf0c9c31098a4de4b8a2c044adb5ba3649352481071c1101b80595b2f5a"
+    },
+    "tests/fixtures/x64dbg/status-paused.json": {
+      "bytes": 219,
+      "sha256": "3831e48007530e1c895e0c467f3f204a2b0e8c83426bf7de6caf603fb4550d18"
+    },
+    "tests/fixtures/x64dbg/status-locked.json": {
+      "bytes": 219,
+      "sha256": "15f508045be4d7d23d82e1ca943073871b18cbf1624e71a79dbeaa4314e6eb5a"
+    },
+    "tests/fixtures/x64dbg/status-no-target.json": {
+      "bytes": 162,
+      "sha256": "dd5170a41627f57b717304337f4dd1076c7d216d24a3a18d4914a4b5a10d859f"
+    },
+    "tests/fixtures/x64dbg/malformed-json.json": {
+      "bytes": 66,
+      "sha256": "6ef6b9252675b41929b24f4f39620026583c05530858c784aa2d2093daa13e57"
+    },
+    "tests/fixtures/x64dbg/modules-no-target.json": {
+      "bytes": 193,
+      "sha256": "7fb0c8233f01c1df7529542b7c4527efd43840949c444fe0899902e599ac7515"
+    },
+    "tests/fixtures/x64dbg/malformed-content.json": {
+      "bytes": 56,
+      "sha256": "cc20ccba70af3f58391e984244185989a57304532e80514eea9246f800c69642"
+    },
+    "tests/fixtures/x64dbg/status-running.json": {
+      "bytes": 136,
+      "sha256": "c34eb82fed86385222b40b954e1a44112919fc209a460f165f0f069dd83ef2df"
+    },
+    "src/contracts/debuggerObservationContracts.ts": {
+      "bytes": 3019,
+      "sha256": "56045fac2c9b60cddcb60c1500684204b59d57e32bd770eae428416e8df9e689"
+    },
+    "src/server/createDebuggerObservationServer.ts": {
+      "bytes": 2661,
+      "sha256": "dd9bbd459b3269d327c021cd49119cd94b6109483b0b876cb01961828a85e4c9"
+    },
+    "src/server/createDebuggerObservationServer.test.ts": {
+      "bytes": 6526,
+      "sha256": "5c64751432b22cc2421172c7b1182931759bb0792cb764cf17156518b7097fd1"
+    },
+    "src/server/contractToolBindings.test.ts": {
+      "bytes": 1360,
+      "sha256": "f3b1ee424f7790474114db95aa4ca3c572a5370464db078f588da13ab7755394"
+    },
+    "src/application/DebuggerObservationService.test.ts": {
+      "bytes": 7881,
+      "sha256": "68d523466119b539b3f337b47db8a92c7fbf3e2294e463f93e5344feef8bc9d3"
+    },
+    "src/application/DebuggerObservationService.ts": {
+      "bytes": 8075,
+      "sha256": "3f550c1f6e0cddc24ceeb831fce66442cd4f308648cebce32a7b301fb8827f28"
+    },
+    "tests/fixtures/debuggerSemantic.ts": {
+      "bytes": 829,
+      "sha256": "7b5828ed4e0ce94c76163be0a06555dd9fe539d3b02fffac800bd195f42d8fc4"
+    },
+    "tests/boundary/mcp/debuggerSemantic.test.ts": {
+      "bytes": 6801,
+      "sha256": "9fff7842a5780e02348ef82d0d695521d0a1f3d5c10163ca3a05101ed7d8602f"
+    },
+    "src/server/contractToolBindings.ts": {
+      "bytes": 21610,
+      "sha256": "07ab01d0ec9b9e4153f1a490391423e45abe1de651ecc5e29f05cae65c383951"
+    },
+    "src/server/serviceToolBindings.ts": {
+      "bytes": 35607,
+      "sha256": "d4cbd634d138b3ce2ebaaa4d09f3a2e09e59c6e25e77d52c743cac44f8aecb9e"
+    },
+    "src/server/retainedEvidenceResource.ts": {
+      "bytes": 7050,
+      "sha256": "0d19f0477820bab7fc5c8da833b44968e3a5a67b0202d280a5794052648f6688"
+    },
+    "src/main/DebuggerObservationRuntime.ts": {
+      "bytes": 11222,
+      "sha256": "e92e72cb35a64039708ebaa7ab118efd6c981fdd307048540631e962fea8ce73"
+    },
+    "src/main/DebuggerObservationRuntime.test.ts": {
+      "bytes": 19817,
+      "sha256": "2f86147f960fb648705af154a898698b1198f0526c399d59657b658aac122047"
+    },
+    "src/server/retainedEvidenceResource.test.ts": {
+      "bytes": 3461,
+      "sha256": "90a0fdcf289afcae1a12df80a237cccaab298ec5b9d602e6c6719695b7d2b6f0"
+    },
+    "src/application/DebuggerCheckpoint.test.ts": {
+      "bytes": 4157,
+      "sha256": "fd994ef44c87cefed716caa707772645b0d3a2518867e7d01aecbd8b6fa385a8"
+    },
+    "src/application/DebuggerCheckpoint.ts": {
+      "bytes": 3099,
+      "sha256": "d1915f61c8d703ea9a7f0844d7386365f3bf08e5dfed63ebdff4def10ab22b53"
+    },
+    "tests/fixtures/debuggerCheckpointProcess.mjs": {
+      "bytes": 2997,
+      "sha256": "dd37757b7c12b691b9165dfe157c9075098caf138003ece799b64af63331f173"
+    },
+    "tests/fixtures/debuggerLifecycle.ts": {
+      "bytes": 2152,
+      "sha256": "9d4ec2978ff688467007a19f979607c5f7b9a36100ffd7e62b4565c5c187ac65"
+    },
+    "tests/boundary/mcp/debuggerLifecycle.test.ts": {
+      "bytes": 3626,
+      "sha256": "f0cb21edd7bd9bcaebe89bb4d311b69cedb91330eb463ac163c7b2c790a7e420"
+    }
+  },
+  "fixture": {
+    "bytes": 61,
+    "sha256": "7d26a531a66b8af9dd1e3b30caa2612608410c0e0c0b6c6b158b281ac739f2a6"
+  },
+  "operations": [
+    "observe_debugger_status",
+    "observe_debugger_modules",
+    "read_debugger_evidence"
+  ],
+  "activation": "qualification_only",
+  "source_tree": {
+    "roots": [
+      "bridge",
+      "native",
+      "scripts",
+      "src",
+      "tests/fixtures/x64dbg"
+    ],
+    "files": 6515,
+    "bytes": 61418988,
+    "sha256": "f4640fef8b38c19e45f30bdf40e2f6e844861d37161ca44bd584d2bba5e375a8"
+  }
+}

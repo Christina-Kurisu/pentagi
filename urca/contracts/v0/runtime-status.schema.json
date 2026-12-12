@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:urca:contracts:0.1.0:runtime-status:1",
+  "$defs": {
+    "Request": {
+      "$ref": "urn:urca:contracts:0.1.0:submission:1#/$defs/StatusSubmission"
+    },
+    "Result": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:urca:contracts:0.1.0:context:1#/$defs/LiveContext"
+        },
+        "native_identity": {
+          "$ref": "urn:urca:contracts:0.1.0:context:1#/$defs/NativeIdentity"
+        },
+        "state": {
+          "enum": [
+            "paused",
+            "running",
+            "no_target",
+            "unknown"
+          ]
+        },
+        "target_present": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "instruction_pointer": {
+          "anyOf": [
+            {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/HexU64"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "context_validity": {
+          "enum": [
+            "unchanged",
+            "changed",
+            "unknown"
+          ]
+        },
+        "source": {
+          "$ref": "urn:urca:contracts:0.1.0:provenance:1#/$defs/Source"
+        }
+      },
+      "required": [
+        "context",
+        "native_identity",
+        "state",
+        "target_present",
+        "instruction_pointer",
+        "context_validity",
+        "source"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "state": {
+              "const": "paused"
+            },
+            "target_present": {
+              "const": true
+            }
+          }
+        },
+        {
+          "properties": {
+            "state": {
+              "const": "running"
+            },
+            "target_present": {
+              "const": true
+            }
+          }
+        },
+        {
+          "properties": {
+            "state": {
+              "const": "no_target"
+            },
+            "target_present": {
+              "const": false
+            },
+            "instruction_pointer": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "properties": {
+            "state": {
+              "const": "unknown"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "not": {}
+}

@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/context/check.py", line 10, in <module>
+    from cases import DATA, scene
+  File "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/context/cases.py", line 5, in <module>
+    from contracts import BASE
+  File "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/context/contracts.py", line 15, in <module>
+    SCHEMA = wire.load((BASE / "context.schema.json").read_bytes(), max_bytes=65536)
+  File "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/vocabulary/wire.py", line 48, in load
+    value = json.loads(text, object_pairs_hook=_pairs, parse_int=_integer, parse_float=_fraction, parse_constant=_constant)
+  File "/usr/lib/python3.14/json/__init__.py", line 365, in loads
+    return cls(**kw).decode(s)
+           ~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/vocabulary/wire.py", line 12, in _pairs
+    raise WireError("duplicate_key")
+urca_u11_wire.WireError: duplicate_key

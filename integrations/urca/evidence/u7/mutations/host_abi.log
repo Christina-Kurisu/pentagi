@@ -1,0 +1,15 @@
+test_check_refuses_credential_and_host_abi_changes (configuration_test.TestConfiguration.test_check_refuses_credential_and_host_abi_changes) ... FAIL
+
+======================================================================
+FAIL: test_check_refuses_credential_and_host_abi_changes (configuration_test.TestConfiguration.test_check_refuses_credential_and_host_abi_changes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u7-faults-v_s6_yhn/pentagi/integrations/urca/adoption/configuration_test.py", line 61, in test_check_refuses_credential_and_host_abi_changes
+    with self.assertRaisesRegex(AssertionError, 'host ABI drift'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.201s
+
+FAILED (failures=1)

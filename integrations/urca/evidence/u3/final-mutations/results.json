@@ -1,0 +1,87 @@
+[
+  {
+    "case": "baseline",
+    "exit_code": 0,
+    "expected_assertion_failure": false
+  },
+  {
+    "case": "composition_topology",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  },
+  {
+    "case": "original_json",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  },
+  {
+    "case": "original_body_bound",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  },
+  {
+    "case": "session_owner",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  },
+  {
+    "case": "session_expiry",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  },
+  {
+    "case": "session_capacity",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  },
+  {
+    "case": "current_delivery",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  },
+  {
+    "case": "schema_commitment",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  },
+  {
+    "case": "unique_catalog",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  },
+  {
+    "case": "current_visibility",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  },
+  {
+    "case": "approved_metadata",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  },
+  {
+    "case": "private_catalog",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  },
+  {
+    "case": "zero_ttl",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  },
+  {
+    "case": "response_bound",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  },
+  {
+    "case": "empty_reply",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  },
+  {
+    "case": "compression",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  }
+]

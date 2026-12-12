@@ -1,0 +1,29 @@
+{
+  "scope": "local in-process microbenchmarks only; three runs per case",
+  "medians": {
+    "before": {
+      "BenchmarkContract_Validate_OperationGet": {
+        "ns_per_op": 1463399.0,
+        "bytes_per_op": 941649,
+        "allocations_per_op": 14451
+      },
+      "BenchmarkIntent_Normalize": {
+        "ns_per_op": 1752717.0,
+        "bytes_per_op": 992934,
+        "allocations_per_op": 16579
+      }
+    },
+    "after": {
+      "BenchmarkContract_Validate_OperationGet": {
+        "ns_per_op": 17324.0,
+        "bytes_per_op": 5853,
+        "allocations_per_op": 160
+      },
+      "BenchmarkIntent_Normalize": {
+        "ns_per_op": 96405.0,
+        "bytes_per_op": 34278,
+        "allocations_per_op": 910
+      }
+    }
+  }
+}

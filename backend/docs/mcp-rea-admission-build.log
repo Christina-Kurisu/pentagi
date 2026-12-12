@@ -1,0 +1,35 @@
+
+> rea-agents@7.0.0 build:cached
+> node scripts/check-dependency-install.mjs && node scripts/run-exclusive.mjs artifacts node scripts/run-turbo.mjs run artifacts:skills
+
+
+   • turbo 2.11.13
+   • Running artifacts:skills
+   • Remote caching disabled
+
+metadata:check: cache hit, replaying logs afd3b1bf7547ff3e
+metadata:check: 
+metadata:check: > rea-agents@7.0.0 metadata:check
+metadata:check: > node scripts/generate-package-metadata.mjs --check
+metadata:check: 
+metadata:check: (node:218075) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+metadata:check: (Use `node --trace-warnings ...` to show where the warning was created)
+compile: cache miss, executing 6e484a12ba74ab06
+compile: 
+compile: > rea-agents@7.0.0 compile
+compile: > node scripts/clean-build-output.mjs && node scripts/run-typescript.mjs -p tsconfig.build.json && node scripts/record-catalog-digests.mjs && node scripts/record-mcp-catalog.mjs && node scripts/record-cli-commands.mjs && node scripts/bundle-runtime.mjs
+compile: 
+compile: [INEFFECTIVE_DYNAMIC_IMPORT] dist/application/WorkflowEvidence.js is dynamically imported by dist/application/DirectAnalysis.js but also statically imported by dist/application/SessionWorkflowEvidence.js, dynamic import will not move module into another chunk.
+compile: 
+artifacts:skills: cache miss, executing 11f0bac0b2d89a70
+artifacts:skills: 
+artifacts:skills: > rea-agents@7.0.0 artifacts:skills
+artifacts:skills: > node scripts/generate-skill-metadata.mjs
+artifacts:skills: 
+artifacts:skills: (node:228901) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+artifacts:skills: (Use `node --trace-warnings ...` to show where the warning was created)
+
+ Tasks:    3 successful, 3 total
+Cached:    1 cached, 3 total
+  Time:    12.375s 
+

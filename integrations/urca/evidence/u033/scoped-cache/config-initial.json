@@ -1,0 +1,100 @@
+{
+  "config": {
+    "adminAddr": "off",
+    "statsAddr": "off",
+    "readinessAddr": "off",
+    "enableIpv6": false,
+    "workerThreads": 2,
+    "mcp": {
+      "sessionTtl": "5s"
+    },
+    "logging": {
+      "level": "warn",
+      "database": {
+        "enabled": false
+      }
+    }
+  },
+  "binds": [
+    {
+      "port": 18732,
+      "listeners": [
+        {
+          "routes": [
+            {
+              "name": "urca-u033-authority",
+              "matches": [
+                {
+                  "path": {
+                    "exact": "/mcp"
+                  }
+                }
+              ],
+              "policies": {
+                "timeout": {
+                  "requestTimeout": "10s",
+                  "backendRequestTimeout": "10s",
+                  "responseIdleTimeout": "10s"
+                },
+                "retry": {
+                  "attempts": 0
+                },
+                "jwtAuth": {
+                  "mode": "strict",
+                  "issuer": "https://urca.invalid/issuer",
+                  "audiences": [
+                    "urn:urca:fixture"
+                  ],
+                  "jwks": {
+                    "file": "/config/jwks.json"
+                  },
+                  "preserveToken": true,
+                  "jwtValidationOptions": {
+                    "requiredClaims": [
+                      "exp",
+                      "nbf",
+                      "aud",
+                      "iss",
+                      "sub"
+                    ]
+                  }
+                },
+                "backendAuth": {
+                  "passthrough": {}
+                }
+              },
+              "backends": [
+                {
+                  "mcp": {
+                    "statefulMode": "stateful",
+                    "prefixMode": "conditional",
+                    "failureMode": "failClosed",
+                    "targets": [
+                      {
+                        "name": "urca-fixture",
+                        "mcp": {
+                          "host": "127.0.0.1",
+                          "port": 18731,
+                          "path": "/mcp"
+                        },
+                        "listCache": {
+                          "ttl": "20s",
+                          "key": "jwt.iss + '|' + jwt.sub + '|' + jwt.project_ref + '|' + jwt.context_revision + '|' + jwt.grant_revision"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "frontendPolicies": {
+    "accessLog": {
+      "filter": "false"
+    }
+  }
+}

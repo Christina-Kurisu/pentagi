@@ -1,0 +1,10 @@
+# github.com/mattn/go-sqlite3
+sqlite3-binding.c: In function ‘sqlite3ShadowTableName’:
+sqlite3-binding.c:123934:9: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+123934 |   zTail = strrchr(zName, '_');
+       |         ^
+ok  	pentagi/pkg/urca	1.831s
+ok  	pentagi/pkg/providers/localmodel	1.257s
+ok  	pentagi/pkg/providers/custom	1.131s
+ok  	pentagi/pkg/server/services	110.988s
+ok  	pentagi/pkg/controller	103.052s

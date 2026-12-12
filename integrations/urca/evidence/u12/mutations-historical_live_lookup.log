@@ -1,0 +1,131 @@
+..FFFFFFFFFF
+======================================================================
+FAIL: test_evaluate_context_eligibility (reference_test.ReferenceTest.test_evaluate_context_eligibility) [H01-offline-history]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u12-mutant-xmhd7550/integrations/urca/context/reference_test.py", line 16, in test_evaluate_context_eligibility
+    self.assertEqual({k: result[k] for k in ("eligible", "code")}, vector["expected"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': False, 'code': 'context_not_accessible'} != {'eligible': True, 'code': 'historical_eligible'}
+- {'code': 'context_not_accessible', 'eligible': False}
++ {'code': 'historical_eligible', 'eligible': True}
+
+======================================================================
+FAIL: test_evaluate_context_eligibility (reference_test.ReferenceTest.test_evaluate_context_eligibility) [H02-closed-project-history]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u12-mutant-xmhd7550/integrations/urca/context/reference_test.py", line 16, in test_evaluate_context_eligibility
+    self.assertEqual({k: result[k] for k in ("eligible", "code")}, vector["expected"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': False, 'code': 'context_not_accessible'} != {'eligible': True, 'code': 'historical_eligible'}
+- {'code': 'context_not_accessible', 'eligible': False}
++ {'code': 'historical_eligible', 'eligible': True}
+
+======================================================================
+FAIL: test_evaluate_context_eligibility (reference_test.ReferenceTest.test_evaluate_context_eligibility) [H03-assert-original-context]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u12-mutant-xmhd7550/integrations/urca/context/reference_test.py", line 16, in test_evaluate_context_eligibility
+    self.assertEqual({k: result[k] for k in ("eligible", "code")}, vector["expected"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': False, 'code': 'context_not_accessible'} != {'eligible': True, 'code': 'historical_eligible'}
+- {'code': 'context_not_accessible', 'eligible': False}
++ {'code': 'historical_eligible', 'eligible': True}
+
+======================================================================
+FAIL: test_evaluate_context_eligibility (reference_test.ReferenceTest.test_evaluate_context_eligibility) [H04-assert-current-instead-of-original]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u12-mutant-xmhd7550/integrations/urca/context/reference_test.py", line 16, in test_evaluate_context_eligibility
+    self.assertEqual({k: result[k] for k in ("eligible", "code")}, vector["expected"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': False, 'code': 'context_not_accessible'} != {'eligible': False, 'code': 'historical_assertion_mismatch'}
+- {'code': 'context_not_accessible', 'eligible': False}
++ {'code': 'historical_assertion_mismatch', 'eligible': False}
+
+======================================================================
+FAIL: test_evaluate_context_eligibility (reference_test.ReferenceTest.test_evaluate_context_eligibility) [H05-record-cross-project]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u12-mutant-xmhd7550/integrations/urca/context/reference_test.py", line 16, in test_evaluate_context_eligibility
+    self.assertEqual({k: result[k] for k in ("eligible", "code")}, vector["expected"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': False, 'code': 'context_not_accessible'} != {'eligible': False, 'code': 'record_not_accessible'}
+- {'code': 'context_not_accessible', 'eligible': False}
+?             ^^^^^
+
++ {'code': 'record_not_accessible', 'eligible': False}
+?           ++  ^^
+
+
+======================================================================
+FAIL: test_evaluate_context_eligibility (reference_test.ReferenceTest.test_evaluate_context_eligibility) [H06-captured-cross-project]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u12-mutant-xmhd7550/integrations/urca/context/reference_test.py", line 16, in test_evaluate_context_eligibility
+    self.assertEqual({k: result[k] for k in ("eligible", "code")}, vector["expected"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': False, 'code': 'context_not_accessible'} != {'eligible': False, 'code': 'record_not_accessible'}
+- {'code': 'context_not_accessible', 'eligible': False}
+?             ^^^^^
+
++ {'code': 'record_not_accessible', 'eligible': False}
+?           ++  ^^
+
+
+======================================================================
+FAIL: test_evaluate_context_eligibility (reference_test.ReferenceTest.test_evaluate_context_eligibility) [H08-old-verification-basis-unavailable]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u12-mutant-xmhd7550/integrations/urca/context/reference_test.py", line 16, in test_evaluate_context_eligibility
+    self.assertEqual({k: result[k] for k in ("eligible", "code")}, vector["expected"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': False, 'code': 'context_not_accessible'} != {'eligible': True, 'code': 'historical_eligible'}
+- {'code': 'context_not_accessible', 'eligible': False}
++ {'code': 'historical_eligible', 'eligible': True}
+
+======================================================================
+FAIL: test_evaluate_context_eligibility (reference_test.ReferenceTest.test_evaluate_context_eligibility) [H11-malformed-retained-context]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u12-mutant-xmhd7550/integrations/urca/context/reference_test.py", line 16, in test_evaluate_context_eligibility
+    self.assertEqual({k: result[k] for k in ("eligible", "code")}, vector["expected"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': False, 'code': 'context_not_accessible'} != {'eligible': False, 'code': 'registry_shape_invalid'}
+- {'code': 'context_not_accessible', 'eligible': False}
++ {'code': 'registry_shape_invalid', 'eligible': False}
+
+======================================================================
+FAIL: test_evaluate_context_eligibility (reference_test.ReferenceTest.test_evaluate_context_eligibility) [H15-foreign-malformation-nondisclosing]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u12-mutant-xmhd7550/integrations/urca/context/reference_test.py", line 16, in test_evaluate_context_eligibility
+    self.assertEqual({k: result[k] for k in ("eligible", "code")}, vector["expected"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': False, 'code': 'context_not_accessible'} != {'eligible': False, 'code': 'record_not_accessible'}
+- {'code': 'context_not_accessible', 'eligible': False}
+?             ^^^^^
+
++ {'code': 'record_not_accessible', 'eligible': False}
+?           ++  ^^
+
+
+======================================================================
+FAIL: test_evaluate_context_eligibility (reference_test.ReferenceTest.test_evaluate_context_eligibility) [H16-coherent-foreign-record]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u12-mutant-xmhd7550/integrations/urca/context/reference_test.py", line 16, in test_evaluate_context_eligibility
+    self.assertEqual({k: result[k] for k in ("eligible", "code")}, vector["expected"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': False, 'code': 'context_not_accessible'} != {'eligible': False, 'code': 'record_not_accessible'}
+- {'code': 'context_not_accessible', 'eligible': False}
+?             ^^^^^
+
++ {'code': 'record_not_accessible', 'eligible': False}
+?           ++  ^^
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.108s
+
+FAILED (failures=10)

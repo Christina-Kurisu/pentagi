@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "selection": "Only the twelve named SDK response/qualification files from the owned benign fixture workflow",
+  "private_state_archived": false,
+  "credentials_or_transport_session_ids_copied": false,
+  "capture_format": "exact retained SDK result serialization, not native HTTP wire bytes",
+  "files": {
+    "selection.json": "ad20044cdb16a4e6086293bc7f53e8309fefcbfcef7e3d86087e1c5ef93bceb4",
+    "workflow.json": "30e382136722d5d48c75692ac5f443f42e1f1640bae0f2b9c785b3174c95e0fd",
+    "calls.json": "9e82ac4d01ae69a955b7ffad827d0c792d2d9be587c98888816a1aee27674d79",
+    "cleanup.json": "ee1502e5cbfc00862c8fdde7d86d6cbe7a96b3a35bbd542e416a9b5e2ce1db0b",
+    "before.json": "f463b6a30af5490766d2c7b286768b0aed35afeb02dbc9d582aebafaa99c903f",
+    "open.json": "c197537120fd7bac45e62acc283e3213b86c700f23c221e0cf8938a1bcb14a97",
+    "opened.json": "9a0aaea6335e1fb5c2a3cecab796fb408926ffd5543e2f566a772101c3fc4a52",
+    "analysis.json": "ccd2c2ceaa81d1bbdfa5ec563ba0be254373303125ca94710e5803cb756fffed",
+    "retained-summary.json": "acbd990d2078fde39af562930e63ac867fae75ee6a29452832a8c8a0a2b88ff9",
+    "before-cleanup.json": "08a3103743addd70612100c8d54a3b8eff53ce600ab5b3b325674b90c0808610",
+    "close.json": "fb3beac94c0871148d4cdb98bf38d13aafaa4e281a422cb0995a943c16648a51",
+    "after.json": "50009ddb075ff984c91089a2f79ca27c622a999a4cc68bf5996bfd89ba373139"
+  }
+}

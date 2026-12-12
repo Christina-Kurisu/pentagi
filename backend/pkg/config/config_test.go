@@ -116,7 +116,7 @@ func clearConfigEnv(t *testing.T) {
 	t.Helper()
 
 	envVars := []string{
-		"MCP_ENABLED", "MCP_CONFIG_PATH", "MCP_STATE_DIR",
+		"MCP_ENABLED", "MCP_CONFIG_PATH", "MCP_STATE_DIR", "MCP_LOCAL_MODEL_CONFIG_PATH",
 		"DATABASE_URL", "DEBUG", "DATA_DIR", "ASK_USER", "TENANT_ID", "INSTALLATION_ID", "LICENSE_KEY",
 		"DOCKER_INSIDE", "DOCKER_NET_ADMIN", "DOCKER_SOCKET", "DOCKER_NETWORK",
 		"DOCKER_INSIDE_HOST", "DOCKER_INSIDE_TLS_VERIFY", "DOCKER_INSIDE_CERT_PATH",
@@ -185,6 +185,7 @@ func TestConfig_NewConfig_FillsDefaultsForAnEmptyEnvironment(t *testing.T) {
 
 	assert.Equal(t, 8080, config.ServerPort)
 	assert.Equal(t, "0.0.0.0", config.ServerHost)
+	assert.Empty(t, config.MCPLocalModelConfigPath)
 	assert.Equal(t, false, config.MCPEnabled)
 	assert.Equal(t, "/opt/pentagi/mcp/deployment.json", config.MCPConfigPath)
 	assert.Equal(t, "/opt/pentagi/mcp-state", config.MCPStateDir)
@@ -249,7 +250,7 @@ func TestConfig_NewConfig_ReadsTheEnvironment(t *testing.T) {
 
 	t.Run("set values replace the defaults", func(t *testing.T) {
 		for name, value := range map[string]string{
-			"MCP_ENABLED": "true", "MCP_CONFIG_PATH": "/private/operator.json", "MCP_STATE_DIR": "/private/state",
+			"MCP_LOCAL_MODEL_CONFIG_PATH": "/private/model.json", "MCP_ENABLED": "true", "MCP_CONFIG_PATH": "/private/operator.json", "MCP_STATE_DIR": "/private/state",
 			"SERVER_PORT":                        "9090",
 			"SERVER_HOST":                        "127.0.0.1",
 			"DEBUG":                              "true",
@@ -269,6 +270,7 @@ func TestConfig_NewConfig_ReadsTheEnvironment(t *testing.T) {
 		config, err := NewConfig()
 		require.NoError(t, err)
 
+		assert.Equal(t, "/private/model.json", config.MCPLocalModelConfigPath)
 		assert.True(t, config.MCPEnabled)
 		assert.Equal(t, "/private/operator.json", config.MCPConfigPath)
 		assert.Equal(t, "/private/state", config.MCPStateDir)

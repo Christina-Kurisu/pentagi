@@ -1,0 +1,20 @@
+{
+  "status": "passed_with_measured_limitations",
+  "profile": "disabled-fallback",
+  "steps": 60,
+  "verified_observations": 10,
+  "origin_token_passthrough": "exact SHA-256 matched at every counted observation",
+  "cross_scope_and_revocation_denials": "no admitted fixture work or observations",
+  "catalog_after_revocation": "current fixture authority rejected",
+  "stolen_session_catalog": "fixture session user mismatch rejected",
+  "cross_caller_delete_http_status": 202,
+  "owner_ping_after_cross_caller_delete": 200,
+  "idle_8_second_reuse": "accepted with one newly requested authorized observation",
+  "late_reuse_after_additional_48_seconds": {
+    "http_status": 404,
+    "observations": 0
+  },
+  "research_records_after_idle": "original bytes readable with current authority; no observation",
+  "route_policy_reload": "Bob denied, Alice allowed, Bob restored; stale Alice grant remains denied",
+  "scope": "synthetic fixture feasibility only; no production authority choice, provider attestation, delegation chain, generic session ownership, native-stop or safe-retry guarantee"
+}

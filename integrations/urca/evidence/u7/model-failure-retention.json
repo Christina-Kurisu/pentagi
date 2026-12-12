@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "scope": "failed answer requests retain known operations; no automatic continuation or native replay",
+  "runs": [
+    {
+      "private_state_original_directory": "/tmp/urca7-v1",
+      "turn_state": "failed",
+      "steps": [
+        "known",
+        "known"
+      ],
+      "native_reads": 6,
+      "ledger_sha256": "a81155260d54d0d00cd56c819d7630a6968191aea3e6258a966b1e256391cd3d",
+      "owned_stack_stopped": true,
+      "continuation_or_native_replay_attempted": false,
+      "original_binding_timeout_seconds": 90
+    },
+    {
+      "private_state_original_directory": "/tmp/urca7-v1b",
+      "turn_state": "failed",
+      "steps": [
+        "known",
+        "known"
+      ],
+      "native_reads": 6,
+      "ledger_sha256": "a81155260d54d0d00cd56c819d7630a6968191aea3e6258a966b1e256391cd3d",
+      "owned_stack_stopped": true,
+      "continuation_or_native_replay_attempted": false,
+      "original_binding_timeout_seconds": 90
+    }
+  ]
+}

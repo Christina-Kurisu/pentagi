@@ -1,0 +1,14 @@
+{"attempt_ref":"op-0001-attempt-1","client_key":"normal","effect_for_operation":1,"effect_number":1,"operation_ref":"op-0001","project":"project-a","subject":"alice"}
+{"attempt_ref":"op-0002-attempt-1","client_key":"normal","effect_for_operation":1,"effect_number":2,"operation_ref":"op-0002","project":"project-b","subject":"bob"}
+{"attempt_ref":"op-0003-attempt-1","client_key":"lost-reply","effect_for_operation":1,"effect_number":3,"operation_ref":"op-0003","project":"project-a","subject":"alice"}
+{"attempt_ref":"op-0004-attempt-1","client_key":"post-503","effect_for_operation":1,"effect_number":4,"operation_ref":"op-0004","project":"project-a","subject":"alice"}
+{"attempt_ref":"op-0006-attempt-1","client_key":"retention-failed","effect_for_operation":1,"effect_number":5,"operation_ref":"op-0006","project":"project-a","subject":"alice"}
+{"attempt_ref":"op-0010-attempt-1","client_key":"client-timeout","effect_for_operation":1,"effect_number":6,"operation_ref":"op-0010","project":"project-a","subject":"alice"}
+{"attempt_ref":"op-0011-attempt-1","client_key":"gateway-timeout","effect_for_operation":1,"effect_number":7,"operation_ref":"op-0011","project":"project-a","subject":"alice"}
+{"attempt_ref":"op-0012-attempt-1","client_key":"concurrent-key","effect_for_operation":1,"effect_number":8,"operation_ref":"op-0012","project":"project-a","subject":"alice"}
+{"attempt_ref":"op-0013-attempt-1","client_key":"mcp-cancel","effect_for_operation":1,"effect_number":9,"operation_ref":"op-0013","project":"project-a","subject":"alice"}
+{"attempt_ref":"unprotected-attempt","client_key":"raw-replay","effect_for_operation":1,"effect_number":10,"operation_ref":"raw-alice-raw-replay","project":"project-a","subject":"alice"}
+{"attempt_ref":"unprotected-attempt","client_key":"raw-replay","effect_for_operation":2,"effect_number":11,"operation_ref":"raw-alice-raw-replay","project":"project-a","subject":"alice"}
+{"attempt_ref":"op-0014-attempt-1","client_key":"provider-unknown","effect_for_operation":1,"effect_number":12,"operation_ref":"op-0014","project":"project-b","subject":"bob"}
+{"attempt_ref":"op-0015-attempt-1","client_key":"independent-binding","effect_for_operation":1,"effect_number":13,"operation_ref":"op-0015","project":"project-a","subject":"alice"}
+{"attempt_ref":"op-0016-attempt-1","client_key":"provider-deadline","effect_for_operation":1,"effect_number":14,"operation_ref":"op-0016","project":"project-a","subject":"alice"}

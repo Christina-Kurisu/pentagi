@@ -1,0 +1,5 @@
+--- FAIL: TestApp_New_RejectsMalformedRetainedOperation (0.05s)
+    app_ext_test.go:130: <nil>
+FAIL
+FAIL	urca/internal/application	0.053s
+FAIL

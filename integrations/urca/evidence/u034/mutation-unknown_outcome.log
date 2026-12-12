@@ -1,0 +1,7 @@
+--- FAIL: TestFixture_Handle_PreservesOperationContinuity (0.24s)
+    fixture_test.go:251: operation outcome: &{map[] [0xc000330d00] map[admitted_grant_revision:1 attempt_ref:op-0005-attempt-1 cancellation_requested:false client_key:unknown context_revision:1 deadline_utc:2026-12-10T04:04:53.193041311Z duplicate:false effects:confirmed execution:completed intent_sha256:7fdbfcb430b5ce1d5a2f407ca8490cd69d09fafd171bd3051a45f1bcc19a0c34 native_stop:unverified operation_ref:op-0005 principal:bob project_ref:project-b research_session_ref:research-b response_delivery:prepared retention:retained semantic:success state:terminal] false map[]   <nil>}
+--- FAIL: TestFixture_Handle_PreservesPendingAndCancellationOutcomes (1.45s)
+    fixture_test.go:339: provider deadline: map[admitted_grant_revision:2 attempt_ref:op-0005-attempt-1 cancellation_requested:false client_key:native-deadline context_revision:1 deadline_utc:2026-12-10T04:04:49.528202249Z duplicate:false effects:confirmed execution:completed intent_sha256:5674d166a6f4edb876450a4978539bfbfb632b15ac7a62046809cd0d96b5ca05 native_stop:unverified operation_ref:op-0005 principal:alice project_ref:project-a research_session_ref:research-a response_delivery:prepared retention:retained semantic:success state:terminal]
+FAIL
+FAIL	pentagi-urca-continuity-probe	1.697s
+FAIL

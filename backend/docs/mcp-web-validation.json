@@ -1,0 +1,114 @@
+{
+  "recorded_at_utc": "2026-12-09T09:18:40.946700+00:00",
+  "scope": "Local GUI request/response acceptance; deterministic model planning and real paused x64dbg observations",
+  "source_sha256": {
+    ".dockerignore": "23d40a72e3c912834295fa05f1f49ba2b9c12172bfeb07f730ed8ed12f1e1efe",
+    "backend/.swaggo": "38a8a1aa93126df4ae6b582ea24dc8399b2bf343e31beb871b1d4e92b8898a04",
+    "backend/pkg/controller/mcp.go": "9dac3dea03e6dcc9f005ee76db68808b83950e7b2c38946d4dfd56280381d7c2",
+    "backend/pkg/controller/mcp_web.go": "a42d5483ff73e8c11704bc912c6edba6bd7a8d257ecd25347443e0d98044c8c8",
+    "backend/pkg/controller/mcp_web_test.go": "ac9b637d5bf3fc1fcffdc586a9bb731e3cb4127fdbc9d47052c75206a83fd859",
+    "backend/pkg/mcp/web.go": "23cb5cbd0199a7e13a9fadaeb30cad99827fc5be3676b0a81a23fbbd5e7bd898",
+    "backend/pkg/mcp/web_test.go": "8f3333c24451b7fde54020d4a0ecac37c8e01c43539a7466e853c608fbc8fc17",
+    "backend/pkg/providers/mcp_plan.go": "c1bd9567f3678e87046ce66388b7dc4357661d583e3cc4d6519cc73197de68de",
+    "backend/pkg/providers/mcp_plan_test.go": "e55e2fc4ee72f7e8fe43d001e1d4e06a8fbb161945492ef96b9f91c8c20be5bf",
+    "backend/pkg/server/services/mcp.go": "85e14faac41898b970d402f316a73ee44cb7849f9ad03cc09e954e203b3abfd8",
+    "backend/pkg/server/services/mcp_web.go": "96155ed4373574a2577d77eca1e64d37a06f3664553540beafb8d1c5345ac5bb",
+    "backend/pkg/server/services/mcp_web_test.go": "7ee9df4f0ea62bf7eceb7b0b89e9b56eeb3508c40d59daa6e2c2e9e61f5fe05b",
+    "frontend/src/providers/mcp-provider.tsx": "00b862ec5a1c0610a5bc7c320172c98bfd5f7ce9cfdaef7b07fbc88978d0dbfa",
+    "frontend/src/features/flows/mcp/flow-mcp.tsx": "9d90aff421b029603535f22cac6194a21a906e41325c02b5a5f6678cb0a2b7f2",
+    "frontend/src/features/flows/mcp/flow-mcp-requests.tsx": "acd3649e8b8c530f688dd6b5479f5d2fcba7ff74eb11dee4c1604ce8ef8d0e18",
+    "frontend/src/features/flows/mcp/flow-mcp-requests.test.tsx": "5ce36bb8a9d164465f0dd72c7887178636991f3293e28ac12014bc1fda64fe9c",
+    "frontend/src/features/flows/messages/flow-assistant-messages.tsx": "323832dec1c40d98dad18d9fb7bc0922dd613a26994c825f434545ce6c22da20",
+    "frontend/e2e/tools/mcp-web-live.mjs": "7badee6ee374722079ff07f6206a7c20a6defea38cf5795c0a57532d6fb94755",
+    "integrations/x64dbg/web_planner_mock.py": "b544e8a11c98e63402ef710d95843c85287f3e68b9ae86fd0148e4e1d21a4c06"
+  },
+  "checks": {
+    "go_race": "Passed MCP-focused controller, client, provider and REST tests in four packages",
+    "frontend_units": {
+      "files": 3,
+      "passed": 32
+    },
+    "frontend_typecheck": "passed as part of production build",
+    "focused_eslint": "passed, zero warnings",
+    "production_frontend_build": "passed; bundle-size advisory remains",
+    "backend_build": "passed, statically compiled",
+    "swagger_generation": "passed with CLI 1.8.12 and tracked RawMessage override; generated package compiled",
+    "fault_proofs": {
+      "backend": [
+        {
+          "fault": "workspace instance",
+          "detected": true,
+          "exit": 1
+        },
+        {
+          "fault": "duplicate argument keys",
+          "detected": true,
+          "exit": 1
+        },
+        {
+          "fault": "contract fingerprint",
+          "detected": true,
+          "exit": 1
+        },
+        {
+          "fault": "unapproved model call",
+          "detected": true,
+          "exit": 1
+        },
+        {
+          "fault": "unknown HTTP fields",
+          "detected": true,
+          "exit": 1
+        }
+      ],
+      "frontend": [
+        {
+          "fault": "exact JSON arguments",
+          "detected": true,
+          "exit": 1
+        },
+        {
+          "fault": "idempotent web retry",
+          "detected": true,
+          "exit": 1
+        }
+      ]
+    },
+    "browser": {
+      "browser_errors": [],
+      "chat_planned_real_status": true,
+      "direct_real_modules": true,
+      "planner": "local deterministic mock"
+    }
+  },
+  "deployment": {
+    "image": "sha256:dac571b7decf4b9055c67fa7b2e6f6fdd72307cd5e1c13e06d753e1864d7798f",
+    "binary_sha256": "0015aef871c42241e6d9e5dec14e0bb6a474a515badda3ab44f9b225dc715ca3",
+    "frontend_index_sha256": "f99eaeba51e575cfce081e3383e1ccd5c9d93a1f2f36c3f25786b7f81f7a2bef",
+    "gui": "https://127.0.0.1:18443/flows/90001?tab=mcp",
+    "backend": "Docker pentagi-mcp-web",
+    "database": "separate real PostgreSQL container pentagi-mcp-web-db, tenant mcpweb",
+    "northbound": "http://127.0.0.1:19094/mcp",
+    "downstream": "http://127.0.0.1:9094/ via direct QEMU forwarding",
+    "expected_pid": 9052,
+    "configuration_mount": "read-only, private state submount read-write",
+    "main_8443_installation": "left running unchanged",
+    "build_method": "current binary and production bundle layered onto the installed runtime image"
+  },
+  "private_evidence_sha256": {
+    "receipt.json": "f6e414e49e934a387c4f2c8d0b0adc59a9c4a2bbb81b53f5520ee2e42325346d",
+    "direct-result.json": "4a4cf2349a794773ba65fd7d44353eeb07cfae139c595f2200a56ef133be014b",
+    "chat-result.json": "45e0b17ebfc2ffae4152d78fe0ab9042ea9b655f1417b41ffe113d4356d18d13",
+    "direct-tools.png": "3b6011b22d6acfe23957a7cb2f873f6f73875283208f6e19735320aa73b47659",
+    "chat.png": "0ee28bd6eadf285ee0cb5a9f34c4ac3e224652cf3791715397473f3ce4ae8f04"
+  },
+  "not_qualified": [
+    "Real external model/provider behavior",
+    "Autonomous multi-step reasoning over native results",
+    "Full multi-stage production image build",
+    "Non-root production permissions and installation rollout",
+    "Protected production transport",
+    "Native executable/process identity attestation",
+    "Complete restart/recovery and Stage 5 acceptance"
+  ]
+}

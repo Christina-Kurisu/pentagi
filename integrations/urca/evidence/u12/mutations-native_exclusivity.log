@@ -1,0 +1,27 @@
+..FF
+======================================================================
+FAIL: test_evaluate_context_eligibility (reference_test.ReferenceTest.test_evaluate_context_eligibility) [N12-no-native-exclusivity]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u12-mutant-eqzie71q/integrations/urca/context/reference_test.py", line 16, in test_evaluate_context_eligibility
+    self.assertEqual({k: result[k] for k in ("eligible", "code")}, vector["expected"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': True, 'code': 'context_eligible'} != {'eligible': False, 'code': 'native_exclusivity_unsupported'}
+- {'code': 'context_eligible', 'eligible': True}
++ {'code': 'native_exclusivity_unsupported', 'eligible': False}
+
+======================================================================
+FAIL: test_evaluate_context_eligibility (reference_test.ReferenceTest.test_evaluate_context_eligibility) [R15-descriptive-owner-does-not-grant-exclusive]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u12-mutant-eqzie71q/integrations/urca/context/reference_test.py", line 16, in test_evaluate_context_eligibility
+    self.assertEqual({k: result[k] for k in ("eligible", "code")}, vector["expected"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': True, 'code': 'context_eligible'} != {'eligible': False, 'code': 'native_exclusivity_unsupported'}
+- {'code': 'context_eligible', 'eligible': True}
++ {'code': 'native_exclusivity_unsupported', 'eligible': False}
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.111s
+
+FAILED (failures=2)

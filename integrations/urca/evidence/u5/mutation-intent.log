@@ -1,0 +1,5 @@
+--- FAIL: TestRuntime_Submit_ContinuesFromKnownResultAndDeduplicates (0.06s)
+    runtime_test.go:42: changed intent accepted: <nil>
+FAIL
+FAIL	pentagi/pkg/urca	0.064s
+FAIL

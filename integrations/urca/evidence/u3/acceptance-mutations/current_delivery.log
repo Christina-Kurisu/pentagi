@@ -1,0 +1,5 @@
+--- FAIL: TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog (0.14s)
+    ingress_test.go:204: revoked before delivery 200
+FAIL
+FAIL	urca/internal/adapters/gateway	0.223s
+FAIL

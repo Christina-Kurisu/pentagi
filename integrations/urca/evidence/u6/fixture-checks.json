@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "binary_sha256": "0cf21769c5e857a8cd71bd274f5a1bd15f81d06490aeb2dc554c9f2df696e233",
+  "runs": [
+    {
+      "mode": "normal",
+      "passed": true,
+      "operations": 6,
+      "native_reads": 14
+    },
+    {
+      "mode": "partial",
+      "passed": true,
+      "operations": 6,
+      "native_reads": 14
+    },
+    {
+      "mode": "changed",
+      "passed": true,
+      "operations": 6,
+      "native_reads": 8
+    },
+    {
+      "mode": "no-target",
+      "passed": true,
+      "operations": 6,
+      "native_reads": 8
+    },
+    {
+      "mode": "lost-inventory",
+      "passed": true,
+      "operations": 2,
+      "native_reads": 4
+    }
+  ]
+}

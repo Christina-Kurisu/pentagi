@@ -1,0 +1,31 @@
+..FF
+======================================================================
+FAIL: test_evaluate_context_eligibility (reference_test.ReferenceTest.test_evaluate_context_eligibility) [R05-unverified-new-partition]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u12-mutant-0_uoc3i_/integrations/urca/context/reference_test.py", line 16, in test_evaluate_context_eligibility
+    self.assertEqual({k: result[k] for k in ("eligible", "code")}, vector["expected"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': False, 'code': 'resource_partition_unverified'} != {'eligible': False, 'code': 'unverified_partition'}
+- {'code': 'resource_partition_unverified', 'eligible': False}
+?             ^^^^^^          -----------
+
++ {'code': 'unverified_partition', 'eligible': False}
+?           ++++ +++ ^
+
+
+======================================================================
+FAIL: test_evaluate_context_eligibility (reference_test.ReferenceTest.test_evaluate_context_eligibility) [R16-unverified-cannot-use-claimed-partition]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u12-mutant-0_uoc3i_/integrations/urca/context/reference_test.py", line 16, in test_evaluate_context_eligibility
+    self.assertEqual({k: result[k] for k in ("eligible", "code")}, vector["expected"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': True, 'code': 'context_eligible'} != {'eligible': False, 'code': 'unverified_partition'}
+- {'code': 'context_eligible', 'eligible': True}
++ {'code': 'unverified_partition', 'eligible': False}
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.110s
+
+FAILED (failures=2)

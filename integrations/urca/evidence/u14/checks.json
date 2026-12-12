@@ -1,0 +1,736 @@
+{
+  "status": "passed_for_U1.4_contract_reference_only",
+  "schema_cases": 89,
+  "cross_engine_schema_decisions": 89,
+  "grammar_vectors": 25,
+  "codec_vectors": 14,
+  "semantic_cases": 60,
+  "literal_digests": [
+    {
+      "id": "null",
+      "bytes": 1,
+      "sha256": "1b16b1df538ba12dc3f97edbb85caa7050d46c148134290feba80f8236c83db9"
+    },
+    {
+      "id": "true",
+      "bytes": 1,
+      "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+    },
+    {
+      "id": "false",
+      "bytes": 1,
+      "sha256": "252f10c83610ebca1a059c0bae8255eba2f95be4d1d7bcfa89d7248a82d9f111"
+    },
+    {
+      "id": "zero",
+      "bytes": 3,
+      "sha256": "72c17e08c1ce83294157613ce0a4b0604447971acebfa33550cced8ed515fcac"
+    },
+    {
+      "id": "negative",
+      "bytes": 4,
+      "sha256": "6b437068cf68b5615df11bcc6bf6a6decde9e031e5d356bc99e76b308a8f6ed3"
+    },
+    {
+      "id": "positive",
+      "bytes": 4,
+      "sha256": "ee562f9b23aa0626dd0694f2b53ec7522149b3408d3edd2de16b2d26083c36aa"
+    },
+    {
+      "id": "safe-max",
+      "bytes": 18,
+      "sha256": "682c9af1b4a247af8021320572a32793ecf1c1bf45ff43e396313b34704f3063"
+    },
+    {
+      "id": "safe-min",
+      "bytes": 19,
+      "sha256": "ee26ded521965852670099bd3e9b6b1fc19401096b0cb5ab5d051c7fbc8f4f92"
+    },
+    {
+      "id": "empty-text",
+      "bytes": 3,
+      "sha256": "fb912574cecad54c6a0bc75b46172350b6374929d602d5fbcb4ca0ec831fd532"
+    },
+    {
+      "id": "ascii",
+      "bytes": 6,
+      "sha256": "9040261ab49891889c9b2d97eb69475acde7ca367ca63a2ddf9915bd19ef7622"
+    },
+    {
+      "id": "nul",
+      "bytes": 4,
+      "sha256": "33831ec13e7106e8bccc2f537791543ed1048848474e611acd7b09babe9e58a7"
+    },
+    {
+      "id": "composed",
+      "bytes": 5,
+      "sha256": "0566c2f70ee0c7b722fdbd0dae5e0e79e0e84ab169d7956b688da7823e471650"
+    },
+    {
+      "id": "decomposed",
+      "bytes": 6,
+      "sha256": "747025778feee3a37646e8d009e007ac22651c52b768209503d1a3320dc0be93"
+    },
+    {
+      "id": "astral",
+      "bytes": 7,
+      "sha256": "81509bcc027debace3d85bf16263e065852bf1b58825c19c0a06e04a88d63a24"
+    },
+    {
+      "id": "replacement",
+      "bytes": 6,
+      "sha256": "5a44aac035478deaf892a89e3f90fb0ed01bdf1d5ffad5b5e8636ca2b8f72408"
+    },
+    {
+      "id": "empty-object",
+      "bytes": 3,
+      "sha256": "6ca6486412ffd97e14bd93d83faa44cc5b39ddf8a945875c3dc9192193db2bad"
+    },
+    {
+      "id": "key-order",
+      "bytes": 13,
+      "sha256": "1c02a9c6ae603051eccd1b271ca304475a24049f0476b015485f1d6cf146a6a6"
+    },
+    {
+      "id": "nested",
+      "bytes": 23,
+      "sha256": "1dcdd955da2db59615ab667b3adb5fda0ab9575a534e42a52fa2d7fc752ff385"
+    },
+    {
+      "id": "unicode-keys",
+      "bytes": 37,
+      "sha256": "91ac94f8c1650524935c65dc9fb9b5b44909aa53763aa83b6c162db35f925ab7"
+    },
+    {
+      "id": "framing-a",
+      "bytes": 12,
+      "sha256": "3de9a2d5ebd1f7ae75ae5330c43fbef1e2be2f8d823842b496c5acededf6a8b1"
+    },
+    {
+      "id": "framing-b",
+      "bytes": 12,
+      "sha256": "72aeb2c8a8f5ed420dc07bc40678ac6eb4444e3dba8f53819640753d007ffe19"
+    },
+    {
+      "id": "status-omitted-defaults",
+      "bytes": 640,
+      "sha256": "3f72225c81c52331eb8dd08d27a5ede8b3cfbeef90ac9c8177e24614eaedb731"
+    },
+    {
+      "id": "modules-omitted-defaults",
+      "bytes": 659,
+      "sha256": "eee67e7863ac5a0a41e6ba8260624f1e0956a388b86f2c2670329ee01bec798b"
+    },
+    {
+      "id": "status-explicit-defaults-wait",
+      "bytes": 640,
+      "sha256": "3f72225c81c52331eb8dd08d27a5ede8b3cfbeef90ac9c8177e24614eaedb731"
+    },
+    {
+      "id": "modules-explicit-default",
+      "bytes": 659,
+      "sha256": "eee67e7863ac5a0a41e6ba8260624f1e0956a388b86f2c2670329ee01bec798b"
+    },
+    {
+      "id": "modules-1",
+      "bytes": 657,
+      "sha256": "94429b0365c5027f724d072a2e06641035e5c27becaa89569506f36db820c331"
+    },
+    {
+      "id": "modules-256",
+      "bytes": 659,
+      "sha256": "40c8459ee4c752e8736c0b84cb95036461be5e0fd677c11772367ef1a0dc8fe7"
+    },
+    {
+      "id": "minimum-bounds",
+      "bytes": 633,
+      "sha256": "38493b1c42ce4ea2fa69e8f8b7da4d7dfd2975210a9807512d5204ac1b0403b1"
+    },
+    {
+      "id": "u64-revision",
+      "bytes": 660,
+      "sha256": "6c901eadf6290972035f7fc38ec443ec0afef07739c7afdcd1496dc7310b9808"
+    },
+    {
+      "id": "changed-binding",
+      "bytes": 640,
+      "sha256": "4ad23623648d2d686db7f1f7cbdcc1e2ff596791fb1fcf1741f8cd3478a5cfc9"
+    },
+    {
+      "id": "changed-schema-identity",
+      "bytes": 640,
+      "sha256": "228be1ac180c8b3201b4e1fa12b18af8222e3ce30b0e05c7acea8199fcaeea3b"
+    },
+    {
+      "id": "changed-subject",
+      "bytes": 640,
+      "sha256": "e7d448dc2caf92e3e8bfa9bf79f7016b4e39003bf1d8a9415ca291ee3733baf3"
+    },
+    {
+      "id": "key-excluded",
+      "bytes": 640,
+      "sha256": "3f72225c81c52331eb8dd08d27a5ede8b3cfbeef90ac9c8177e24614eaedb731"
+    },
+    {
+      "id": "wait-zero",
+      "bytes": 640,
+      "sha256": "3f72225c81c52331eb8dd08d27a5ede8b3cfbeef90ac9c8177e24614eaedb731"
+    },
+    {
+      "id": "all-member-orders-reversed",
+      "bytes": 640,
+      "sha256": "3f72225c81c52331eb8dd08d27a5ede8b3cfbeef90ac9c8177e24614eaedb731"
+    }
+  ],
+  "semantic_results": [
+    {
+      "id": "R001-new-status",
+      "decision": "new_intent_candidate",
+      "intent_sha256": "3f72225c81c52331eb8dd08d27a5ede8b3cfbeef90ac9c8177e24614eaedb731",
+      "intent_slots_delta": 1,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R002-identical-existing",
+      "decision": "existing_operation",
+      "operation_ref": "operation-a",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R003-existing-at-capacity",
+      "decision": "existing_operation",
+      "operation_ref": "operation-a",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R004-new-at-capacity",
+      "decision": "intent_capacity_exhausted",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R005-old-live-unavailable-read-current",
+      "decision": "existing_operation",
+      "operation_ref": "operation-a",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R006-new-live-admission-denied",
+      "decision": "new_admission_denied",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R007-existing-read-revoked",
+      "decision": "record_not_accessible",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R008-current-project-denied",
+      "decision": "project_not_accessible",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": []
+    },
+    {
+      "id": "R009-wait-change",
+      "decision": "existing_operation",
+      "operation_ref": "operation-a",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R010-transport-and-credential-rotation",
+      "decision": "existing_operation",
+      "operation_ref": "operation-a",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R011-explicit-defaults-match",
+      "decision": "existing_operation",
+      "operation_ref": "operation-a",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R012-conflict-request.context.context_revision",
+      "decision": "intent_conflict",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R013-conflict-request.context.binding_revision",
+      "decision": "intent_conflict",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R014-conflict-request.context.provider_binding_ref",
+      "decision": "intent_conflict",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R015-conflict-request.context.target_ref",
+      "decision": "intent_conflict",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R016-conflict-request.context.execution_context_ref",
+      "decision": "intent_conflict",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R017-conflict-request.context.research_session_ref",
+      "decision": "intent_conflict",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R018-conflict-request.bounds",
+      "decision": "intent_conflict",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R019-conflict-request.bounds",
+      "decision": "intent_conflict",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R020-conflict-request.capability.schema_sha256",
+      "decision": "intent_conflict",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R021-conflict-request.capability.contract_version",
+      "decision": "intent_conflict",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R022-conflict-request",
+      "decision": "intent_conflict",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R023-request-codec-does-not-reopen",
+      "decision": "intent_codec_conflict",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R024-stored-codec-unavailable",
+      "decision": "existing_codec_unavailable",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R025-stored-contract-unavailable",
+      "decision": "existing_contract_unavailable",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R026-pruned-intent-remains-reserved",
+      "decision": "existing_intent_unavailable",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R027-bad-stored-base64",
+      "decision": "existing_intent_corrupt",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R028-bad-stored-digest",
+      "decision": "existing_intent_corrupt",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R029-duplicate-index-rows",
+      "decision": "intent_store_inconsistent",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R030-retired-capability-still-readable",
+      "decision": "existing_operation",
+      "operation_ref": "operation-a",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R031-retired-capability-no-new",
+      "decision": "capability_not_approved",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R032-unknown-new-codec",
+      "decision": "submission_shape_invalid",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R033-unknown-new-contract",
+      "decision": "submission_shape_invalid",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R034-closed-control-request.credentials",
+      "decision": "submission_shape_invalid",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R035-closed-control-request.arguments",
+      "decision": "submission_shape_invalid",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R036-closed-control-request.bounds",
+      "decision": "submission_shape_invalid",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R037-closed-control-request.capability",
+      "decision": "submission_shape_invalid",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R038-bad-scope-request.client_operation_key",
+      "decision": "key_scope_invalid",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": []
+    },
+    {
+      "id": "R039-bad-scope-request.context.project_ref",
+      "decision": "key_scope_invalid",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": []
+    },
+    {
+      "id": "R040-bad-scope-request.context",
+      "decision": "key_scope_invalid",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": []
+    },
+    {
+      "id": "R041-bad-scope-origin.subject",
+      "decision": "origin_invalid",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": []
+    },
+    {
+      "id": "R042-separate-origin-issuer",
+      "decision": "new_admission_denied",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R043-separate-origin-subject",
+      "decision": "new_admission_denied",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R044-separate-project",
+      "decision": "new_admission_denied",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R045-separate-client-key",
+      "decision": "new_intent_candidate",
+      "intent_sha256": "3f72225c81c52331eb8dd08d27a5ede8b3cfbeef90ac9c8177e24614eaedb731",
+      "intent_slots_delta": 1,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R046-duplicate-key",
+      "decision": "duplicate_key",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": []
+    },
+    {
+      "id": "R047-trailing-json",
+      "decision": "syntax",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": []
+    },
+    {
+      "id": "R048-fractional-budget",
+      "decision": "number_lexeme",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": []
+    },
+    {
+      "id": "R049-unsafe-number",
+      "decision": "unsafe_integer",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": []
+    },
+    {
+      "id": "R050-exact-body-bound",
+      "decision": "existing_operation",
+      "operation_ref": "operation-a",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R051-over-body-bound",
+      "decision": "body_budget",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": []
+    },
+    {
+      "id": "R052-all-64-reservations-full",
+      "decision": "intent_capacity_exhausted",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R053-known-key-at-all-64-reservations",
+      "decision": "existing_operation",
+      "operation_ref": "operation-a",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R054-escaped-key-same-value",
+      "decision": "existing_operation",
+      "operation_ref": "operation-a",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R055-duplicate-decoded-context-key",
+      "decision": "duplicate_key",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": []
+    },
+    {
+      "id": "R056-new-modules",
+      "decision": "new_intent_candidate",
+      "intent_sha256": "eee67e7863ac5a0a41e6ba8260624f1e0956a388b86f2c2670329ee01bec798b",
+      "intent_slots_delta": 1,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R057-known-modules-default",
+      "decision": "existing_operation",
+      "operation_ref": "operation-a",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R058-known-modules-explicit-default",
+      "decision": "existing_operation",
+      "operation_ref": "operation-a",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R059-known-modules-max-items-conflict",
+      "decision": "intent_conflict",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    },
+    {
+      "id": "R060-retained-bytes-altered",
+      "decision": "existing_intent_corrupt",
+      "intent_slots_delta": 0,
+      "provider_calls": 0,
+      "lookups": [
+        "issuer_subject_project_key"
+      ]
+    }
+  ],
+  "schema_sha256": "889d15b693ea464cc35d53de637daa34927c6632e10318b4fbaad4869d8ea80a",
+  "manifest_sha256": "783800af04c5b44fec1f7f39cb0a19dbcfe8ddaf41978eee10dabb2feb16d419",
+  "sdk_binary_sha256": "c22fbbecf451f9397d3e160012a5b03cadd2fc0e11b4a475a10d457125e03d0e",
+  "sdk_bundle_sha256": "a06209b5d9ce6bb1d23f5ba7135d741b230e9cf3702cd537c7b0c3fe1b6b9487",
+  "sdk_projection": {
+    "cases": 89,
+    "external_schema_loader": "disabled; Resolve(nil)",
+    "raw_artifact_sha256": "a06209b5d9ce6bb1d23f5ba7135d741b230e9cf3702cd537c7b0c3fe1b6b9487",
+    "schema_values_preserved": true,
+    "sdk_projection_sha256": "f898ac12c94156753aa536509bced08be0c9fa49defbedc7f12ce9a1bc711419"
+  },
+  "python_jsonschema": "4.26.0",
+  "referencing": "0.37.0",
+  "openssl_version": "OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)",
+  "runtime_store_or_dispatch_qualified": false,
+  "full_contract_released": false
+}

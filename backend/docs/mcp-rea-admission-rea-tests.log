@@ -1,0 +1,26 @@
+
+> rea-agents@7.0.0 test:run
+> node scripts/run-vitest.mjs src/server/http/integratedAdmission.test.ts src/server/http/serveStreamableHttp.test.ts tests/boundary/mcp/streamableHttpMcp.test.ts tests/boundary/mcp/mcpHttpOptions.test.ts tests/boundary/mcp/stdioFrameDiagnostics.test.ts
+
+
+ RUN  v5.1.2 /home/awkwardly/Projects/modified_source/pentagi/.s42-work/rea
+
+ ✓ |adapters| src/server/http/integratedAdmission.test.ts (24 tests) 222ms
+ ✓ |adapters| src/server/http/serveStreamableHttp.test.ts (72 tests) 857ms
+ ✓ |mcp-boundary| tests/boundary/mcp/stdioFrameDiagnostics.test.ts (2 tests) 3942ms
+   ✓ reports frame validation while the deferred stdio connection remains usable 1935ms
+   ✓ reports frame validation while the eager stdio connection remains usable 2005ms
+ ✓ |mcp-boundary| tests/boundary/mcp/streamableHttpMcp.test.ts (3 tests) 7826ms
+   ✓ rea mcp --http (3)
+     ✓ keeps hot/cold visibility within its HTTP session and refreshes named contracts 2750ms
+     ✓ serves initialize, tools/list, a tool call and DELETE, then keeps serving later clients 2932ms
+     ✓ refuses a non-loopback Host header on the loopback bind 2142ms
+ ✓ |mcp-boundary| tests/boundary/mcp/mcpHttpOptions.test.ts (30 tests) 1952ms
+   ✓ reports an HTTP option without its mode through the compiled CLI 1160ms
+   ✓ rejects an invalid earlier host list before the compiled CLI opens a listener 567ms
+
+ Test Files  5 passed (5)
+      Tests  131 passed (131)
+   Start at  15:41:43
+   Duration  11.82s (tests 69%, import 22%, transform 9%)
+

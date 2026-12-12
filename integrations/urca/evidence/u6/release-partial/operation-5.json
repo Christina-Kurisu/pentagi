@@ -1,0 +1,78 @@
+{
+  "attempt_ref": "e65b234e4b2bc6cd6a4511554e61df70",
+  "cancel_requested": false,
+  "capability": {
+    "alias": "runtime_status_observe",
+    "capability_id": "urca.runtime.status",
+    "contract_version": "0.1.0",
+    "schema_sha256": "e770a149f05441a89b2229a019dc85f94513c4fe25081a35c7ca27139b53bdeb"
+  },
+  "client_operation_key": "shared-held",
+  "context": {
+    "binding_revision": "2",
+    "context_revision": "3",
+    "execution_context_ref": "execution-a",
+    "project_ref": "project-a",
+    "provider_binding_ref": "binding-c",
+    "research_session_ref": "session-c",
+    "target_ref": "target-a"
+  },
+  "coordination_domain_ref": "coordination-unknown",
+  "declared_effects": {
+    "access_provider_transport": true,
+    "mutate_provider_state_possible": true,
+    "observe_target": true,
+    "read_retained_evidence": true,
+    "write_research_records": true
+  },
+  "error": null,
+  "evidence_ref": "b2da4f019aec548c98c5f8c626d3f61d",
+  "known_effects": "occurred",
+  "operation_ref": "19180ea648652bbdb981a2a4b3d72af0",
+  "origin": {
+    "issuer": "urn:urca:authority:installation-a",
+    "subject": "principal-c"
+  },
+  "outcomes": {
+    "completeness": "complete",
+    "delivery": "not_confirmed",
+    "execution": "completed",
+    "retention": "retained",
+    "semantic": "available"
+  },
+  "phase": "terminal",
+  "project_ref": "project-a",
+  "quarantined": false,
+  "resource_ref": "resource-c",
+  "result": {
+    "context": {
+      "binding_revision": "2",
+      "context_revision": "3",
+      "execution_context_ref": "execution-a",
+      "project_ref": "project-a",
+      "provider_binding_ref": "binding-c",
+      "research_session_ref": "session-c",
+      "target_ref": "target-a"
+    },
+    "context_validity": "unchanged",
+    "instruction_pointer": "0x140001000",
+    "native_identity": {
+      "address_space_ref": "space-a",
+      "artifact_sha256": null,
+      "debugger_generation": null,
+      "process_generation": null,
+      "process_id": "4242",
+      "verification": "unverified",
+      "verification_basis_ref": null
+    },
+    "source": {
+      "adapter_version": "1.0.0",
+      "capture_kind": "normalized_json",
+      "provider_ref": "rea-component-x64dbg",
+      "provider_version": "7.0.0",
+      "realization_ref": "component-c"
+    },
+    "state": "paused",
+    "target_present": true
+  }
+}

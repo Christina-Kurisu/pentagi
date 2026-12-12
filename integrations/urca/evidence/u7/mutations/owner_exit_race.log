@@ -1,0 +1,18 @@
+test_owner_handles_exit_between_identity_and_command_reads (supervisor_test.TestSupervisor.test_owner_handles_exit_between_identity_and_command_reads) ... FAIL
+
+======================================================================
+FAIL: test_owner_handles_exit_between_identity_and_command_reads (supervisor_test.TestSupervisor.test_owner_handles_exit_between_identity_and_command_reads)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u7-faults-v_s6_yhn/pentagi/integrations/urca/adoption/supervisor_test.py", line 19, in test_owner_handles_exit_between_identity_and_command_reads
+    self.assertIsNone(owner(root))
+                      ~~~~~^^^^^^
+  File "/tmp/urca-u7-faults-v_s6_yhn/pentagi/integrations/urca/adoption/supervisor.py", line 45, in owner
+    assert sha(command) == row['command_sha256'], 'supervisor command identity changed'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: supervisor command identity changed
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

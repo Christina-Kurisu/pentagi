@@ -1,0 +1,27 @@
+.F
+======================================================================
+FAIL: test_reference_transition_lifecycle_and_independent_outcomes (reference_test.ReferenceTest.test_reference_transition_lifecycle_and_independent_outcomes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-close-mutant-lm7pu8gc/integrations/urca/contracts/reference_test.py", line 24, in test_reference_transition_lifecycle_and_independent_outcomes
+    self.assertEqual(unknown,{**fenced,'phase':'terminal','quarantined':True,'error':'continuity_failed'})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'pha[26 chars]n': 'not_started', 'semantic': 'unavailable', [97 chars]led'} != {'pha[26 chars]n': 'unknown', 'semantic': 'unavailable', 'ret[92 chars]led'}
+  {'cancel_requested': False,
+   'error': 'continuity_failed',
+-  'execution': 'not_started',
++  'execution': 'unknown',
+   'phase': 'terminal',
+-  'quarantined': False,
+?                 ^^^^
+
++  'quarantined': True,
+?                 ^^^
+
+   'retention': 'pending',
+   'semantic': 'unavailable'}
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (failures=1)

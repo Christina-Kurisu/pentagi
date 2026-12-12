@@ -1,0 +1,215 @@
+--- a/src/application/EvidenceBundleFiles.ts
++++ b/src/application/EvidenceBundleFiles.ts
+@@ -1,3 +1,4 @@
++import type { RegularFileReadOptions } from "../process/RegularFileRead.js";
+ import type { AnalysisError } from "../domain/analysisErrorBase.js";
+ import type { EvidenceBundleExportReceipt } from "../domain/investigationLifecycle.js";
+ import { jsonValueValidationIssue } from "../domain/jsonValue.js";
+@@ -71,8 +72,9 @@
+   signal?: AbortSignal,
+   resources?: ArtifactResourceScope,
+   operation = "import_evidence_bundle",
++  admission?: Pick<RegularFileReadOptions, "symlinks" | "admit">,
+ ): Promise<Result<EvidenceBundle, EvidenceBundleFileFailure>> =>
+-  readBundle(path, true, signal, resources, operation);
++  readBundle(path, true, signal, resources, operation, admission);
+ 
+ /** Join both comparison reads and preserve cleanup owned by either failed input. */
+ export const readComparisonEvidenceBundles = async (
+@@ -112,9 +114,16 @@
+   signal?: AbortSignal,
+   resources?: ArtifactResourceScope,
+   operation = "import_evidence_bundle",
++  admission?: Pick<RegularFileReadOptions, "symlinks" | "admit">,
+ ): Promise<Result<EvidenceBundle, EvidenceBundleFileFailure>> => {
+   if (signal?.aborted) return err(cancelledBy(operation, signal));
+-  const loaded = await readJsonFile(path, signal, resources, operation);
++  const loaded = await readJsonFile(
++    path,
++    signal,
++    resources,
++    operation,
++    admission,
++  );
+   if (!loaded.ok) return loaded;
+   if (signal?.aborted) return err(cancelledBy(operation, signal));
+   if (evidenceFileEnvelopeKind(loaded.value) === "analysis-snapshot")
+--- a/src/application/JsonFiles.ts
++++ b/src/application/JsonFiles.ts
+@@ -1,3 +1,4 @@
++import type { RegularFileReadOptions } from "../process/RegularFileRead.js";
+ import { EvidenceFileError } from "../domain/evidenceErrors.js";
+ import { isAbortOf } from "../process/SignalAbort.js";
+ import {
+@@ -58,8 +59,15 @@
+   signal?: AbortSignal,
+   resources?: ArtifactResourceScope,
+   operation = "read_evidence_file",
++  admission?: Pick<RegularFileReadOptions, "symlinks" | "admit">,
+ ): Promise<Result<unknown, JsonFileReadFailure>> => {
+-  const read = await readJsonFileWithSource(path, signal, resources, operation);
++  const read = await readJsonFileWithSource(
++    path,
++    signal,
++    resources,
++    operation,
++    admission,
++  );
+   return read.ok ? ok(read.value.data) : read;
+ };
+ 
+@@ -69,6 +77,7 @@
+   signal?: AbortSignal,
+   resources?: ArtifactResourceScope,
+   operation = "read_evidence_file",
++  admission?: Pick<RegularFileReadOptions, "symlinks" | "admit">,
+ ): Promise<
+   Result<{ readonly data: unknown; readonly path: string }, JsonFileReadFailure>
+ > =>
+@@ -80,6 +89,9 @@
+         operation,
+         signal,
+         resources,
++        false,
++        undefined,
++        admission,
+       );
+       return read.ok ? ok({ data: read.value, path: selected }) : read;
+     },
+--- a/src/application/JsonInputFile.ts
++++ b/src/application/JsonInputFile.ts
+@@ -100,11 +100,15 @@
+     stats: Stats,
+     physicalRead: JsonInputPhysicalReadObservation,
+   ) => Promise<Result<Value, JsonInputFileFailure>>,
+-  options: Pick<RegularFileReadOptions, "signal" | "resources">,
++  options: Pick<
++    RegularFileReadOptions,
++    "signal" | "resources" | "symlinks" | "admit"
++  >,
+ ): Promise<Result<Value, JsonInputFileFailure>> =>
+   withRegularFile(
+     path,
+     async (handle, stats) => {
++      options.admit?.(stats);
+       const physicalRead: JsonInputPhysicalReadObservation = {};
+       try {
+         return await read(handle, stats, physicalRead);
+@@ -421,6 +425,7 @@
+   resources?: ArtifactResourceScope,
+   snapshot = false,
+   runtime?: JsonInputRuntimeProbes,
++  admission?: Pick<RegularFileReadOptions, "symlinks" | "admit">,
+ ): Promise<Result<unknown, JsonInputFileFailure>> => {
+   const readHeap = runtime?.getHeapStatistics ?? getHeapStatistics;
+   const maxStringCodeUnits =
+@@ -499,6 +504,7 @@
+         : err(invalidJson(operation, "JSON document is empty"));
+     },
+     {
++      ...admission,
+       signal,
+       ...(resources === undefined ? {} : { resources }),
+     },
+--- a/src/main/DebuggerObservationRuntime.test.ts
++++ b/src/main/DebuggerObservationRuntime.test.ts
+@@ -1,5 +1,13 @@
++import * as regularFile from "../filesystem/RegularFile.js";
+ import { join } from "node:path";
+-import { chmod, readFile, writeFile, symlink, unlink } from "node:fs/promises";
++import {
++  chmod,
++  readFile,
++  writeFile,
++  symlink,
++  unlink,
++  rename,
++} from "node:fs/promises";
+ import { expect, it, onTestFinished, vi, describe } from "vitest";
+ import { StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
+ import { DebuggerObservationRuntime } from "./DebuggerObservationRuntime.js";
+@@ -107,6 +115,61 @@
+       expect(runtime.state()).toMatchObject({ phase: "closed", pending: [] });
+       await expect(runtime.start({})).rejects.toThrow("start only once");
+     });
++
++    it.each(["permissions", "replacement", "identity"])(
++      "refuses checkpoint %s changes at descriptor admission",
++      async (kind) => {
++        const owner = await debuggerOwner();
++        const peer = await startX64dbgMock();
++        const first = new DebuggerObservationRuntime(
++          adapter(peer.endpoint),
++          provider,
++          owner.admission,
++        );
++        const path = join(owner.root, "checkpoint.json");
++        await first.start({});
++        await first.close({ checkpoint: { path, overwrite: false } });
++        const reads = peer.requests.length;
++        const actualOpen = regularFile.openRegularFile;
++        let changed = false;
++        const spy = vi
++          .spyOn(regularFile, "openRegularFile")
++          .mockImplementation(async (selected, options) => {
++            if (selected === path && !changed) {
++              changed = true;
++              if (kind === "permissions") await chmod(path, 0o644);
++              else {
++                const alternate = join(owner.root, "alternate.json");
++                await writeFile(alternate, await readFile(path), {
++                  mode: 0o600,
++                });
++                if (kind === "identity") await rename(alternate, path);
++                else {
++                  await unlink(path);
++                  await symlink(alternate, path);
++                }
++              }
++            }
++            return actualOpen(selected, options);
++          });
++        const second = new DebuggerObservationRuntime(
++          adapter(peer.endpoint),
++          provider,
++          owner.admission,
++        );
++        try {
++          const failure = await second
++            .start({ restorePath: path })
++            .catch((cause: unknown) => cause);
++          expect(changed).toBe(true);
++          expect(failure).toBeInstanceOf(Error);
++          expect(peer.requests).toHaveLength(reads);
++        } finally {
++          spy.mockRestore();
++          await second.close();
++        }
++      },
++    );
+ 
+     it("closes during a held late handshake without acquiring a listener or replaying startup", async () => {
+       const gate = phaseGate();
+--- a/src/main/DebuggerObservationRuntime.ts
++++ b/src/main/DebuggerObservationRuntime.ts
+@@ -147,6 +147,20 @@
+             joined,
+             this.#files,
+             "restore_debugger_checkpoint",
++            {
++              symlinks: "reject",
++              admit: (opened) => {
++                if (
++                  opened.uid !== process.getuid?.() ||
++                  (opened.mode & 0o077) !== 0 ||
++                  opened.dev !== info.dev ||
++                  opened.ino !== info.ino
++                )
++                  throw new AnalysisInputError(
++                    "The opened checkpoint is not the private file selected for restore",
++                  );
++              },
++            },
+           );
+           if (!loaded.ok) {
+             this.#filesNeedRetry ||= loaded.error.cleanupIncomplete;

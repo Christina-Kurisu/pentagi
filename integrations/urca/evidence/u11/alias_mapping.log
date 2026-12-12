@@ -1,0 +1,23 @@
+..FF
+======================================================================
+FAIL: test_load_vocabulary_vectors (wire_test.WireTest.test_load_vocabulary_vectors) [identity-1]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u11-mutant-lba9a3rv/wire_test.py", line 32, in test_load_vocabulary_vectors
+    self.assertEqual(validator(schema, c["definition"]).is_valid(value), c["stage"] == "accepted")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_load_vocabulary_vectors (wire_test.WireTest.test_load_vocabulary_vectors) [identity-wrong-alias]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u11-mutant-lba9a3rv/wire_test.py", line 32, in test_load_vocabulary_vectors
+    self.assertEqual(validator(schema, c["definition"]).is_valid(value), c["stage"] == "accepted")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.061s
+
+FAILED (failures=2)

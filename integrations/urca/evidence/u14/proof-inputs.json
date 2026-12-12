@@ -1,0 +1,20 @@
+{
+  "scope": "Final diagnostic/checker/schema identities; mutations exercise the codec/reference/schema in disposable copies; verify.py checks saved identities only",
+  "source_and_contract_sha256": {
+    "integrations/urca/submission/cases.py": "ac42eeac34b15dce5f357b9c11add813b19b7476f694e94627708e79d0ea08d3",
+    "integrations/urca/submission/check.py": "7f5221c945658f7338ab6928d5f63414550ec07af95f3c9ef2a6ecd0a6befbff",
+    "integrations/urca/submission/check_mutations.py": "ed0ad5bd4847606cc5c696a87b53b2ca0aa286c5f9fad594627b834fb1896a1b",
+    "integrations/urca/submission/codec.py": "4a5c41613a4928959953a4607a24d73ab8af5a1fff687e7222088b537486677d",
+    "integrations/urca/submission/codec_test.py": "37230a32df0f4e77df5a50cc6d0e6793b022e80e8b9bcdbcd50737264c51ee67",
+    "integrations/urca/submission/contracts.py": "988aebe52503bc9564517540ab84529d5871d2712eba5c1f6a835ab8a55d1602",
+    "integrations/urca/submission/contracts_test.py": "0ece4308aec1666ef718d641ce3fa0c0a1e401bc356435b3adbc7fe32e44118b",
+    "integrations/urca/submission/reference.py": "7181fe9f21b512781acd552d0b260b702c864ed161879a2e7d9a8f8c98d3634b",
+    "integrations/urca/submission/reference_test.py": "1c9bccc1dd8c4eb2f28adb362166374a212386b95a96e4c7638d9db12d8efa93",
+    "integrations/urca/submission/verify.py": "577b969802f46517fcaf4d1e24dec033208569da596e258400e87da9a7f7e1d5",
+    "urca/contracts/v0/fixtures/intent-registry.json": "16ec9dfe7356e7fb050e6c17cccc543511d90639f7bc674f8da824424148e2db",
+    "urca/contracts/v0/fixtures/intent-vectors.json": "62e5c7f9039932e99be56ce1a6af1ce1fa4fce1a2119f8bfe77795a8764d9e23",
+    "urca/contracts/v0/intent-codec.md": "2d28e62883407f4961e5dea9fe647656d850b974020bbd8dbc92beb34bc14e70",
+    "urca/contracts/v0/submission-manifest.json": "783800af04c5b44fec1f7f39cb0a19dbcfe8ddaf41978eee10dabb2feb16d419",
+    "urca/contracts/v0/submission.schema.json": "889d15b693ea464cc35d53de637daa34927c6632e10318b4fbaad4869d8ea80a"
+  }
+}

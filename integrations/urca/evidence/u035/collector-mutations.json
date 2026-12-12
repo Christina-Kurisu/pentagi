@@ -1,0 +1,62 @@
+[
+  {
+    "case": "baseline",
+    "exit_code": 0,
+    "baseline_passed": true,
+    "mutation": null
+  },
+  {
+    "case": "signal_bytes",
+    "exit_code": 1,
+    "expected_failure_observed": true,
+    "mutation": {
+      "from": "base64.StdEncoding.EncodeToString(b)",
+      "to": "base64.StdEncoding.EncodeToString([]byte(\"changed\"))"
+    }
+  },
+  {
+    "case": "signal_path",
+    "exit_code": 1,
+    "expected_failure_observed": true,
+    "mutation": {
+      "from": "\"path\": r.URL.Path",
+      "to": "\"path\": \"/v1/unknown\""
+    }
+  },
+  {
+    "case": "body_bound",
+    "exit_code": 1,
+    "expected_failure_observed": true,
+    "mutation": {
+      "from": "len(b) > 1048576",
+      "to": "len(b) > 1048577"
+    }
+  },
+  {
+    "case": "request_capacity",
+    "exit_code": 1,
+    "expected_failure_observed": true,
+    "mutation": {
+      "from": "c.requests >= 64",
+      "to": "c.requests >= 65"
+    }
+  },
+  {
+    "case": "storage_capacity",
+    "exit_code": 1,
+    "expected_failure_observed": true,
+    "mutation": {
+      "from": "c.bytes+len(b) > 8388608",
+      "to": "c.bytes+len(b) > 8388609"
+    }
+  },
+  {
+    "case": "capture_write_failure",
+    "exit_code": 1,
+    "expected_failure_observed": true,
+    "mutation": {
+      "from": "err != nil {\n\t\thttp.Error(w, \"collector write failed\"",
+      "to": "err != nil && false {\n\t\thttp.Error(w, \"collector write failed\""
+    }
+  }
+]

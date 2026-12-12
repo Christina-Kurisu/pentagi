@@ -1,0 +1,4060 @@
+{
+  "scope": "Independent contract examples and trusted synthetic resolved-state scenarios; no live authentication, native verification, scheduling or provider call",
+  "schema_cases": [
+    {
+      "id": "S01-live",
+      "definition": "LiveContext",
+      "value": {
+        "project_ref": "project-a",
+        "target_ref": "target-a",
+        "execution_context_ref": "execution-a",
+        "research_session_ref": "session-a",
+        "provider_binding_ref": "binding-a",
+        "context_revision": "3",
+        "binding_revision": "2"
+      },
+      "valid": true
+    },
+    {
+      "id": "S02-revision-zero",
+      "definition": "LiveContext",
+      "value": {
+        "project_ref": "project-a",
+        "target_ref": "target-a",
+        "execution_context_ref": "execution-a",
+        "research_session_ref": "session-a",
+        "provider_binding_ref": "binding-a",
+        "context_revision": "0",
+        "binding_revision": "2"
+      },
+      "valid": false
+    },
+    {
+      "id": "S03-revision-number",
+      "definition": "LiveContext",
+      "value": {
+        "project_ref": "project-a",
+        "target_ref": "target-a",
+        "execution_context_ref": "execution-a",
+        "research_session_ref": "session-a",
+        "provider_binding_ref": "binding-a",
+        "context_revision": "3",
+        "binding_revision": 2
+      },
+      "valid": false
+    },
+    {
+      "id": "S04-unknown-native-claim",
+      "definition": "LiveContext",
+      "value": {
+        "project_ref": "project-a",
+        "target_ref": "target-a",
+        "execution_context_ref": "execution-a",
+        "research_session_ref": "session-a",
+        "provider_binding_ref": "binding-a",
+        "context_revision": "3",
+        "binding_revision": "2",
+        "native_identity": {
+          "verification": "verified",
+          "process_id": "4242",
+          "process_generation": "process-generation-a",
+          "debugger_generation": "debugger-generation-a",
+          "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "address_space_ref": "space-a",
+          "verification_basis_ref": "native-basis-a"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "S05-provider-url",
+      "definition": "LiveContext",
+      "value": {
+        "project_ref": "project-a",
+        "target_ref": "target-a",
+        "execution_context_ref": "execution-a",
+        "research_session_ref": "session-a",
+        "provider_binding_ref": "binding-a",
+        "context_revision": "3",
+        "binding_revision": "2",
+        "provider_url": "http://untrusted.invalid"
+      },
+      "valid": false
+    },
+    {
+      "id": "S06-native-handle",
+      "definition": "LiveContext",
+      "value": {
+        "project_ref": "project-a",
+        "target_ref": "target-a",
+        "execution_context_ref": "execution-a",
+        "research_session_ref": "session-a",
+        "provider_binding_ref": "binding-a",
+        "context_revision": "3",
+        "binding_revision": "2",
+        "native_session_handle": "debugger-01"
+      },
+      "valid": false
+    },
+    {
+      "id": "S07-missing-revision",
+      "definition": "LiveContext",
+      "value": {
+        "project_ref": "project-a",
+        "target_ref": "target-a",
+        "execution_context_ref": "execution-a",
+        "research_session_ref": "session-a",
+        "provider_binding_ref": "binding-a",
+        "context_revision": "3"
+      },
+      "valid": false
+    },
+    {
+      "id": "S08-largest-revision",
+      "definition": "LiveContext",
+      "value": {
+        "project_ref": "project-a",
+        "target_ref": "target-a",
+        "execution_context_ref": "execution-a",
+        "research_session_ref": "session-a",
+        "provider_binding_ref": "binding-a",
+        "context_revision": "18446744073709551615",
+        "binding_revision": "2"
+      },
+      "valid": true
+    },
+    {
+      "id": "S09-historical-minimal",
+      "definition": "HistoricalAccessContext",
+      "value": {
+        "project_ref": "project-a"
+      },
+      "valid": true
+    },
+    {
+      "id": "S10-historical-asserted",
+      "definition": "HistoricalAccessContext",
+      "value": {
+        "project_ref": "project-a",
+        "asserted_context": {
+          "project_ref": "project-a",
+          "target_ref": "target-a",
+          "execution_context_ref": "execution-a",
+          "research_session_ref": "session-a",
+          "provider_binding_ref": "binding-a",
+          "context_revision": "3",
+          "binding_revision": "2"
+        }
+      },
+      "valid": true
+    },
+    {
+      "id": "S11-historical-live-extra",
+      "definition": "HistoricalAccessContext",
+      "value": {
+        "project_ref": "project-a",
+        "binding_revision": "2"
+      },
+      "valid": false
+    },
+    {
+      "id": "S12-record",
+      "definition": "ProjectRecord",
+      "value": {
+        "installation_ref": "installation-a",
+        "project_ref": "project-a",
+        "project_revision": "1",
+        "state": "active"
+      },
+      "valid": true
+    },
+    {
+      "id": "S13-record",
+      "definition": "ArtifactDescriptor",
+      "value": {
+        "project_ref": "project-a",
+        "artifact_ref": "artifact-a",
+        "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "availability": "external_reference"
+      },
+      "valid": true
+    },
+    {
+      "id": "S14-record",
+      "definition": "TargetRecord",
+      "value": {
+        "project_ref": "project-a",
+        "target_ref": "target-a",
+        "target_revision": "4",
+        "artifact_ref": "artifact-a",
+        "enabled": true
+      },
+      "valid": true
+    },
+    {
+      "id": "S15-record",
+      "definition": "ExecutionContextRecord",
+      "value": {
+        "project_ref": "project-a",
+        "target_ref": "target-a",
+        "execution_context_ref": "execution-a",
+        "environment_ref": "environment-a",
+        "execution_revision": "7",
+        "address_space_ref": "space-a"
+      },
+      "valid": true
+    },
+    {
+      "id": "S16-record",
+      "definition": "ResearchSessionRecord",
+      "value": {
+        "project_ref": "project-a",
+        "target_ref": "target-a",
+        "execution_context_ref": "execution-a",
+        "research_session_ref": "session-a",
+        "context_revision": "3",
+        "target_revision_snapshot": "4",
+        "execution_revision_snapshot": "7",
+        "state": "active"
+      },
+      "valid": true
+    },
+    {
+      "id": "S17-record",
+      "definition": "ProviderBindingRecord",
+      "value": {
+        "project_ref": "project-a",
+        "target_ref": "target-a",
+        "execution_context_ref": "execution-a",
+        "research_session_ref": "session-a",
+        "provider_binding_ref": "binding-a",
+        "resource_ref": "resource-a",
+        "realization_ref": "fixture-a",
+        "qualification_ref": "qualification-a",
+        "binding_revision": "2",
+        "state": "active"
+      },
+      "valid": true
+    },
+    {
+      "id": "S18-record",
+      "definition": "ResourceRecord",
+      "value": {
+        "installation_ref": "installation-a",
+        "resource_ref": "resource-a",
+        "coordination_domain_ref": "coordination-unknown",
+        "owner_ref": "operator-a",
+        "resource_revision": "1",
+        "owner_kind": "operator",
+        "cleanup_authority": "explicit_owner_only",
+        "coordination_scope": "domain_requests_only",
+        "native_correspondence": "unverified",
+        "correspondence_basis_ref": null,
+        "reconciliation_state": "clear",
+        "active_operation_ref": null,
+        "partition_basis_ref": null
+      },
+      "valid": true
+    },
+    {
+      "id": "S19-record",
+      "definition": "RetainedRecordContext",
+      "value": {
+        "project_ref": "project-a",
+        "record_ref": "record-a",
+        "producing_operation_ref": "operation-a",
+        "producing_attempt_ref": "attempt-a",
+        "producing_resource_ref": "resource-a",
+        "captured_context": {
+          "project_ref": "project-a",
+          "target_ref": "target-a",
+          "execution_context_ref": "execution-a",
+          "research_session_ref": "session-a",
+          "provider_binding_ref": "binding-a",
+          "context_revision": "3",
+          "binding_revision": "2"
+        },
+        "native_identity": {
+          "verification": "unverified",
+          "process_id": "4242",
+          "process_generation": null,
+          "debugger_generation": null,
+          "artifact_sha256": null,
+          "address_space_ref": null,
+          "verification_basis_ref": null
+        }
+      },
+      "valid": true
+    },
+    {
+      "id": "S20-coordination-policy",
+      "definition": "CoordinationPolicy",
+      "value": {
+        "installation_ref": "installation-a",
+        "unverified_coordination_domain_ref": "coordination-unknown"
+      },
+      "valid": true
+    },
+    {
+      "id": "S21-unverified",
+      "definition": "NativeIdentity",
+      "value": {
+        "verification": "unverified",
+        "process_id": "4242",
+        "process_generation": null,
+        "debugger_generation": null,
+        "artifact_sha256": null,
+        "address_space_ref": null,
+        "verification_basis_ref": null
+      },
+      "valid": true
+    },
+    {
+      "id": "S22-verified",
+      "definition": "NativeIdentity",
+      "value": {
+        "verification": "verified",
+        "process_id": "4242",
+        "process_generation": "process-generation-a",
+        "debugger_generation": "debugger-generation-a",
+        "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "address_space_ref": "space-a",
+        "verification_basis_ref": "native-basis-a"
+      },
+      "valid": true
+    },
+    {
+      "id": "S23-verified-unqualified-reference",
+      "definition": "NativeIdentity",
+      "value": {
+        "verification": "verified",
+        "process_id": "4242",
+        "process_generation": "process-generation-a",
+        "debugger_generation": "debugger-generation-a",
+        "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "address_space_ref": "space-a",
+        "verification_basis_ref": "untrusted-basis"
+      },
+      "valid": true
+    },
+    {
+      "id": "S24-verified-missing-process_id",
+      "definition": "NativeIdentity",
+      "value": {
+        "verification": "verified",
+        "process_id": "0",
+        "process_generation": "process-generation-a",
+        "debugger_generation": "debugger-generation-a",
+        "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "address_space_ref": "space-a",
+        "verification_basis_ref": "native-basis-a"
+      },
+      "valid": false
+    },
+    {
+      "id": "S25-verified-missing-process_generation",
+      "definition": "NativeIdentity",
+      "value": {
+        "verification": "verified",
+        "process_id": "4242",
+        "process_generation": null,
+        "debugger_generation": "debugger-generation-a",
+        "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "address_space_ref": "space-a",
+        "verification_basis_ref": "native-basis-a"
+      },
+      "valid": false
+    },
+    {
+      "id": "S26-verified-missing-debugger_generation",
+      "definition": "NativeIdentity",
+      "value": {
+        "verification": "verified",
+        "process_id": "4242",
+        "process_generation": "process-generation-a",
+        "debugger_generation": null,
+        "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "address_space_ref": "space-a",
+        "verification_basis_ref": "native-basis-a"
+      },
+      "valid": false
+    },
+    {
+      "id": "S27-verified-missing-artifact_sha256",
+      "definition": "NativeIdentity",
+      "value": {
+        "verification": "verified",
+        "process_id": "4242",
+        "process_generation": "process-generation-a",
+        "debugger_generation": "debugger-generation-a",
+        "artifact_sha256": null,
+        "address_space_ref": "space-a",
+        "verification_basis_ref": "native-basis-a"
+      },
+      "valid": false
+    },
+    {
+      "id": "S28-verified-missing-address_space_ref",
+      "definition": "NativeIdentity",
+      "value": {
+        "verification": "verified",
+        "process_id": "4242",
+        "process_generation": "process-generation-a",
+        "debugger_generation": "debugger-generation-a",
+        "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "address_space_ref": null,
+        "verification_basis_ref": "native-basis-a"
+      },
+      "valid": false
+    },
+    {
+      "id": "S29-verified-missing-verification_basis_ref",
+      "definition": "NativeIdentity",
+      "value": {
+        "verification": "verified",
+        "process_id": "4242",
+        "process_generation": "process-generation-a",
+        "debugger_generation": "debugger-generation-a",
+        "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "address_space_ref": "space-a",
+        "verification_basis_ref": null
+      },
+      "valid": false
+    },
+    {
+      "id": "S30-null-identity",
+      "definition": "NativeIdentity",
+      "value": null,
+      "valid": false
+    },
+    {
+      "id": "S31-inferred-exclusive",
+      "definition": "ResourceRecord",
+      "value": {
+        "installation_ref": "installation-a",
+        "resource_ref": "resource-a",
+        "coordination_domain_ref": "coordination-unknown",
+        "owner_ref": "operator-a",
+        "resource_revision": "1",
+        "owner_kind": "operator",
+        "cleanup_authority": "explicit_owner_only",
+        "coordination_scope": "domain_requests_only",
+        "native_correspondence": "unverified",
+        "correspondence_basis_ref": null,
+        "reconciliation_state": "clear",
+        "active_operation_ref": null,
+        "partition_basis_ref": null,
+        "native_exclusive": true
+      },
+      "valid": false
+    },
+    {
+      "id": "S32-native-lock-scope",
+      "definition": "ResourceRecord",
+      "value": {
+        "installation_ref": "installation-a",
+        "resource_ref": "resource-a",
+        "coordination_domain_ref": "coordination-unknown",
+        "owner_ref": "operator-a",
+        "resource_revision": "1",
+        "owner_kind": "operator",
+        "cleanup_authority": "explicit_owner_only",
+        "coordination_scope": "native_exclusive",
+        "native_correspondence": "unverified",
+        "correspondence_basis_ref": null,
+        "reconciliation_state": "clear",
+        "active_operation_ref": null,
+        "partition_basis_ref": null
+      },
+      "valid": false
+    },
+    {
+      "id": "S33-correspondence-missing-basis",
+      "definition": "ResourceRecord",
+      "value": {
+        "installation_ref": "installation-a",
+        "resource_ref": "resource-a",
+        "coordination_domain_ref": "coordination-unknown",
+        "owner_ref": "operator-a",
+        "resource_revision": "1",
+        "owner_kind": "operator",
+        "cleanup_authority": "explicit_owner_only",
+        "coordination_scope": "domain_requests_only",
+        "native_correspondence": "verified",
+        "correspondence_basis_ref": null,
+        "reconciliation_state": "clear",
+        "active_operation_ref": null,
+        "partition_basis_ref": null
+      },
+      "valid": false
+    },
+    {
+      "id": "S34-correspondence-with-basis",
+      "definition": "ResourceRecord",
+      "value": {
+        "installation_ref": "installation-a",
+        "resource_ref": "resource-a",
+        "coordination_domain_ref": "coordination-unknown",
+        "owner_ref": "operator-a",
+        "resource_revision": "1",
+        "owner_kind": "operator",
+        "cleanup_authority": "explicit_owner_only",
+        "coordination_scope": "domain_requests_only",
+        "native_correspondence": "verified",
+        "correspondence_basis_ref": "correspondence-a",
+        "reconciliation_state": "clear",
+        "active_operation_ref": null,
+        "partition_basis_ref": null
+      },
+      "valid": true
+    },
+    {
+      "id": "S35-unknown-owner",
+      "definition": "ResourceRecord",
+      "value": {
+        "installation_ref": "installation-a",
+        "resource_ref": "resource-a",
+        "coordination_domain_ref": "coordination-unknown",
+        "owner_ref": "operator-a",
+        "resource_revision": "1",
+        "owner_kind": "caller",
+        "cleanup_authority": "explicit_owner_only",
+        "coordination_scope": "domain_requests_only",
+        "native_correspondence": "unverified",
+        "correspondence_basis_ref": null,
+        "reconciliation_state": "clear",
+        "active_operation_ref": null,
+        "partition_basis_ref": null
+      },
+      "valid": false
+    },
+    {
+      "id": "S36-artifact-path",
+      "definition": "ArtifactDescriptor",
+      "value": {
+        "project_ref": "project-a",
+        "artifact_ref": "artifact-a",
+        "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "availability": "external_reference",
+        "path": "/private/native"
+      },
+      "valid": false
+    },
+    {
+      "id": "S37-context-library",
+      "definition": "__root__",
+      "value": {},
+      "valid": false
+    },
+    {
+      "id": "S38-session-native-epoch",
+      "definition": "ResearchSessionRecord",
+      "value": {
+        "project_ref": "project-a",
+        "target_ref": "target-a",
+        "execution_context_ref": "execution-a",
+        "research_session_ref": "session-a",
+        "context_revision": "process-generation-a",
+        "target_revision_snapshot": "4",
+        "execution_revision_snapshot": "7",
+        "state": "active"
+      },
+      "valid": false
+    },
+    {
+      "id": "S39-closed-project",
+      "definition": "ProjectRecord",
+      "value": {
+        "installation_ref": "installation-a",
+        "project_ref": "project-a",
+        "project_revision": "1",
+        "state": "closed"
+      },
+      "valid": true
+    },
+    {
+      "id": "S40-partition-is-only-a-reference",
+      "definition": "ResourceRecord",
+      "value": {
+        "installation_ref": "installation-a",
+        "resource_ref": "resource-a",
+        "coordination_domain_ref": "arbitrary-group",
+        "owner_ref": "operator-a",
+        "resource_revision": "1",
+        "owner_kind": "operator",
+        "cleanup_authority": "explicit_owner_only",
+        "coordination_scope": "domain_requests_only",
+        "native_correspondence": "unverified",
+        "correspondence_basis_ref": null,
+        "reconciliation_state": "clear",
+        "active_operation_ref": null,
+        "partition_basis_ref": "self-assertion"
+      },
+      "valid": true
+    },
+    {
+      "id": "S41-historical-project-required",
+      "definition": "HistoricalAccessContext",
+      "value": {},
+      "valid": false
+    }
+  ],
+  "semantic_cases": [
+    {
+      "id": "L01-live-allowed",
+      "patches": [],
+      "expected": {
+        "eligible": true,
+        "code": "context_eligible"
+      }
+    },
+    {
+      "id": "L02-stale-context",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "context_revision"
+          ],
+          "value": "2"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "stale_context"
+      }
+    },
+    {
+      "id": "L03-stale-binding",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "binding_revision"
+          ],
+          "value": "1"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "stale_binding"
+      }
+    },
+    {
+      "id": "L04-session-scope",
+      "patches": [
+        {
+          "path": [
+            "registry",
+            "sessions",
+            "session-a",
+            "target_ref"
+          ],
+          "value": "other-target"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "context_not_accessible"
+      }
+    },
+    {
+      "id": "L05-closed-session",
+      "patches": [
+        {
+          "path": [
+            "registry",
+            "sessions",
+            "session-a",
+            "state"
+          ],
+          "value": "closed"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "session_unavailable"
+      }
+    },
+    {
+      "id": "L06-closed-project",
+      "patches": [
+        {
+          "path": [
+            "registry",
+            "projects",
+            "project-a",
+            "state"
+          ],
+          "value": "closed"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "project_unavailable"
+      }
+    },
+    {
+      "id": "L07-disabled-target",
+      "patches": [
+        {
+          "path": [
+            "registry",
+            "targets",
+            "target-a",
+            "enabled"
+          ],
+          "value": false
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "target_disabled"
+      }
+    },
+    {
+      "id": "L08-execution-scope",
+      "patches": [
+        {
+          "path": [
+            "registry",
+            "executions",
+            "execution-a",
+            "target_ref"
+          ],
+          "value": "other-target"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "context_not_accessible"
+      }
+    },
+    {
+      "id": "L09-target-change-unreconciled",
+      "patches": [
+        {
+          "path": [
+            "registry",
+            "targets",
+            "target-a",
+            "target_revision"
+          ],
+          "value": "5"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "context_dependencies_changed"
+      }
+    },
+    {
+      "id": "L10-execution-change-unreconciled",
+      "patches": [
+        {
+          "path": [
+            "registry",
+            "executions",
+            "execution-a",
+            "execution_revision"
+          ],
+          "value": "8"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "context_dependencies_changed"
+      }
+    },
+    {
+      "id": "L11-forged-native-control",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "native_identity"
+          ],
+          "value": {
+            "verification": "verified",
+            "process_id": "4242",
+            "process_generation": "process-generation-a",
+            "debugger_generation": "debugger-generation-a",
+            "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "address_space_ref": "space-a",
+            "verification_basis_ref": "native-basis-a"
+          }
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "request_shape_invalid"
+      }
+    },
+    {
+      "id": "L12-cross-project",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "project_ref"
+          ],
+          "value": "project-b"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "access_denied"
+      }
+    },
+    {
+      "id": "L13-observe-denied",
+      "patches": [
+        {
+          "path": [
+            "access",
+            "can_observe"
+          ],
+          "value": false
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "access_denied"
+      }
+    },
+    {
+      "id": "L14-read-is-not-observe",
+      "patches": [
+        {
+          "path": [
+            "access",
+            "can_observe"
+          ],
+          "value": false
+        },
+        {
+          "path": [
+            "access",
+            "can_read_record"
+          ],
+          "value": true
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "access_denied"
+      }
+    },
+    {
+      "id": "L15-missing-binding",
+      "patches": [
+        {
+          "path": [
+            "registry",
+            "bindings"
+          ],
+          "value": {}
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "context_not_accessible"
+      }
+    },
+    {
+      "id": "L16-retired-binding",
+      "patches": [
+        {
+          "path": [
+            "registry",
+            "bindings",
+            "binding-a",
+            "state"
+          ],
+          "value": "retired"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "binding_unavailable"
+      }
+    },
+    {
+      "id": "L17-wrong-installation",
+      "patches": [
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-a",
+            "installation_ref"
+          ],
+          "value": "installation-b"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "resource_not_accessible"
+      }
+    },
+    {
+      "id": "L18-invalid-revision",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "context_revision"
+          ],
+          "value": "0"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "request_shape_invalid"
+      }
+    },
+    {
+      "id": "L19-artifact-scope",
+      "patches": [
+        {
+          "path": [
+            "registry",
+            "artifacts",
+            "artifact-a",
+            "project_ref"
+          ],
+          "value": "project-b"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "context_not_accessible"
+      }
+    },
+    {
+      "id": "L20-known-wrong-artifact",
+      "patches": [
+        {
+          "path": [
+            "native_identity",
+            "artifact_sha256"
+          ],
+          "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "native_identity_mismatch"
+      }
+    },
+    {
+      "id": "L21-known-wrong-address-space",
+      "patches": [
+        {
+          "path": [
+            "native_identity",
+            "address_space_ref"
+          ],
+          "value": "other-space"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "native_identity_mismatch"
+      }
+    },
+    {
+      "id": "L22-nonboolean-access",
+      "patches": [
+        {
+          "path": [
+            "access",
+            "can_observe"
+          ],
+          "value": "true"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "access_denied"
+      }
+    },
+    {
+      "id": "N01-require-verified",
+      "patches": [
+        {
+          "path": [
+            "policy",
+            "require_verified_native"
+          ],
+          "value": true
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "native_identity_unverified"
+      }
+    },
+    {
+      "id": "N02-no-lab-permission",
+      "patches": [
+        {
+          "path": [
+            "access",
+            "allow_unverified_native"
+          ],
+          "value": false
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "native_identity_unverified"
+      }
+    },
+    {
+      "id": "N03-verified-null-fact",
+      "patches": [
+        {
+          "path": [
+            "native_identity",
+            "verification"
+          ],
+          "value": "verified"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "native_identity_shape_invalid"
+      }
+    },
+    {
+      "id": "N04-missing-attestation",
+      "patches": [
+        {
+          "path": [
+            "native_identity"
+          ],
+          "value": {
+            "verification": "verified",
+            "process_id": "4242",
+            "process_generation": "process-generation-a",
+            "debugger_generation": "debugger-generation-a",
+            "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "address_space_ref": "space-a",
+            "verification_basis_ref": "native-basis-a"
+          }
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "context_not_accessible"
+      }
+    },
+    {
+      "id": "N05-qualified-snapshot",
+      "patches": [
+        {
+          "path": [
+            "native_identity"
+          ],
+          "value": {
+            "verification": "verified",
+            "process_id": "4242",
+            "process_generation": "process-generation-a",
+            "debugger_generation": "debugger-generation-a",
+            "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "address_space_ref": "space-a",
+            "verification_basis_ref": "native-basis-a"
+          }
+        },
+        {
+          "path": [
+            "native_assessment_current"
+          ],
+          "value": true
+        },
+        {
+          "path": [
+            "registry",
+            "native_attestations"
+          ],
+          "value": {
+            "native-basis-a": {
+              "context": {
+                "project_ref": "project-a",
+                "target_ref": "target-a",
+                "execution_context_ref": "execution-a",
+                "research_session_ref": "session-a",
+                "provider_binding_ref": "binding-a",
+                "context_revision": "3",
+                "binding_revision": "2"
+              },
+              "resource_ref": "resource-a",
+              "identity": {
+                "verification": "verified",
+                "process_id": "4242",
+                "process_generation": "process-generation-a",
+                "debugger_generation": "debugger-generation-a",
+                "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "address_space_ref": "space-a",
+                "verification_basis_ref": "native-basis-a"
+              }
+            }
+          }
+        },
+        {
+          "path": [
+            "policy",
+            "require_verified_native"
+          ],
+          "value": true
+        }
+      ],
+      "expected": {
+        "eligible": true,
+        "code": "context_eligible"
+      }
+    },
+    {
+      "id": "N06-basis-context",
+      "patches": [
+        {
+          "path": [
+            "native_identity"
+          ],
+          "value": {
+            "verification": "verified",
+            "process_id": "4242",
+            "process_generation": "process-generation-a",
+            "debugger_generation": "debugger-generation-a",
+            "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "address_space_ref": "space-a",
+            "verification_basis_ref": "native-basis-a"
+          }
+        },
+        {
+          "path": [
+            "native_assessment_current"
+          ],
+          "value": true
+        },
+        {
+          "path": [
+            "registry",
+            "native_attestations"
+          ],
+          "value": {
+            "native-basis-a": {
+              "context": {
+                "project_ref": "project-a",
+                "target_ref": "target-a",
+                "execution_context_ref": "execution-a",
+                "research_session_ref": "session-a",
+                "provider_binding_ref": "binding-a",
+                "context_revision": "3",
+                "binding_revision": "2"
+              },
+              "resource_ref": "resource-a",
+              "identity": {
+                "verification": "verified",
+                "process_id": "4242",
+                "process_generation": "process-generation-a",
+                "debugger_generation": "debugger-generation-a",
+                "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "address_space_ref": "space-a",
+                "verification_basis_ref": "native-basis-a"
+              }
+            }
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "native_attestations",
+            "native-basis-a",
+            "context"
+          ],
+          "value": {
+            "project_ref": "project-a",
+            "target_ref": "target-a",
+            "execution_context_ref": "execution-a",
+            "research_session_ref": "session-a",
+            "provider_binding_ref": "binding-a",
+            "context_revision": "3",
+            "binding_revision": "9"
+          }
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "native_attestation_invalid"
+      }
+    },
+    {
+      "id": "N07-basis-resource",
+      "patches": [
+        {
+          "path": [
+            "native_identity"
+          ],
+          "value": {
+            "verification": "verified",
+            "process_id": "4242",
+            "process_generation": "process-generation-a",
+            "debugger_generation": "debugger-generation-a",
+            "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "address_space_ref": "space-a",
+            "verification_basis_ref": "native-basis-a"
+          }
+        },
+        {
+          "path": [
+            "native_assessment_current"
+          ],
+          "value": true
+        },
+        {
+          "path": [
+            "registry",
+            "native_attestations"
+          ],
+          "value": {
+            "native-basis-a": {
+              "context": {
+                "project_ref": "project-a",
+                "target_ref": "target-a",
+                "execution_context_ref": "execution-a",
+                "research_session_ref": "session-a",
+                "provider_binding_ref": "binding-a",
+                "context_revision": "3",
+                "binding_revision": "2"
+              },
+              "resource_ref": "resource-a",
+              "identity": {
+                "verification": "verified",
+                "process_id": "4242",
+                "process_generation": "process-generation-a",
+                "debugger_generation": "debugger-generation-a",
+                "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "address_space_ref": "space-a",
+                "verification_basis_ref": "native-basis-a"
+              }
+            }
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "native_attestations",
+            "native-basis-a",
+            "resource_ref"
+          ],
+          "value": "resource-b"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "native_attestation_invalid"
+      }
+    },
+    {
+      "id": "N08-basis-facts",
+      "patches": [
+        {
+          "path": [
+            "native_identity"
+          ],
+          "value": {
+            "verification": "verified",
+            "process_id": "4242",
+            "process_generation": "process-generation-a",
+            "debugger_generation": "debugger-generation-a",
+            "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "address_space_ref": "space-a",
+            "verification_basis_ref": "native-basis-a"
+          }
+        },
+        {
+          "path": [
+            "native_assessment_current"
+          ],
+          "value": true
+        },
+        {
+          "path": [
+            "registry",
+            "native_attestations"
+          ],
+          "value": {
+            "native-basis-a": {
+              "context": {
+                "project_ref": "project-a",
+                "target_ref": "target-a",
+                "execution_context_ref": "execution-a",
+                "research_session_ref": "session-a",
+                "provider_binding_ref": "binding-a",
+                "context_revision": "3",
+                "binding_revision": "2"
+              },
+              "resource_ref": "resource-a",
+              "identity": {
+                "verification": "verified",
+                "process_id": "4242",
+                "process_generation": "process-generation-a",
+                "debugger_generation": "debugger-generation-a",
+                "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "address_space_ref": "space-a",
+                "verification_basis_ref": "native-basis-a"
+              }
+            }
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "native_attestations",
+            "native-basis-a",
+            "identity"
+          ],
+          "value": {
+            "verification": "verified",
+            "process_id": "4242",
+            "process_generation": "other-generation",
+            "debugger_generation": "debugger-generation-a",
+            "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "address_space_ref": "space-a",
+            "verification_basis_ref": "native-basis-a"
+          }
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "native_attestation_invalid"
+      }
+    },
+    {
+      "id": "N09-past-is-not-current",
+      "patches": [
+        {
+          "path": [
+            "native_identity"
+          ],
+          "value": {
+            "verification": "verified",
+            "process_id": "4242",
+            "process_generation": "process-generation-a",
+            "debugger_generation": "debugger-generation-a",
+            "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "address_space_ref": "space-a",
+            "verification_basis_ref": "native-basis-a"
+          }
+        },
+        {
+          "path": [
+            "native_assessment_current"
+          ],
+          "value": true
+        },
+        {
+          "path": [
+            "registry",
+            "native_attestations"
+          ],
+          "value": {
+            "native-basis-a": {
+              "context": {
+                "project_ref": "project-a",
+                "target_ref": "target-a",
+                "execution_context_ref": "execution-a",
+                "research_session_ref": "session-a",
+                "provider_binding_ref": "binding-a",
+                "context_revision": "3",
+                "binding_revision": "2"
+              },
+              "resource_ref": "resource-a",
+              "identity": {
+                "verification": "verified",
+                "process_id": "4242",
+                "process_generation": "process-generation-a",
+                "debugger_generation": "debugger-generation-a",
+                "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "address_space_ref": "space-a",
+                "verification_basis_ref": "native-basis-a"
+              }
+            }
+          }
+        },
+        {
+          "path": [
+            "native_assessment_current"
+          ],
+          "value": false
+        },
+        {
+          "path": [
+            "policy",
+            "require_verified_native"
+          ],
+          "value": true
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "native_identity_not_current"
+      }
+    },
+    {
+      "id": "N10-stale-without-lab-permission",
+      "patches": [
+        {
+          "path": [
+            "native_identity"
+          ],
+          "value": {
+            "verification": "verified",
+            "process_id": "4242",
+            "process_generation": "process-generation-a",
+            "debugger_generation": "debugger-generation-a",
+            "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "address_space_ref": "space-a",
+            "verification_basis_ref": "native-basis-a"
+          }
+        },
+        {
+          "path": [
+            "native_assessment_current"
+          ],
+          "value": true
+        },
+        {
+          "path": [
+            "registry",
+            "native_attestations"
+          ],
+          "value": {
+            "native-basis-a": {
+              "context": {
+                "project_ref": "project-a",
+                "target_ref": "target-a",
+                "execution_context_ref": "execution-a",
+                "research_session_ref": "session-a",
+                "provider_binding_ref": "binding-a",
+                "context_revision": "3",
+                "binding_revision": "2"
+              },
+              "resource_ref": "resource-a",
+              "identity": {
+                "verification": "verified",
+                "process_id": "4242",
+                "process_generation": "process-generation-a",
+                "debugger_generation": "debugger-generation-a",
+                "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "address_space_ref": "space-a",
+                "verification_basis_ref": "native-basis-a"
+              }
+            }
+          }
+        },
+        {
+          "path": [
+            "native_assessment_current"
+          ],
+          "value": false
+        },
+        {
+          "path": [
+            "access",
+            "allow_unverified_native"
+          ],
+          "value": false
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "native_identity_not_current"
+      }
+    },
+    {
+      "id": "N12-no-native-exclusivity",
+      "patches": [
+        {
+          "path": [
+            "native_identity"
+          ],
+          "value": {
+            "verification": "verified",
+            "process_id": "4242",
+            "process_generation": "process-generation-a",
+            "debugger_generation": "debugger-generation-a",
+            "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "address_space_ref": "space-a",
+            "verification_basis_ref": "native-basis-a"
+          }
+        },
+        {
+          "path": [
+            "native_assessment_current"
+          ],
+          "value": true
+        },
+        {
+          "path": [
+            "registry",
+            "native_attestations"
+          ],
+          "value": {
+            "native-basis-a": {
+              "context": {
+                "project_ref": "project-a",
+                "target_ref": "target-a",
+                "execution_context_ref": "execution-a",
+                "research_session_ref": "session-a",
+                "provider_binding_ref": "binding-a",
+                "context_revision": "3",
+                "binding_revision": "2"
+              },
+              "resource_ref": "resource-a",
+              "identity": {
+                "verification": "verified",
+                "process_id": "4242",
+                "process_generation": "process-generation-a",
+                "debugger_generation": "debugger-generation-a",
+                "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "address_space_ref": "space-a",
+                "verification_basis_ref": "native-basis-a"
+              }
+            }
+          }
+        },
+        {
+          "path": [
+            "policy",
+            "require_native_exclusive"
+          ],
+          "value": true
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "native_exclusivity_unsupported"
+      }
+    },
+    {
+      "id": "N11-stale-with-explicit-lab-permission",
+      "patches": [
+        {
+          "path": [
+            "native_identity"
+          ],
+          "value": {
+            "verification": "verified",
+            "process_id": "4242",
+            "process_generation": "process-generation-a",
+            "debugger_generation": "debugger-generation-a",
+            "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "address_space_ref": "space-a",
+            "verification_basis_ref": "native-basis-a"
+          }
+        },
+        {
+          "path": [
+            "native_assessment_current"
+          ],
+          "value": true
+        },
+        {
+          "path": [
+            "registry",
+            "native_attestations"
+          ],
+          "value": {
+            "native-basis-a": {
+              "context": {
+                "project_ref": "project-a",
+                "target_ref": "target-a",
+                "execution_context_ref": "execution-a",
+                "research_session_ref": "session-a",
+                "provider_binding_ref": "binding-a",
+                "context_revision": "3",
+                "binding_revision": "2"
+              },
+              "resource_ref": "resource-a",
+              "identity": {
+                "verification": "verified",
+                "process_id": "4242",
+                "process_generation": "process-generation-a",
+                "debugger_generation": "debugger-generation-a",
+                "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "address_space_ref": "space-a",
+                "verification_basis_ref": "native-basis-a"
+              }
+            }
+          }
+        },
+        {
+          "path": [
+            "native_assessment_current"
+          ],
+          "value": false
+        }
+      ],
+      "expected": {
+        "eligible": true,
+        "code": "context_eligible"
+      }
+    },
+    {
+      "id": "R01-alias-quarantine",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "provider_binding_ref"
+          ],
+          "value": "binding-alias"
+        },
+        {
+          "path": [
+            "registry",
+            "bindings",
+            "binding-alias"
+          ],
+          "value": {
+            "project_ref": "project-a",
+            "target_ref": "target-a",
+            "execution_context_ref": "execution-a",
+            "research_session_ref": "session-a",
+            "provider_binding_ref": "binding-alias",
+            "resource_ref": "resource-a",
+            "realization_ref": "fixture-a",
+            "qualification_ref": "qualification-a",
+            "binding_revision": "2",
+            "state": "active"
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-a",
+            "reconciliation_state"
+          ],
+          "value": "required"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "resource_reconciliation_required"
+      }
+    },
+    {
+      "id": "R02-alias-busy",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "provider_binding_ref"
+          ],
+          "value": "binding-alias"
+        },
+        {
+          "path": [
+            "registry",
+            "bindings",
+            "binding-alias"
+          ],
+          "value": {
+            "project_ref": "project-a",
+            "target_ref": "target-a",
+            "execution_context_ref": "execution-a",
+            "research_session_ref": "session-a",
+            "provider_binding_ref": "binding-alias",
+            "resource_ref": "resource-a",
+            "realization_ref": "fixture-a",
+            "qualification_ref": "qualification-a",
+            "binding_revision": "2",
+            "state": "active"
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-a",
+            "active_operation_ref"
+          ],
+          "value": "other-operation"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "resource_busy"
+      }
+    },
+    {
+      "id": "R03-new-resource-unknown-alias-quarantine",
+      "patches": [
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-b"
+          ],
+          "value": {
+            "installation_ref": "installation-a",
+            "resource_ref": "resource-b",
+            "coordination_domain_ref": "coordination-unknown",
+            "owner_ref": "operator-a",
+            "resource_revision": "1",
+            "owner_kind": "operator",
+            "cleanup_authority": "explicit_owner_only",
+            "coordination_scope": "domain_requests_only",
+            "native_correspondence": "unverified",
+            "correspondence_basis_ref": null,
+            "reconciliation_state": "clear",
+            "active_operation_ref": null,
+            "partition_basis_ref": null
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "bindings",
+            "binding-a",
+            "resource_ref"
+          ],
+          "value": "resource-b"
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-a",
+            "reconciliation_state"
+          ],
+          "value": "required"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "resource_reconciliation_required"
+      }
+    },
+    {
+      "id": "R04-new-resource-unknown-alias-busy",
+      "patches": [
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-b"
+          ],
+          "value": {
+            "installation_ref": "installation-a",
+            "resource_ref": "resource-b",
+            "coordination_domain_ref": "coordination-unknown",
+            "owner_ref": "operator-a",
+            "resource_revision": "1",
+            "owner_kind": "operator",
+            "cleanup_authority": "explicit_owner_only",
+            "coordination_scope": "domain_requests_only",
+            "native_correspondence": "unverified",
+            "correspondence_basis_ref": null,
+            "reconciliation_state": "clear",
+            "active_operation_ref": null,
+            "partition_basis_ref": null
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "bindings",
+            "binding-a",
+            "resource_ref"
+          ],
+          "value": "resource-b"
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-a",
+            "active_operation_ref"
+          ],
+          "value": "other-operation"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "resource_busy"
+      }
+    },
+    {
+      "id": "R05-unverified-new-partition",
+      "patches": [
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-b"
+          ],
+          "value": {
+            "installation_ref": "installation-a",
+            "resource_ref": "resource-b",
+            "coordination_domain_ref": "coordination-unknown",
+            "owner_ref": "operator-a",
+            "resource_revision": "1",
+            "owner_kind": "operator",
+            "cleanup_authority": "explicit_owner_only",
+            "coordination_scope": "domain_requests_only",
+            "native_correspondence": "unverified",
+            "correspondence_basis_ref": null,
+            "reconciliation_state": "clear",
+            "active_operation_ref": null,
+            "partition_basis_ref": null
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "bindings",
+            "binding-a",
+            "resource_ref"
+          ],
+          "value": "resource-b"
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-b",
+            "coordination_domain_ref"
+          ],
+          "value": "coordination-new"
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-a",
+            "reconciliation_state"
+          ],
+          "value": "required"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "unverified_partition"
+      }
+    },
+    {
+      "id": "R06-verified-correspondence-without-basis",
+      "patches": [
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-a",
+            "native_correspondence"
+          ],
+          "value": "verified"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "registry_shape_invalid"
+      }
+    },
+    {
+      "id": "R07-missing-correspondence-proof",
+      "patches": [
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-a",
+            "native_correspondence"
+          ],
+          "value": "verified"
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-a",
+            "correspondence_basis_ref"
+          ],
+          "value": "correspondence-a"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "context_not_accessible"
+      }
+    },
+    {
+      "id": "R08-correspondence-scope",
+      "patches": [
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-a",
+            "native_correspondence"
+          ],
+          "value": "verified"
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-a",
+            "correspondence_basis_ref"
+          ],
+          "value": "correspondence-a"
+        },
+        {
+          "path": [
+            "registry",
+            "correspondence_attestations"
+          ],
+          "value": {
+            "correspondence-a": {
+              "resource_ref": "resource-a",
+              "coordination_domain_ref": "coordination-unknown",
+              "current": true
+            }
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "correspondence_attestations",
+            "correspondence-a",
+            "resource_ref"
+          ],
+          "value": "resource-b"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "resource_correspondence_invalid"
+      }
+    },
+    {
+      "id": "R09-stale-correspondence",
+      "patches": [
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-a",
+            "native_correspondence"
+          ],
+          "value": "verified"
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-a",
+            "correspondence_basis_ref"
+          ],
+          "value": "correspondence-a"
+        },
+        {
+          "path": [
+            "registry",
+            "correspondence_attestations"
+          ],
+          "value": {
+            "correspondence-a": {
+              "resource_ref": "resource-a",
+              "coordination_domain_ref": "coordination-unknown",
+              "current": true
+            }
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "correspondence_attestations",
+            "correspondence-a",
+            "current"
+          ],
+          "value": false
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "resource_correspondence_stale"
+      }
+    },
+    {
+      "id": "R10-no-partition-proof",
+      "patches": [
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-b"
+          ],
+          "value": {
+            "installation_ref": "installation-a",
+            "resource_ref": "resource-b",
+            "coordination_domain_ref": "coordination-unknown",
+            "owner_ref": "operator-a",
+            "resource_revision": "1",
+            "owner_kind": "operator",
+            "cleanup_authority": "explicit_owner_only",
+            "coordination_scope": "domain_requests_only",
+            "native_correspondence": "unverified",
+            "correspondence_basis_ref": null,
+            "reconciliation_state": "clear",
+            "active_operation_ref": null,
+            "partition_basis_ref": null
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "bindings",
+            "binding-a",
+            "resource_ref"
+          ],
+          "value": "resource-b"
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-b",
+            "native_correspondence"
+          ],
+          "value": "verified"
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-b",
+            "correspondence_basis_ref"
+          ],
+          "value": "correspondence-b"
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-b",
+            "coordination_domain_ref"
+          ],
+          "value": "coordination-b"
+        },
+        {
+          "path": [
+            "registry",
+            "correspondence_attestations"
+          ],
+          "value": {
+            "correspondence-b": {
+              "resource_ref": "resource-b",
+              "coordination_domain_ref": "coordination-b",
+              "current": true
+            }
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-a",
+            "reconciliation_state"
+          ],
+          "value": "required"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "resource_partition_unverified"
+      }
+    },
+    {
+      "id": "R11-stale-partition-proof",
+      "patches": [
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-b"
+          ],
+          "value": {
+            "installation_ref": "installation-a",
+            "resource_ref": "resource-b",
+            "coordination_domain_ref": "coordination-unknown",
+            "owner_ref": "operator-a",
+            "resource_revision": "1",
+            "owner_kind": "operator",
+            "cleanup_authority": "explicit_owner_only",
+            "coordination_scope": "domain_requests_only",
+            "native_correspondence": "unverified",
+            "correspondence_basis_ref": null,
+            "reconciliation_state": "clear",
+            "active_operation_ref": null,
+            "partition_basis_ref": null
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "bindings",
+            "binding-a",
+            "resource_ref"
+          ],
+          "value": "resource-b"
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-b",
+            "native_correspondence"
+          ],
+          "value": "verified"
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-b",
+            "correspondence_basis_ref"
+          ],
+          "value": "correspondence-b"
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-b",
+            "coordination_domain_ref"
+          ],
+          "value": "coordination-b"
+        },
+        {
+          "path": [
+            "registry",
+            "correspondence_attestations"
+          ],
+          "value": {
+            "correspondence-b": {
+              "resource_ref": "resource-b",
+              "coordination_domain_ref": "coordination-b",
+              "current": true
+            }
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-a",
+            "reconciliation_state"
+          ],
+          "value": "required"
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-b",
+            "partition_basis_ref"
+          ],
+          "value": "partition-b"
+        },
+        {
+          "path": [
+            "registry",
+            "partition_attestations"
+          ],
+          "value": {
+            "partition-b": {
+              "current": true,
+              "installation_ref": "installation-a",
+              "resource_ref": "resource-b",
+              "coordination_domain_ref": "coordination-b",
+              "disjoint_from_unverified_domain_ref": "coordination-unknown"
+            }
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "partition_attestations",
+            "partition-b",
+            "current"
+          ],
+          "value": false
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "resource_partition_unverified"
+      }
+    },
+    {
+      "id": "R12-qualified-disjoint-partition",
+      "patches": [
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-b"
+          ],
+          "value": {
+            "installation_ref": "installation-a",
+            "resource_ref": "resource-b",
+            "coordination_domain_ref": "coordination-unknown",
+            "owner_ref": "operator-a",
+            "resource_revision": "1",
+            "owner_kind": "operator",
+            "cleanup_authority": "explicit_owner_only",
+            "coordination_scope": "domain_requests_only",
+            "native_correspondence": "unverified",
+            "correspondence_basis_ref": null,
+            "reconciliation_state": "clear",
+            "active_operation_ref": null,
+            "partition_basis_ref": null
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "bindings",
+            "binding-a",
+            "resource_ref"
+          ],
+          "value": "resource-b"
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-b",
+            "native_correspondence"
+          ],
+          "value": "verified"
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-b",
+            "correspondence_basis_ref"
+          ],
+          "value": "correspondence-b"
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-b",
+            "coordination_domain_ref"
+          ],
+          "value": "coordination-b"
+        },
+        {
+          "path": [
+            "registry",
+            "correspondence_attestations"
+          ],
+          "value": {
+            "correspondence-b": {
+              "resource_ref": "resource-b",
+              "coordination_domain_ref": "coordination-b",
+              "current": true
+            }
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-a",
+            "reconciliation_state"
+          ],
+          "value": "required"
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-b",
+            "partition_basis_ref"
+          ],
+          "value": "partition-b"
+        },
+        {
+          "path": [
+            "registry",
+            "partition_attestations"
+          ],
+          "value": {
+            "partition-b": {
+              "current": true,
+              "installation_ref": "installation-a",
+              "resource_ref": "resource-b",
+              "coordination_domain_ref": "coordination-b",
+              "disjoint_from_unverified_domain_ref": "coordination-unknown"
+            }
+          }
+        }
+      ],
+      "expected": {
+        "eligible": true,
+        "code": "context_eligible"
+      }
+    },
+    {
+      "id": "R13-wrong-partition-scope",
+      "patches": [
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-b"
+          ],
+          "value": {
+            "installation_ref": "installation-a",
+            "resource_ref": "resource-b",
+            "coordination_domain_ref": "coordination-unknown",
+            "owner_ref": "operator-a",
+            "resource_revision": "1",
+            "owner_kind": "operator",
+            "cleanup_authority": "explicit_owner_only",
+            "coordination_scope": "domain_requests_only",
+            "native_correspondence": "unverified",
+            "correspondence_basis_ref": null,
+            "reconciliation_state": "clear",
+            "active_operation_ref": null,
+            "partition_basis_ref": null
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "bindings",
+            "binding-a",
+            "resource_ref"
+          ],
+          "value": "resource-b"
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-b",
+            "native_correspondence"
+          ],
+          "value": "verified"
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-b",
+            "correspondence_basis_ref"
+          ],
+          "value": "correspondence-b"
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-b",
+            "coordination_domain_ref"
+          ],
+          "value": "coordination-b"
+        },
+        {
+          "path": [
+            "registry",
+            "correspondence_attestations"
+          ],
+          "value": {
+            "correspondence-b": {
+              "resource_ref": "resource-b",
+              "coordination_domain_ref": "coordination-b",
+              "current": true
+            }
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-a",
+            "reconciliation_state"
+          ],
+          "value": "required"
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-b",
+            "partition_basis_ref"
+          ],
+          "value": "partition-b"
+        },
+        {
+          "path": [
+            "registry",
+            "partition_attestations"
+          ],
+          "value": {
+            "partition-b": {
+              "current": true,
+              "installation_ref": "installation-a",
+              "resource_ref": "resource-b",
+              "coordination_domain_ref": "coordination-b",
+              "disjoint_from_unverified_domain_ref": "coordination-unknown"
+            }
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "partition_attestations",
+            "partition-b",
+            "disjoint_from_unverified_domain_ref"
+          ],
+          "value": "somewhere-else"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "resource_partition_unverified"
+      }
+    },
+    {
+      "id": "R14-other-resource-quarantine",
+      "patches": [
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-b"
+          ],
+          "value": {
+            "installation_ref": "installation-a",
+            "resource_ref": "resource-b",
+            "coordination_domain_ref": "coordination-unknown",
+            "owner_ref": "operator-a",
+            "resource_revision": "1",
+            "owner_kind": "operator",
+            "cleanup_authority": "explicit_owner_only",
+            "coordination_scope": "domain_requests_only",
+            "native_correspondence": "unverified",
+            "correspondence_basis_ref": null,
+            "reconciliation_state": "required",
+            "active_operation_ref": null,
+            "partition_basis_ref": null
+          }
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "resource_reconciliation_required"
+      }
+    },
+    {
+      "id": "R15-descriptive-owner-does-not-grant-exclusive",
+      "patches": [
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-a",
+            "owner_kind"
+          ],
+          "value": "domain"
+        },
+        {
+          "path": [
+            "policy",
+            "require_native_exclusive"
+          ],
+          "value": true
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "native_exclusivity_unsupported"
+      }
+    },
+    {
+      "id": "H01-offline-history",
+      "patches": [
+        {
+          "path": [
+            "mode"
+          ],
+          "value": "historical"
+        },
+        {
+          "path": [
+            "request"
+          ],
+          "value": {
+            "project_ref": "project-a"
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "sessions"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "targets"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "executions"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "bindings"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "resources"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "artifacts"
+          ],
+          "value": {}
+        }
+      ],
+      "expected": {
+        "eligible": true,
+        "code": "historical_eligible"
+      },
+      "expected_lookups": [
+        "projects:project-a",
+        "retained_records:record-a"
+      ]
+    },
+    {
+      "id": "H02-closed-project-history",
+      "patches": [
+        {
+          "path": [
+            "mode"
+          ],
+          "value": "historical"
+        },
+        {
+          "path": [
+            "request"
+          ],
+          "value": {
+            "project_ref": "project-a"
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "sessions"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "targets"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "executions"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "bindings"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "resources"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "artifacts"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "projects",
+            "project-a",
+            "state"
+          ],
+          "value": "closed"
+        }
+      ],
+      "expected": {
+        "eligible": true,
+        "code": "historical_eligible"
+      },
+      "expected_lookups": [
+        "projects:project-a",
+        "retained_records:record-a"
+      ]
+    },
+    {
+      "id": "H03-assert-original-context",
+      "patches": [
+        {
+          "path": [
+            "mode"
+          ],
+          "value": "historical"
+        },
+        {
+          "path": [
+            "request"
+          ],
+          "value": {
+            "project_ref": "project-a"
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "sessions"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "targets"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "executions"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "bindings"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "resources"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "artifacts"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "request",
+            "asserted_context"
+          ],
+          "value": {
+            "project_ref": "project-a",
+            "target_ref": "target-a",
+            "execution_context_ref": "execution-a",
+            "research_session_ref": "session-a",
+            "provider_binding_ref": "binding-a",
+            "context_revision": "3",
+            "binding_revision": "2"
+          }
+        }
+      ],
+      "expected": {
+        "eligible": true,
+        "code": "historical_eligible"
+      },
+      "expected_lookups": [
+        "projects:project-a",
+        "retained_records:record-a"
+      ]
+    },
+    {
+      "id": "H04-assert-current-instead-of-original",
+      "patches": [
+        {
+          "path": [
+            "mode"
+          ],
+          "value": "historical"
+        },
+        {
+          "path": [
+            "request"
+          ],
+          "value": {
+            "project_ref": "project-a"
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "sessions"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "targets"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "executions"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "bindings"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "resources"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "artifacts"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "request",
+            "asserted_context"
+          ],
+          "value": {
+            "project_ref": "project-a",
+            "target_ref": "target-a",
+            "execution_context_ref": "execution-a",
+            "research_session_ref": "session-a",
+            "provider_binding_ref": "binding-a",
+            "context_revision": "4",
+            "binding_revision": "2"
+          }
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "historical_assertion_mismatch"
+      }
+    },
+    {
+      "id": "H05-record-cross-project",
+      "patches": [
+        {
+          "path": [
+            "mode"
+          ],
+          "value": "historical"
+        },
+        {
+          "path": [
+            "request"
+          ],
+          "value": {
+            "project_ref": "project-a"
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "sessions"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "targets"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "executions"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "bindings"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "resources"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "artifacts"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "retained_records",
+            "record-a",
+            "project_ref"
+          ],
+          "value": "project-b"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "record_not_accessible"
+      }
+    },
+    {
+      "id": "H06-captured-cross-project",
+      "patches": [
+        {
+          "path": [
+            "mode"
+          ],
+          "value": "historical"
+        },
+        {
+          "path": [
+            "request"
+          ],
+          "value": {
+            "project_ref": "project-a"
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "sessions"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "targets"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "executions"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "bindings"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "resources"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "artifacts"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "retained_records",
+            "record-a",
+            "captured_context",
+            "project_ref"
+          ],
+          "value": "project-b"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "record_not_accessible"
+      }
+    },
+    {
+      "id": "H07-revoked-read",
+      "patches": [
+        {
+          "path": [
+            "mode"
+          ],
+          "value": "historical"
+        },
+        {
+          "path": [
+            "request"
+          ],
+          "value": {
+            "project_ref": "project-a"
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "sessions"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "targets"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "executions"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "bindings"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "resources"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "artifacts"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "access",
+            "can_read_record"
+          ],
+          "value": false
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "access_denied"
+      }
+    },
+    {
+      "id": "H08-old-verification-basis-unavailable",
+      "patches": [
+        {
+          "path": [
+            "mode"
+          ],
+          "value": "historical"
+        },
+        {
+          "path": [
+            "request"
+          ],
+          "value": {
+            "project_ref": "project-a"
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "sessions"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "targets"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "executions"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "bindings"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "resources"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "artifacts"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "retained_records",
+            "record-a",
+            "native_identity"
+          ],
+          "value": {
+            "verification": "verified",
+            "process_id": "4242",
+            "process_generation": "process-generation-a",
+            "debugger_generation": "debugger-generation-a",
+            "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "address_space_ref": "space-a",
+            "verification_basis_ref": "native-basis-a"
+          }
+        }
+      ],
+      "expected": {
+        "eligible": true,
+        "code": "historical_eligible"
+      },
+      "expected_lookups": [
+        "projects:project-a",
+        "retained_records:record-a"
+      ]
+    },
+    {
+      "id": "H09-missing-record",
+      "patches": [
+        {
+          "path": [
+            "mode"
+          ],
+          "value": "historical"
+        },
+        {
+          "path": [
+            "request"
+          ],
+          "value": {
+            "project_ref": "project-a"
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "sessions"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "targets"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "executions"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "bindings"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "resources"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "artifacts"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "retained_records"
+          ],
+          "value": {}
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "record_not_accessible"
+      }
+    },
+    {
+      "id": "H10-live-field-on-history",
+      "patches": [
+        {
+          "path": [
+            "mode"
+          ],
+          "value": "historical"
+        },
+        {
+          "path": [
+            "request"
+          ],
+          "value": {
+            "project_ref": "project-a"
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "sessions"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "targets"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "executions"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "bindings"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "resources"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "artifacts"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "request",
+            "binding_revision"
+          ],
+          "value": "2"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "request_shape_invalid"
+      }
+    },
+    {
+      "id": "H11-malformed-retained-context",
+      "patches": [
+        {
+          "path": [
+            "mode"
+          ],
+          "value": "historical"
+        },
+        {
+          "path": [
+            "request"
+          ],
+          "value": {
+            "project_ref": "project-a"
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "sessions"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "targets"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "executions"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "bindings"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "resources"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "artifacts"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "retained_records",
+            "record-a",
+            "native_identity"
+          ],
+          "value": null
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "registry_shape_invalid"
+      }
+    },
+    {
+      "id": "H12-duplicate-decoded-key",
+      "patches": [
+        {
+          "path": [
+            "mode"
+          ],
+          "value": "historical"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "duplicate_key"
+      },
+      "raw_request_base64": "eyJwcm9qZWN0X3JlZiI6InByb2plY3QtYSIsInByb2plY3RfcmVmIjoicHJvamVjdC1hIn0="
+    },
+    {
+      "id": "H13-invalid-utf8",
+      "patches": [
+        {
+          "path": [
+            "mode"
+          ],
+          "value": "historical"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "utf8"
+      },
+      "raw_request_base64": "Iv8i"
+    },
+    {
+      "id": "H14-no-cleanup-action",
+      "patches": [
+        {
+          "path": [
+            "mode"
+          ],
+          "value": "cleanup"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "unsupported_mode"
+      }
+    },
+    {
+      "id": "L23-binding-project-mismatch",
+      "patches": [
+        {
+          "path": [
+            "registry",
+            "bindings",
+            "binding-a",
+            "project_ref"
+          ],
+          "value": "project-b"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "context_not_accessible"
+      }
+    },
+    {
+      "id": "R16-unverified-cannot-use-claimed-partition",
+      "patches": [
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-b"
+          ],
+          "value": {
+            "installation_ref": "installation-a",
+            "resource_ref": "resource-b",
+            "coordination_domain_ref": "coordination-unknown",
+            "owner_ref": "operator-a",
+            "resource_revision": "1",
+            "owner_kind": "operator",
+            "cleanup_authority": "explicit_owner_only",
+            "coordination_scope": "domain_requests_only",
+            "native_correspondence": "unverified",
+            "correspondence_basis_ref": null,
+            "reconciliation_state": "clear",
+            "active_operation_ref": null,
+            "partition_basis_ref": null
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "bindings",
+            "binding-a",
+            "resource_ref"
+          ],
+          "value": "resource-b"
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-b",
+            "native_correspondence"
+          ],
+          "value": "verified"
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-b",
+            "correspondence_basis_ref"
+          ],
+          "value": "correspondence-b"
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-b",
+            "coordination_domain_ref"
+          ],
+          "value": "coordination-b"
+        },
+        {
+          "path": [
+            "registry",
+            "correspondence_attestations"
+          ],
+          "value": {
+            "correspondence-b": {
+              "resource_ref": "resource-b",
+              "coordination_domain_ref": "coordination-b",
+              "current": true
+            }
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-a",
+            "reconciliation_state"
+          ],
+          "value": "required"
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-b",
+            "partition_basis_ref"
+          ],
+          "value": "partition-b"
+        },
+        {
+          "path": [
+            "registry",
+            "partition_attestations"
+          ],
+          "value": {
+            "partition-b": {
+              "current": true,
+              "installation_ref": "installation-a",
+              "resource_ref": "resource-b",
+              "coordination_domain_ref": "coordination-b",
+              "disjoint_from_unverified_domain_ref": "coordination-unknown"
+            }
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-b",
+            "native_correspondence"
+          ],
+          "value": "unverified"
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-b",
+            "correspondence_basis_ref"
+          ],
+          "value": null
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "unverified_partition"
+      }
+    },
+    {
+      "id": "L24-malformed-registry-record",
+      "patches": [
+        {
+          "path": [
+            "registry",
+            "targets",
+            "target-a",
+            "provider_url"
+          ],
+          "value": "http://untrusted.invalid"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "registry_shape_invalid"
+      }
+    },
+    {
+      "id": "H15-foreign-malformation-nondisclosing",
+      "patches": [
+        {
+          "path": [
+            "mode"
+          ],
+          "value": "historical"
+        },
+        {
+          "path": [
+            "request"
+          ],
+          "value": {
+            "project_ref": "project-a"
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "sessions"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "targets"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "executions"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "bindings"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "resources"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "artifacts"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "retained_records",
+            "record-a",
+            "project_ref"
+          ],
+          "value": "project-b"
+        },
+        {
+          "path": [
+            "registry",
+            "retained_records",
+            "record-a",
+            "native_identity"
+          ],
+          "value": null
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "record_not_accessible"
+      }
+    },
+    {
+      "id": "H16-coherent-foreign-record",
+      "patches": [
+        {
+          "path": [
+            "mode"
+          ],
+          "value": "historical"
+        },
+        {
+          "path": [
+            "request"
+          ],
+          "value": {
+            "project_ref": "project-a"
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "sessions"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "targets"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "executions"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "bindings"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "resources"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "artifacts"
+          ],
+          "value": {}
+        },
+        {
+          "path": [
+            "registry",
+            "retained_records",
+            "record-a",
+            "project_ref"
+          ],
+          "value": "project-b"
+        },
+        {
+          "path": [
+            "registry",
+            "retained_records",
+            "record-a",
+            "captured_context",
+            "project_ref"
+          ],
+          "value": "project-b"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "record_not_accessible"
+      }
+    },
+    {
+      "id": "R17-cross-project-shared-resource-busy",
+      "patches": [
+        {
+          "path": [
+            "request"
+          ],
+          "value": {
+            "project_ref": "project-b",
+            "target_ref": "target-b",
+            "execution_context_ref": "execution-b",
+            "research_session_ref": "session-b",
+            "provider_binding_ref": "binding-b",
+            "context_revision": "1",
+            "binding_revision": "1"
+          }
+        },
+        {
+          "path": [
+            "access",
+            "project_ref"
+          ],
+          "value": "project-b"
+        },
+        {
+          "path": [
+            "registry",
+            "projects",
+            "project-b"
+          ],
+          "value": {
+            "installation_ref": "installation-a",
+            "project_ref": "project-b",
+            "project_revision": "1",
+            "state": "active"
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "targets",
+            "target-b"
+          ],
+          "value": {
+            "project_ref": "project-b",
+            "target_ref": "target-b",
+            "target_revision": "1",
+            "artifact_ref": null,
+            "enabled": true
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "executions",
+            "execution-b"
+          ],
+          "value": {
+            "project_ref": "project-b",
+            "target_ref": "target-b",
+            "execution_context_ref": "execution-b",
+            "environment_ref": "environment-b",
+            "execution_revision": "1",
+            "address_space_ref": "space-b"
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "sessions",
+            "session-b"
+          ],
+          "value": {
+            "project_ref": "project-b",
+            "target_ref": "target-b",
+            "execution_context_ref": "execution-b",
+            "research_session_ref": "session-b",
+            "context_revision": "1",
+            "target_revision_snapshot": "1",
+            "execution_revision_snapshot": "1",
+            "state": "active"
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "bindings",
+            "binding-b"
+          ],
+          "value": {
+            "project_ref": "project-b",
+            "target_ref": "target-b",
+            "execution_context_ref": "execution-b",
+            "research_session_ref": "session-b",
+            "provider_binding_ref": "binding-b",
+            "resource_ref": "resource-a",
+            "realization_ref": "fixture-b",
+            "qualification_ref": "qualification-b",
+            "binding_revision": "1",
+            "state": "active"
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "resources",
+            "resource-a",
+            "active_operation_ref"
+          ],
+          "value": "operation-project-a"
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "resource_busy"
+      }
+    },
+    {
+      "id": "R18-authorized-second-project-clear",
+      "patches": [
+        {
+          "path": [
+            "request"
+          ],
+          "value": {
+            "project_ref": "project-b",
+            "target_ref": "target-b",
+            "execution_context_ref": "execution-b",
+            "research_session_ref": "session-b",
+            "provider_binding_ref": "binding-b",
+            "context_revision": "1",
+            "binding_revision": "1"
+          }
+        },
+        {
+          "path": [
+            "access",
+            "project_ref"
+          ],
+          "value": "project-b"
+        },
+        {
+          "path": [
+            "registry",
+            "projects",
+            "project-b"
+          ],
+          "value": {
+            "installation_ref": "installation-a",
+            "project_ref": "project-b",
+            "project_revision": "1",
+            "state": "active"
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "targets",
+            "target-b"
+          ],
+          "value": {
+            "project_ref": "project-b",
+            "target_ref": "target-b",
+            "target_revision": "1",
+            "artifact_ref": null,
+            "enabled": true
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "executions",
+            "execution-b"
+          ],
+          "value": {
+            "project_ref": "project-b",
+            "target_ref": "target-b",
+            "execution_context_ref": "execution-b",
+            "environment_ref": "environment-b",
+            "execution_revision": "1",
+            "address_space_ref": "space-b"
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "sessions",
+            "session-b"
+          ],
+          "value": {
+            "project_ref": "project-b",
+            "target_ref": "target-b",
+            "execution_context_ref": "execution-b",
+            "research_session_ref": "session-b",
+            "context_revision": "1",
+            "target_revision_snapshot": "1",
+            "execution_revision_snapshot": "1",
+            "state": "active"
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "bindings",
+            "binding-b"
+          ],
+          "value": {
+            "project_ref": "project-b",
+            "target_ref": "target-b",
+            "execution_context_ref": "execution-b",
+            "research_session_ref": "session-b",
+            "provider_binding_ref": "binding-b",
+            "resource_ref": "resource-a",
+            "realization_ref": "fixture-b",
+            "qualification_ref": "qualification-b",
+            "binding_revision": "1",
+            "state": "active"
+          }
+        }
+      ],
+      "expected": {
+        "eligible": true,
+        "code": "context_eligible"
+      }
+    },
+    {
+      "id": "H17-authorized-project-is-not-foreign-record-access",
+      "patches": [
+        {
+          "path": [
+            "request"
+          ],
+          "value": {
+            "project_ref": "project-b",
+            "target_ref": "target-b",
+            "execution_context_ref": "execution-b",
+            "research_session_ref": "session-b",
+            "provider_binding_ref": "binding-b",
+            "context_revision": "1",
+            "binding_revision": "1"
+          }
+        },
+        {
+          "path": [
+            "access",
+            "project_ref"
+          ],
+          "value": "project-b"
+        },
+        {
+          "path": [
+            "registry",
+            "projects",
+            "project-b"
+          ],
+          "value": {
+            "installation_ref": "installation-a",
+            "project_ref": "project-b",
+            "project_revision": "1",
+            "state": "active"
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "targets",
+            "target-b"
+          ],
+          "value": {
+            "project_ref": "project-b",
+            "target_ref": "target-b",
+            "target_revision": "1",
+            "artifact_ref": null,
+            "enabled": true
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "executions",
+            "execution-b"
+          ],
+          "value": {
+            "project_ref": "project-b",
+            "target_ref": "target-b",
+            "execution_context_ref": "execution-b",
+            "environment_ref": "environment-b",
+            "execution_revision": "1",
+            "address_space_ref": "space-b"
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "sessions",
+            "session-b"
+          ],
+          "value": {
+            "project_ref": "project-b",
+            "target_ref": "target-b",
+            "execution_context_ref": "execution-b",
+            "research_session_ref": "session-b",
+            "context_revision": "1",
+            "target_revision_snapshot": "1",
+            "execution_revision_snapshot": "1",
+            "state": "active"
+          }
+        },
+        {
+          "path": [
+            "registry",
+            "bindings",
+            "binding-b"
+          ],
+          "value": {
+            "project_ref": "project-b",
+            "target_ref": "target-b",
+            "execution_context_ref": "execution-b",
+            "research_session_ref": "session-b",
+            "provider_binding_ref": "binding-b",
+            "resource_ref": "resource-a",
+            "realization_ref": "fixture-b",
+            "qualification_ref": "qualification-b",
+            "binding_revision": "1",
+            "state": "active"
+          }
+        },
+        {
+          "path": [
+            "mode"
+          ],
+          "value": "historical"
+        },
+        {
+          "path": [
+            "request"
+          ],
+          "value": {
+            "project_ref": "project-b"
+          }
+        }
+      ],
+      "expected": {
+        "eligible": false,
+        "code": "record_not_accessible"
+      }
+    }
+  ]
+}

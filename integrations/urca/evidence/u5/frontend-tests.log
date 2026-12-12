@@ -1,0 +1,9 @@
+
+ RUN  v4.1.9 /home/awkwardly/Projects/modified_source/pentagi/frontend
+
+
+ Test Files  4 passed (4)
+      Tests  38 passed (38)
+   Start at  00:17:05
+   Duration  4.20s (transform 873ms, setup 904ms, import 4.17s, tests 1.44s, environment 3.29s)
+

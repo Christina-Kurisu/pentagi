@@ -1,0 +1,49 @@
+{
+  "faults": [
+    {
+      "fault": "caller HTTP client",
+      "detected": true,
+      "exit": 1,
+      "peak_process_family_rss": 12062720
+    },
+    {
+      "fault": "response byte limit",
+      "detected": true,
+      "exit": 1,
+      "peak_process_family_rss": 80445440
+    },
+    {
+      "fault": "unapproved tool",
+      "detected": true,
+      "exit": 1,
+      "peak_process_family_rss": 11968512
+    },
+    {
+      "fault": "tool result verification",
+      "detected": true,
+      "exit": 1,
+      "peak_process_family_rss": 11837440
+    },
+    {
+      "fault": "reasoning preservation",
+      "detected": true,
+      "exit": 1,
+      "peak_process_family_rss": 14000128
+    },
+    {
+      "fault": "tool call association",
+      "detected": true,
+      "exit": 1,
+      "peak_process_family_rss": 12120064
+    },
+    {
+      "fault": "credential permissions",
+      "detected": true,
+      "exit": 1,
+      "peak_process_family_rss": 11968512
+    }
+  ],
+  "restored_control_passed": true,
+  "test_family_memory_limit_bytes": 1073741824,
+  "test_family_deadline_seconds": 45
+}

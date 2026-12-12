@@ -1,0 +1,98 @@
+--- a/src/server/contractToolBindings.ts
++++ b/src/server/contractToolBindings.ts
+@@ -1,3 +1,4 @@
++import type { DEBUGGER_OBSERVATION_CONTRACTS } from "../contracts/debuggerObservationContracts.js";
+ import type { EvidenceRequestFrameInput } from "../domain/evidenceInputContract.js";
+ import type { Logger } from "pino";
+ import type { z } from "zod";
+@@ -69,7 +70,9 @@
+   toolRegistrationOptions,
+ } from "./toolRegistrationOptions.js";
+ 
+-type CatalogContract = (typeof TOOL_CONTRACTS)[number];
++type CatalogContract =
++  | (typeof TOOL_CONTRACTS)[number]
++  | (typeof DEBUGGER_OBSERVATION_CONTRACTS)[number];
+ 
+ /** A public tool name in the contract registry. */
+ export type CatalogToolName = CatalogContract["name"];
+@@ -557,7 +560,24 @@
+   server: EvidenceMcpServer,
+   bindings: ContractToolBindings,
+   dependencies: ContractToolDependencies,
++  contracts?: readonly CatalogContract[],
+ ): void => {
++  const localEntries:
++    | ReadonlyMap<
++        string,
++        { readonly contract: CatalogContract; readonly index: number }
++      >
++    | undefined =
++    contracts === undefined
++      ? undefined
++      : new Map(
++          contracts.map((contract, index) => [
++            contract.name,
++            { contract, index },
++          ]),
++        );
++  if (localEntries !== undefined && localEntries.size !== contracts?.length)
++    throw invariantViolation("Local contract registry has duplicate names");
+   const retention: AnalysisViewRetention = {
+     recordEvidence: dependencies.recordEvidence,
+     evidenceById: dependencies.evidenceById,
+@@ -574,7 +594,10 @@
+   for (const name of Object.keys(table)) {
+     const binding = table[name];
+     if (binding === undefined) continue;
+-    const entry = toolContractEntry(name);
++    const entry =
++      localEntries === undefined
++        ? toolContractEntry(name)
++        : localEntries.get(name);
+     if (entry === undefined) unbound.push(name);
+     else
+       matched.push({ contract: entry.contract, index: entry.index, binding });
+--- a/src/server/serviceToolBindings.ts
++++ b/src/server/serviceToolBindings.ts
+@@ -1,3 +1,7 @@
++import type { DebuggerObservationService } from "../application/DebuggerObservationService.js";
++import type { EvidenceMcpServerCore } from "./EvidenceMcpServerCore.js";
++import { DEBUGGER_OBSERVATION_CONTRACTS } from "../contracts/debuggerObservationContracts.js";
++import { silentLogger } from "../logger.js";
+ import type {
+   UefiAnalysisService,
+   ApktoolResourceAnalysisService,
+@@ -869,3 +873,32 @@
+     }),
+     dependencies,
+   );
++
++export const registerDebuggerObservationTools = (
++  server: EvidenceMcpServerCore,
++  service: DebuggerObservationService,
++): void =>
++  registerContractTools(
++    server,
++    {
++      observe_debugger_status: {
++        admission: "sdk",
++        run: (_input, options) => service.status(options.signal),
++      },
++      observe_debugger_modules: {
++        admission: "sdk",
++        run: (_input, options) => service.modules(options.signal),
++      },
++      read_debugger_evidence: {
++        admission: "sdk",
++        value: async (input) =>
++          service.read(input.evidence_id, input.offset, input.limit),
++      },
++    } satisfies ContractToolBindings,
++    {
++      logger: silentLogger,
++      recordEvidence: (evidence) => service.recordEvidence(evidence),
++      evidenceById: (id) => service.evidence(id),
++    },
++    DEBUGGER_OBSERVATION_CONTRACTS,
++  );

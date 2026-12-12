@@ -43,6 +43,10 @@ func RunMCPMock(ctx context.Context, db database.Querier, cfg *config.Config, fl
 }
 
 func performMCPMock(ctx context.Context, db database.Querier, cfg *config.Config, flowID int64, executor tools.ContextToolsExecutor, model provider.Provider) error {
-	fp := &flowProvider{mx: &sync.RWMutex{}, Provider: model, db: db, cfg: cfg, flowID: flowID, callCounter: &atomic.Int64{}, prompter: templates.NewDefaultPrompter(), summarizerCache: newSummarizerCache(), maxGACallsLimit: 6, maxLACallsLimit: 6, buildMonitor: func() *executionMonitor { return &executionMonitor{enabled: false} }}
+	return performMCPControlled(ctx, db, cfg, flowID, executor, model, 6)
+}
+
+func performMCPControlled(ctx context.Context, db database.Querier, cfg *config.Config, flowID int64, executor tools.ContextToolsExecutor, model provider.Provider, calls int) error {
+	fp := &flowProvider{mx: &sync.RWMutex{}, Provider: model, db: db, cfg: cfg, flowID: flowID, callCounter: &atomic.Int64{}, prompter: templates.NewDefaultPrompter(), summarizerCache: newSummarizerCache(), maxGACallsLimit: calls, maxLACallsLimit: calls, buildMonitor: func() *executionMonitor { return &executionMonitor{enabled: false} }}
 	return fp.performAgentChain(ctx, pconfig.OptionsTypePentester, 0, nil, nil, nil, executor, nil)
 }

@@ -1,0 +1,1315 @@
+{
+  "scope": "S4.5",
+  "date": "2026-12-08",
+  "mutation_limits": {
+    "seconds": 60,
+    "family_rss_bytes": 1073741824,
+    "sequential": true,
+    "copy_ownership": "throwaway hardlinks with atomic replacement of every edited file",
+    "tree": "/home/awkwardly/Projects/modified_source/pentagi/.s45-work/mutants-y_15dkbj"
+  },
+  "source_sha256": {
+    "backend/internal/reaqual/qualifier_linux.go": "0895efb7d1d52d08debe5e5bb0aaf01660aeca60d454520b4daeae6afbf652e6",
+    "backend/internal/reaqual/qualifier_linux_test.go": "d31d64485e79862d8584c77be90307243c9a23ae1ac91f5a9ba369213293fa98",
+    "backend/internal/reaqual/integrated_linux_test.go": "7819b36411bf3de4a07f9db1d0e9fb16129b31954985e1216da27bce6025095c",
+    "backend/internal/reaqual/integrated_linux.go": "c6302d12e941cc2ba2f9842f30eb586d587395e83cac167dd183cbdbac201baf",
+    "backend/internal/reaqual/semantic_linux.go": "0ad849fee9a8d0cea2b69a02be6dcff638e94f785e5a71e4469886b9ecd0aa7f",
+    "backend/internal/reaqual/host_linux.go": "887bc9501eab127a592907e4f4ac8e6523b4467200ededf9e7968edf3025ce67",
+    "backend/internal/reaqual/profile_linux_test.go": "191849db5497601bcfc0f9c38829ecc2c66f90566d2462f3c3f81067149e5d2b",
+    "backend/internal/reaqual/profile.go": "318e765dc95e8aedbafe989e4b53ddc1d8e88b2f4352824f56c55b8e7fc0d637",
+    "backend/internal/reaqual/semantic_live_test.go": "5b0896949f4154ce60b94ec926a99c13eea9ea51bd4fb33d4c14850dd9a7d748",
+    "backend/internal/reaqual/qualifier_live_test.go": "317d5ab697f4f6ae7b58aa7841a27ded81274008e9b5319218596a6570770de9",
+    "backend/internal/reaqual/host_linux_test.go": "3b3156468bfc3fe2b057e75ff19c9ba917d15235287fbbbed756604af01225bd",
+    "backend/internal/reaqual/integrated_live_test.go": "5eb514bdb295f710843d9a43f6e10078cfdabc7c5422b1a510cf36a77fb25b0b",
+    "backend/internal/reaqual/testdata/semantic-profile.json": "9f6feb74f564a3813f432256e0a50b929c00a67efc2893e0b2cf2f2e388f3722",
+    "backend/internal/reaqual/testdata/integrated-profile.json": "f5349f5d6feadf439ba41b0f9872537f1099766f2b7743017c04af19508a6a35",
+    "backend/internal/reaqual/testdata/profile.json": "dd179ffd0d43f6bdc6d4ae19c8812b9e702b31e4e8e17b6f98e8a3ddb257c0ec",
+    "backend/internal/reaqual/testdata/lifecycle-profile.json": "b6053db146b88c2e17a9b432c03451130883017af415acae37f0a92ad1820643",
+    "backend/internal/reaqual/testdata/x64dbg-profile.json": "9dc1a6edeb4dcbac17ffa263f26480ceaf18366209954f1812a6b35094b7ee46",
+    "backend/internal/reaqual/testdata/artifact.txt": "7d26a531a66b8af9dd1e3b30caa2612608410c0e0c0b6c6b158b281ac739f2a6",
+    "integrations/rea/semantic-v1.patch": "1cf53db34c77c0e86ecb708f6054e1771a58a3e1ef12c08d414589feff8caaa8",
+    "integrations/rea/fixed-owner-v1.patch": "fe1d7944b88e98c477fc01fbb7de8e52868001ac220116e757fb8dfa189a83d7",
+    "integrations/rea/lifecycle-v1.patch": "8a7f84271f081803a89a91071c3064c15a71d830f06efaf3de44b3ae95bf7773",
+    "integrations/rea/README.md": "4c7c59594d3a07868bb77836bf1d34653118978ca8928e64738786d91d442051",
+    "integrations/rea/apply.py": "18711faa6ee74a4ba61dcff508d1bd3564df00dc048a0de670922efd9341e13c",
+    "integrations/rea/semantic-overlay/src/contracts/debuggerObservationContracts.ts": "56045fac2c9b60cddcb60c1500684204b59d57e32bd770eae428416e8df9e689",
+    "integrations/rea/semantic-overlay/src/server/createDebuggerObservationServer.ts": "cf419729fb5f5bb2230158c36394311bc4f576dd773167c37254ef3c24c4fd81",
+    "integrations/rea/semantic-overlay/src/server/createDebuggerObservationServer.test.ts": "5c64751432b22cc2421172c7b1182931759bb0792cb764cf17156518b7097fd1",
+    "integrations/rea/semantic-overlay/src/server/contractToolBindings.test.ts": "f3b1ee424f7790474114db95aa4ca3c572a5370464db078f588da13ab7755394",
+    "integrations/rea/semantic-overlay/src/application/DebuggerObservationService.test.ts": "68d523466119b539b3f337b47db8a92c7fbf3e2294e463f93e5344feef8bc9d3",
+    "integrations/rea/semantic-overlay/src/application/DebuggerObservationService.ts": "e1161e07d5e9ec35602222cd19ac1ed068abab3d7bc3cb0f36ecf135b393313f",
+    "integrations/rea/semantic-overlay/tests/fixtures/debuggerSemantic.ts": "7b5828ed4e0ce94c76163be0a06555dd9fe539d3b02fffac800bd195f42d8fc4",
+    "integrations/rea/semantic-overlay/tests/boundary/mcp/debuggerSemantic.test.ts": "9fff7842a5780e02348ef82d0d695521d0a1f3d5c10163ca3a05101ed7d8602f",
+    "integrations/rea/overlay/src/server/http/integratedAdmission.ts": "0256d8f1e89351315a17a20eff4f7d576273479d5d02ddedd9a1244327350e08",
+    "integrations/rea/overlay/src/server/http/integratedAdmission.test.ts": "176708e81248d0b5db8787b2e7fa1bfe687845eb4e600ba96a7c1f9c7f34e38f",
+    "integrations/rea/x64dbg-overlay/src/domain/debuggerObservation.ts": "f0bdfa9e54a2ebc75c6be14342fc2fff1c90976ff53b36bced00150339cb49cb",
+    "integrations/rea/x64dbg-overlay/src/ports/DebuggerObservationPort.ts": "8398c7a5403a117c1ca2fcccc19abf64b281b5bd5f203ae883934a8fd4921f5d",
+    "integrations/rea/x64dbg-overlay/src/providers/x64dbg/X64dbgMcpConnection.test.ts": "8f597bce7f9203f202fd6ac6ee312119ec47777e2f02612c8dc84e5463a8deb8",
+    "integrations/rea/x64dbg-overlay/src/providers/x64dbg/parseX64dbgObservation.ts": "ac2654fd4d17d29714dee574b5769a86be854c1806776f7114feb24ff6f27817",
+    "integrations/rea/x64dbg-overlay/src/providers/x64dbg/X64dbgObservationAdapter.test.ts": "cca13edc749daeba38a7ad367d0b7cd28701762aa686504c7b4be06d8a46dc0e",
+    "integrations/rea/x64dbg-overlay/src/providers/x64dbg/X64dbgMcpConnection.ts": "0a0e178e97e981b29c8245db92366d0a77586ad5ac774daff5b12c720a61c5f7",
+    "integrations/rea/x64dbg-overlay/src/providers/x64dbg/parseX64dbgObservation.test.ts": "80ebb39877587f78e92cdd1d38c68aafd4a155e0a56d7e0a09f4331cd0510963",
+    "integrations/rea/x64dbg-overlay/src/providers/x64dbg/X64dbgObservationAdapter.ts": "8015aaa27ab50097f464d3a430fc4b45c70d3d21a49d14ffb69239f1067c8b1f",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbgMcp.ts": "9fb99b3db4146589627c01f67863007057368aaef0c8e356481a79ed026038ec",
+    "integrations/rea/x64dbg-overlay/tests/boundary/mcp/x64dbgObservationAdapter.test.ts": "da71a236bbe66b4ac0f94ef3d7f359acdf39ab10ec62002e2f2c3d6f210bbcaa",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/modules-partial.json": "4c09bb0771160b82451abf497436bfd18de1b9b3ef0dde649ffb65c0f92204eb",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/modules-events-state.json": "76778bf0c9c31098a4de4b8a2c044adb5ba3649352481071c1101b80595b2f5a",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/status-paused.json": "3831e48007530e1c895e0c467f3f204a2b0e8c83426bf7de6caf603fb4550d18",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/status-locked.json": "15f508045be4d7d23d82e1ca943073871b18cbf1624e71a79dbeaa4314e6eb5a",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/status-no-target.json": "dd5170a41627f57b717304337f4dd1076c7d216d24a3a18d4914a4b5a10d859f",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/malformed-json.json": "6ef6b9252675b41929b24f4f39620026583c05530858c784aa2d2093daa13e57",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/modules-no-target.json": "7fb0c8233f01c1df7529542b7c4527efd43840949c444fe0899902e599ac7515",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/malformed-content.json": "cc20ccba70af3f58391e984244185989a57304532e80514eea9246f800c69642",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/status-running.json": "c34eb82fed86385222b40b954e1a44112919fc209a460f165f0f069dd83ef2df",
+    "integrations/rea/lifecycle-overlay/src/main/DebuggerObservationRuntime.ts": "e92e72cb35a64039708ebaa7ab118efd6c981fdd307048540631e962fea8ce73",
+    "integrations/rea/lifecycle-overlay/src/main/DebuggerObservationRuntime.test.ts": "2f86147f960fb648705af154a898698b1198f0526c399d59657b658aac122047",
+    "integrations/rea/lifecycle-overlay/src/server/retainedEvidenceResource.test.ts": "90a0fdcf289afcae1a12df80a237cccaab298ec5b9d602e6c6719695b7d2b6f0",
+    "integrations/rea/lifecycle-overlay/src/application/DebuggerCheckpoint.test.ts": "fd994ef44c87cefed716caa707772645b0d3a2518867e7d01aecbd8b6fa385a8",
+    "integrations/rea/lifecycle-overlay/src/application/DebuggerCheckpoint.ts": "d1915f61c8d703ea9a7f0844d7386365f3bf08e5dfed63ebdff4def10ab22b53",
+    "integrations/rea/lifecycle-overlay/tests/fixtures/debuggerCheckpointProcess.mjs": "dd37757b7c12b691b9165dfe157c9075098caf138003ece799b64af63331f173",
+    "integrations/rea/lifecycle-overlay/tests/fixtures/debuggerLifecycle.ts": "9d4ec2978ff688467007a19f979607c5f7b9a36100ffd7e62b4565c5c187ac65",
+    "integrations/rea/lifecycle-overlay/tests/boundary/mcp/debuggerLifecycle.test.ts": "f0cb21edd7bd9bcaebe89bb4d311b69cedb91330eb463ac163c7b2c790a7e420",
+    "backend/internal/mcptest/testdata/manifest.json": "7fbccdc70194c86e5548df90d89fd6717923ef498ae1e7c8073304e8b9097199",
+    "backend/internal/mcptest/testdata/artifact.txt": "7d26a531a66b8af9dd1e3b30caa2612608410c0e0c0b6c6b158b281ac739f2a6",
+    "backend/internal/mcptest/testdata/x64dbg/modules-partial.json": "4c09bb0771160b82451abf497436bfd18de1b9b3ef0dde649ffb65c0f92204eb",
+    "backend/internal/mcptest/testdata/x64dbg/modules-events-state.json": "76778bf0c9c31098a4de4b8a2c044adb5ba3649352481071c1101b80595b2f5a",
+    "backend/internal/mcptest/testdata/x64dbg/status-paused.json": "3831e48007530e1c895e0c467f3f204a2b0e8c83426bf7de6caf603fb4550d18",
+    "backend/internal/mcptest/testdata/x64dbg/status-locked.json": "15f508045be4d7d23d82e1ca943073871b18cbf1624e71a79dbeaa4314e6eb5a",
+    "backend/internal/mcptest/testdata/x64dbg/status-no-target.json": "dd5170a41627f57b717304337f4dd1076c7d216d24a3a18d4914a4b5a10d859f",
+    "backend/internal/mcptest/testdata/x64dbg/malformed-json.json": "6ef6b9252675b41929b24f4f39620026583c05530858c784aa2d2093daa13e57",
+    "backend/internal/mcptest/testdata/x64dbg/modules-no-target.json": "7fb0c8233f01c1df7529542b7c4527efd43840949c444fe0899902e599ac7515",
+    "backend/internal/mcptest/testdata/x64dbg/malformed-content.json": "cc20ccba70af3f58391e984244185989a57304532e80514eea9246f800c69642",
+    "backend/internal/mcptest/testdata/x64dbg/status-running.json": "c34eb82fed86385222b40b954e1a44112919fc209a460f165f0f069dd83ef2df",
+    "backend/internal/mcptest/testdata/northbound/tool-error.json": "ad9e03a3b85e4a33e39b618169e6c4f78036c45547c55fce48dbea0f4acb2ecd",
+    "backend/internal/mcptest/testdata/northbound/page-one.json": "cfff771e726053b1c559b9041f26cd3c90aaabac47f0d35f2e91e8a5a4bdb597",
+    "backend/internal/mcptest/testdata/northbound/duplicate.json": "b75dc282dfdad133eb8258702d304238587b8071d33682c3f2cebe16bf76e40d",
+    "backend/internal/mcptest/testdata/northbound/disclosure.json": "c5219c900e905df98e1d4ccdd6bcd842fbfcbc05b5a3c62c88cb575a21f7184d",
+    "backend/internal/mcptest/testdata/northbound/summary.json": "b7ecd982ee79363c01e671be7221b6485caa3f4b0d9a3d82ee901affd684cfd4",
+    "backend/internal/mcptest/testdata/northbound/catalog.json": "8c9edf4e330c2d8046a936aa24515e681ab90bb2c4038a5f1e6f18a029002431",
+    "backend/internal/mcptest/testdata/northbound/invalid-schema.json": "75752e1679cf5b97f0e1e50888724bfd449596378a50939aba435ad932c3d51d",
+    "backend/internal/mcptest/testdata/northbound/page-two.json": "6c152a8250c5139554e0e52d40b3f4468e45041680ad2e401ce09e51ae9e093d",
+    "backend/internal/mcptest/testdata/northbound/metadata.json": "f4a66ee74c90fbf36ff70fc7990e707831168a6e206202c34c0d212b802dd084",
+    "backend/internal/mcptest/testdata/northbound/cycle.json": "fdd8da9a3aac7ff821413acbd0ca03161cba032879d9b18bc5486707dc68f51d"
+  },
+  "mutations": [
+    {
+      "name": "scope_binding_ignored",
+      "kind": "application",
+      "command": [
+        "/home/awkwardly/Projects/modified_source/pentagi/.s45-work/toolchains/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "services",
+        "--maxWorkers",
+        "1",
+        "src/application/DebuggerCheckpoint.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 0.94,
+      "peak_family_rss_bytes": 431857664,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "refuses foreign flow checkpoint atomically",
+        "refuses stale generation checkpoint atomically"
+      ],
+      "passing_tests": [
+        "restores original native IDs and complete source records without debugger reads",
+        "refuses changed content checkpoint atomically",
+        "refuses missing source checkpoint atomically",
+        "refuses ordinary bundle checkpoint atomically",
+        "refuses checkpoint and restore during an admitted observation"
+      ],
+      "output_sha256": "0870bc601bee3f8e65d349e74da86ae37b7934a05991e409a6c4205fc14ce163",
+      "native_report_sha256": "fbe5770e100579a709ab3e78a715acdc1fc89ac8b4ad1becb059c4d8fef5cd33",
+      "mutated_source": "src/application/DebuggerCheckpoint.ts",
+      "edits": [
+        {
+          "old": "!isDeepStrictEqual(scope.normalized_result, { version: 1, binding })",
+          "new": "false",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "source_closure_not_checked",
+      "kind": "application",
+      "command": [
+        "/home/awkwardly/Projects/modified_source/pentagi/.s45-work/toolchains/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "services",
+        "--maxWorkers",
+        "1",
+        "src/application/DebuggerCheckpoint.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 0.884,
+      "peak_family_rss_bytes": 432758784,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "refuses missing source checkpoint atomically"
+      ],
+      "passing_tests": [
+        "restores original native IDs and complete source records without debugger reads",
+        "refuses foreign flow checkpoint atomically",
+        "refuses stale generation checkpoint atomically",
+        "refuses changed content checkpoint atomically",
+        "refuses ordinary bundle checkpoint atomically",
+        "refuses checkpoint and restore during an admitted observation"
+      ],
+      "output_sha256": "0870bc601bee3f8e65d349e74da86ae37b7934a05991e409a6c4205fc14ce163",
+      "native_report_sha256": "2a81493cfd808195afd78d4379ef5415442041b79bac8526b34bdadbd0c8e02e",
+      "mutated_source": "src/application/DebuggerCheckpoint.ts",
+      "edits": [
+        {
+          "old": "records.some((record) => record.evidence_links.some((id) => !ids.has(id)))",
+          "new": "false",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "checkpoint_original_records_omitted",
+      "kind": "application",
+      "command": [
+        "/home/awkwardly/Projects/modified_source/pentagi/.s45-work/toolchains/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "services",
+        "--maxWorkers",
+        "1",
+        "src/application/DebuggerCheckpoint.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 0.941,
+      "peak_family_rss_bytes": 436629504,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "restores original native IDs and complete source records without debugger reads",
+        "refuses foreign flow checkpoint atomically",
+        "refuses stale generation checkpoint atomically",
+        "refuses changed content checkpoint atomically",
+        "refuses missing source checkpoint atomically",
+        "refuses ordinary bundle checkpoint atomically",
+        "refuses checkpoint and restore during an admitted observation"
+      ],
+      "passing_tests": [],
+      "output_sha256": "0870bc601bee3f8e65d349e74da86ae37b7934a05991e409a6c4205fc14ce163",
+      "native_report_sha256": "2ece543040bfbeb60a4bb4fb433b9703999fe4fc0d4891408b8f31d19ec745b7",
+      "mutated_source": "src/application/DebuggerCheckpoint.ts",
+      "edits": [
+        {
+          "old": "createImmutableEvidenceBundle([...records, scope], [])",
+          "new": "createImmutableEvidenceBundle([scope], [])",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "nonfresh_restore_allowed",
+      "kind": "application",
+      "command": [
+        "/home/awkwardly/Projects/modified_source/pentagi/.s45-work/toolchains/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "services",
+        "--maxWorkers",
+        "1",
+        "src/application/DebuggerCheckpoint.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 0.898,
+      "peak_family_rss_bytes": 437121024,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "restores original native IDs and complete source records without debugger reads"
+      ],
+      "passing_tests": [
+        "refuses foreign flow checkpoint atomically",
+        "refuses stale generation checkpoint atomically",
+        "refuses changed content checkpoint atomically",
+        "refuses missing source checkpoint atomically",
+        "refuses ordinary bundle checkpoint atomically",
+        "refuses checkpoint and restore during an admitted observation"
+      ],
+      "output_sha256": "0870bc601bee3f8e65d349e74da86ae37b7934a05991e409a6c4205fc14ce163",
+      "native_report_sha256": "911b9f511bc293e7a465a27a80eab2185abb4c29eaa5da0a3dd9e7d75aca0b07",
+      "mutated_source": "src/application/DebuggerObservationService.ts",
+      "edits": [
+        {
+          "old": "if (this.#used || this.#active !== 0)",
+          "new": "if (this.#active !== 0)",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "active_checkpoint_allowed",
+      "kind": "application",
+      "command": [
+        "/home/awkwardly/Projects/modified_source/pentagi/.s45-work/toolchains/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "services",
+        "--maxWorkers",
+        "1",
+        "src/application/DebuggerCheckpoint.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 0.894,
+      "peak_family_rss_bytes": 437649408,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "refuses checkpoint and restore during an admitted observation"
+      ],
+      "passing_tests": [
+        "restores original native IDs and complete source records without debugger reads",
+        "refuses foreign flow checkpoint atomically",
+        "refuses stale generation checkpoint atomically",
+        "refuses changed content checkpoint atomically",
+        "refuses missing source checkpoint atomically",
+        "refuses ordinary bundle checkpoint atomically"
+      ],
+      "output_sha256": "0870bc601bee3f8e65d349e74da86ae37b7934a05991e409a6c4205fc14ce163",
+      "native_report_sha256": "806ed948d3d417dbadc2dccd671bee0b6a0c5d3f387187009d93a8e29b47d96e",
+      "mutated_source": "src/application/DebuggerObservationService.ts",
+      "edits": [
+        {
+          "old": "if (this.#active !== 0)",
+          "new": "if (false && this.#active !== 0)",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "startup_not_cancelled",
+      "kind": "runtime",
+      "command": [
+        "/home/awkwardly/Projects/modified_source/pentagi/.s45-work/toolchains/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "adapters",
+        "--maxWorkers",
+        "1",
+        "src/main/DebuggerObservationRuntime.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 8.26,
+      "peak_family_rss_bytes": 800415744,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "fixed-owner debugger runtime closes during a held late handshake without acquiring a listener or replaying startup"
+      ],
+      "passing_tests": [
+        "fixed-owner debugger runtime retains references across session replacement and denies stale or foreign access",
+        "fixed-owner debugger runtime retains partial module observations during handover and ignores a late final reply",
+        "fixed-owner debugger runtime retains partial module observations during shutdown and ignores a late final reply",
+        "fixed-owner debugger runtime refuses foreign flow restore before downstream initialization",
+        "fixed-owner debugger runtime refuses stale generation restore before downstream initialization",
+        "fixed-owner debugger runtime refuses changed content restore before downstream initialization",
+        "fixed-owner debugger runtime refuses public file restore before downstream initialization",
+        "fixed-owner debugger runtime refuses symlink restore before downstream initialization",
+        "fixed-owner debugger runtime refuses missing restore before downstream initialization",
+        "fixed-owner debugger runtime retains publication and completed peers across mixed cleanup failures and explicit retries",
+        "fixed-owner debugger runtime preserves a published checkpoint when cancellation arrives inside final file cleanup",
+        "preserves original records after checkpoint overwrite refusal and retries only the selected publication",
+        "retains records on cancellation before publication and completes an explicit close retry"
+      ],
+      "output_sha256": "0870bc601bee3f8e65d349e74da86ae37b7934a05991e409a6c4205fc14ce163",
+      "native_report_sha256": "9400f9d7bdb2dc1a26ee85cd063d630d95a37250e1a1ef79b5ed7a0c6d7bdc3c",
+      "mutated_source": "src/main/DebuggerObservationRuntime.ts",
+      "edits": [
+        {
+          "old": "this.#lifetime.abort(OwnerCancellation.ownerClosed);",
+          "new": "void 0;",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "request_drain_skipped",
+      "kind": "runtime",
+      "command": [
+        "/home/awkwardly/Projects/modified_source/pentagi/.s45-work/toolchains/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "adapters",
+        "--maxWorkers",
+        "1",
+        "src/main/DebuggerObservationRuntime.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 3.111,
+      "peak_family_rss_bytes": 801968128,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "fixed-owner debugger runtime retains partial module observations during shutdown and ignores a late final reply"
+      ],
+      "passing_tests": [
+        "fixed-owner debugger runtime retains references across session replacement and denies stale or foreign access",
+        "fixed-owner debugger runtime closes during a held late handshake without acquiring a listener or replaying startup",
+        "fixed-owner debugger runtime retains partial module observations during handover and ignores a late final reply",
+        "fixed-owner debugger runtime refuses foreign flow restore before downstream initialization",
+        "fixed-owner debugger runtime refuses stale generation restore before downstream initialization",
+        "fixed-owner debugger runtime refuses changed content restore before downstream initialization",
+        "fixed-owner debugger runtime refuses public file restore before downstream initialization",
+        "fixed-owner debugger runtime refuses symlink restore before downstream initialization",
+        "fixed-owner debugger runtime refuses missing restore before downstream initialization",
+        "fixed-owner debugger runtime retains publication and completed peers across mixed cleanup failures and explicit retries",
+        "fixed-owner debugger runtime preserves a published checkpoint when cancellation arrives inside final file cleanup",
+        "preserves original records after checkpoint overwrite refusal and retries only the selected publication",
+        "retains records on cancellation before publication and completes an explicit close retry"
+      ],
+      "output_sha256": "0870bc601bee3f8e65d349e74da86ae37b7934a05991e409a6c4205fc14ce163",
+      "native_report_sha256": "8aee18044915f968b78c638c24e54b003bcdce5c713357d3e2c4d2da43d4c739",
+      "mutated_source": "src/main/DebuggerObservationRuntime.ts",
+      "edits": [
+        {
+          "old": "await this.#listener?.prepareShutdown();",
+          "new": "void 0;",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "public_checkpoint_accepted",
+      "kind": "runtime",
+      "command": [
+        "/home/awkwardly/Projects/modified_source/pentagi/.s45-work/toolchains/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "adapters",
+        "--maxWorkers",
+        "1",
+        "src/main/DebuggerObservationRuntime.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 3.156,
+      "peak_family_rss_bytes": 802230272,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "fixed-owner debugger runtime refuses public file restore before downstream initialization"
+      ],
+      "passing_tests": [
+        "fixed-owner debugger runtime retains references across session replacement and denies stale or foreign access",
+        "fixed-owner debugger runtime closes during a held late handshake without acquiring a listener or replaying startup",
+        "fixed-owner debugger runtime retains partial module observations during handover and ignores a late final reply",
+        "fixed-owner debugger runtime retains partial module observations during shutdown and ignores a late final reply",
+        "fixed-owner debugger runtime refuses foreign flow restore before downstream initialization",
+        "fixed-owner debugger runtime refuses stale generation restore before downstream initialization",
+        "fixed-owner debugger runtime refuses changed content restore before downstream initialization",
+        "fixed-owner debugger runtime refuses symlink restore before downstream initialization",
+        "fixed-owner debugger runtime refuses missing restore before downstream initialization",
+        "fixed-owner debugger runtime retains publication and completed peers across mixed cleanup failures and explicit retries",
+        "fixed-owner debugger runtime preserves a published checkpoint when cancellation arrives inside final file cleanup",
+        "preserves original records after checkpoint overwrite refusal and retries only the selected publication",
+        "retains records on cancellation before publication and completes an explicit close retry"
+      ],
+      "output_sha256": "0870bc601bee3f8e65d349e74da86ae37b7934a05991e409a6c4205fc14ce163",
+      "native_report_sha256": "611580983bb45009280e61937d08c71fc5f97163ba903330349bad6621c0083f",
+      "mutated_source": "src/main/DebuggerObservationRuntime.ts",
+      "edits": [
+        {
+          "old": "(info.mode & 0o077) !== 0",
+          "new": "false",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "published_receipt_lost_after_cleanup_failure",
+      "kind": "runtime",
+      "command": [
+        "/home/awkwardly/Projects/modified_source/pentagi/.s45-work/toolchains/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "adapters",
+        "--maxWorkers",
+        "1",
+        "src/main/DebuggerObservationRuntime.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 3.053,
+      "peak_family_rss_bytes": 807194624,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "fixed-owner debugger runtime retains publication and completed peers across mixed cleanup failures and explicit retries"
+      ],
+      "passing_tests": [
+        "fixed-owner debugger runtime retains references across session replacement and denies stale or foreign access",
+        "fixed-owner debugger runtime closes during a held late handshake without acquiring a listener or replaying startup",
+        "fixed-owner debugger runtime retains partial module observations during handover and ignores a late final reply",
+        "fixed-owner debugger runtime retains partial module observations during shutdown and ignores a late final reply",
+        "fixed-owner debugger runtime refuses foreign flow restore before downstream initialization",
+        "fixed-owner debugger runtime refuses stale generation restore before downstream initialization",
+        "fixed-owner debugger runtime refuses changed content restore before downstream initialization",
+        "fixed-owner debugger runtime refuses public file restore before downstream initialization",
+        "fixed-owner debugger runtime refuses symlink restore before downstream initialization",
+        "fixed-owner debugger runtime refuses missing restore before downstream initialization",
+        "fixed-owner debugger runtime preserves a published checkpoint when cancellation arrives inside final file cleanup",
+        "preserves original records after checkpoint overwrite refusal and retries only the selected publication",
+        "retains records on cancellation before publication and completes an explicit close retry"
+      ],
+      "output_sha256": "0870bc601bee3f8e65d349e74da86ae37b7934a05991e409a6c4205fc14ce163",
+      "native_report_sha256": "6c0b3f73e082c7e4c41b962f52b6497be05c201a11c4da81c8d731bba3a82130",
+      "mutated_source": "src/main/DebuggerObservationRuntime.ts",
+      "edits": [
+        {
+          "old": "this.#published = {\n              path: this.#checkpointPlan.path,\n              bytes: saved.error.published.bytes,\n            };",
+          "new": "this.#published = undefined;",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "completed_peers_closed_again",
+      "kind": "runtime",
+      "command": [
+        "/home/awkwardly/Projects/modified_source/pentagi/.s45-work/toolchains/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "adapters",
+        "--maxWorkers",
+        "1",
+        "src/main/DebuggerObservationRuntime.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 3.104,
+      "peak_family_rss_bytes": 805683200,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "fixed-owner debugger runtime retains publication and completed peers across mixed cleanup failures and explicit retries"
+      ],
+      "passing_tests": [
+        "fixed-owner debugger runtime retains references across session replacement and denies stale or foreign access",
+        "fixed-owner debugger runtime closes during a held late handshake without acquiring a listener or replaying startup",
+        "fixed-owner debugger runtime retains partial module observations during handover and ignores a late final reply",
+        "fixed-owner debugger runtime retains partial module observations during shutdown and ignores a late final reply",
+        "fixed-owner debugger runtime refuses foreign flow restore before downstream initialization",
+        "fixed-owner debugger runtime refuses stale generation restore before downstream initialization",
+        "fixed-owner debugger runtime refuses changed content restore before downstream initialization",
+        "fixed-owner debugger runtime refuses public file restore before downstream initialization",
+        "fixed-owner debugger runtime refuses symlink restore before downstream initialization",
+        "fixed-owner debugger runtime refuses missing restore before downstream initialization",
+        "fixed-owner debugger runtime preserves a published checkpoint when cancellation arrives inside final file cleanup",
+        "preserves original records after checkpoint overwrite refusal and retries only the selected publication",
+        "retains records on cancellation before publication and completes an explicit close retry"
+      ],
+      "output_sha256": "0870bc601bee3f8e65d349e74da86ae37b7934a05991e409a6c4205fc14ce163",
+      "native_report_sha256": "f876e84af222f0ab865339e42b05d14f26d20f85fe697380ceced82e9fe317db",
+      "mutated_source": "src/main/DebuggerObservationRuntime.ts",
+      "edits": [
+        {
+          "old": "if (complete) return;",
+          "new": "void complete;",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "receipt_snapshot_aliases_owner",
+      "kind": "runtime",
+      "command": [
+        "/home/awkwardly/Projects/modified_source/pentagi/.s45-work/toolchains/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "adapters",
+        "--maxWorkers",
+        "1",
+        "src/main/DebuggerObservationRuntime.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 3.119,
+      "peak_family_rss_bytes": 800800768,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "fixed-owner debugger runtime retains publication and completed peers across mixed cleanup failures and explicit retries"
+      ],
+      "passing_tests": [
+        "fixed-owner debugger runtime retains references across session replacement and denies stale or foreign access",
+        "fixed-owner debugger runtime closes during a held late handshake without acquiring a listener or replaying startup",
+        "fixed-owner debugger runtime retains partial module observations during handover and ignores a late final reply",
+        "fixed-owner debugger runtime retains partial module observations during shutdown and ignores a late final reply",
+        "fixed-owner debugger runtime refuses foreign flow restore before downstream initialization",
+        "fixed-owner debugger runtime refuses stale generation restore before downstream initialization",
+        "fixed-owner debugger runtime refuses changed content restore before downstream initialization",
+        "fixed-owner debugger runtime refuses public file restore before downstream initialization",
+        "fixed-owner debugger runtime refuses symlink restore before downstream initialization",
+        "fixed-owner debugger runtime refuses missing restore before downstream initialization",
+        "fixed-owner debugger runtime preserves a published checkpoint when cancellation arrives inside final file cleanup",
+        "preserves original records after checkpoint overwrite refusal and retries only the selected publication",
+        "retains records on cancellation before publication and completes an explicit close retry"
+      ],
+      "output_sha256": "0870bc601bee3f8e65d349e74da86ae37b7934a05991e409a6c4205fc14ce163",
+      "native_report_sha256": "fff819b3587b17c3bdeec18e0a12edfa78667d8fd4aad0dcf7a4109fdb42b35c",
+      "mutated_source": "src/main/DebuggerObservationRuntime.ts",
+      "edits": [
+        {
+          "old": "checkpoint: this.#published === undefined ? null : { ...this.#published }",
+          "new": "checkpoint: this.#published ?? null",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "checkpoint_publication_skipped",
+      "kind": "runtime",
+      "command": [
+        "/home/awkwardly/Projects/modified_source/pentagi/.s45-work/toolchains/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "adapters",
+        "--maxWorkers",
+        "1",
+        "src/main/DebuggerObservationRuntime.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 2.987,
+      "peak_family_rss_bytes": 803467264,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "fixed-owner debugger runtime retains partial module observations during handover and ignores a late final reply",
+        "fixed-owner debugger runtime retains partial module observations during shutdown and ignores a late final reply",
+        "fixed-owner debugger runtime refuses foreign flow restore before downstream initialization",
+        "fixed-owner debugger runtime refuses stale generation restore before downstream initialization",
+        "fixed-owner debugger runtime refuses changed content restore before downstream initialization",
+        "fixed-owner debugger runtime refuses public file restore before downstream initialization",
+        "fixed-owner debugger runtime retains publication and completed peers across mixed cleanup failures and explicit retries",
+        "fixed-owner debugger runtime preserves a published checkpoint when cancellation arrives inside final file cleanup",
+        "preserves original records after checkpoint overwrite refusal and retries only the selected publication",
+        "retains records on cancellation before publication and completes an explicit close retry"
+      ],
+      "passing_tests": [
+        "fixed-owner debugger runtime retains references across session replacement and denies stale or foreign access",
+        "fixed-owner debugger runtime closes during a held late handshake without acquiring a listener or replaying startup",
+        "fixed-owner debugger runtime refuses symlink restore before downstream initialization",
+        "fixed-owner debugger runtime refuses missing restore before downstream initialization"
+      ],
+      "output_sha256": "0870bc601bee3f8e65d349e74da86ae37b7934a05991e409a6c4205fc14ce163",
+      "native_report_sha256": "69011d97bc4d0d37944356e174c267f73092df943d920dbae951cefe3742f681",
+      "mutated_source": "src/main/DebuggerObservationRuntime.ts",
+      "edits": [
+        {
+          "old": "if (this.#checkpointPlan !== undefined && this.#published === undefined)",
+          "new": "if (false && this.#checkpointPlan !== undefined && this.#published === undefined)",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "file_scope_sealed_after_failed_save",
+      "kind": "runtime",
+      "command": [
+        "/home/awkwardly/Projects/modified_source/pentagi/.s45-work/toolchains/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "adapters",
+        "--maxWorkers",
+        "1",
+        "src/main/DebuggerObservationRuntime.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 3.042,
+      "peak_family_rss_bytes": 794681344,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "fixed-owner debugger runtime retains publication and completed peers across mixed cleanup failures and explicit retries",
+        "fixed-owner debugger runtime preserves a published checkpoint when cancellation arrives inside final file cleanup",
+        "preserves original records after checkpoint overwrite refusal and retries only the selected publication",
+        "retains records on cancellation before publication and completes an explicit close retry"
+      ],
+      "passing_tests": [
+        "fixed-owner debugger runtime retains references across session replacement and denies stale or foreign access",
+        "fixed-owner debugger runtime closes during a held late handshake without acquiring a listener or replaying startup",
+        "fixed-owner debugger runtime retains partial module observations during handover and ignores a late final reply",
+        "fixed-owner debugger runtime retains partial module observations during shutdown and ignores a late final reply",
+        "fixed-owner debugger runtime refuses foreign flow restore before downstream initialization",
+        "fixed-owner debugger runtime refuses stale generation restore before downstream initialization",
+        "fixed-owner debugger runtime refuses changed content restore before downstream initialization",
+        "fixed-owner debugger runtime refuses public file restore before downstream initialization",
+        "fixed-owner debugger runtime refuses symlink restore before downstream initialization",
+        "fixed-owner debugger runtime refuses missing restore before downstream initialization"
+      ],
+      "output_sha256": "0870bc601bee3f8e65d349e74da86ae37b7934a05991e409a6c4205fc14ce163",
+      "native_report_sha256": "c3fc28cca79014cb8e4e26bf772471f9d38da4cb86c8c1c467fcd01b96b1cc90",
+      "mutated_source": "src/main/DebuggerObservationRuntime.ts",
+      "edits": [
+        {
+          "old": "if (!checkpointFailed)",
+          "new": "if (true)",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "checkpoint_selection_not_enforced",
+      "kind": "runtime",
+      "command": [
+        "/home/awkwardly/Projects/modified_source/pentagi/.s45-work/toolchains/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "adapters",
+        "--maxWorkers",
+        "1",
+        "src/main/DebuggerObservationRuntime.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 3.104,
+      "peak_family_rss_bytes": 797900800,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "preserves original records after checkpoint overwrite refusal and retries only the selected publication"
+      ],
+      "passing_tests": [
+        "fixed-owner debugger runtime retains references across session replacement and denies stale or foreign access",
+        "fixed-owner debugger runtime closes during a held late handshake without acquiring a listener or replaying startup",
+        "fixed-owner debugger runtime retains partial module observations during handover and ignores a late final reply",
+        "fixed-owner debugger runtime retains partial module observations during shutdown and ignores a late final reply",
+        "fixed-owner debugger runtime refuses foreign flow restore before downstream initialization",
+        "fixed-owner debugger runtime refuses stale generation restore before downstream initialization",
+        "fixed-owner debugger runtime refuses changed content restore before downstream initialization",
+        "fixed-owner debugger runtime refuses public file restore before downstream initialization",
+        "fixed-owner debugger runtime refuses symlink restore before downstream initialization",
+        "fixed-owner debugger runtime refuses missing restore before downstream initialization",
+        "fixed-owner debugger runtime retains publication and completed peers across mixed cleanup failures and explicit retries",
+        "fixed-owner debugger runtime preserves a published checkpoint when cancellation arrives inside final file cleanup",
+        "retains records on cancellation before publication and completes an explicit close retry"
+      ],
+      "output_sha256": "0870bc601bee3f8e65d349e74da86ae37b7934a05991e409a6c4205fc14ce163",
+      "native_report_sha256": "88ad5a0503a67f272cb15afb859f0dba80932b49d050905fa441aedfbc453f96",
+      "mutated_source": "src/main/DebuggerObservationRuntime.ts",
+      "edits": [
+        {
+          "old": "selected !== undefined &&",
+          "new": "false && selected !== undefined &&",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "closed_state_promoted",
+      "kind": "runtime",
+      "command": [
+        "/home/awkwardly/Projects/modified_source/pentagi/.s45-work/toolchains/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "adapters",
+        "--maxWorkers",
+        "1",
+        "src/main/DebuggerObservationRuntime.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 3.172,
+      "peak_family_rss_bytes": 805380096,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "fixed-owner debugger runtime retains publication and completed peers across mixed cleanup failures and explicit retries",
+        "fixed-owner debugger runtime preserves a published checkpoint when cancellation arrives inside final file cleanup",
+        "preserves original records after checkpoint overwrite refusal and retries only the selected publication",
+        "retains records on cancellation before publication and completes an explicit close retry"
+      ],
+      "passing_tests": [
+        "fixed-owner debugger runtime retains references across session replacement and denies stale or foreign access",
+        "fixed-owner debugger runtime closes during a held late handshake without acquiring a listener or replaying startup",
+        "fixed-owner debugger runtime retains partial module observations during handover and ignores a late final reply",
+        "fixed-owner debugger runtime retains partial module observations during shutdown and ignores a late final reply",
+        "fixed-owner debugger runtime refuses foreign flow restore before downstream initialization",
+        "fixed-owner debugger runtime refuses stale generation restore before downstream initialization",
+        "fixed-owner debugger runtime refuses changed content restore before downstream initialization",
+        "fixed-owner debugger runtime refuses public file restore before downstream initialization",
+        "fixed-owner debugger runtime refuses symlink restore before downstream initialization",
+        "fixed-owner debugger runtime refuses missing restore before downstream initialization"
+      ],
+      "output_sha256": "0870bc601bee3f8e65d349e74da86ae37b7934a05991e409a6c4205fc14ce163",
+      "native_report_sha256": "3cbf807343aebc783a442a0b3b4232a144ff22da664c065fcbc6474844a9f2c4",
+      "mutated_source": "src/main/DebuggerObservationRuntime.ts",
+      "edits": [
+        {
+          "old": "this.#closed =\n      this.#prepared",
+          "new": "this.#closed = true ||\n      this.#prepared",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "finalization_cancellation_ignored",
+      "kind": "runtime",
+      "command": [
+        "/home/awkwardly/Projects/modified_source/pentagi/.s45-work/toolchains/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "adapters",
+        "--maxWorkers",
+        "1",
+        "src/main/DebuggerObservationRuntime.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 3.189,
+      "peak_family_rss_bytes": 797372416,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "fixed-owner debugger runtime preserves a published checkpoint when cancellation arrives inside final file cleanup"
+      ],
+      "passing_tests": [
+        "fixed-owner debugger runtime retains references across session replacement and denies stale or foreign access",
+        "fixed-owner debugger runtime closes during a held late handshake without acquiring a listener or replaying startup",
+        "fixed-owner debugger runtime retains partial module observations during handover and ignores a late final reply",
+        "fixed-owner debugger runtime retains partial module observations during shutdown and ignores a late final reply",
+        "fixed-owner debugger runtime refuses foreign flow restore before downstream initialization",
+        "fixed-owner debugger runtime refuses stale generation restore before downstream initialization",
+        "fixed-owner debugger runtime refuses changed content restore before downstream initialization",
+        "fixed-owner debugger runtime refuses public file restore before downstream initialization",
+        "fixed-owner debugger runtime refuses symlink restore before downstream initialization",
+        "fixed-owner debugger runtime refuses missing restore before downstream initialization",
+        "fixed-owner debugger runtime retains publication and completed peers across mixed cleanup failures and explicit retries",
+        "preserves original records after checkpoint overwrite refusal and retries only the selected publication",
+        "retains records on cancellation before publication and completes an explicit close retry"
+      ],
+      "output_sha256": "0870bc601bee3f8e65d349e74da86ae37b7934a05991e409a6c4205fc14ce163",
+      "native_report_sha256": "d868906f41ce13a6afc66cc55504a719689b0a74a78caca107caa796285ecec7",
+      "mutated_source": "src/main/DebuggerObservationRuntime.ts",
+      "edits": [
+        {
+          "old": "if (signal?.aborted)",
+          "new": "if (false && signal?.aborted)",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "resource_recovery_names_hidden_tool",
+      "kind": "resource",
+      "command": [
+        "/home/awkwardly/Projects/modified_source/pentagi/.s45-work/toolchains/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "adapters",
+        "--maxWorkers",
+        "1",
+        "src/server/retainedEvidenceResource.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 2.891,
+      "peak_family_rss_bytes": 788217856,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "offers an advertised exact reader when the debugger resource exceeds one response"
+      ],
+      "passing_tests": [
+        "retains the native resource recovery for callers using the default catalog"
+      ],
+      "output_sha256": "0870bc601bee3f8e65d349e74da86ae37b7934a05991e409a6c4205fc14ce163",
+      "native_report_sha256": "b61e14a38ee94dfbd76d414a192042493874177fb20b71093c2907348e73a00a",
+      "mutated_source": "src/server/retainedEvidenceResource.ts",
+      "edits": [
+        {
+          "old": "recovery?.page(evidenceId) ?? pagingCall(evidenceId)",
+          "new": "pagingCall(evidenceId)",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "resource_recovery_detached_from_owner",
+      "kind": "resource",
+      "command": [
+        "/home/awkwardly/Projects/modified_source/pentagi/.s45-work/toolchains/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "adapters",
+        "--maxWorkers",
+        "1",
+        "src/server/retainedEvidenceResource.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 2.851,
+      "peak_family_rss_bytes": 784523264,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "offers an advertised exact reader when the debugger resource exceeds one response"
+      ],
+      "passing_tests": [
+        "retains the native resource recovery for callers using the default catalog"
+      ],
+      "output_sha256": "0870bc601bee3f8e65d349e74da86ae37b7934a05991e409a6c4205fc14ce163",
+      "native_report_sha256": "5895e6185ac5abe3fcc523d569fdec09d2b31c985d78af986a4b6e80e04a388a",
+      "mutated_source": "src/server/EvidenceMcpServerCore.ts",
+      "edits": [
+        {
+          "old": "this.evidenceResourceRecovery = recovery",
+          "new": "this.evidenceResourceRecovery = undefined",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "compiled_checkpoint_originals_omitted",
+      "kind": "compiled",
+      "command": [
+        "/home/awkwardly/Projects/modified_source/pentagi/.s45-work/toolchains/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "mcp-boundary",
+        "--maxWorkers",
+        "1",
+        "tests/boundary/mcp/debuggerLifecycle.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 3.673,
+      "peak_family_rss_bytes": 624893952,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "restores original references in a fresh compiled process without repeating debugger reads"
+      ],
+      "passing_tests": [],
+      "output_sha256": "0870bc601bee3f8e65d349e74da86ae37b7934a05991e409a6c4205fc14ce163",
+      "native_report_sha256": "6de1c44d8b3d650ddd20060d8ea501efc321ebbec4d773c66c5b03422ad138dd",
+      "mutated_source": "dist/application/DebuggerCheckpoint.js",
+      "edits": [
+        {
+          "old": "createImmutableEvidenceBundle([...records, scope], [])",
+          "new": "createImmutableEvidenceBundle([scope], [])",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "compiled_startup_observes_without_request",
+      "kind": "compiled",
+      "command": [
+        "/home/awkwardly/Projects/modified_source/pentagi/.s45-work/toolchains/node-v24.22.1-linux-x64/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--project",
+        "mcp-boundary",
+        "--maxWorkers",
+        "1",
+        "tests/boundary/mcp/debuggerLifecycle.test.ts",
+        "--reporter=json"
+      ],
+      "returncode": 1,
+      "seconds": 3.592,
+      "peak_family_rss_bytes": 613466112,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "restores original references in a fresh compiled process without repeating debugger reads"
+      ],
+      "passing_tests": [],
+      "output_sha256": "0870bc601bee3f8e65d349e74da86ae37b7934a05991e409a6c4205fc14ce163",
+      "native_report_sha256": "f44a2ddf97f9e99161228a29361e0bf5882d4826b18e51d41c742d14dc7e584b",
+      "mutated_source": "dist/main/DebuggerObservationRuntime.js",
+      "edits": [
+        {
+          "old": "const connected = await this.port.connect(joined);",
+          "new": "const connected = await this.port.connect(joined); await this.#service.status();",
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "name": "lifecycle_profile_revision_changed",
+      "kind": "go",
+      "command": [
+        "/home/awkwardly/Projects/modified_source/pentagi/.s45-work/toolchains/go/bin/go",
+        "test",
+        "-p",
+        "1",
+        "-race",
+        "-json",
+        "-count=1",
+        "-timeout=40s",
+        "-run",
+        "TestProfile_",
+        "./internal/reaqual"
+      ],
+      "returncode": 1,
+      "seconds": 0.729,
+      "peak_family_rss_bytes": 214876160,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "TestProfile_PinnedProfile_PreservesIndependentInputsAndCopies"
+      ],
+      "passing_tests": [
+        "TestProfile_VerifyInputs_RefusesDriftAndCancellation/valid",
+        "TestProfile_VerifyInputs_RefusesDriftAndCancellation/missing",
+        "TestProfile_VerifyInputs_RefusesDriftAndCancellation/changed",
+        "TestProfile_VerifyInputs_RefusesDriftAndCancellation/symlink",
+        "TestProfile_VerifyInputs_RefusesDriftAndCancellation/relative",
+        "TestProfile_VerifyInputs_RefusesDriftAndCancellation/cancelled",
+        "TestProfile_VerifyInputs_RefusesDriftAndCancellation/tree_valid",
+        "TestProfile_VerifyInputs_RefusesDriftAndCancellation/tree_changed",
+        "TestProfile_VerifyInputs_RefusesDriftAndCancellation/tree_extra",
+        "TestProfile_VerifyInputs_RefusesDriftAndCancellation"
+      ],
+      "output_sha256": "d42382a7c6b5af87e4b7af015b507e5aadc302d9bd0ed5c93b998f006de6a230",
+      "native_report_sha256": null,
+      "mutated_source": "internal/reaqual/testdata/lifecycle-profile.json",
+      "edits": [
+        {
+          "old": "+ debugger-lifecycle-v1",
+          "new": "+ debugger-lifecycle-v2",
+          "sites": 1
+        }
+      ]
+    }
+  ],
+  "application_baseline": {
+    "name": "application_baseline",
+    "kind": "application",
+    "command": [
+      "/home/awkwardly/Projects/modified_source/pentagi/.s45-work/toolchains/node-v24.22.1-linux-x64/bin/node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "--project",
+      "services",
+      "--maxWorkers",
+      "1",
+      "src/application/DebuggerCheckpoint.test.ts",
+      "--reporter=json"
+    ],
+    "returncode": 0,
+    "seconds": 1.467,
+    "peak_family_rss_bytes": 512454656,
+    "limit_exceeded": null,
+    "failing_tests": [],
+    "passing_tests": [
+      "restores original native IDs and complete source records without debugger reads",
+      "refuses foreign flow checkpoint atomically",
+      "refuses stale generation checkpoint atomically",
+      "refuses changed content checkpoint atomically",
+      "refuses missing source checkpoint atomically",
+      "refuses ordinary bundle checkpoint atomically",
+      "refuses checkpoint and restore during an admitted observation"
+    ],
+    "output_sha256": "0870bc601bee3f8e65d349e74da86ae37b7934a05991e409a6c4205fc14ce163",
+    "native_report_sha256": "cb6141917ca235afd062a07cfd24d637240f037366b0d2e84a3487019802ea6a"
+  },
+  "runtime_baseline": {
+    "name": "runtime_baseline",
+    "kind": "runtime",
+    "command": [
+      "/home/awkwardly/Projects/modified_source/pentagi/.s45-work/toolchains/node-v24.22.1-linux-x64/bin/node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "--project",
+      "adapters",
+      "--maxWorkers",
+      "1",
+      "src/main/DebuggerObservationRuntime.test.ts",
+      "--reporter=json"
+    ],
+    "returncode": 0,
+    "seconds": 7.555,
+    "peak_family_rss_bytes": 961748992,
+    "limit_exceeded": null,
+    "failing_tests": [],
+    "passing_tests": [
+      "fixed-owner debugger runtime retains references across session replacement and denies stale or foreign access",
+      "fixed-owner debugger runtime closes during a held late handshake without acquiring a listener or replaying startup",
+      "fixed-owner debugger runtime retains partial module observations during handover and ignores a late final reply",
+      "fixed-owner debugger runtime retains partial module observations during shutdown and ignores a late final reply",
+      "fixed-owner debugger runtime refuses foreign flow restore before downstream initialization",
+      "fixed-owner debugger runtime refuses stale generation restore before downstream initialization",
+      "fixed-owner debugger runtime refuses changed content restore before downstream initialization",
+      "fixed-owner debugger runtime refuses public file restore before downstream initialization",
+      "fixed-owner debugger runtime refuses symlink restore before downstream initialization",
+      "fixed-owner debugger runtime refuses missing restore before downstream initialization",
+      "fixed-owner debugger runtime retains publication and completed peers across mixed cleanup failures and explicit retries",
+      "fixed-owner debugger runtime preserves a published checkpoint when cancellation arrives inside final file cleanup",
+      "preserves original records after checkpoint overwrite refusal and retries only the selected publication",
+      "retains records on cancellation before publication and completes an explicit close retry"
+    ],
+    "output_sha256": "0870bc601bee3f8e65d349e74da86ae37b7934a05991e409a6c4205fc14ce163",
+    "native_report_sha256": "6675608d8c2912c89c3644dc9e7b8aacaae265e5685a359cc3f3bb7cc3aaa0d9"
+  },
+  "resource_baseline": {
+    "name": "resource_baseline",
+    "kind": "resource",
+    "command": [
+      "/home/awkwardly/Projects/modified_source/pentagi/.s45-work/toolchains/node-v24.22.1-linux-x64/bin/node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "--project",
+      "adapters",
+      "--maxWorkers",
+      "1",
+      "src/server/retainedEvidenceResource.test.ts",
+      "--reporter=json"
+    ],
+    "returncode": 0,
+    "seconds": 3.022,
+    "peak_family_rss_bytes": 781754368,
+    "limit_exceeded": null,
+    "failing_tests": [],
+    "passing_tests": [
+      "offers an advertised exact reader when the debugger resource exceeds one response",
+      "retains the native resource recovery for callers using the default catalog"
+    ],
+    "output_sha256": "0870bc601bee3f8e65d349e74da86ae37b7934a05991e409a6c4205fc14ce163",
+    "native_report_sha256": "ef0892064a3d828582a94037159df5fcd75705ddea70ae1a77104f36b1a69339"
+  },
+  "compiled_baseline": {
+    "name": "compiled_baseline",
+    "kind": "compiled",
+    "command": [
+      "/home/awkwardly/Projects/modified_source/pentagi/.s45-work/toolchains/node-v24.22.1-linux-x64/bin/node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "--project",
+      "mcp-boundary",
+      "--maxWorkers",
+      "1",
+      "tests/boundary/mcp/debuggerLifecycle.test.ts",
+      "--reporter=json"
+    ],
+    "returncode": 0,
+    "seconds": 3.868,
+    "peak_family_rss_bytes": 679944192,
+    "limit_exceeded": null,
+    "failing_tests": [],
+    "passing_tests": [
+      "restores original references in a fresh compiled process without repeating debugger reads"
+    ],
+    "output_sha256": "0870bc601bee3f8e65d349e74da86ae37b7934a05991e409a6c4205fc14ce163",
+    "native_report_sha256": "823cd4fe5e2dd6fc462e04202a2c448d4fcb86bd79e86ee7e0608aa468e0b0e9"
+  },
+  "go_baseline": {
+    "name": "go_baseline",
+    "kind": "go",
+    "command": [
+      "/home/awkwardly/Projects/modified_source/pentagi/.s45-work/toolchains/go/bin/go",
+      "test",
+      "-p",
+      "1",
+      "-race",
+      "-json",
+      "-count=1",
+      "-timeout=40s",
+      "-run",
+      "TestProfile_",
+      "./internal/reaqual"
+    ],
+    "returncode": 0,
+    "seconds": 2.216,
+    "peak_family_rss_bytes": 219279360,
+    "limit_exceeded": null,
+    "failing_tests": [],
+    "passing_tests": [
+      "TestProfile_PinnedProfile_PreservesIndependentInputsAndCopies",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/valid",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/missing",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/changed",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/symlink",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/relative",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/cancelled",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/tree_valid",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/tree_changed",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/tree_extra",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation"
+    ],
+    "output_sha256": "1cb8b629e600ca31e7c1cd7a70f26822ef05bf4756508f65d62e417841e0c875",
+    "native_report_sha256": null
+  },
+  "application_restored": {
+    "name": "application_restored",
+    "kind": "application",
+    "command": [
+      "/home/awkwardly/Projects/modified_source/pentagi/.s45-work/toolchains/node-v24.22.1-linux-x64/bin/node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "--project",
+      "services",
+      "--maxWorkers",
+      "1",
+      "src/application/DebuggerCheckpoint.test.ts",
+      "--reporter=json"
+    ],
+    "returncode": 0,
+    "seconds": 0.944,
+    "peak_family_rss_bytes": 428113920,
+    "limit_exceeded": null,
+    "failing_tests": [],
+    "passing_tests": [
+      "restores original native IDs and complete source records without debugger reads",
+      "refuses foreign flow checkpoint atomically",
+      "refuses stale generation checkpoint atomically",
+      "refuses changed content checkpoint atomically",
+      "refuses missing source checkpoint atomically",
+      "refuses ordinary bundle checkpoint atomically",
+      "refuses checkpoint and restore during an admitted observation"
+    ],
+    "output_sha256": "0870bc601bee3f8e65d349e74da86ae37b7934a05991e409a6c4205fc14ce163",
+    "native_report_sha256": "3eac287e894b518e562fc93c3713e0f87e322f6a6e2e939e317a7329293d5052"
+  },
+  "runtime_restored": {
+    "name": "runtime_restored",
+    "kind": "runtime",
+    "command": [
+      "/home/awkwardly/Projects/modified_source/pentagi/.s45-work/toolchains/node-v24.22.1-linux-x64/bin/node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "--project",
+      "adapters",
+      "--maxWorkers",
+      "1",
+      "src/main/DebuggerObservationRuntime.test.ts",
+      "--reporter=json"
+    ],
+    "returncode": 0,
+    "seconds": 3.104,
+    "peak_family_rss_bytes": 793632768,
+    "limit_exceeded": null,
+    "failing_tests": [],
+    "passing_tests": [
+      "fixed-owner debugger runtime retains references across session replacement and denies stale or foreign access",
+      "fixed-owner debugger runtime closes during a held late handshake without acquiring a listener or replaying startup",
+      "fixed-owner debugger runtime retains partial module observations during handover and ignores a late final reply",
+      "fixed-owner debugger runtime retains partial module observations during shutdown and ignores a late final reply",
+      "fixed-owner debugger runtime refuses foreign flow restore before downstream initialization",
+      "fixed-owner debugger runtime refuses stale generation restore before downstream initialization",
+      "fixed-owner debugger runtime refuses changed content restore before downstream initialization",
+      "fixed-owner debugger runtime refuses public file restore before downstream initialization",
+      "fixed-owner debugger runtime refuses symlink restore before downstream initialization",
+      "fixed-owner debugger runtime refuses missing restore before downstream initialization",
+      "fixed-owner debugger runtime retains publication and completed peers across mixed cleanup failures and explicit retries",
+      "fixed-owner debugger runtime preserves a published checkpoint when cancellation arrives inside final file cleanup",
+      "preserves original records after checkpoint overwrite refusal and retries only the selected publication",
+      "retains records on cancellation before publication and completes an explicit close retry"
+    ],
+    "output_sha256": "0870bc601bee3f8e65d349e74da86ae37b7934a05991e409a6c4205fc14ce163",
+    "native_report_sha256": "809e2021228da5dba2ce43c5f5ad7f34fbf35efdb99c079f89ed171b25faf3f6"
+  },
+  "resource_restored": {
+    "name": "resource_restored",
+    "kind": "resource",
+    "command": [
+      "/home/awkwardly/Projects/modified_source/pentagi/.s45-work/toolchains/node-v24.22.1-linux-x64/bin/node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "--project",
+      "adapters",
+      "--maxWorkers",
+      "1",
+      "src/server/retainedEvidenceResource.test.ts",
+      "--reporter=json"
+    ],
+    "returncode": 0,
+    "seconds": 2.938,
+    "peak_family_rss_bytes": 788123648,
+    "limit_exceeded": null,
+    "failing_tests": [],
+    "passing_tests": [
+      "offers an advertised exact reader when the debugger resource exceeds one response",
+      "retains the native resource recovery for callers using the default catalog"
+    ],
+    "output_sha256": "0870bc601bee3f8e65d349e74da86ae37b7934a05991e409a6c4205fc14ce163",
+    "native_report_sha256": "bd0390af34515d497f51c6cc613bb69453f75978526c071507de0617e40f5e98"
+  },
+  "compiled_restored": {
+    "name": "compiled_restored",
+    "kind": "compiled",
+    "command": [
+      "/home/awkwardly/Projects/modified_source/pentagi/.s45-work/toolchains/node-v24.22.1-linux-x64/bin/node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "--project",
+      "mcp-boundary",
+      "--maxWorkers",
+      "1",
+      "tests/boundary/mcp/debuggerLifecycle.test.ts",
+      "--reporter=json"
+    ],
+    "returncode": 0,
+    "seconds": 3.775,
+    "peak_family_rss_bytes": 627335168,
+    "limit_exceeded": null,
+    "failing_tests": [],
+    "passing_tests": [
+      "restores original references in a fresh compiled process without repeating debugger reads"
+    ],
+    "output_sha256": "0870bc601bee3f8e65d349e74da86ae37b7934a05991e409a6c4205fc14ce163",
+    "native_report_sha256": "a23a76ec94db5d49553195e1bbb5f811130b63f4f13fa0348872c5b1b497a829"
+  },
+  "go_restored": {
+    "name": "go_restored",
+    "kind": "go",
+    "command": [
+      "/home/awkwardly/Projects/modified_source/pentagi/.s45-work/toolchains/go/bin/go",
+      "test",
+      "-p",
+      "1",
+      "-race",
+      "-json",
+      "-count=1",
+      "-timeout=40s",
+      "-run",
+      "TestProfile_",
+      "./internal/reaqual"
+    ],
+    "returncode": 0,
+    "seconds": 1.38,
+    "peak_family_rss_bytes": 217366528,
+    "limit_exceeded": null,
+    "failing_tests": [],
+    "passing_tests": [
+      "TestProfile_PinnedProfile_PreservesIndependentInputsAndCopies",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/valid",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/missing",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/changed",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/symlink",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/relative",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/cancelled",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/tree_valid",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/tree_changed",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation/tree_extra",
+      "TestProfile_VerifyInputs_RefusesDriftAndCancellation"
+    ],
+    "output_sha256": "42741e84eb8bed6e3950511cab757083e07ac60356bfd56026d19fcd4ab5466e",
+    "native_report_sha256": null
+  },
+  "sources_unchanged": true,
+  "post_run_documentation_changes": {
+    "integrations/rea/README.md": {
+      "before_sha256": "4c7c59594d3a07868bb77836bf1d34653118978ca8928e64738786d91d442051",
+      "after_sha256": "7c7ec6375c064c3cfc5adc48b74ca2b346f56d51700828687b55d6305679cae9"
+    }
+  }
+}

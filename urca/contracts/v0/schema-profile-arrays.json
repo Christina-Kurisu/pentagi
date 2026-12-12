@@ -1,0 +1,37 @@
+{
+  "profile_id": "urca-schema-v1-bounded-arrays",
+  "wire_json_profile": "urca-json-v1",
+  "base_profile_sha256": "40dd8c2a24d6e1cfa20e87a4a348712291d8480cc02606c18ab7b5474f778f52",
+  "additional_schema_keywords": [
+    "items",
+    "minItems",
+    "maxItems",
+    "uniqueItems"
+  ],
+  "meaning": "Explicit schema-only extension for bounded homogeneous arrays; frozen original JSON decoding and common schemas are unchanged",
+  "allowed_keywords": [
+    "$schema",
+    "$id",
+    "$defs",
+    "$ref",
+    "type",
+    "const",
+    "enum",
+    "required",
+    "properties",
+    "additionalProperties",
+    "pattern",
+    "minLength",
+    "maxLength",
+    "minimum",
+    "maximum",
+    "allOf",
+    "anyOf",
+    "oneOf",
+    "not",
+    "items",
+    "minItems",
+    "maxItems",
+    "uniqueItems"
+  ]
+}

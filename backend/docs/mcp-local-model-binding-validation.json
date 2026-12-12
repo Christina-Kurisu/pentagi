@@ -1,0 +1,171 @@
+{
+  "recorded_at_utc": "2026-12-09T13:59:27.533745+00:00",
+  "status": {
+    "A1.3": "implemented and qualified in isolated local-lab scope",
+    "A1": "complete in isolated local-lab scope",
+    "A2_to_A8": "planned"
+  },
+  "source_sha256": {
+    "backend/cmd/pentagi/main.go": "408d56a511829d58bc18630ff4a70d5bd3bbfd3e291be090aeb28c5ac9b1268b",
+    "backend/pkg/config/config.go": "b7341ee5de408a5543ccaf6e90ce1067ba8eb72a8df72e03674317af73759ee7",
+    "backend/pkg/config/config_test.go": "4788e00cd213d64101a3fcdad0b078fb57041166696ed10a63f827781370bef9",
+    "backend/pkg/controller/mcp.go": "42949fc986967a3e04386e2c6da838dce37d924cfe960ec8a8bce177b8d5cdda",
+    "backend/pkg/controller/mcp_model.go": "c6df8ac9234a6d8be10e25d8e2af4bdc35a67514ed54490febf509fda541803f",
+    "backend/pkg/controller/mcp_model_test.go": "da8ec81c9a788f70b55bcb059daa96cfa26dffbc2006df22b12be8101a761f11",
+    "backend/pkg/controller/mcp_web.go": "e2742663a4f252fc009347ff79693d8d81d2bb43658e222c7796a610d39813a4",
+    "backend/pkg/controller/mcp_web_test.go": "779058a2e5dc63dc83139a30e786bc9ea8fba8419f6b209c695c81fea8e4acf5",
+    "backend/pkg/controller/fixtures_test.go": "71a32052434fbcc94a01b9c0bc30ab756566b09d4faa096244341a8bf56b389b",
+    "backend/pkg/providers/mcp_plan.go": "d8ac12fba09111427101cd5cf17c9f5de3366080375f7c80816066d043f3ef40",
+    "backend/pkg/providers/mcp_plan_test.go": "83757f8508df6052aeab65e1398ef3c9f575db5b96aafdda210491b9b3eb1c8d",
+    "backend/pkg/server/services/mcp_web.go": "6a73f28460215bc3c91fed2f8aec0a17301b180fe11aa37a192cfed4fd372151",
+    "backend/pkg/server/services/mcp_web_test.go": "abf969d69cf3aea67591f87ded931d828efbc054d3cc81a93e871d279527b774",
+    "backend/pkg/server/docs/docs.go": "904802a2e36fb626d156b01139e7333b8e6ed5d8d7944eb5d4b425a9127ecbe4",
+    "backend/pkg/server/docs/swagger.json": "f392d91eb7e3fe86b844a9be8c791bb2bda7be1761e862ee1313ae4a0b63f79e",
+    "backend/pkg/server/docs/swagger.yaml": "08ad173cf91d5c4d19b7cecd5e576e9513e3ff6dce13d431274305e0457d516e",
+    "frontend/src/providers/mcp-provider.tsx": "1c8c26bfa94f796c2442799fdd87a48640bab160af5bbb1861ee5a884ece08f8",
+    "frontend/src/features/flows/mcp/flow-mcp-requests.tsx": "7a7dc0e6e9d988d9200904bd1e3a65fd3734ba659efc8b9ddf6eba3c349cade9",
+    "frontend/src/features/flows/mcp/flow-mcp-requests.test.tsx": "79fab9c92eba0fb5d6f8ae73f5ea1dc11493dd7803221d5716985e0fa6451f24",
+    "frontend/e2e/tools/mcp-web-live.mjs": "913c7e2d3e32307c3157b30da4b05108e21f69f8e8ecf2ecd3003489d9d74f0f",
+    ".env.example": "b1bf1a5aabe5f803dd43934ac87ea0b8b0fa97b8a21b44b95c0f70663566f453",
+    "docker-compose.yml": "a28a6e12f5018f9c4838ab410579a8da0c67488f46c3e9eb8d9c10183a33b82e",
+    "integrations/x64dbg/docker_metadata_fixture.py": "a15662cfdf2cd08e9029350b10a6ac559fa3f712de1c3b0c0d84a77caed825d3",
+    "backend/docs/mcp-local-model-binding-mutation-runner.py": "0c760e87e8e51375c6662b3a20f19bd6b65c3e38d55890f50b0ab10a762db40c",
+    "backend/pkg/providers/localmodel/binding_test.go": "c852d01e56ee20d1a3d1c9e471ae3638e920a02969bb6eb7a696be97330698ac",
+    "backend/pkg/providers/localmodel/probe.go": "649f740e7baa4d8b5f84ee95b38a4a275102b4aedbebdf84fcbe1c58bc5dfd4e",
+    "backend/pkg/providers/localmodel/private_linux.go": "8b077364ae67795f93a95f9ca68cdfb5e15d778d722f5572259964bb62430eab",
+    "backend/pkg/providers/localmodel/fixtures_test.go": "2ecdd8e0a607c958b86d7cc69eaea474004703deb81a20e77e2734739f3d74a3",
+    "backend/pkg/providers/localmodel/probe_test.go": "8d76765227e1c3b4af88c1a2d21428741e1030f24a0d4b934255a05a6e1d16d4",
+    "backend/pkg/providers/localmodel/binding.go": "5522164860459bee6b136a5e4ef8fb29326a52b92e226334edf2b5715f1d5b08",
+    "backend/pkg/providers/localmodel/private_other.go": "fea0b919270fad0eae524b4337f394df55d9870614c52d6fa72b85d818619fed",
+    "backend/pkg/providers/localmodel/connection.go": "4e5644b59e6e43a685ec71f24436c97b96a815185372238d2519d7280ddcca51",
+    "backend/pkg/providers/localmodel/connection_test.go": "13ff616279d10844b6b6f5289c291c04ec2de8e4eb3730d67ef7cdaabeb25192",
+    "backend/pkg/providers/localmodel/private_linux_test.go": "45eb391b3811efca705e1697d2dc729f2448b85949ebc8f5b6ba96083118d5dd"
+  },
+  "checks": {
+    "scoped_go_race": "passed: localmodel, controller, config, services, providers",
+    "restored_go_controls": "passed: localmodel, custom, localmodelqual",
+    "frontend_tests": {
+      "files": 3,
+      "passed": 34
+    },
+    "frontend_typecheck": "passed",
+    "focused_eslint": "passed",
+    "format": "passed",
+    "frontend_production_build": "passed; existing large-chunk advisory",
+    "backend_build": "passed",
+    "installer_assets": "regenerated and owning race tests passed",
+    "swagger": "regenerated with CLI 1.8.12; no GraphQL or SQL schema change",
+    "faults_detected": 14,
+    "workspace_source_mutated": false
+  },
+  "private_log_sha256": {
+    "go-tests-final.log": "f2dc4e5ef488e0822cc9f96a5b7132d678da7251dc768ce8fc6b4c3e0c62063b",
+    "go-build-final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend-tests.log": "a161f21c7187221bd65b437bbce251083a858875dccb145bd462b29595d57058",
+    "frontend-lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend-build.log": "76db8357dcdbdfb5395fe6a0458e5d7c440248d423398c6c671f2ec48d4567a6",
+    "browser-lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "format-check.log": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+    "installer-generate.log": "bdce0b183f4a0a634f71fa4e424eafd865dd33536912abf2cb6fd458b9c78081",
+    "installer-files-tests.log": "d84ec1f424ec251a7276112eab9c03aaec1e277fe75a70bfb0c3d32689103d23",
+    "restored-go-controls.log": "f13c42aa8e762c7d6cb72a80d90f4feb5c2415c8f15267b52fdea570ad5bb0b8",
+    "restored-frontend-controls.log": "926d8c4a3992e909e9097036df729b0cf54c6699aa5c2206c44ba96eeb75696a",
+    "faults-final.log": "e9955e5818389dc56fc4b9edfe9e38cfeb5485ccd3fe6bec262b96cc01fc215f",
+    "shared-fixtures-controls.log": "380382186433da3afeb6687f44a5be6199e6c605a24045a6946cd39b0e634dc3"
+  },
+  "runtime": {
+    "image_id": "sha256:28e88e30660b1225a8d3580a5eafb4953c4453acf46edf62d3a674e8f2082585",
+    "container_image_id": "sha256:28e88e30660b1225a8d3580a5eafb4953c4453acf46edf62d3a674e8f2082585",
+    "user": "1000:1000",
+    "read_only_root": true,
+    "cap_drop": [
+      "ALL"
+    ],
+    "security_options": [
+      "no-new-privileges"
+    ],
+    "docker_socket_mounted": false,
+    "metadata_fixture_mutation_status": 405
+  },
+  "binary_sha256": "017d3888b1842472ae84d3af1815477eb6f8aa97729b4169d62995b6f9c6dad3",
+  "frontend_index_sha256": "4e555b55f10bfccfab42ebf07b378513fee06f0a95021f996eb2f3e8dd5e8824",
+  "runtime_artifact_hashes_match_built_artifacts": true,
+  "live": {
+    "browser": {
+      "browser_errors": [],
+      "chat_planned_real_status": true,
+      "direct_real_modules": true,
+      "planner": "qualified real local model",
+      "model": {
+        "status": "ready",
+        "mode": "tool_selection_preview",
+        "provider": "custom",
+        "endpoint": "http://127.0.0.1:8080/v1",
+        "requested_model": "local-model",
+        "advertised_models": [
+          "qwen-reasoning"
+        ],
+        "preserve_reasoning": true,
+        "binding_revision": "b1cd388535352e027134b62a37c1376749e86f68174537d5a6be3eaedb1d0beb",
+        "tool_protocol": "qualified",
+        "result_reasoning": false
+      },
+      "stale_binding_denied": true
+    },
+    "expected_pid": "8648",
+    "native_identity": "unverified",
+    "native_forwarding": "direct QEMU TCP; local-lab-only exception",
+    "model": "real local OpenAI-compatible server on port 8080",
+    "database": "real PostgreSQL, isolated mcpweb tenant",
+    "rea": "real source-pinned host REA on port 19094",
+    "x64dbg": "real plugin on port 9094",
+    "docker_startup_metadata": "static non-executing fixture on port 19098; POST refused with 405",
+    "embeddings": "test fixture on port 18098; no chat-planner fallback",
+    "native_results_back_to_model": false
+  },
+  "private_browser_evidence": {
+    "receipt.json": "919ac476ea0877cf4f52bb5a9a0dc637e962dbafa67a3235e5fa2b470da69ca3",
+    "direct-result.json": "4a196c32387bb499910515abded156803d0781862631539831646ecc46c1858f",
+    "chat-result.json": "815f9fb2c048d2ce54a1e82f406ab802cad2416d2bb0836b0eaa840a320849f7",
+    "direct-tools.png": "90bfb159cbf5c6c140fbbb5307d9decfbb3d440e73a64f49430fedca7aa6496f",
+    "chat.png": "08e08d58488bea93754f2bffc6fba1cadb1392aba57ae645256563de638aa518"
+  },
+  "observations": [
+    {
+      "raw_name": "observe_debugger_modules",
+      "call_id": "call_mcp_0886fd99e788609ef682bea8a08a14f183ded00da35b7606419b4754bac6376d",
+      "catalog_revision": "7a9ec9f793d85ddd562efaddc60de05876e6c6cec53567b38fe3cb75c8f868d2",
+      "contract_sha256": "c2f735a5cdb3cb41646ee3e909788325d834f06fb54cd9f852fc94d96ffbcdfc",
+      "instance_generation": 1,
+      "canonical_result_sha256": "6492d7600c88c4e9095243ff3fc1b8b9ff3dff35df6107eba7f37c4c8c9e67b8"
+    },
+    {
+      "raw_name": "observe_debugger_status",
+      "call_id": "call_mcp_1da79dc3a8e787ebf45848dfb0288165c89db62e4d031db8724ae237c72d87de",
+      "catalog_revision": "7a9ec9f793d85ddd562efaddc60de05876e6c6cec53567b38fe3cb75c8f868d2",
+      "contract_sha256": "31a3a191ff9f3e9196d5b08d7b21528dc7ffca573c0fae56d056050e7c0a2ce2",
+      "instance_generation": 1,
+      "canonical_result_sha256": "3928af0e8a3921efb54b0003d5ca867b6d18514d7c159de6399b70d303587356"
+    }
+  ],
+  "restart": {
+    "earlier_journal_preserved": true,
+    "earlier_observations_retained": 4,
+    "readiness": "halted",
+    "local_close_done": true,
+    "unknown_work": false,
+    "automatic_resume": false,
+    "final_acceptance": "separately prepared lab instance and host REA checkpoint; earlier journal not reset",
+    "native_cleanup_verified": false
+  },
+  "not_qualified": [
+    "Persistent conversations and asynchronous assistant turns",
+    "Native-result delivery back to the local model",
+    "Repeated model/MCP loop and AI final answer",
+    "String search",
+    "Ordinary Docker sandbox execution in this metadata-only test",
+    "Full production image build and normal installation rollout",
+    "Automatic native recovery, process identity attestation, protected production transport"
+  ]
+}

@@ -1,0 +1,16 @@
+..F
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R051-request.sink.operator_sink_ref]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-kp0jj_ej/integrations/urca/authorization/reference_test.py", line 14, in test_reference_evaluate_authority_and_management
+    self.assertEqual(evaluate(case['kind'], value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': True, 'code': 'authority_eligible'} != {'eligible': False, 'code': 'sink_denied'}
+- {'code': 'authority_eligible', 'eligible': True}
++ {'code': 'sink_denied', 'eligible': False}
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.304s
+
+FAILED (failures=1)

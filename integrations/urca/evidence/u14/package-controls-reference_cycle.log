@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-z_mns1_w/integrations/urca/submission/check.py", line 125, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/urca-u14-proof-z_mns1_w/integrations/urca/submission/check.py", line 83, in main
+    bundled = bundle()
+  File "/tmp/urca-u14-proof-z_mns1_w/integrations/urca/submission/check.py", line 47, in bundle
+    vocabulary.lint_schema(result, wire.load((BASE / 'json-profile.json').read_bytes()))
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/urca-u14-proof-z_mns1_w/integrations/urca/vocabulary/check.py", line 64, in lint_schema
+    visit(name, set())
+    ~~~~~^^^^^^^^^^^^^
+  File "/tmp/urca-u14-proof-z_mns1_w/integrations/urca/vocabulary/check.py", line 61, in visit
+    visit(target, active | {name})
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/urca-u14-proof-z_mns1_w/integrations/urca/vocabulary/check.py", line 57, in visit
+    assert name not in active, "cyclic common reference"
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: cyclic common reference

@@ -1,0 +1,6 @@
+--- FAIL: TestMain_CanonicalEntry_PendingCancelAndChangedAuthorityDoNotDispatch (0.22s)
+    --- FAIL: TestMain_CanonicalEntry_PendingCancelAndChangedAuthorityDoNotDispatch/effect_rights (0.08s)
+        main_test.go:124: aggregate effect rights bypassed
+FAIL
+FAIL	urca/cmd/urcaextend	0.228s
+FAIL

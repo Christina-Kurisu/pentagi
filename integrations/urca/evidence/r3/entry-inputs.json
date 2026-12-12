@@ -1,0 +1,21 @@
+{
+  "files": {
+    "backend/pkg/urca/types.go": "78a5b56c6335e5ec2b5628f383123fc728af15c8c570463a4b20fb367944e56a",
+    "backend/pkg/urca/config.go": "b37c18f65f9258a60df6c9565528a6a91079d8ba30d36013b2b6160abe6e9d2e",
+    "backend/pkg/urca/client.go": "0e838e604d7e4e5262f02a9a86555d1bd74e9e997549d8156b9ddc534177040b",
+    "backend/pkg/urca/runtime.go": "1c66f2627997682e38ba44dc5247968a993fd9402f8066bf0dc902d0cd803578",
+    "backend/pkg/urca/runtime_test.go": "1f3a88163cdca8c1a76e4634d138a05653ce5eb592b16e8e2b2b42f5ebb229fc",
+    "backend/pkg/urca/config_test.go": "8c31543fe3c2f79b892abb2f24d702c9500fc705646ca39d7c38f77ac353f659",
+    "backend/pkg/urca/fixtures_test.go": "9d92937eefb443a43b1dcdd7917059a573a2ffc0c15c77af21ced13a084ea236",
+    "backend/pkg/controller/urca_assistant.go": "ee54e6e0342c37e84d1ae135e2f5174f84686ecb17ffe87196233285ebdcaeb8",
+    "backend/pkg/server/services/urca.go": "733ac87efff25b789a4f5b1ddd2d25589728a2034d8f454d18ea47b02f459e64",
+    "frontend/src/features/flows/urca/flow-urca-assistant.tsx": "5fd7b05dd35c8e6ceffff4e2d8ee6136880b94faf9e6f84ca7802afad29bc3f1",
+    "frontend/src/features/flows/urca/flow-urca-assistant.test.tsx": "c6912ba4c8574414c40145d83609d63c58056c226d8a3b0051d61d0dc1b2ccfb",
+    "URCA_CURRENT.md": "185f321c7370ebcfa0c9da56af370db3f2988a732e80afeb56df3856ac502b24",
+    "URCA_REMOTE_PROVIDER_IMPLEMENTATION_PLAN.md": "9ff57853d50b68fdffba76201384aa33d0e2f1e3cbd5f50b0bbf2a1ba4c1855f"
+  },
+  "predecessor_manifests": {
+    "URCA_R2_COMPLETION_VALIDATION.json": "4e795ada849c82f01786ab95e31d2f80283999f0d237f9060c100f131e3a70be",
+    "URCA_U7_COMPLETION_VALIDATION.json": "ad339b2b9a155dbf2509ed63a62d30c83082006a32de3d4d3d6ae831908df744"
+  }
+}

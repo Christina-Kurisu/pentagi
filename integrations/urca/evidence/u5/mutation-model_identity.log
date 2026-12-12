@@ -1,0 +1,6 @@
+--- FAIL: TestConversation_GeneratePrivate_RequiresDisclosureAndReturnedModel (0.01s)
+    --- FAIL: TestConversation_GeneratePrivate_RequiresDisclosureAndReturnedModel/wrong_model (0.00s)
+        conversation_test.go:50: changed model accepted: <nil>
+FAIL
+FAIL	pentagi/pkg/providers/localmodel	0.023s
+FAIL

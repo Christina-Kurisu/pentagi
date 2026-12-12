@@ -1,0 +1,32 @@
+{
+  "scope": "Read-only source and pinned dependency review, not runtime qualification",
+  "input_sha256": {
+    "URCA_INITIAL_CONTRACT_DRAFT.md": "e6c4c520a0f9adea04c744a1f6820ad3da93ff3e89495fe8078a24dde7b92fc4",
+    "URCA_REUSE_ASSESSMENT.md": "859aa62200a5db80a4c762083105d6ed80317936ff14630d4d7d6d7175038beb",
+    "URCA_GATEWAY_COMPATIBILITY_VALIDATION.json": "164402c5dc623251833f38cc09d5c10c32d5463719768d1f8d1d3d3d2c0af0c1",
+    "URCA_GATEWAY_AUTHORITY_VALIDATION.json": "1cd62dff9f7ba81fc3fa1b21422e13db9975f1ebf44c41eccc7e49de3e7a65a2",
+    "URCA_GATEWAY_CONTINUITY_VALIDATION.json": "252ec3d41fd1859cba607cfe8a490fc9d5b3475f1acaad61c18f369ae5188ea3",
+    "URCA_GATEWAY_SINKS_VALIDATION.json": "465f1580accdbedda3c093da7c7dc7e24f44212302933b263086626bafbc6c0b",
+    "URCA_GATEWAY_AUTHORITY.md": "745fab6429c17ebe52f3aca074e6f8010f4eff357a2d994c0e7645c542c8e199",
+    "URCA_GATEWAY_CONTINUITY.md": "68161eb90bb93577b934a31855b97b906d2180aa0692d139dcc0430bb08841e9",
+    "URCA_GATEWAY_SINKS.md": "1834d24c3277753cb4d251e2d59c601c39afcbbac5c1bc987b80750b7ad0a79d",
+    "backend/go.mod": "2444891be199e234a13f530f6498cc4b929fd5e65ae72293c27b29623e7ce220",
+    "backend/go.sum": "bf16630f0e99cd173f38518ae707c8804b18ab60423471784155520b709ca02b",
+    "backend/pkg/mcp/schema.go": "2907546f1ff501c85d181e23e8ac3a08da89a757bb37efe1c59b5cc860c45d4c",
+    "backend/pkg/mcp/http.go": "53cb57cf6636ae382afdbf26cc794d1c0f832e64d20bb158058afe09abcd0342",
+    "backend/pkg/mcp/invocation.go": "d467842d5f2dee412ea96681550e4f31acef362713913e4d0cfca08c8b49e6e4",
+    "backend/pkg/mcp/results.go": "be9477f6d3f2009b8c98474a015184adc963319ff0107e2754cb1ea8659a2d78",
+    "backend/pkg/mcp/qualification.go": "31f574cdc1af38dfebe7cef07c646a7a3086655011b5c7ffeb4f621b27bf6054",
+    "../agentgateway/schema/config.json": "cd0a3a0ab20aa9e5b90d61f8a410c334a2a889296392bf9df904a4a9bb777ef2",
+    "../agentgateway/crates/agentgateway/src/http/buffer.rs": "7dc6d4e0207636189d1e8f382996b67c87ae1cae455af5bbe93e5010321688c5",
+    "integrations/urca/continuity/fixture.go": "2b20d2d91eeaaad3f2f3cf31895ed14bf66c6252b8a85506f8be08a7cf3c274b",
+    "integrations/urca/continuity/identity.go": "1fbcc404ed0f240d5e0c73f231abccbf85448523189be09adf6f5a587320b8c3",
+    "LICENSE": "8faba2b47ad7f593df409ac0c145bb55421edd45b72324df868d2178d5c617c7",
+    "integrations/urca/evidence/u04/mcp-sdk-LICENSE.txt": "af679003d933f045393a6a029f43da113f9ae364eac651d9ae268392985580f5",
+    "URCA_v0.4_Architecture_and_Workflows.md": "4681f2379617e45887da803a0f2c0c4b28c2dd61d0523a5ee8324fa3c179f8d7",
+    "URCA_PLAN_AUDIT.md": "916d1f2d801de804cc5e1c96b6209b0bad1b1cb145332cad9ad3ffd29828b181"
+  },
+  "sqlite_driver_evidence": "Existing backend go.mod/go.sum pin and tests; no cached driver source or durable URCA database was qualified",
+  "selected_module_location_available": true,
+  "sdk_notice_origin": "integrations/urca/.local/go-mod/github.com/modelcontextprotocol/go-sdk@v1.9.0/LICENSE"
+}

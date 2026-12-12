@@ -1,0 +1,14 @@
+F.
+======================================================================
+FAIL: test_reference_page_exact_original_bytes_and_digest (reference_test.ReferenceTest.test_reference_page_exact_original_bytes_and_digest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-close-mutant-ww88w9nj/integrations/urca/contracts/reference_test.py", line 50, in test_reference_page_exact_original_bytes_and_digest
+    with self.assertRaisesRegex(ValueError,'^'+code+'$'):page(data,offset,limit,digest,vector['content_sha256'])
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (failures=1)

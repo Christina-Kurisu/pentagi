@@ -140,9 +140,10 @@ func TestMCP_GetCustomExecutor_RejectsConstructorDisclosureWidening(t *testing.T
 	for _, tc := range []struct {
 		profile string
 		execute bool
-	}{{"operator_only", true}, {"local_mock", false}} {
+		lab     bool
+	}{{"operator_only", true, false}, {"local_mock", false, false}, {"rea_lab", true, false}, {"rea_lab", false, false}, {"local_mock", false, true}, {"rea_mock", false, true}, {"rea_lab", true, true}} {
 		rig := newMCPRig(t, tc.profile)
-		executor, err := rig.fte.GetCustomExecutor(CustomExecutorConfig{MCPPreview: &MCPPreviewConfig{Deployment: rig.deployment, Server: "fixture", Caller: rig.caller, MockExecution: tc.execute, ShareResults: true}})
+		executor, err := rig.fte.GetCustomExecutor(CustomExecutorConfig{MCPPreview: &MCPPreviewConfig{Deployment: rig.deployment, Server: "fixture", Caller: rig.caller, MockExecution: tc.execute, LabExecution: tc.lab, ShareResults: true}})
 		if executor != nil || !errors.Is(err, disclosure.ErrDenied) || rig.server.Snapshot().Counters.Started != 0 {
 			t.Fatalf("constructor widened disclosure: %v", err)
 		}

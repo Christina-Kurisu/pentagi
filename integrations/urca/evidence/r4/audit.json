@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "credential_marker_hits": 0,
+  "compact_jwt_hits_in_selected_captures_and_logs": 0,
+  "fixture_body_hits_in_operational_logs": 0,
+  "private_state_archived": false,
+  "whole_private_directories_copied": false,
+  "selected_package_has_no_known_credentials": true,
+  "retained_installation_operations": 1,
+  "fresh_installation_operations": 0,
+  "browser_application_and_frontend_payload_match_selected_package": true,
+  "history_capable_domain_qualified_separately": true,
+  "owned_services_stopped": true,
+  "vm_or_debugger_stop_requested": false,
+  "ordinary_deployment_modified": false,
+  "scope": "selected public receipts, owned operational logs and known private markers across the public package; no global sink/VM attestation"
+}

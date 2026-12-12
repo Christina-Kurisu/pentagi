@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "cases": 22,
+  "actual_native": false,
+  "actual_docker": true,
+  "actual_model": true,
+  "native_reads": 6
+}

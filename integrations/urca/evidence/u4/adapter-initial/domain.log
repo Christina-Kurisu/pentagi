@@ -1,0 +1,11 @@
+panic: regexp: Compile(`^[A-Za-z0-9._~+/-]{32,4094}={0,2}$`): error parsing regexp: invalid repeat count: `{32,4094}`
+
+goroutine 1 [running]:
+regexp.MustCompile({0xa6883a, 0x22})
+	regexp/regexp.go:313 +0xb4
+urca/internal/adapters/rea.New({0xb9a380, 0x1d94946f65b0}, {{0x1d94945ecb00, 0x1a}, {0x1d949450e5a0, 0x2e}, 0x1d94945d39e0, 0x1d94945d3a10, {0x1d9494737b78, 0x17}, ...})
+	urca/internal/adapters/rea/client.go:95 +0x5c8
+main.run()
+	urca/cmd/urcaread/main.go:80 +0xa1d
+main.main()
+	urca/cmd/urcaread/main.go:27 +0x13

@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "actual_vm_file_analysis": true,
+  "server": {
+    "name": "rea",
+    "version": "7.1.0"
+  },
+  "provider": "ida",
+  "mode": "headless",
+  "artifact_sha256": "623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1",
+  "target": "C:\\Users\\test\\Downloads\\pentagi-rea-observe-x64.exe",
+  "procedure": "FixtureProbe",
+  "procedure_address": "0x140001000",
+  "verified_fact": "32-bit argument XOR 0x51a1",
+  "evidence_id": "ev_877dc9a3b572e5dd818dfc5bd4aa2f3de5c225ee42e48f1a409f937ec7ceab7a",
+  "retained_evidence_read": true,
+  "owned_cleanup_confirmed_by_provider": true,
+  "target_executed": false,
+  "attached_ida_gui_save_or_close_requested": false,
+  "engine_version": null,
+  "relationship_coverage": "unknown",
+  "timings_ms": {
+    "before": 38,
+    "open": 35,
+    "opened": 33,
+    "analysis": 2335,
+    "retained-summary": 11,
+    "before-cleanup": 38,
+    "close": 352,
+    "after": 40
+  },
+  "scope": "saved provider SDK results; no new analysis or network calls"
+}

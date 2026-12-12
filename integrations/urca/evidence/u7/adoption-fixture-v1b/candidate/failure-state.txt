@@ -1,0 +1,71 @@
+PentAGI
+ce
+Dashboard
+Flows
+Templates
+Resources
+Knowledges
+Recent Flows
+11
+Docker compat check
+10
+Docker compat check
+9
+Docker Compat Check
+8
+Docker compat check
+7
+Docker compat check
+Settings
+admin
+admin@pentagi.com
+Toggle Sidebar
+U5 isolated real research assistant
+12/13
+Automation
+Assistant
+Dashboard
+Assistant mode 
+Existing assistant
+URCA research
+Research assistant
+
+Model: local-model. Research observations stay in this conversation. Native identity and module coverage may be unverified.
+
+Conversation 
+Select a conversation
+f5ab1f01 · local-model
+New research conversation
+Refresh research history
+
+Observe the current debugger status and loaded modules, then explain the process ID, state, module names and evidence. Clearly state native identity and inventory coverage limitations.
+
+Turn: failed
+
+runtime_status_observe: known
+
+Operation: 1d0759e2384473e9441962a9621c792e
+
+Evidence: 425cff9dc01b6752b56404b06d057d09
+
+runtime_modules_observe: known
+
+Operation: f0d285f559e46cfa98952b0aad3053f0
+
+Evidence: c8ce459d73b4c4772ebbd05ef4c74e77
+
+Model request failed; known operations were retained and were not replayed.
+
+Message
+Send research message
+
+Cancelling ends this assistant turn. It does not stop the native process. Recovery reads retained operation state without repeating an observation.
+
+Terminal
+MCP
+Tasks
+Agents
+Searches
+Vector Store
+Files
+Screenshots

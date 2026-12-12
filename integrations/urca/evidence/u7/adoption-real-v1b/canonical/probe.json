@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "canonical_tools": 5,
+  "exact_source_closure": true,
+  "new_observations": 0,
+  "operations": [
+    {
+      "operation_ref": "a3d2c93748e29b9753c72ba99a8c30cf",
+      "evidence_ref": "2e30a3d281b56342efcd498953f4a9da",
+      "sha256": "9c768ac2624d67313440bf2f369c45af2ca070be925f9acfdc86aa75dd5a4ce6",
+      "bytes": 11208
+    },
+    {
+      "operation_ref": "e36b355dc0a2b72255e410c2ba269f23",
+      "evidence_ref": "7c06e71e5ea607e07816ba7e3e26c7b5",
+      "sha256": "d6c8e05b8a3d1f7d33495e354012978c967f30c7eae3552a7ab7c62adfcce2cc",
+      "bytes": 179802
+    }
+  ]
+}

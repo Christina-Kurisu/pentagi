@@ -1,0 +1,23 @@
+{
+  "_meta": {
+    "provenance": {
+      "untrusted_content": true,
+      "source": "analysis_target"
+    }
+  },
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"result\":{\"path\":\"C:\\\\Users\\\\test\\\\Downloads\\\\pentagi-rea-observe-x64.exe\",\"sha256\":\"623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1\",\"kind\":\"executable\",\"format\":\"pe\",\"architecture\":\"x86_64\"}}"
+    }
+  ],
+  "structuredContent": {
+    "result": {
+      "path": "C:\\Users\\test\\Downloads\\pentagi-rea-observe-x64.exe",
+      "sha256": "623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1",
+      "kind": "executable",
+      "format": "pe",
+      "architecture": "x86_64"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"code\":\"stale_context\",\"retryable\":false}"
+    }
+  ],
+  "isError": true
+}

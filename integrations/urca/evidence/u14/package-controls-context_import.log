@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-iwc0be0a/integrations/urca/submission/check.py", line 125, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/urca-u14-proof-iwc0be0a/integrations/urca/submission/check.py", line 82, in main
+    verify_package()
+    ~~~~~~~~~~~~~~^^
+  File "/tmp/urca-u14-proof-iwc0be0a/integrations/urca/submission/check.py", line 63, in verify_package
+    component('context-manifest.json', ['context.schema.json','context-and-ownership.md','fixtures/context-registry.json','fixtures/context-vectors.json'])
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/urca-u14-proof-iwc0be0a/integrations/urca/submission/check.py", line 57, in component
+    assert sha(path) == entry['sha256'] and path.stat().st_size == entry['bytes'], 'artifact drift: ' + name
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: artifact drift: context.schema.json

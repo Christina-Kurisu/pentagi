@@ -1,0 +1,752 @@
+{
+  "status": "passed_for_U1.3_contract_reference_only",
+  "schema_cases": 128,
+  "semantic_cases": 146,
+  "cross_engine_schema_decisions": 128,
+  "authority_schema_sha256": "8b900743da40123d1eed73b961ef7a497e15d64a13f4a6f34ec2af8ba89c422f",
+  "management_schema_sha256": "e40f1906bc1cb9897919e4f232b00485f8972ef4e9f498436625b50108798e0a",
+  "manifest_sha256": "2dff92389ba81b8f4ee240c94ca0c775414d4a4f73faad76d4ccc27d60eb3f99",
+  "sdk_binary_sha256": "c22fbbecf451f9397d3e160012a5b03cadd2fc0e11b4a475a10d457125e03d0e",
+  "sdk_bundle_sha256": "b5443f7ecea3f043e767d31a1883190767b9ec26aeafd6ed8d97064191df0765",
+  "sdk_projection": {
+    "cases": 128,
+    "external_schema_loader": "disabled; Resolve(nil)",
+    "raw_artifact_sha256": "b5443f7ecea3f043e767d31a1883190767b9ec26aeafd6ed8d97064191df0765",
+    "schema_values_preserved": true,
+    "sdk_projection_sha256": "482d3805d67d290bec994ba5103a51b19300b99077b953874476309843915031"
+  },
+  "semantic_results": [
+    {
+      "id": "R001-valid-current-origin",
+      "eligible": true,
+      "code": "authority_eligible"
+    },
+    {
+      "id": "R002-verification.signature_valid",
+      "eligible": false,
+      "code": "signature_invalid"
+    },
+    {
+      "id": "R003-verification.verified_kid",
+      "eligible": false,
+      "code": "signature_invalid"
+    },
+    {
+      "id": "R004-verification.rsa_bits",
+      "eligible": false,
+      "code": "signature_invalid"
+    },
+    {
+      "id": "R005-verification.rsa_bits",
+      "eligible": false,
+      "code": "signature_invalid"
+    },
+    {
+      "id": "R006-verification.compact_bytes",
+      "eligible": false,
+      "code": "token_encoding_invalid"
+    },
+    {
+      "id": "R007-verification.strict_compact_encoding",
+      "eligible": false,
+      "code": "token_encoding_invalid"
+    },
+    {
+      "id": "R008-claims.iss",
+      "eligible": false,
+      "code": "wrong_authority"
+    },
+    {
+      "id": "R009-claims.aud",
+      "eligible": false,
+      "code": "wrong_authority"
+    },
+    {
+      "id": "R010-claims.installation_ref",
+      "eligible": false,
+      "code": "wrong_authority"
+    },
+    {
+      "id": "R011-header.jku",
+      "eligible": false,
+      "code": "token_shape_invalid"
+    },
+    {
+      "id": "R012-header.alg",
+      "eligible": false,
+      "code": "token_shape_invalid"
+    },
+    {
+      "id": "R013-header.alg",
+      "eligible": false,
+      "code": "token_shape_invalid"
+    },
+    {
+      "id": "R014-claims.aud",
+      "eligible": false,
+      "code": "token_shape_invalid"
+    },
+    {
+      "id": "R015-claims.act",
+      "eligible": false,
+      "code": "token_shape_invalid"
+    },
+    {
+      "id": "R016-clock_healthy",
+      "eligible": false,
+      "code": "clock_unavailable"
+    },
+    {
+      "id": "R017-now",
+      "eligible": false,
+      "code": "token_not_current"
+    },
+    {
+      "id": "R018-now",
+      "eligible": false,
+      "code": "token_not_current"
+    },
+    {
+      "id": "R019-claims.exp",
+      "eligible": false,
+      "code": "token_interval_invalid"
+    },
+    {
+      "id": "R020-claims.exp",
+      "eligible": false,
+      "code": "token_interval_invalid"
+    },
+    {
+      "id": "R021-claims.nbf",
+      "eligible": false,
+      "code": "token_interval_invalid"
+    },
+    {
+      "id": "R022-claims.nbf",
+      "eligible": false,
+      "code": "token_not_current"
+    },
+    {
+      "id": "R023-revoked_jtis",
+      "eligible": false,
+      "code": "token_revoked"
+    },
+    {
+      "id": "R024-key.state",
+      "eligible": false,
+      "code": "key_revoked"
+    },
+    {
+      "id": "R025-key.kid",
+      "eligible": false,
+      "code": "key_not_trusted"
+    },
+    {
+      "id": "R026-key.jwk.kid",
+      "eligible": false,
+      "code": "key_not_trusted"
+    },
+    {
+      "id": "R027-key.iss",
+      "eligible": false,
+      "code": "key_not_trusted"
+    },
+    {
+      "id": "R028-principal.sub",
+      "eligible": false,
+      "code": "principal_mismatch"
+    },
+    {
+      "id": "R029-principal.state",
+      "eligible": false,
+      "code": "principal_not_current"
+    },
+    {
+      "id": "R030-principal.principal_revision",
+      "eligible": false,
+      "code": "principal_not_current"
+    },
+    {
+      "id": "R031-grant.sub",
+      "eligible": false,
+      "code": "principal_mismatch"
+    },
+    {
+      "id": "R032-grant.grant_ref",
+      "eligible": false,
+      "code": "grant_not_current"
+    },
+    {
+      "id": "R033-grant.grant_revision",
+      "eligible": false,
+      "code": "grant_not_current"
+    },
+    {
+      "id": "R034-grant.state",
+      "eligible": false,
+      "code": "grant_not_current"
+    },
+    {
+      "id": "R035-grant.scope.project_ref",
+      "eligible": false,
+      "code": "project_denied"
+    },
+    {
+      "id": "R036-request.project_ref",
+      "eligible": false,
+      "code": "project_denied"
+    },
+    {
+      "id": "R037-grant.scope.rights.observe_runtime_status",
+      "eligible": false,
+      "code": "scope_widened"
+    },
+    {
+      "id": "R038-grant.scope.effects.mutate_provider_state_possible",
+      "eligible": false,
+      "code": "scope_widened"
+    },
+    {
+      "id": "R039-grant.scope.record_scope",
+      "eligible": false,
+      "code": "scope_widened"
+    },
+    {
+      "id": "R040-grant.scope.record_ref",
+      "eligible": false,
+      "code": "scope_widened"
+    },
+    {
+      "id": "R041-request.alias",
+      "eligible": false,
+      "code": "alias_unsupported"
+    },
+    {
+      "id": "R042-request.alias",
+      "eligible": false,
+      "code": "alias_unsupported"
+    },
+    {
+      "id": "R043-stage",
+      "eligible": false,
+      "code": "stage_unsupported"
+    },
+    {
+      "id": "R044-request.live.context.binding_revision",
+      "eligible": false,
+      "code": "live_scope_denied"
+    },
+    {
+      "id": "R045-request.live.context.context_revision",
+      "eligible": false,
+      "code": "live_scope_denied"
+    },
+    {
+      "id": "R046-request.live.resource_ref",
+      "eligible": false,
+      "code": "live_scope_denied"
+    },
+    {
+      "id": "R047-request.live",
+      "eligible": false,
+      "code": "live_scope_invalid"
+    },
+    {
+      "id": "R048-realization.qualified",
+      "eligible": false,
+      "code": "realization_unqualified"
+    },
+    {
+      "id": "R049-realization.effects.launch_process",
+      "eligible": false,
+      "code": "realization_unqualified"
+    },
+    {
+      "id": "R050-request.sink.kind",
+      "eligible": false,
+      "code": "sink_denied"
+    },
+    {
+      "id": "R051-request.sink.operator_sink_ref",
+      "eligible": false,
+      "code": "sink_denied"
+    },
+    {
+      "id": "R052-last-valid-second",
+      "eligible": true,
+      "code": "authority_eligible"
+    },
+    {
+      "id": "R053-exact-not-before",
+      "eligible": true,
+      "code": "authority_eligible"
+    },
+    {
+      "id": "R054-maximum-token-wire",
+      "eligible": true,
+      "code": "authority_eligible"
+    },
+    {
+      "id": "R055-new-provisioned-key-overlap",
+      "eligible": true,
+      "code": "authority_eligible"
+    },
+    {
+      "id": "R056-runtime_status_observe",
+      "eligible": true,
+      "code": "authority_eligible"
+    },
+    {
+      "id": "R057-runtime_status_observe-right-denied",
+      "eligible": false,
+      "code": "right_denied"
+    },
+    {
+      "id": "R058-runtime_status_observe-actual-effect-denied",
+      "eligible": false,
+      "code": "effect_denied"
+    },
+    {
+      "id": "R059-runtime_modules_observe",
+      "eligible": true,
+      "code": "authority_eligible"
+    },
+    {
+      "id": "R060-runtime_modules_observe-right-denied",
+      "eligible": false,
+      "code": "right_denied"
+    },
+    {
+      "id": "R061-runtime_modules_observe-actual-effect-denied",
+      "eligible": false,
+      "code": "effect_denied"
+    },
+    {
+      "id": "R062-attenuated-unneeded-effects",
+      "eligible": true,
+      "code": "authority_eligible"
+    },
+    {
+      "id": "R063-catalog-current",
+      "eligible": true,
+      "code": "authority_eligible"
+    },
+    {
+      "id": "R064-catalog-discovery-denied",
+      "eligible": false,
+      "code": "catalog_denied"
+    },
+    {
+      "id": "R065-warm-catalog-does-not-authorize",
+      "eligible": false,
+      "code": "grant_not_current"
+    },
+    {
+      "id": "R066-queued-current",
+      "eligible": true,
+      "code": "authority_eligible"
+    },
+    {
+      "id": "R067-queued-revoked",
+      "eligible": false,
+      "code": "grant_not_current"
+    },
+    {
+      "id": "R068-queued-key-revoked",
+      "eligible": false,
+      "code": "key_revoked"
+    },
+    {
+      "id": "R069-queued-expired",
+      "eligible": false,
+      "code": "token_not_current"
+    },
+    {
+      "id": "R070-delivery-requires-read",
+      "eligible": false,
+      "code": "delivery_requires_read_alias"
+    },
+    {
+      "id": "R071-evidence_read-without-live",
+      "eligible": true,
+      "code": "authority_eligible"
+    },
+    {
+      "id": "R072-evidence_read-right-denied",
+      "eligible": false,
+      "code": "right_denied"
+    },
+    {
+      "id": "R073-evidence_read-foreign-record",
+      "eligible": false,
+      "code": "record_not_accessible"
+    },
+    {
+      "id": "R074-evidence_read-missing-record",
+      "eligible": false,
+      "code": "record_not_accessible"
+    },
+    {
+      "id": "R075-evidence_read-record-pin",
+      "eligible": false,
+      "code": "record_not_accessible"
+    },
+    {
+      "id": "R076-evidence_read-owned-record",
+      "eligible": true,
+      "code": "authority_eligible"
+    },
+    {
+      "id": "R077-evidence_read-foreign-owner",
+      "eligible": false,
+      "code": "record_not_accessible"
+    },
+    {
+      "id": "R078-operation_get-without-live",
+      "eligible": true,
+      "code": "authority_eligible"
+    },
+    {
+      "id": "R079-operation_get-right-denied",
+      "eligible": false,
+      "code": "right_denied"
+    },
+    {
+      "id": "R080-operation_get-foreign-record",
+      "eligible": false,
+      "code": "record_not_accessible"
+    },
+    {
+      "id": "R081-operation_get-missing-record",
+      "eligible": false,
+      "code": "record_not_accessible"
+    },
+    {
+      "id": "R082-operation_get-record-pin",
+      "eligible": false,
+      "code": "record_not_accessible"
+    },
+    {
+      "id": "R083-operation_get-owned-record",
+      "eligible": true,
+      "code": "authority_eligible"
+    },
+    {
+      "id": "R084-operation_get-foreign-owner",
+      "eligible": false,
+      "code": "record_not_accessible"
+    },
+    {
+      "id": "R085-operation_cancel-without-live",
+      "eligible": true,
+      "code": "authority_eligible"
+    },
+    {
+      "id": "R086-operation_cancel-right-denied",
+      "eligible": false,
+      "code": "right_denied"
+    },
+    {
+      "id": "R087-operation_cancel-foreign-record",
+      "eligible": false,
+      "code": "record_not_accessible"
+    },
+    {
+      "id": "R088-operation_cancel-missing-record",
+      "eligible": false,
+      "code": "record_not_accessible"
+    },
+    {
+      "id": "R089-operation_cancel-record-pin",
+      "eligible": false,
+      "code": "record_not_accessible"
+    },
+    {
+      "id": "R090-operation_cancel-owned-record",
+      "eligible": true,
+      "code": "authority_eligible"
+    },
+    {
+      "id": "R091-operation_cancel-foreign-owner",
+      "eligible": false,
+      "code": "record_not_accessible"
+    },
+    {
+      "id": "R092-evidence-effect-denied",
+      "eligible": false,
+      "code": "effect_denied"
+    },
+    {
+      "id": "R093-cancel-does-not-need-native-effects",
+      "eligible": true,
+      "code": "authority_eligible"
+    },
+    {
+      "id": "R094-delivery-current-read",
+      "eligible": true,
+      "code": "authority_eligible"
+    },
+    {
+      "id": "R095-delivery-revoked",
+      "eligible": false,
+      "code": "grant_not_current"
+    },
+    {
+      "id": "R096-control-not-queued",
+      "eligible": false,
+      "code": "queued_dispatch_requires_observation"
+    },
+    {
+      "id": "R097-read-catalog-needs-no-record",
+      "eligible": true,
+      "code": "authority_eligible"
+    },
+    {
+      "id": "R098-original-token-subject-cannot-be-header-asserted",
+      "eligible": false,
+      "code": "principal_mismatch"
+    },
+    {
+      "id": "R099-session-possession-does-not-revive-grant",
+      "eligible": false,
+      "code": "grant_not_current"
+    },
+    {
+      "id": "R100-malformed-current-grant",
+      "eligible": false,
+      "code": "registry_shape_invalid"
+    },
+    {
+      "id": "R101-malformed-current-key",
+      "eligible": false,
+      "code": "key_invalid"
+    },
+    {
+      "id": "R102-live-project-must-match",
+      "eligible": false,
+      "code": "live_scope_denied"
+    },
+    {
+      "id": "R103-grant-narrow-live-mismatch",
+      "eligible": false,
+      "code": "live_scope_denied"
+    },
+    {
+      "id": "R104-historical-record-pin-current",
+      "eligible": true,
+      "code": "authority_eligible"
+    },
+    {
+      "id": "R105-duplicate-header",
+      "eligible": false,
+      "code": "duplicate_key"
+    },
+    {
+      "id": "R106-duplicate-claims",
+      "eligible": false,
+      "code": "duplicate_key"
+    },
+    {
+      "id": "R107-fractional-numeric-date",
+      "eligible": false,
+      "code": "number_lexeme"
+    },
+    {
+      "id": "R108-trusted-local-management",
+      "eligible": true,
+      "code": "management_eligible"
+    },
+    {
+      "id": "R109-peer_uid",
+      "eligible": false,
+      "code": "management_not_authorized"
+    },
+    {
+      "id": "R110-socket_profile_valid",
+      "eligible": false,
+      "code": "management_not_authorized"
+    },
+    {
+      "id": "R111-method",
+      "eligible": false,
+      "code": "management_wire_invalid"
+    },
+    {
+      "id": "R112-path",
+      "eligible": false,
+      "code": "management_wire_invalid"
+    },
+    {
+      "id": "R113-content_type",
+      "eligible": false,
+      "code": "management_wire_invalid"
+    },
+    {
+      "id": "R114-header_bytes",
+      "eligible": false,
+      "code": "management_wire_invalid"
+    },
+    {
+      "id": "R115-chunked",
+      "eligible": false,
+      "code": "management_wire_invalid"
+    },
+    {
+      "id": "R116-content_encoding",
+      "eligible": false,
+      "code": "management_wire_invalid"
+    },
+    {
+      "id": "R117-current_revision",
+      "eligible": false,
+      "code": "revision_conflict"
+    },
+    {
+      "id": "R118-current_revision",
+      "eligible": false,
+      "code": "revision_conflict"
+    },
+    {
+      "id": "R119-request.command.expected_revision",
+      "eligible": false,
+      "code": "revision_conflict"
+    },
+    {
+      "id": "R120-request.command.action",
+      "eligible": false,
+      "code": "management_shape_invalid"
+    },
+    {
+      "id": "R121-request.command.token",
+      "eligible": false,
+      "code": "management_shape_invalid"
+    },
+    {
+      "id": "R122-transition_valid",
+      "eligible": false,
+      "code": "transition_unsupported"
+    },
+    {
+      "id": "R123-unix-peer-not-bearer",
+      "eligible": false,
+      "code": "management_not_authorized"
+    },
+    {
+      "id": "R124-create-only",
+      "eligible": true,
+      "code": "management_eligible"
+    },
+    {
+      "id": "R125-put_project",
+      "eligible": true,
+      "code": "management_eligible"
+    },
+    {
+      "id": "R126-put_target",
+      "eligible": true,
+      "code": "management_eligible"
+    },
+    {
+      "id": "R127-put_execution_context",
+      "eligible": true,
+      "code": "management_eligible"
+    },
+    {
+      "id": "R128-put_research_session",
+      "eligible": true,
+      "code": "management_eligible"
+    },
+    {
+      "id": "R129-put_provider_binding",
+      "eligible": true,
+      "code": "management_eligible"
+    },
+    {
+      "id": "R130-put_resource",
+      "eligible": true,
+      "code": "management_eligible"
+    },
+    {
+      "id": "R131-put_artifact",
+      "eligible": true,
+      "code": "management_eligible"
+    },
+    {
+      "id": "R132-put_coordination_policy",
+      "eligible": true,
+      "code": "management_eligible"
+    },
+    {
+      "id": "R133-put_principal",
+      "eligible": true,
+      "code": "management_eligible"
+    },
+    {
+      "id": "R134-put_grant",
+      "eligible": true,
+      "code": "management_eligible"
+    },
+    {
+      "id": "R135-put_public_key",
+      "eligible": true,
+      "code": "management_eligible"
+    },
+    {
+      "id": "R136-invalid-rsa-material",
+      "eligible": false,
+      "code": "public_key_invalid"
+    },
+    {
+      "id": "R137-mismatched-jwk-kid",
+      "eligible": false,
+      "code": "public_key_invalid"
+    },
+    {
+      "id": "R138-revoke_grant",
+      "eligible": true,
+      "code": "management_eligible"
+    },
+    {
+      "id": "R139-revoke_public_key",
+      "eligible": true,
+      "code": "management_eligible"
+    },
+    {
+      "id": "R140-revoke_token",
+      "eligible": true,
+      "code": "management_eligible"
+    },
+    {
+      "id": "R141-status",
+      "eligible": true,
+      "code": "management_eligible"
+    },
+    {
+      "id": "R142-request_reconciliation_review",
+      "eligible": true,
+      "code": "review_only_no_quarantine_release"
+    },
+    {
+      "id": "R143-duplicate-management-field",
+      "eligible": false,
+      "code": "duplicate_key"
+    },
+    {
+      "id": "R144-trailing-management-value",
+      "eligible": false,
+      "code": "syntax"
+    },
+    {
+      "id": "R145-exact-management-body-limit",
+      "eligible": true,
+      "code": "management_eligible"
+    },
+    {
+      "id": "R146-over-management-body-limit",
+      "eligible": false,
+      "code": "management_body_too_large"
+    }
+  ],
+  "cryptography_socket_or_revocation_races_qualified": false,
+  "full_contract_released": false
+}

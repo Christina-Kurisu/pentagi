@@ -1,0 +1,5 @@
+--- FAIL: TestRegistration_Observe_BindsInstanceAndPreservesOriginalProducer (0.00s)
+    registration_test.go:35: original producer relabeled
+FAIL
+FAIL	urca/internal/adapters/registration	0.002s
+FAIL

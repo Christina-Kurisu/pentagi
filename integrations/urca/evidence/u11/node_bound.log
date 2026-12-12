@@ -1,0 +1,14 @@
+F..
+======================================================================
+FAIL: test_load_bounds_and_unicode_distinctions (wire_test.WireTest.test_load_bounds_and_unicode_distinctions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u11-mutant-jv8c57in/wire_test.py", line 44, in test_load_bounds_and_unicode_distinctions
+    with self.assertRaisesRegex(wire.WireError, "^node_budget$"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: WireError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.058s
+
+FAILED (failures=1)

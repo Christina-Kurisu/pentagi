@@ -1,0 +1,27 @@
+
+> rea-agents@7.0.0 precheck:fast
+> npm run deps:check
+
+
+> rea-agents@7.0.0 deps:check
+> node scripts/check-dependency-install.mjs
+
+
+> rea-agents@7.0.0 check:fast
+> node scripts/run-turbo.mjs run typecheck lint --output-logs=errors-only && npm run verify:architecture-guards
+
+
+   • turbo 2.11.13
+   • Running typecheck, lint
+   • Remote caching disabled
+
+
+ Tasks:    2 successful, 2 total
+Cached:    0 cached, 2 total
+  Time:    21.931s 
+
+
+> rea-agents@7.0.0 verify:architecture-guards
+> node scripts/verify/architecture-guards.mjs
+
+Architecture guards passed across 3528 source files.

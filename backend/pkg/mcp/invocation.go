@@ -149,10 +149,10 @@ func (j *bindingJournal) saveInvocation(r invocationRecord, create bool) error {
 	return nil
 }
 
-// InvokeMockTool permits only the synthetic loopback fixture. link returns the native
+// InvokeQualificationTool permits only mounted local qualification tools. link returns the native
 // tool-call row ID, honor ctx and persist no raw arguments. Intent precedes link
 // and HTTP; any duplicate identity, including an incomplete one, cannot dispatch.
-func (d *Deployment) InvokeMockTool(ctx context.Context, server string, caller WorkspaceCaller, request InvocationRequest, link func(context.Context) (int64, error)) (InvocationOutcome, error) {
+func (d *Deployment) InvokeQualificationTool(ctx context.Context, server string, caller WorkspaceCaller, request InvocationRequest, link func(context.Context) (int64, error)) (InvocationOutcome, error) {
 	out := InvocationOutcome{Outcome: NotDispatched, Semantic: "not_evaluated"}
 	b, err := d.workspace(server, caller, false)
 	if err != nil {
@@ -203,9 +203,15 @@ func (d *Deployment) InvokeMockTool(ctx context.Context, server string, caller W
 	if err != nil {
 		return out, err
 	}
+	if IsREAQualificationProfile(inventory.DisclosureProfile) {
+		catalog, current := client.Catalog()
+		if !current || !qualificationCatalog(inventory.DisclosureProfile, catalog) || !qualificationLimits(inventory.DisclosureProfile, config.MaxResultBytes) {
+			return out, ErrInvocation
+		}
+	}
 	approved := false
 	for _, tool := range inventory.Tools {
-		if tool.ModelName == request.ModelName && tool.RawName == "fixture_metadata" && tool.ContractSHA256 == request.ContractSHA256 && inventory.CatalogRevision == request.CatalogRevision {
+		if tool.ModelName == request.ModelName && qualificationTool(inventory.DisclosureProfile, tool.RawName) && tool.ContractSHA256 == request.ContractSHA256 && inventory.CatalogRevision == request.CatalogRevision {
 			approved = true
 		}
 	}
@@ -259,4 +265,18 @@ func (d *Deployment) InvokeMockTool(ctx context.Context, server string, caller W
 		b.mu.Unlock()
 	}
 	return out, errors.Join(callErr, persistErr)
+}
+
+func (d *Deployment) InvokeMockTool(ctx context.Context, server string, caller WorkspaceCaller, request InvocationRequest, link func(context.Context) (int64, error)) (InvocationOutcome, error) {
+	b, err := d.workspace(server, caller, false)
+	if err != nil {
+		return InvocationOutcome{Outcome: NotDispatched}, err
+	}
+	b.mu.Lock()
+	lab := b.disclosure == REALabProfile
+	b.mu.Unlock()
+	if lab {
+		return InvocationOutcome{Outcome: NotDispatched}, ErrInvocation
+	}
+	return d.InvokeQualificationTool(ctx, server, caller, request, link)
 }

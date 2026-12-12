@@ -1,0 +1,14 @@
+{
+  "status": "passed_saved_u4_acceptance",
+  "units": 8,
+  "route_modes": 6,
+  "route_checks": 84,
+  "real_native_pid": "8480",
+  "real_native_identity": "unverified",
+  "race_packages": 10,
+  "primary_tests": 34,
+  "source_faults_detected": 20,
+  "evidence_controls": 9,
+  "protected_files": 43,
+  "scope": "external source-pinned REA and explicitly local native lab; no observations replayed by verifier"
+}

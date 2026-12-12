@@ -1,0 +1,3954 @@
+[
+  {
+    "id": "1",
+    "component": "runtime-status",
+    "definition": "Result",
+    "value": {
+      "context": {
+        "project_ref": "project-a",
+        "target_ref": "target-a",
+        "execution_context_ref": "execution-a",
+        "research_session_ref": "session-a",
+        "provider_binding_ref": "binding-a",
+        "context_revision": "3",
+        "binding_revision": "2"
+      },
+      "native_identity": {
+        "verification": "unverified",
+        "process_id": "4242",
+        "process_generation": null,
+        "debugger_generation": null,
+        "artifact_sha256": null,
+        "address_space_ref": "space-a",
+        "verification_basis_ref": null
+      },
+      "state": "paused",
+      "target_present": true,
+      "instruction_pointer": "0xffff800000001000",
+      "context_validity": "unchanged",
+      "source": {
+        "realization_ref": "fixture-a",
+        "provider_ref": "provider-a",
+        "provider_version": "1.0.0",
+        "capture_kind": "supplied_fixture",
+        "adapter_version": "1.0.0"
+      }
+    },
+    "valid": true
+  },
+  {
+    "id": "2",
+    "component": "runtime-modules",
+    "definition": "Result",
+    "value": {
+      "context": {
+        "project_ref": "project-a",
+        "target_ref": "target-a",
+        "execution_context_ref": "execution-a",
+        "research_session_ref": "session-a",
+        "provider_binding_ref": "binding-a",
+        "context_revision": "3",
+        "binding_revision": "2"
+      },
+      "native_identity": {
+        "verification": "unverified",
+        "process_id": "4242",
+        "process_generation": null,
+        "debugger_generation": null,
+        "artifact_sha256": null,
+        "address_space_ref": "space-a",
+        "verification_basis_ref": null
+      },
+      "modules": [
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "helper.dll",
+          "base_address": "0xffff800000003000",
+          "size_bytes": "8192",
+          "address_space_ref": "space-a"
+        }
+      ],
+      "coverage": {
+        "scope": "selected_process",
+        "completeness": "unknown",
+        "omitted_count": null
+      },
+      "context_validity": "unchanged",
+      "source": {
+        "realization_ref": "fixture-a",
+        "provider_ref": "provider-a",
+        "provider_version": "1.0.0",
+        "capture_kind": "supplied_fixture",
+        "adapter_version": "1.0.0"
+      }
+    },
+    "valid": true
+  },
+  {
+    "id": "3",
+    "component": "runtime-status",
+    "definition": "Result",
+    "value": {
+      "context": {
+        "project_ref": "project-a",
+        "target_ref": "target-a",
+        "execution_context_ref": "execution-a",
+        "research_session_ref": "session-a",
+        "provider_binding_ref": "binding-a",
+        "context_revision": "3",
+        "binding_revision": "2"
+      },
+      "native_identity": {
+        "verification": "unverified",
+        "process_id": "4242",
+        "process_generation": null,
+        "debugger_generation": null,
+        "artifact_sha256": null,
+        "address_space_ref": "space-a",
+        "verification_basis_ref": null
+      },
+      "state": "paused",
+      "target_present": true,
+      "instruction_pointer": "0xffff800000001000",
+      "context_validity": "unchanged",
+      "source": {
+        "realization_ref": "fixture-b",
+        "provider_ref": "provider-b",
+        "provider_version": "1.0.0",
+        "capture_kind": "supplied_fixture",
+        "adapter_version": "1.0.0"
+      }
+    },
+    "valid": true
+  },
+  {
+    "id": "4",
+    "component": "runtime-modules",
+    "definition": "Result",
+    "value": {
+      "context": {
+        "project_ref": "project-a",
+        "target_ref": "target-a",
+        "execution_context_ref": "execution-a",
+        "research_session_ref": "session-a",
+        "provider_binding_ref": "binding-a",
+        "context_revision": "3",
+        "binding_revision": "2"
+      },
+      "native_identity": {
+        "verification": "unverified",
+        "process_id": "4242",
+        "process_generation": null,
+        "debugger_generation": null,
+        "artifact_sha256": null,
+        "address_space_ref": "space-a",
+        "verification_basis_ref": null
+      },
+      "modules": [
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "helper.dll",
+          "base_address": "0xffff800000003000",
+          "size_bytes": "8192",
+          "address_space_ref": "space-a"
+        }
+      ],
+      "coverage": {
+        "scope": "selected_process",
+        "completeness": "unknown",
+        "omitted_count": null
+      },
+      "context_validity": "unchanged",
+      "source": {
+        "realization_ref": "fixture-b",
+        "provider_ref": "provider-b",
+        "provider_version": "1.0.0",
+        "capture_kind": "supplied_fixture",
+        "adapter_version": "1.0.0"
+      }
+    },
+    "valid": true
+  },
+  {
+    "id": "5",
+    "component": "runtime-status",
+    "definition": "Result",
+    "value": {
+      "context": {
+        "project_ref": "project-a",
+        "target_ref": "target-a",
+        "execution_context_ref": "execution-a",
+        "research_session_ref": "session-a",
+        "provider_binding_ref": "binding-a",
+        "context_revision": "3",
+        "binding_revision": "2"
+      },
+      "native_identity": {
+        "verification": "unverified",
+        "process_id": "4242",
+        "process_generation": null,
+        "debugger_generation": null,
+        "artifact_sha256": null,
+        "address_space_ref": "space-a",
+        "verification_basis_ref": null
+      },
+      "state": "running",
+      "target_present": true,
+      "instruction_pointer": null,
+      "context_validity": "unchanged",
+      "source": {
+        "realization_ref": "fixture-a",
+        "provider_ref": "provider-a",
+        "provider_version": "1.0.0",
+        "capture_kind": "supplied_fixture",
+        "adapter_version": "1.0.0"
+      }
+    },
+    "valid": true
+  },
+  {
+    "id": "6",
+    "component": "runtime-status",
+    "definition": "Result",
+    "value": {
+      "context": {
+        "project_ref": "project-a",
+        "target_ref": "target-a",
+        "execution_context_ref": "execution-a",
+        "research_session_ref": "session-a",
+        "provider_binding_ref": "binding-a",
+        "context_revision": "3",
+        "binding_revision": "2"
+      },
+      "native_identity": {
+        "verification": "unverified",
+        "process_id": "4242",
+        "process_generation": null,
+        "debugger_generation": null,
+        "artifact_sha256": null,
+        "address_space_ref": "space-a",
+        "verification_basis_ref": null
+      },
+      "state": "no_target",
+      "target_present": false,
+      "instruction_pointer": null,
+      "context_validity": "unchanged",
+      "source": {
+        "realization_ref": "fixture-a",
+        "provider_ref": "provider-a",
+        "provider_version": "1.0.0",
+        "capture_kind": "supplied_fixture",
+        "adapter_version": "1.0.0"
+      }
+    },
+    "valid": true
+  },
+  {
+    "id": "7",
+    "component": "runtime-status",
+    "definition": "Result",
+    "value": {
+      "context": {
+        "project_ref": "project-a",
+        "target_ref": "target-a",
+        "execution_context_ref": "execution-a",
+        "research_session_ref": "session-a",
+        "provider_binding_ref": "binding-a",
+        "context_revision": "3",
+        "binding_revision": "2"
+      },
+      "native_identity": {
+        "verification": "unverified",
+        "process_id": "4242",
+        "process_generation": null,
+        "debugger_generation": null,
+        "artifact_sha256": null,
+        "address_space_ref": "space-a",
+        "verification_basis_ref": null
+      },
+      "state": "unknown",
+      "target_present": null,
+      "instruction_pointer": null,
+      "context_validity": "unchanged",
+      "source": {
+        "realization_ref": "fixture-a",
+        "provider_ref": "provider-a",
+        "provider_version": "1.0.0",
+        "capture_kind": "supplied_fixture",
+        "adapter_version": "1.0.0"
+      }
+    },
+    "valid": true
+  },
+  {
+    "id": "8",
+    "component": "runtime-modules",
+    "definition": "Result",
+    "value": {
+      "context": {
+        "project_ref": "project-a",
+        "target_ref": "target-a",
+        "execution_context_ref": "execution-a",
+        "research_session_ref": "session-a",
+        "provider_binding_ref": "binding-a",
+        "context_revision": "3",
+        "binding_revision": "2"
+      },
+      "native_identity": {
+        "verification": "unverified",
+        "process_id": "4242",
+        "process_generation": null,
+        "debugger_generation": null,
+        "artifact_sha256": null,
+        "address_space_ref": "space-a",
+        "verification_basis_ref": null
+      },
+      "modules": [],
+      "coverage": {
+        "scope": "selected_process",
+        "completeness": "complete",
+        "omitted_count": "0"
+      },
+      "context_validity": "unchanged",
+      "source": {
+        "realization_ref": "fixture-a",
+        "provider_ref": "provider-a",
+        "provider_version": "1.0.0",
+        "capture_kind": "supplied_fixture",
+        "adapter_version": "1.0.0"
+      }
+    },
+    "valid": true
+  },
+  {
+    "id": "9",
+    "component": "runtime-modules",
+    "definition": "Result",
+    "value": {
+      "context": {
+        "project_ref": "project-a",
+        "target_ref": "target-a",
+        "execution_context_ref": "execution-a",
+        "research_session_ref": "session-a",
+        "provider_binding_ref": "binding-a",
+        "context_revision": "3",
+        "binding_revision": "2"
+      },
+      "native_identity": {
+        "verification": "unverified",
+        "process_id": "4242",
+        "process_generation": null,
+        "debugger_generation": null,
+        "artifact_sha256": null,
+        "address_space_ref": "space-a",
+        "verification_basis_ref": null
+      },
+      "modules": [],
+      "coverage": {
+        "scope": "selected_process",
+        "completeness": "unknown",
+        "omitted_count": null
+      },
+      "context_validity": "unchanged",
+      "source": {
+        "realization_ref": "fixture-a",
+        "provider_ref": "provider-a",
+        "provider_version": "1.0.0",
+        "capture_kind": "supplied_fixture",
+        "adapter_version": "1.0.0"
+      }
+    },
+    "valid": true
+  },
+  {
+    "id": "10",
+    "component": "runtime-modules",
+    "definition": "Result",
+    "value": {
+      "context": {
+        "project_ref": "project-a",
+        "target_ref": "target-a",
+        "execution_context_ref": "execution-a",
+        "research_session_ref": "session-a",
+        "provider_binding_ref": "binding-a",
+        "context_revision": "3",
+        "binding_revision": "2"
+      },
+      "native_identity": {
+        "verification": "unverified",
+        "process_id": "4242",
+        "process_generation": null,
+        "debugger_generation": null,
+        "artifact_sha256": null,
+        "address_space_ref": "space-a",
+        "verification_basis_ref": null
+      },
+      "modules": [],
+      "coverage": {
+        "scope": "selected_process",
+        "completeness": "partial",
+        "omitted_count": null
+      },
+      "context_validity": "unchanged",
+      "source": {
+        "realization_ref": "fixture-a",
+        "provider_ref": "provider-a",
+        "provider_version": "1.0.0",
+        "capture_kind": "supplied_fixture",
+        "adapter_version": "1.0.0"
+      }
+    },
+    "valid": true
+  },
+  {
+    "id": "11",
+    "component": "runtime-modules",
+    "definition": "Result",
+    "value": {
+      "context": {
+        "project_ref": "project-a",
+        "target_ref": "target-a",
+        "execution_context_ref": "execution-a",
+        "research_session_ref": "session-a",
+        "provider_binding_ref": "binding-a",
+        "context_revision": "3",
+        "binding_revision": "2"
+      },
+      "native_identity": {
+        "verification": "unverified",
+        "process_id": "4242",
+        "process_generation": null,
+        "debugger_generation": null,
+        "artifact_sha256": null,
+        "address_space_ref": "space-a",
+        "verification_basis_ref": null
+      },
+      "modules": [
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        }
+      ],
+      "coverage": {
+        "scope": "selected_process",
+        "completeness": "unknown",
+        "omitted_count": null
+      },
+      "context_validity": "unchanged",
+      "source": {
+        "realization_ref": "fixture-a",
+        "provider_ref": "provider-a",
+        "provider_version": "1.0.0",
+        "capture_kind": "supplied_fixture",
+        "adapter_version": "1.0.0"
+      }
+    },
+    "valid": true
+  },
+  {
+    "id": "12",
+    "component": "runtime-modules",
+    "definition": "Result",
+    "value": {
+      "context": {
+        "project_ref": "project-a",
+        "target_ref": "target-a",
+        "execution_context_ref": "execution-a",
+        "research_session_ref": "session-a",
+        "provider_binding_ref": "binding-a",
+        "context_revision": "3",
+        "binding_revision": "2"
+      },
+      "native_identity": {
+        "verification": "unverified",
+        "process_id": "4242",
+        "process_generation": null,
+        "debugger_generation": null,
+        "artifact_sha256": null,
+        "address_space_ref": "space-a",
+        "verification_basis_ref": null
+      },
+      "modules": [
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        }
+      ],
+      "coverage": {
+        "scope": "selected_process",
+        "completeness": "unknown",
+        "omitted_count": null
+      },
+      "context_validity": "unchanged",
+      "source": {
+        "realization_ref": "fixture-a",
+        "provider_ref": "provider-a",
+        "provider_version": "1.0.0",
+        "capture_kind": "supplied_fixture",
+        "adapter_version": "1.0.0"
+      }
+    },
+    "valid": false
+  },
+  {
+    "id": "13",
+    "component": "runtime-modules",
+    "definition": "Result",
+    "value": {
+      "context": {
+        "project_ref": "project-a",
+        "target_ref": "target-a",
+        "execution_context_ref": "execution-a",
+        "research_session_ref": "session-a",
+        "provider_binding_ref": "binding-a",
+        "context_revision": "3",
+        "binding_revision": "2"
+      },
+      "native_identity": {
+        "verification": "unverified",
+        "process_id": "4242",
+        "process_generation": null,
+        "debugger_generation": null,
+        "artifact_sha256": null,
+        "address_space_ref": "space-a",
+        "verification_basis_ref": null
+      },
+      "modules": [
+        {
+          "name": "fixture.exe",
+          "base_address": "0x00",
+          "size_bytes": "4096",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "helper.dll",
+          "base_address": "0xffff800000003000",
+          "size_bytes": "8192",
+          "address_space_ref": "space-a"
+        }
+      ],
+      "coverage": {
+        "scope": "selected_process",
+        "completeness": "unknown",
+        "omitted_count": null
+      },
+      "context_validity": "unchanged",
+      "source": {
+        "realization_ref": "fixture-a",
+        "provider_ref": "provider-a",
+        "provider_version": "1.0.0",
+        "capture_kind": "supplied_fixture",
+        "adapter_version": "1.0.0"
+      }
+    },
+    "valid": false
+  },
+  {
+    "id": "14",
+    "component": "runtime-modules",
+    "definition": "Result",
+    "value": {
+      "context": {
+        "project_ref": "project-a",
+        "target_ref": "target-a",
+        "execution_context_ref": "execution-a",
+        "research_session_ref": "session-a",
+        "provider_binding_ref": "binding-a",
+        "context_revision": "3",
+        "binding_revision": "2"
+      },
+      "native_identity": {
+        "verification": "unverified",
+        "process_id": "4242",
+        "process_generation": null,
+        "debugger_generation": null,
+        "artifact_sha256": null,
+        "address_space_ref": "space-a",
+        "verification_basis_ref": null
+      },
+      "modules": [
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": "18446744073709551616",
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "helper.dll",
+          "base_address": "0xffff800000003000",
+          "size_bytes": "8192",
+          "address_space_ref": "space-a"
+        }
+      ],
+      "coverage": {
+        "scope": "selected_process",
+        "completeness": "unknown",
+        "omitted_count": null
+      },
+      "context_validity": "unchanged",
+      "source": {
+        "realization_ref": "fixture-a",
+        "provider_ref": "provider-a",
+        "provider_version": "1.0.0",
+        "capture_kind": "supplied_fixture",
+        "adapter_version": "1.0.0"
+      }
+    },
+    "valid": false
+  },
+  {
+    "id": "15",
+    "component": "runtime-modules",
+    "definition": "Result",
+    "value": {
+      "context": {
+        "project_ref": "project-a",
+        "target_ref": "target-a",
+        "execution_context_ref": "execution-a",
+        "research_session_ref": "session-a",
+        "provider_binding_ref": "binding-a",
+        "context_revision": "3",
+        "binding_revision": "2"
+      },
+      "native_identity": {
+        "verification": "unverified",
+        "process_id": "4242",
+        "process_generation": null,
+        "debugger_generation": null,
+        "artifact_sha256": null,
+        "address_space_ref": "space-a",
+        "verification_basis_ref": null
+      },
+      "modules": [
+        {
+          "name": "fixture.exe",
+          "base_address": "0xffff800000001000",
+          "size_bytes": 18446744073709551615,
+          "address_space_ref": "space-a"
+        },
+        {
+          "name": "helper.dll",
+          "base_address": "0xffff800000003000",
+          "size_bytes": "8192",
+          "address_space_ref": "space-a"
+        }
+      ],
+      "coverage": {
+        "scope": "selected_process",
+        "completeness": "unknown",
+        "omitted_count": null
+      },
+      "context_validity": "unchanged",
+      "source": {
+        "realization_ref": "fixture-a",
+        "provider_ref": "provider-a",
+        "provider_version": "1.0.0",
+        "capture_kind": "supplied_fixture",
+        "adapter_version": "1.0.0"
+      }
+    },
+    "valid": false
+  },
+  {
+    "id": "16",
+    "component": "runtime-status",
+    "definition": "Request",
+    "value": {
+      "capability": {
+        "capability_id": "urca.runtime.status",
+        "alias": "runtime_status_observe",
+        "contract_version": "0.1.0",
+        "schema_sha256": "e770a149f05441a89b2229a019dc85f94513c4fe25081a35c7ca27139b53bdeb"
+      },
+      "client_operation_key": "intent-a",
+      "intent_codec": "urca-intent-v1",
+      "context": {
+        "project_ref": "project-a",
+        "target_ref": "target-a",
+        "execution_context_ref": "execution-a",
+        "research_session_ref": "session-a",
+        "provider_binding_ref": "binding-a",
+        "context_revision": "3",
+        "binding_revision": "2"
+      }
+    },
+    "valid": true
+  },
+  {
+    "id": "17",
+    "component": "runtime-status",
+    "definition": "Request",
+    "value": {
+      "capability": {
+        "capability_id": "urca.runtime.status",
+        "alias": "runtime_status_observe",
+        "contract_version": "0.1.0",
+        "schema_sha256": "e770a149f05441a89b2229a019dc85f94513c4fe25081a35c7ca27139b53bdeb"
+      },
+      "client_operation_key": "intent-a",
+      "intent_codec": "urca-intent-v1",
+      "context": {
+        "project_ref": "project-a",
+        "target_ref": "target-a",
+        "execution_context_ref": "execution-a",
+        "research_session_ref": "session-a",
+        "provider_binding_ref": "binding-a",
+        "context_revision": "3",
+        "binding_revision": "2"
+      },
+      "forged_subject": "other"
+    },
+    "valid": false
+  },
+  {
+    "id": "18",
+    "component": "runtime-modules",
+    "definition": "Request",
+    "value": {
+      "capability": {
+        "capability_id": "urca.runtime.modules",
+        "alias": "runtime_modules_observe",
+        "contract_version": "0.1.0",
+        "schema_sha256": "fe19972ac074d53d974ec2c2455887ee93c2c3b32c834bde3f8e742dec687267"
+      },
+      "client_operation_key": "intent-a",
+      "intent_codec": "urca-intent-v1",
+      "context": {
+        "project_ref": "project-a",
+        "target_ref": "target-a",
+        "execution_context_ref": "execution-a",
+        "research_session_ref": "session-a",
+        "provider_binding_ref": "binding-a",
+        "context_revision": "3",
+        "binding_revision": "2"
+      }
+    },
+    "valid": true
+  },
+  {
+    "id": "19",
+    "component": "runtime-modules",
+    "definition": "Request",
+    "value": {
+      "capability": {
+        "capability_id": "urca.runtime.modules",
+        "alias": "runtime_modules_observe",
+        "contract_version": "0.1.0",
+        "schema_sha256": "fe19972ac074d53d974ec2c2455887ee93c2c3b32c834bde3f8e742dec687267"
+      },
+      "client_operation_key": "intent-a",
+      "intent_codec": "urca-intent-v1",
+      "context": {
+        "project_ref": "project-a",
+        "target_ref": "target-a",
+        "execution_context_ref": "execution-a",
+        "research_session_ref": "session-a",
+        "provider_binding_ref": "binding-a",
+        "context_revision": "3",
+        "binding_revision": "2"
+      },
+      "forged_subject": "other"
+    },
+    "valid": false
+  },
+  {
+    "id": "20",
+    "component": "evidence-read",
+    "definition": "Request",
+    "value": {
+      "context": {
+        "project_ref": "project-a"
+      },
+      "evidence_ref": "evidence-a",
+      "representation_ref": "representation-a"
+    },
+    "valid": true
+  },
+  {
+    "id": "21",
+    "component": "evidence-read",
+    "definition": "Request",
+    "value": {
+      "context": {
+        "project_ref": "project-a"
+      },
+      "evidence_ref": "evidence-a",
+      "representation_ref": "representation-a",
+      "forged_subject": "other"
+    },
+    "valid": false
+  },
+  {
+    "id": "22",
+    "component": "operation",
+    "definition": "GetRequest",
+    "value": {
+      "context": {
+        "project_ref": "project-a"
+      },
+      "selector": {
+        "operation_ref": "operation-a"
+      }
+    },
+    "valid": true
+  },
+  {
+    "id": "23",
+    "component": "operation",
+    "definition": "GetRequest",
+    "value": {
+      "context": {
+        "project_ref": "project-a"
+      },
+      "selector": {
+        "operation_ref": "operation-a"
+      },
+      "forged_subject": "other"
+    },
+    "valid": false
+  },
+  {
+    "id": "24",
+    "component": "operation",
+    "definition": "CancelRequest",
+    "value": {
+      "context": {
+        "project_ref": "project-a"
+      },
+      "operation_ref": "operation-a"
+    },
+    "valid": true
+  },
+  {
+    "id": "25",
+    "component": "operation",
+    "definition": "CancelRequest",
+    "value": {
+      "context": {
+        "project_ref": "project-a"
+      },
+      "operation_ref": "operation-a",
+      "forged_subject": "other"
+    },
+    "valid": false
+  },
+  {
+    "id": "26",
+    "component": "operation",
+    "definition": "Selector",
+    "value": {
+      "operation_ref": "a",
+      "client_operation_key": "b"
+    },
+    "valid": false
+  },
+  {
+    "id": "27",
+    "component": "operation",
+    "definition": "Selector",
+    "value": {
+      "client_operation_key": "b"
+    },
+    "valid": true
+  },
+  {
+    "id": "28",
+    "component": "errors",
+    "definition": "Error",
+    "value": {
+      "code": "unavailable",
+      "retryable": false
+    },
+    "valid": true
+  },
+  {
+    "id": "29",
+    "component": "errors",
+    "definition": "Error",
+    "value": {
+      "code": "unavailable",
+      "retryable": true
+    },
+    "valid": false
+  }
+]

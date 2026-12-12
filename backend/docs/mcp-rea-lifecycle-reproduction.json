@@ -1,0 +1,9 @@
+{
+  "profile": "debugger-lifecycle",
+  "fresh_apply_exit": 0,
+  "fresh_apply_output": "Applied and verified debugger-lifecycle source; build before using it. Application activation remains disabled.",
+  "repeat_apply_exit": 1,
+  "repeat_refused_without_writes": true,
+  "files_hashed": 10430,
+  "sibling_changed": false
+}

@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-37qg_5uc/integrations/urca/submission/check.py", line 125, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/urca-u14-proof-37qg_5uc/integrations/urca/submission/check.py", line 83, in main
+    bundled = bundle()
+  File "/tmp/urca-u14-proof-37qg_5uc/integrations/urca/submission/check.py", line 45, in bundle
+    definitions = {name + '_' + key:rewrite(value, name) for name, schema in SCHEMAS.items() for key, value in schema['$defs'].items()}
+                                    ~~~~~~~^^^^^^^^^^^^^
+  File "/tmp/urca-u14-proof-37qg_5uc/integrations/urca/submission/check.py", line 43, in rewrite
+    result[key] = rewrite(child, component)
+                  ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/tmp/urca-u14-proof-37qg_5uc/integrations/urca/submission/check.py", line 43, in rewrite
+    result[key] = rewrite(child, component)
+                  ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/tmp/urca-u14-proof-37qg_5uc/integrations/urca/submission/check.py", line 40, in rewrite
+    assert owner and fragment.startswith('/$defs/'), 'unapproved submission reference'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unapproved submission reference

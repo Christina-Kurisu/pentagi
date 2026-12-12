@@ -1,0 +1,96 @@
+{
+  "binds": [
+    {
+      "listeners": [
+        {
+          "routes": [
+            {
+              "backends": [
+                {
+                  "mcp": {
+                    "failureMode": "failClosed",
+                    "prefixMode": "conditional",
+                    "statefulMode": "stateful",
+                    "targets": [
+                      {
+                        "mcp": {
+                          "host": "127.0.0.1",
+                          "path": "/mcp",
+                          "port": 18731
+                        },
+                        "name": "urca-fixture"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "matches": [
+                {
+                  "path": {
+                    "exact": "/mcp"
+                  }
+                }
+              ],
+              "name": "urca-u033-authority",
+              "policies": {
+                "backendAuth": {
+                  "passthrough": {}
+                },
+                "jwtAuth": {
+                  "audiences": [
+                    "urn:urca:fixture"
+                  ],
+                  "issuer": "https://urca.invalid/issuer",
+                  "jwks": {
+                    "file": "/config/jwks.json"
+                  },
+                  "jwtValidationOptions": {
+                    "requiredClaims": [
+                      "exp",
+                      "nbf",
+                      "aud",
+                      "iss",
+                      "sub"
+                    ]
+                  },
+                  "mode": "strict",
+                  "preserveToken": true
+                },
+                "retry": {
+                  "attempts": 0
+                },
+                "timeout": {
+                  "backendRequestTimeout": "10s",
+                  "requestTimeout": "10s",
+                  "responseIdleTimeout": "10s"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "port": 18732
+    }
+  ],
+  "config": {
+    "adminAddr": "off",
+    "enableIpv6": false,
+    "logging": {
+      "database": {
+        "enabled": false
+      },
+      "level": "warn"
+    },
+    "mcp": {
+      "sessionTtl": "5s"
+    },
+    "readinessAddr": "off",
+    "statsAddr": "off",
+    "workerThreads": 2
+  },
+  "frontendPolicies": {
+    "accessLog": {
+      "filter": "false"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "fault": "exact JSON arguments",
+    "detected": true,
+    "exit": 1
+  },
+  {
+    "fault": "idempotent web retry",
+    "detected": true,
+    "exit": 1
+  }
+]

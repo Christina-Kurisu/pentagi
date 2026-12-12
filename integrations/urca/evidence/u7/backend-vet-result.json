@@ -1,0 +1,6 @@
+{
+  "exit_code": 0,
+  "packages": 5,
+  "diagnostics_sha256": "615ae6d612aa23fdaa77cdeb8e40b7e56832480f6ff77a70736442f4e2f90d50",
+  "diagnostics": "existing go-sqlite3 C compiler const-qualifier warning; no Go vet findings"
+}

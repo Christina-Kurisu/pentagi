@@ -1,0 +1,17 @@
+{
+  "status": "passed_saved_u3_acceptance",
+  "units": 8,
+  "actual_route_cases": 62,
+  "race_packages": 8,
+  "primary_tests": 27,
+  "actual_gateway_continuity_cases": 7,
+  "source_faults_detected": 16,
+  "altered_evidence_controls": 10,
+  "protected_files": 43,
+  "local_binaries_verified": [
+    "urcaroute",
+    "gateway-probe",
+    "agentgateway"
+  ],
+  "scope": "saved private loopback gateway/domain route; no provider observation replayed"
+}

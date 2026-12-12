@@ -505,3 +505,24 @@ func idsQuery(ids []uint64) string {
 	}
 	return q.Encode()
 }
+
+type mcpServiceDB struct {
+	database.Querier
+	queries int
+	foreign bool
+}
+
+func (q *mcpServiceDB) GetUserFlow(ctx context.Context, p database.GetUserFlowParams) (database.Flow, error) {
+	if err := ctx.Err(); err != nil {
+		return database.Flow{}, err
+	}
+	q.queries++
+	if p.ID != 41 || p.UserID != 7 {
+		return database.Flow{}, sql.ErrNoRows
+	}
+	user := int64(7)
+	if q.foreign {
+		user = 8
+	}
+	return database.Flow{ID: 41, UserID: user}, nil
+}

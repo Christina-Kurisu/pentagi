@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/context/check.py", line 106, in <module>
+    main()
+    ~~~~^^
+  File "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/context/check.py", line 75, in main
+    bundled = bundle()
+  File "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/context/check.py", line 46, in bundle
+    result = {"$schema": SCHEMA["$schema"], "$id": "urn:urca:diagnostic:context-sdk-bundle:1", "$defs": rewrite(SCHEMA["$defs"]), "not": {}}
+                                                                                                        ~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/context/check.py", line 41, in rewrite
+    output[key] = rewrite(child, common)
+                  ~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/context/check.py", line 41, in rewrite
+    output[key] = rewrite(child, common)
+                  ~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/context/check.py", line 41, in rewrite
+    output[key] = rewrite(child, common)
+                  ~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/context/check.py", line 38, in rewrite
+    raise AssertionError("unapproved context reference")
+AssertionError: unapproved context reference

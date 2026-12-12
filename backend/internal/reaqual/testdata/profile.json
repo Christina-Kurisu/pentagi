@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "revision": "e77c419922491173d9566151d8a949d2f3a12a97",
+  "package_version": "7.0.0",
+  "node_version": "24.22.1",
+  "package_manager": "npm@11.21.3",
+  "sdk_server": "2.4.0",
+  "sdk_client": "2.4.0",
+  "protocol": "2025-11-25",
+  "families": "session,artifact",
+  "files": {
+    "package.json": {
+      "bytes": 30680,
+      "sha256": "1ba164a008b05a65b0cbc40bd4096cb79f1d539fbcee19b7e048abb19c1745f9"
+    },
+    "package-lock.json": {
+      "bytes": 476069,
+      "sha256": "3fd8461a852b3f973f765680be567ca42c7cdb972f0bb3e8184f3c5653f07358"
+    },
+    ".nvmrc": {
+      "bytes": 8,
+      "sha256": "d9f318747a126ce2247661af67852b185def7789492eabfad7bba322be087c33"
+    },
+    "src/main.ts": {
+      "bytes": 7808,
+      "sha256": "651532919ff38bb7fd12dc112169114bfa0a0958e56b31f961f17ac150a9fab4"
+    },
+    "src/main/transport.ts": {
+      "bytes": 8668,
+      "sha256": "5f6670425ffe9a9697d994a277d3ec32eb7f74418eae56f4d87b298d9aba2c62"
+    },
+    "src/main/eagerRuntime.ts": {
+      "bytes": 6412,
+      "sha256": "28cf2f8a22158b0dc55e32cf4cab3f0f46153f9cd2c275e213f7db3ec263d8d9"
+    },
+    "src/identity.ts": {
+      "bytes": 1086,
+      "sha256": "156c4e40d47105b12e89ae8bc2f2b6651bb81e018fc8e565d062862febbfeb1a"
+    },
+    "src/generatedPackageMetadata.ts": {
+      "bytes": 417,
+      "sha256": "487d78339d29675ba82e66a444fac52dbdd502823157e57df617299fa7ea75c9"
+    },
+    "src/server/createServer.ts": {
+      "bytes": 23363,
+      "sha256": "f402ddd6c65199a7d2dc27075395d12804184e76a61e6941491910f4c45fc265"
+    },
+    "src/server/http/serveStreamableHttp.ts": {
+      "bytes": 30168,
+      "sha256": "3dce130e7f661cf2f86ed0a611af0a99ae7a1f0bb58b849873783036cad831cd"
+    },
+    "src/server/http/NodeHttpRequestOwner.ts": {
+      "bytes": 5882,
+      "sha256": "0a44f1284fe1c90f9493596dbfed1125b7bd19c62917f316ece7ad24855f6ef3"
+    },
+    "src/server/EvidenceMcpServerCore.ts": {
+      "bytes": 22630,
+      "sha256": "82274a6d96ed8388bffbc6f95741a938490b386e616f5a7a59f2d7a30611465b"
+    },
+    "src/server/toolResult.ts": {
+      "bytes": 5157,
+      "sha256": "93f7febc1be54fb807096f2e02092acc876fbf51e0586dd5a412605498d6dd74"
+    },
+    "src/contracts/toolFamilyIds.ts": {
+      "bytes": 1586,
+      "sha256": "1aeef1e6f98ac307c1196ec4f9dce8bf5ebd6c3a59998a5fc5399c11b0eec121"
+    },
+    "src/contracts/sessionToolContracts.ts": {
+      "bytes": 18249,
+      "sha256": "3e7818e1c79a51ec0e030a1717eb0ce56f65a488a018279521f5e19e7aab475b"
+    },
+    "src/contracts/sessionStatusContract.ts": {
+      "bytes": 2425,
+      "sha256": "6efea8a4c40d943bef505833cd55f2f73eebbebba9e1c4bd08e7b0e89bc6cdbf"
+    },
+    "src/contracts/artifactToolContracts.ts": {
+      "bytes": 11354,
+      "sha256": "4f184072be5fcca0ba4ee09c594f1a73d851451345fa98cacca15f20c347d503"
+    },
+    "src/domain/evidence.ts": {
+      "bytes": 34428,
+      "sha256": "8b99fa4b9fccf61478a340488e0eb269463a16a297f6bfc089efc896f629f7e3"
+    },
+    "src/application/EvidenceInputResolver.ts": {
+      "bytes": 9452,
+      "sha256": "b57eaa62527a06eb57da091d57480d7b3e0c67af827eb89aabcd5a5eed2f805d"
+    },
+    "scripts/rea.mjs": {
+      "bytes": 8950,
+      "sha256": "bb35930aaac6a885f9c7dd94fcff7b54d9c3ec720bcb74da9da94682e2604e67"
+    },
+    "scripts/lib/cli-compiled-runtime.mjs": {
+      "bytes": 849,
+      "sha256": "447af31d4d6b08b7098c49b1fea4e11281e98ad23b61fb5c052dc304fd1f5c46"
+    },
+    "scripts/lib/runtime-admission.mjs": {
+      "bytes": 2240,
+      "sha256": "b4313a13c0abfab49494957d0c624cb0273ebce84a85a78ec908da6626df486e"
+    },
+    "tsconfig.build.json": {
+      "bytes": 252,
+      "sha256": "c33e9ea974296537065635a30b0a887370f7ad275bb43e75b048ebcb765e5b8b"
+    }
+  },
+  "fixture": {
+    "bytes": 61,
+    "sha256": "7d26a531a66b8af9dd1e3b30caa2612608410c0e0c0b6c6b158b281ac739f2a6"
+  },
+  "operations": [
+    "binary_session",
+    "inspect_artifact"
+  ],
+  "activation": "qualification_only",
+  "source_tree": {
+    "roots": [
+      "bridge",
+      "native",
+      "scripts",
+      "src"
+    ],
+    "files": 6485,
+    "bytes": 61271052,
+    "sha256": "bc3e8a90bceed3df27e570882137c7c397e962205460a4c2a6ffc7121ae82a10"
+  }
+}

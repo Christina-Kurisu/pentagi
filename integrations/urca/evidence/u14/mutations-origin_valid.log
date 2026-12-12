@@ -1,0 +1,23 @@
+......F
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R041-bad-scope-origin.subject]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-6vboub33/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'key_scope_invalid', 'intent_slots_delta':[34 chars]: []} != {'decision': 'origin_invalid', 'intent_slots_delta': 0,[31 chars]: []}
+- {'decision': 'key_scope_invalid',
+?               ------ ^^
+
++ {'decision': 'origin_invalid',
+?                ^^^^^
+
+   'intent_slots_delta': 0,
+   'lookups': [],
+   'provider_calls': 0}
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.149s
+
+FAILED (failures=1)

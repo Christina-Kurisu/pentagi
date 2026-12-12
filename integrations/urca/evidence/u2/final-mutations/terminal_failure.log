@@ -1,0 +1,5 @@
+--- FAIL: TestOperations_Submit_TerminalWriteFailurePreservesFenceAndQuarantine (5.07s)
+    operations_ext_test.go:424: terminal fault did not surface continuity failure
+FAIL
+FAIL	urca/internal/application	5.070s
+FAIL

@@ -1,0 +1,98 @@
+[
+  {
+    "case": "baseline",
+    "exit_code": 0,
+    "baseline_passed": true,
+    "mutation": null
+  },
+  {
+    "case": "intent_commit",
+    "exit_code": 1,
+    "expected_failure_observed": true,
+    "mutation": {
+      "from": "f.persist(\"accepted\", op, mode == \"journal-fail\")",
+      "to": "error(nil)"
+    }
+  },
+  {
+    "case": "deduplication",
+    "exit_code": 1,
+    "expected_failure_observed": true,
+    "mutation": {
+      "from": "if op := f.operations[key]; op != nil {",
+      "to": "if op := f.operations[key]; false && op != nil {"
+    }
+  },
+  {
+    "case": "intent_conflict",
+    "exit_code": 1,
+    "expected_failure_observed": true,
+    "mutation": {
+      "from": "if op.Intent != intent {",
+      "to": "if false && op.Intent != intent {"
+    }
+  },
+  {
+    "case": "scope_lookup",
+    "exit_code": 1,
+    "expected_failure_observed": true,
+    "mutation": {
+      "from": "op.Subject != c.Subject || op.Project != c.Project",
+      "to": "false"
+    }
+  },
+  {
+    "case": "dispatch_authority",
+    "exit_code": 1,
+    "expected_failure_observed": true,
+    "mutation": {
+      "from": "if op.Grant != p.Grant || op.Context != p.Context {",
+      "to": "if false && (op.Grant != p.Grant || op.Context != p.Context) {"
+    }
+  },
+  {
+    "case": "pending_deadline",
+    "exit_code": 1,
+    "expected_failure_observed": true,
+    "mutation": {
+      "from": "if !time.Now().Before(op.Deadline) {",
+      "to": "if false && !time.Now().Before(op.Deadline) {"
+    }
+  },
+  {
+    "case": "unknown_quarantine",
+    "exit_code": 1,
+    "expected_failure_observed": true,
+    "mutation": {
+      "from": "f.blocked[bindingKey(op.Project, op.Session)] = true",
+      "to": ""
+    }
+  },
+  {
+    "case": "unknown_outcome",
+    "exit_code": 1,
+    "expected_failure_observed": true,
+    "mutation": {
+      "from": "f.finish(op, \"unknown\", \"unknown\", \"unknown\", \"unknown\", \"provider_reply_unavailable\")",
+      "to": "f.finish(op, \"completed\", \"success\", \"confirmed\", \"retained\", \"\")"
+    }
+  },
+  {
+    "case": "retention_axis",
+    "exit_code": 1,
+    "expected_failure_observed": true,
+    "mutation": {
+      "from": "f.finish(op, \"completed\", \"success\", \"confirmed\", \"failed\", \"evidence_retention_failed\")",
+      "to": "f.finish(op, \"not_started\", \"failure\", \"none\", \"failed\", \"evidence_retention_failed\")"
+    }
+  },
+  {
+    "case": "cancel_after_start",
+    "exit_code": 1,
+    "expected_failure_observed": true,
+    "mutation": {
+      "from": "if op.State == \"pending\" {",
+      "to": "if true {"
+    }
+  }
+]

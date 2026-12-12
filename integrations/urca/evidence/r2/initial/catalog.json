@@ -1,0 +1,308 @@
+{
+  "tools": [
+    {
+      "name": "artifact_inspect",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "arguments": {
+            "additionalProperties": false,
+            "properties": {
+              "procedure": {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z_?@$][A-Za-z0-9_?@$:.<>-]*$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "procedure"
+            ],
+            "type": "object"
+          },
+          "bounds": {
+            "additionalProperties": false,
+            "properties": {
+              "max_inline_bytes": {
+                "maximum": 16384,
+                "minimum": 1024,
+                "type": "integer"
+              },
+              "operation_timeout_ms": {
+                "maximum": 180000,
+                "minimum": 1000,
+                "type": "integer"
+              }
+            },
+            "required": [],
+            "type": "object"
+          },
+          "capability": {
+            "additionalProperties": false,
+            "properties": {
+              "alias": {
+                "const": "artifact_inspect"
+              },
+              "capability_id": {
+                "const": "urca.artifact.inspect"
+              },
+              "contract_version": {
+                "const": "1.0.0"
+              },
+              "schema_sha256": {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "capability_id",
+              "alias",
+              "contract_version",
+              "schema_sha256"
+            ],
+            "type": "object"
+          },
+          "client_operation_key": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+            "type": "string"
+          },
+          "context": {
+            "additionalProperties": false,
+            "properties": {
+              "artifact_ref": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              },
+              "binding_revision": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              },
+              "environment_ref": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              },
+              "project_ref": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              },
+              "provider_binding_ref": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "project_ref",
+              "artifact_ref",
+              "environment_ref",
+              "provider_binding_ref",
+              "binding_revision"
+            ],
+            "type": "object"
+          },
+          "delivery": {
+            "additionalProperties": false,
+            "properties": {
+              "wait_ms": {
+                "maximum": 20000,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [],
+            "type": "object"
+          },
+          "intent_codec": {
+            "const": "urca-file-intent-v1"
+          },
+          "profile_id": {
+            "const": "urca-file-analysis-v1"
+          }
+        },
+        "required": [
+          "profile_id",
+          "intent_codec",
+          "client_operation_key",
+          "capability",
+          "context",
+          "arguments"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "idempotentHint": false
+      },
+      "_meta": {
+        "urca": {
+          "capability": {
+            "alias": "artifact_inspect",
+            "capability_id": "urca.artifact.inspect",
+            "contract_version": "1.0.0",
+            "schema_sha256": "c79a6b8297e1e8ad04c248f158ad8ddb86333bcdb0b0e86b8367d6db88ce706e"
+          },
+          "profile_id": "urca-file-analysis-v1"
+        }
+      }
+    },
+    {
+      "name": "evidence_read",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "context": {
+            "additionalProperties": false,
+            "properties": {
+              "artifact_ref": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              },
+              "binding_revision": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              },
+              "environment_ref": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              },
+              "project_ref": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              },
+              "provider_binding_ref": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "project_ref",
+              "artifact_ref",
+              "environment_ref",
+              "provider_binding_ref",
+              "binding_revision"
+            ],
+            "type": "object"
+          },
+          "evidence_ref": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+            "type": "string"
+          },
+          "expected_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "limit": {
+            "maximum": 16384,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "maximum": 2097152,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "context",
+          "evidence_ref",
+          "offset",
+          "limit",
+          "expected_sha256"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": false
+      },
+      "_meta": {
+        "urca": {
+          "capability": {
+            "alias": "artifact_inspect",
+            "capability_id": "urca.artifact.inspect",
+            "contract_version": "1.0.0",
+            "schema_sha256": "c79a6b8297e1e8ad04c248f158ad8ddb86333bcdb0b0e86b8367d6db88ce706e"
+          },
+          "profile_id": "urca-file-analysis-v1"
+        }
+      }
+    },
+    {
+      "name": "operation_get",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "context": {
+            "additionalProperties": false,
+            "properties": {
+              "artifact_ref": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              },
+              "binding_revision": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              },
+              "environment_ref": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              },
+              "project_ref": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              },
+              "provider_binding_ref": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "project_ref",
+              "artifact_ref",
+              "environment_ref",
+              "provider_binding_ref",
+              "binding_revision"
+            ],
+            "type": "object"
+          },
+          "selector": {
+            "additionalProperties": false,
+            "properties": {
+              "client_operation_key": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              },
+              "operation_ref": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+                "type": "string"
+              }
+            },
+            "required": [],
+            "type": "object"
+          }
+        },
+        "required": [
+          "context",
+          "selector"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": false
+      },
+      "_meta": {
+        "urca": {
+          "capability": {
+            "alias": "artifact_inspect",
+            "capability_id": "urca.artifact.inspect",
+            "contract_version": "1.0.0",
+            "schema_sha256": "c79a6b8297e1e8ad04c248f158ad8ddb86333bcdb0b0e86b8367d6db88ce706e"
+          },
+          "profile_id": "urca-file-analysis-v1"
+        }
+      }
+    }
+  ],
+  "ttlMs": 0,
+  "cacheScope": "public"
+}

@@ -1,8 +1,14 @@
 import { Button } from '@/components/ui/button';
 import { useMCP } from '@/providers/mcp-provider';
 
+import FlowMCPRequests from './flow-mcp-requests';
+
 export default function FlowMCP() {
-    const { act, error, loadResult, pending, refresh, resetDelivery, result, state, uncertainDelivery } = useMCP();
+    const { act, error, loadResult, pending, refresh, resetDelivery, state, uncertainDelivery } = useMCP();
+
+    const lab = state?.disclosure === 'rea_lab';
+    const rea = state?.disclosure === 'rea_mock' || lab;
+    const ready = state?.readiness === (lab ? 'rea_lab_ready' : rea ? 'rea_mock_ready' : 'mock_ready');
 
     return (
         <section
@@ -18,7 +24,7 @@ export default function FlowMCP() {
                     Refresh
                 </Button>
             </div>
-            {error && <p role="alert">{error}</p>}
+            <FlowMCPRequests />
             {!state && !error && <p>Loading MCP status…</p>}
             {state && !state.enabled && <p>MCP is disabled. Existing tools remain available.</p>}
             {state?.enabled && (
@@ -39,12 +45,16 @@ export default function FlowMCP() {
                         {state.local_close_done ? 'Yes' : 'No'}
                     </p>
                     <p>
-                        The investigation checks a synthetic fixture and retains its untrusted report. Halt blocks
-                        further MCP requests; it does not confirm that remote work stopped.
+                        {lab
+                            ? 'This operator-triggered investigation reads the real x64dbg lab through direct QEMU TCP forwarding. The connection is unencrypted; native identity and inventory completeness remain unverified.'
+                            : rea
+                              ? 'The REA lab reads the operator-selected mock endpoint and retains original Evidence and sources. Native identity and inventory completeness remain unverified.'
+                              : 'The investigation checks a synthetic fixture and retains its untrusted report.'}{' '}
+                        Halt blocks further MCP requests; it does not confirm that remote work stopped.
                     </p>
                     {uncertainDelivery && (
                         <Button
-                            disabled={pending.size > 0 || state.running || state.readiness !== 'mock_ready'}
+                            disabled={pending.size > 0 || state.running || !ready}
                             onClick={resetDelivery}
                             variant="outline"
                         >
@@ -58,24 +68,28 @@ export default function FlowMCP() {
                                 state.halt_requested ||
                                 pending.size > 0 ||
                                 state.running ||
-                                state.disclosure !== 'local_mock'
+                                (state.disclosure !== 'local_mock' && !rea)
                             }
                             onClick={() => void act('prepare')}
                             variant="outline"
                         >
-                            Prepare mock
+                            {lab ? 'Prepare real x64dbg lab' : rea ? 'Prepare REA lab' : 'Prepare mock'}
                         </Button>
                         <Button
-                            disabled={state.readiness !== 'mock_ready' || pending.size > 0 || state.running}
+                            disabled={!ready || pending.size > 0 || state.running}
                             onClick={() => void act('run')}
                         >
-                            Run mock step
+                            {rea ? 'Observe debugger status' : 'Run mock step'}
                         </Button>
                         <Button
-                            disabled={state.readiness !== 'mock_ready' || pending.size > 0 || state.running}
+                            disabled={!ready || pending.size > 0 || state.running}
                             onClick={() => void act('investigate')}
                         >
-                            Run mock investigation
+                            {lab
+                                ? 'Investigate loaded modules'
+                                : rea
+                                  ? 'Investigate mock modules'
+                                  : 'Run mock investigation'}
                         </Button>
                         <Button
                             disabled={!state.bound || state.halt_requested || pending.has('halt')}
@@ -127,14 +141,6 @@ export default function FlowMCP() {
                             </li>
                         ))}
                     </ul>
-                    {result !== null && (
-                        <div>
-                            <h3 className="font-semibold">Untrusted retained observation and report</h3>
-                            <pre className="max-h-96 overflow-auto rounded border p-3 break-all whitespace-pre-wrap">
-                                {result}
-                            </pre>
-                        </div>
-                    )}
                 </>
             )}
         </section>

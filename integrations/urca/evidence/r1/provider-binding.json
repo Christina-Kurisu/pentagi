@@ -1,0 +1,387 @@
+{
+  "version": 1,
+  "profile": "r1-rea-ida-owned-fixture-v1",
+  "status": "direct_provider_baseline_not_R2_domain_integration",
+  "endpoint": "http://127.0.0.1:8765/mcp",
+  "server": {
+    "name": "rea",
+    "version": "7.1.0"
+  },
+  "mcp_protocol": "2025-11-25",
+  "transport": {
+    "kind": "single-operator host-loopback QEMU forward to the existing Windows VM",
+    "local_bind": "127.0.0.1:8765",
+    "tls": false,
+    "encrypted_tunnel": false,
+    "bearer_credential_supplied": false,
+    "scope": "restricted local VM lab only; encrypted/authenticated remote deployment not qualified"
+  },
+  "environment": {
+    "platform": "win32",
+    "architecture": "x64",
+    "basis": "observed REA provider diagnostics and server-local Windows paths",
+    "native_guest_attestation": "unverified",
+    "server_identity": {
+      "package": {
+        "name": "rea-agents",
+        "version": "7.1.0",
+        "root_path": "C:\\Users\\test\\AppData\\Roaming\\npm\\node_modules\\rea-agents",
+        "build_commit": null
+      },
+      "server": {
+        "name": "rea",
+        "version": "7.1.0",
+        "started_at": "2026-12-11T04:11:26.586Z",
+        "command_path": "C:\\Users\\test\\AppData\\Roaming\\npm\\node_modules\\rea-agents\\scripts\\rea.mjs"
+      },
+      "sdk": {
+        "server": "2.4.0",
+        "client_test": "2.4.0",
+        "core": "2.4.0"
+      },
+      "negotiated_protocol_version": "2025-11-25",
+      "client": {
+        "name": "urca-r1-fixture-qualification",
+        "version": "1"
+      },
+      "skill": {
+        "name": "reverse-engineer-anything",
+        "expected_version": "63"
+      },
+      "catalog": {
+        "counts": {
+          "cli_commands": 228,
+          "mcp_tools": 285,
+          "mcp_prompts": 6
+        },
+        "digests": {
+          "tools_sha256": "939809dc20135726567fcc9b327abd8fcd2df5e1bd9d9c6b8a9b4b331cbf2db4",
+          "prompts_sha256": "60078bd8ef8bd152b51440e7579fba2059beec18fec5148dd0ec10ef013213fe",
+          "combined_sha256": "a9abf2e3e81d0d423d7ac76571b0c2a65220e4c74a31de540b237c14fb29eb61"
+        }
+      },
+      "protocol_features": {
+        "progress": true,
+        "cancellation": true,
+        "elicitation": false
+      },
+      "alignment": {
+        "state": "unknown",
+        "reasons": [],
+        "remediation": "Supply expected package, catalog, or registration identity to compare the live server."
+      }
+    }
+  },
+  "provider": {
+    "id": "ida",
+    "mode": "headless",
+    "transport": "stdio",
+    "adapter_version": "1",
+    "engine_version": null,
+    "upstream_server": {
+      "name": "ida",
+      "version": "20261207.0.1"
+    }
+  },
+  "artifact": {
+    "path": "C:\\Users\\test\\Downloads\\pentagi-rea-observe-x64.exe",
+    "sha256": "623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1",
+    "known_fixture_bytes": 2560,
+    "independent_baseline": "integrations/x64dbg/fixture/build.json",
+    "workspace": "C:\\Users\\test\\Downloads",
+    "provider_uses_private_analysis_copy": true
+  },
+  "selected_tools": {
+    "binary_session": {
+      "input_schema_sha256": "f3f9804e540694336c0ec26d1cf98b17c7d3f39fb45c86a8b3d729a966845735",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "detail": {
+            "type": "string",
+            "description": "Start with summary (default): it keeps open state, the binding, current-route capabilities (including selected Ghidra checkpoint mode), each provider candidate's selection source, availability and target-support status, code and reason with its rejection codes, and every tool's availability, reason and remediation; omitted_fields lists what it leaves out. Request complete only when you need unavailable-candidate remediation, provider or rejection diagnostics, candidate capabilities or static tool surface, effect and annotation flags.",
+            "enum": [
+              "summary",
+              "complete"
+            ]
+          },
+          "refresh_candidates": {
+            "type": "boolean"
+          },
+          "expected_package_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected_catalog_digest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "expected_server_path": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?:[\\x2f\\\\]|[A-Za-z]:[\\x2f\\\\])[^\\x00]*$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "open_binary": {
+      "input_schema_sha256": "5a00b7732ac2e52fbcf0d2ab5029d41ddec14e538f65d1b501102e938b6c7340",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?:[\\x2f\\\\]|[A-Za-z]:[\\x2f\\\\])[^\\x00]*$"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "dos-com",
+              "raw-binary",
+              "gamecube-dol",
+              "esp-flash-image",
+              "esp8266-image"
+            ]
+          },
+          "architecture": {
+            "type": "string",
+            "enum": [
+              "6502",
+              "8051",
+              "x86",
+              "x86_64",
+              "arm",
+              "arm64",
+              "m68k"
+            ]
+          },
+          "entry_point": {
+            "type": "string",
+            "pattern": "^0x[0-9A-Fa-f]{1,16}$"
+          },
+          "base_address": {
+            "type": "string",
+            "pattern": "^0x[0-9A-Fa-f]{1,16}$"
+          },
+          "architecture_variant": {
+            "type": "string",
+            "enum": [
+              "armv6-m",
+              "armv7-m",
+              "armv7e-m",
+              "armv8-m.base",
+              "armv8-m.main",
+              "armv8.1-m.main"
+            ]
+          },
+          "vector_table_address": {
+            "type": "string",
+            "pattern": "^0x[0-9A-Fa-f]{1,16}$"
+          },
+          "flash_offset": {
+            "type": "string",
+            "pattern": "^0x[0-9A-Fa-f]{1,8}$"
+          },
+          "partition_table_offset": {
+            "type": "string",
+            "pattern": "^0x[0-9A-Fa-f]{1,8}$"
+          },
+          "provider_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "auto"
+                ]
+              },
+              {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[a-z][\\-0-9a-z]*$"
+              }
+            ],
+            "type": "string"
+          },
+          "snapshot_path": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?:[\\x2f\\\\]|[A-Za-z]:[\\x2f\\\\])[^\\x00]*$"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "analyze_function": {
+      "input_schema_sha256": "eae1265ab13c5a70a8a24ee8e355bef4d7fffb7f4f6126673d6011abc10ace7a",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "procedure": {
+            "type": "string",
+            "minLength": 1
+          },
+          "detail": {
+            "type": "string",
+            "description": "summary (default) returns a compact dossier and retains the complete analyze_function Evidence in this session; page pseudocode, references and value-flow through normalized_result.parent_evidence_id with inspect_analysis_view. complete returns the full dossier inline.",
+            "enum": [
+              "complete",
+              "summary"
+            ]
+          }
+        },
+        "required": [
+          "procedure"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "inspect_analysis_view": {
+      "input_schema_sha256": "b522b70918a1f7e13056822e36516012c4044fd5bfc90fb02ea1b67335a8f7c5",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "object"
+          },
+          "view": {
+            "type": "object"
+          },
+          "retain_page": {
+            "type": "boolean",
+            "description": "Set false to read an evidence-json page of a retained record without keeping the page as new Evidence. Defaults to true."
+          }
+        },
+        "required": [
+          "source",
+          "view"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "close_binary": {
+      "input_schema_sha256": "dfb90ff3b572f1f34e7201ce9f51ef043dd23a694845b7c7209683dcc3d37b3b",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "snapshot_path": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?:[\\x2f\\\\]|[A-Za-z]:[\\x2f\\\\])[^\\x00]*$"
+          },
+          "overwrite": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "workflow": [
+    {
+      "tool": "binary_session",
+      "arguments": {
+        "detail": "complete",
+        "refresh_candidates": false
+      }
+    },
+    {
+      "tool": "open_binary",
+      "arguments": {
+        "path": "C:\\Users\\test\\Downloads\\pentagi-rea-observe-x64.exe",
+        "provider_id": "ida"
+      }
+    },
+    {
+      "tool": "binary_session",
+      "arguments": {
+        "detail": "complete",
+        "refresh_candidates": false
+      }
+    },
+    {
+      "tool": "analyze_function",
+      "arguments": {
+        "procedure": "FixtureProbe",
+        "detail": "complete"
+      }
+    },
+    {
+      "tool": "inspect_analysis_view",
+      "arguments": {
+        "source": {
+          "kind": "retained-evidence",
+          "evidence_id": "ev_877dc9a3b572e5dd818dfc5bd4aa2f3de5c225ee42e48f1a409f937ec7ceab7a"
+        },
+        "view": {
+          "kind": "summary"
+        }
+      }
+    },
+    {
+      "tool": "binary_session",
+      "arguments": {
+        "detail": "complete",
+        "refresh_candidates": false
+      }
+    },
+    {
+      "tool": "close_binary",
+      "arguments": {}
+    },
+    {
+      "tool": "binary_session",
+      "arguments": {
+        "detail": "complete",
+        "refresh_candidates": false
+      }
+    }
+  ],
+  "expected_fact": {
+    "procedure": "FixtureProbe",
+    "static_virtual_address": "0x140001000",
+    "meaning": "return 32-bit argument XOR 0x51a1",
+    "basis": "independent fixture source and actual IDA pseudocode/instruction"
+  },
+  "result_projection": [
+    "subject.identity",
+    "provider",
+    "analysis_profile",
+    "normalized_result",
+    "raw_result",
+    "limitations",
+    "relationship_coverage",
+    "locations",
+    "evidence_links",
+    "evidence_id"
+  ],
+  "effects": {
+    "opens_owned_analysis_session": true,
+    "may_launch_provider_process": true,
+    "may_write_private_analysis_workspace": true,
+    "target_execution_requested": false,
+    "debugger_control_requested": false,
+    "attached_ida_gui_save_or_close_requested": false
+  },
+  "cleanup": {
+    "before_target_open": false,
+    "after_target_open": false,
+    "after_cleanup_pending": false,
+    "confirmation": "REA provider acknowledgment; independent guest process/filesystem cleanup not measured"
+  },
+  "observed_phase_times_ms": {
+    "before": 38,
+    "open": 35,
+    "opened": 33,
+    "analysis": 2335,
+    "retained-summary": 11,
+    "before-cleanup": 38,
+    "close": 352,
+    "after": 40
+  },
+  "timing_scope": "REA open and first IDA query measured separately; lazy provider startup may be part of the first query; not a general maximum"
+}

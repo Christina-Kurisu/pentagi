@@ -1,0 +1,234 @@
+{
+  "scope": "Synthetic preverified signature/socket/store/qualification facts; no actual key, JWT, peer or database is constructed or authenticated",
+  "authority": {
+    "installation_ref": "installation-a",
+    "stage": "invocation",
+    "now": 1100,
+    "clock_healthy": true,
+    "header": {
+      "alg": "RS256",
+      "typ": "JWT",
+      "kid": "key-a"
+    },
+    "claims": {
+      "iss": "urn:urca:authority:installation-a",
+      "aud": "urn:urca:research-domain:installation-a",
+      "sub": "principal-a",
+      "iat": 1000,
+      "nbf": 1000,
+      "exp": 1300,
+      "jti": "token-a",
+      "installation_ref": "installation-a",
+      "principal_revision": "1",
+      "grant_ref": "grant-a",
+      "grant_revision": "4",
+      "scope": {
+        "project_ref": "project-a",
+        "live": {
+          "context": {
+            "project_ref": "project-a",
+            "target_ref": "target-a",
+            "execution_context_ref": "execution-a",
+            "research_session_ref": "session-a",
+            "provider_binding_ref": "binding-a",
+            "context_revision": "3",
+            "binding_revision": "2"
+          },
+          "resource_ref": "resource-a"
+        },
+        "record_scope": "project_records",
+        "record_ref": null,
+        "rights": {
+          "discover": true,
+          "observe_runtime_status": true,
+          "observe_runtime_modules": true,
+          "read_retained_evidence": true,
+          "read_operation_state": true,
+          "request_operation_cancellation": true,
+          "allow_unverified_native": true
+        },
+        "effects": {
+          "observe_target": true,
+          "mutate_provider_state_possible": true,
+          "write_research_records": true,
+          "access_provider_transport": true,
+          "read_retained_evidence": true
+        },
+        "operator_sink_ref": "operator-sink-a"
+      }
+    },
+    "verification": {
+      "signature_valid": true,
+      "verified_kid": "key-a",
+      "rsa_bits": 2048,
+      "compact_bytes": 2048,
+      "strict_compact_encoding": true
+    },
+    "key": {
+      "installation_ref": "installation-a",
+      "iss": "urn:urca:authority:installation-a",
+      "kid": "key-a",
+      "key_revision": "1",
+      "state": "active",
+      "jwk": {
+        "kty": "RSA",
+        "use": "sig",
+        "alg": "RS256",
+        "kid": "key-a",
+        "n": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "e": "AQAB"
+      }
+    },
+    "principal": {
+      "installation_ref": "installation-a",
+      "iss": "urn:urca:authority:installation-a",
+      "sub": "principal-a",
+      "principal_revision": "1",
+      "state": "active"
+    },
+    "grant": {
+      "installation_ref": "installation-a",
+      "iss": "urn:urca:authority:installation-a",
+      "sub": "principal-a",
+      "grant_ref": "grant-a",
+      "grant_revision": "4",
+      "state": "active",
+      "scope": {
+        "project_ref": "project-a",
+        "live": {
+          "context": {
+            "project_ref": "project-a",
+            "target_ref": "target-a",
+            "execution_context_ref": "execution-a",
+            "research_session_ref": "session-a",
+            "provider_binding_ref": "binding-a",
+            "context_revision": "3",
+            "binding_revision": "2"
+          },
+          "resource_ref": "resource-a"
+        },
+        "record_scope": "project_records",
+        "record_ref": null,
+        "rights": {
+          "discover": true,
+          "observe_runtime_status": true,
+          "observe_runtime_modules": true,
+          "read_retained_evidence": true,
+          "read_operation_state": true,
+          "request_operation_cancellation": true,
+          "allow_unverified_native": true
+        },
+        "effects": {
+          "observe_target": true,
+          "mutate_provider_state_possible": true,
+          "write_research_records": true,
+          "access_provider_transport": true,
+          "read_retained_evidence": true
+        },
+        "operator_sink_ref": "operator-sink-a"
+      }
+    },
+    "revoked_jtis": [],
+    "request": {
+      "alias": "runtime_status_observe",
+      "project_ref": "project-a",
+      "live": {
+        "context": {
+          "project_ref": "project-a",
+          "target_ref": "target-a",
+          "execution_context_ref": "execution-a",
+          "research_session_ref": "session-a",
+          "provider_binding_ref": "binding-a",
+          "context_revision": "3",
+          "binding_revision": "2"
+        },
+        "resource_ref": "resource-a"
+      },
+      "record_ref": null,
+      "sink": {
+        "kind": "authorized_operator",
+        "operator_sink_ref": "operator-sink-a"
+      }
+    },
+    "record": {
+      "project_ref": "project-a",
+      "record_ref": "record-a",
+      "origin_issuer": "urn:urca:authority:installation-a",
+      "origin_subject": "principal-a"
+    },
+    "realization": {
+      "qualified": true,
+      "effects": {
+        "observe_target": true,
+        "mutate_provider_state_possible": true,
+        "write_research_records": true,
+        "access_provider_transport": true,
+        "read_retained_evidence": true
+      }
+    }
+  },
+  "management": {
+    "service_uid": 1000,
+    "peer_uid": 1000,
+    "socket_profile_valid": true,
+    "method": "POST",
+    "path": "/v1/commands",
+    "content_type": "application/json",
+    "header_bytes": 128,
+    "chunked": false,
+    "content_encoding": null,
+    "request": {
+      "protocol": "urca-management-v1",
+      "request_ref": "command-a",
+      "command": {
+        "action": "put_grant",
+        "expected_revision": "4",
+        "record": {
+          "installation_ref": "installation-a",
+          "iss": "urn:urca:authority:installation-a",
+          "sub": "principal-a",
+          "grant_ref": "grant-a",
+          "grant_revision": "4",
+          "state": "active",
+          "scope": {
+            "project_ref": "project-a",
+            "live": {
+              "context": {
+                "project_ref": "project-a",
+                "target_ref": "target-a",
+                "execution_context_ref": "execution-a",
+                "research_session_ref": "session-a",
+                "provider_binding_ref": "binding-a",
+                "context_revision": "3",
+                "binding_revision": "2"
+              },
+              "resource_ref": "resource-a"
+            },
+            "record_scope": "project_records",
+            "record_ref": null,
+            "rights": {
+              "discover": true,
+              "observe_runtime_status": true,
+              "observe_runtime_modules": true,
+              "read_retained_evidence": true,
+              "read_operation_state": true,
+              "request_operation_cancellation": true,
+              "allow_unverified_native": true
+            },
+            "effects": {
+              "observe_target": true,
+              "mutate_provider_state_possible": true,
+              "write_research_records": true,
+              "access_provider_transport": true,
+              "read_retained_evidence": true
+            },
+            "operator_sink_ref": "operator-sink-a"
+          }
+        }
+      }
+    },
+    "current_revision": "4",
+    "transition_valid": true,
+    "public_key_validated": true
+  }
+}

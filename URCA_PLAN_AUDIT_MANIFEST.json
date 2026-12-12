@@ -1,0 +1,93 @@
+{
+  "recorded_at_utc": "2026-12-09T16:20:06.975551+00:00",
+  "scope": "source/document plan audit; no runtime implementation or qualification",
+  "repositories": {
+    "pentagi": {
+      "checkout": "/home/awkwardly/Projects/modified_source/pentagi",
+      "head": "e8e7444c05c550fabdf44345ece2b612c4662c47",
+      "working_tree_clean": false
+    },
+    "agentgateway": {
+      "checkout": "/home/awkwardly/Projects/modified_source/agentgateway",
+      "head": "51882729b20d7b99d4197551457bce75c2ba89dc",
+      "working_tree_clean": true
+    },
+    "rea": {
+      "checkout": "/home/awkwardly/Projects/modified_source/rea",
+      "head": "e77c419922491173d9566151d8a949d2f3a12a97",
+      "working_tree_clean": true
+    }
+  },
+  "source_sha256": {
+    "../agentgateway/README.md": "8a7ac2c178edebeae442961d8222acaf3dec9bcc1419cec43059e6c544b45f4d",
+    "../agentgateway/Cargo.toml": "99452195578083edea2fc62b388f9cee3ae5334e784bc9632237e10017621e23",
+    "../agentgateway/Cargo.lock": "7097d7aa5e4b2a41c6353be9bcc39de59fa996611beb2b6c5a61fa00dc3e8886",
+    "../agentgateway/LICENSE": "3b1ee5b1e14fda40515c18ec2f0796d632e65a20b2aca8f017c654bc26ca77bd",
+    "../agentgateway/rust-toolchain.toml": "edbf40cb5c5a1fe7b376214833bc3225d939d795498acc989d3f3165073d1dc1",
+    "../agentgateway/Dockerfile": "583d9a9686e14c9c28d6fb985a7bec6206166d0b2ca838196a49bd5c24dcaa24",
+    "../agentgateway/architecture/configuration.md": "cc6973a209c5f18c13df56b8b2d5b3c938ec25a9c8f652ceedec036a4c9ec976",
+    "../agentgateway/crates/agentgateway/src/mcp/README.md": "11d6e826355b09808a29b448cf5bf884667da310d1b752cc29869d17f2056076",
+    "../agentgateway/crates/agentgateway/src/mcp/router.rs": "776df5c0418e7ac17f229a921f34d908469addb7416d26807f89143b82efc3e2",
+    "../agentgateway/crates/agentgateway/src/mcp/handler.rs": "0f2b416184d0bbc67b57139ceeefa873b14bc94ba62c9027e7449ca11c8e9e6b",
+    "../agentgateway/crates/agentgateway/src/mcp/mod.rs": "5c23f316ec9d2b437e5885f79ecd644dba2ac8504f3ff9747e4d285bfa77b6d7",
+    "../agentgateway/crates/agentgateway/src/mcp/mcp_tests.rs": "ff24a7f10e6eee130d61819caef96a566dd9e023e2fed608a34f30ff7f6babef",
+    "../agentgateway/crates/agentgateway/src/mcp/listcache.rs": "ab46206477ffdac19e9583696a98555e9275f6c048396ce59fa66e0226976570",
+    "../agentgateway/crates/agentgateway/src/mcp/auth.rs": "1346b595fe2892fb6e9bc1f1c6d82dce6ae6a3e16f93c363b4f7b25e56080eb4",
+    "../agentgateway/crates/agentgateway/src/mcp/upstream/streamablehttp.rs": "a0a862bc51ef6d5d711f82597fc67de6a86783c6178061e8bf939804ab5e71e8",
+    "../agentgateway/crates/agentgateway/src/types/local.rs": "f93d643a82467a0560097720807355b263957efd11e84b2c8cb098b2c61aeb36",
+    "../agentgateway/crates/agentgateway/src/types/agent.rs": "32357e2ebaa6aee6aa6ea81e7e2c7062117c655bd4c37d8df4cfd5676382a52d",
+    "../agentgateway/examples/mcp-basic/config.yaml": "62f7569635fe753628fd97133a61834ee0499c1b253f8a7a2e46190e55d95779",
+    "../agentgateway/examples/mcp-multiplex/README.md": "c6c586c7314b6a0c1dfcda8ec9a9ad33c62239c57e82e533d32b6a5e10435ffd",
+    "../agentgateway/examples/mcp-authorization/config.yaml": "2b9ebf2e3475de95d29a27f8066246dcbf750ae0471682055e686e4fe88e4c36",
+    "../agentgateway/examples/mcp-authentication/README.md": "e755d515edaa38d4ef7e4715ae1581220d8fde8e8e829e4452d6b7f7855b835b",
+    "../agentgateway/examples/mcp-telemetry/config.yaml": "c1d5500de6e6b20cfa86793bac5ebe7f8d316168dd3bbe0a9a05d3812575db46",
+    "URCA_v0.4_Architecture_and_Workflows.md": "4681f2379617e45887da803a0f2c0c4b28c2dd61d0523a5ee8324fa3c179f8d7",
+    "backend/pkg/mcp/qualification.go": "31f574cdc1af38dfebe7cef07c646a7a3086655011b5c7ffeb4f621b27bf6054",
+    "backend/pkg/mcp/binding.go": "26f1c973a2692ba13f3eaff57c34e973223c309c79785a6e594e6e71ad70ec51",
+    "backend/pkg/controller/mcp_web.go": "e2742663a4f252fc009347ff79693d8d81d2bb43658e222c7796a610d39813a4",
+    "backend/pkg/providers/mcp_plan.go": "d8ac12fba09111427101cd5cf17c9f5de3366080375f7c80816066d043f3ef40"
+  },
+  "planning_document_sha256": {
+    "URCA_IMPLEMENTATION_PLAN.md": "bbd2700246b45f656f6d39db7b02129aebab33ad36b844f31454e5203038c402",
+    "URCA_PLAN_AUDIT.md": "916d1f2d801de804cc5e1c96b6209b0bad1b1cb145332cad9ad3ffd29828b181",
+    "URCA_U0_MILESTONES.md": "1c9d95b2ab01e3e05dddaf7d9baa5459d23a6b5cd9ebf239ff9e1d996dd19da3",
+    "URCA_v0.4_REVIEW_NOTES.md": "20fa242d363598b996b2c52429f97f4dcb53549e4ed9daba308373f776bbdbb8",
+    "PROJECT_GUIDE.md": "97685eccccf4b23004e0b0e527f3f6eed23db6807b2facbe289a51450a866c3d"
+  },
+  "audit": {
+    "planning_gaps": 14,
+    "qualification_gates": 10,
+    "plan_corrections_written": true,
+    "runtime_gates_passed": false
+  },
+  "milestone_policy": {
+    "major_stages": "U0-U8",
+    "breakdown_required_before_each_stage": true,
+    "next_stage_breakdown": "URCA_U0_MILESTONES.md",
+    "u0_top_level_milestones": 5,
+    "u0_3_execution_units": 5,
+    "next_executable_milestone": "U0.1",
+    "all_execution_statuses": "planned"
+  },
+  "validation": {
+    "relative_document_and_source_links": "passed for audited/updated records",
+    "original_architecture_hash": "unchanged",
+    "finding_gate_and_milestone_counts": "passed",
+    "gateway_build": "not run",
+    "gateway_tests": "not run; selected source tests inspected",
+    "gateway_fixture_probe": "not run",
+    "real_provider_calls": "none",
+    "source_or_service_changes": "none"
+  },
+  "unqualified": [
+    "selected gateway build/image and configuration",
+    "actual per-hop protocol/naming/schema/evidence compatibility",
+    "originating authority through the selected route",
+    "no ambiguous tool-call replay through all hops",
+    "cache/session/context isolation",
+    "telemetry and data-disclosure configuration",
+    "canonical server and REA adapter implementation",
+    "PentAGI full result-bearing assistant through URCA",
+    "deployment cutover and rollback"
+  ]
+}

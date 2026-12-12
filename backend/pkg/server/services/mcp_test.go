@@ -2,7 +2,6 @@ package services
 
 import (
 	"context"
-	"database/sql"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -12,31 +11,9 @@ import (
 
 	"pentagi/pkg/config"
 	"pentagi/pkg/controller"
-	"pentagi/pkg/database"
 
 	"github.com/gin-gonic/gin"
 )
-
-type mcpServiceDB struct {
-	database.Querier
-	queries int
-	foreign bool
-}
-
-func (q *mcpServiceDB) GetUserFlow(ctx context.Context, p database.GetUserFlowParams) (database.Flow, error) {
-	if err := ctx.Err(); err != nil {
-		return database.Flow{}, err
-	}
-	q.queries++
-	if p.ID != 41 || p.UserID != 7 {
-		return database.Flow{}, sql.ErrNoRows
-	}
-	user := int64(7)
-	if q.foreign {
-		user = 8
-	}
-	return database.Flow{ID: 41, UserID: user}, nil
-}
 
 func TestMCP_GetState_AndControlsRequirePrivilegesAndExactFlowOwner(t *testing.T) {
 	gin.SetMode(gin.TestMode)

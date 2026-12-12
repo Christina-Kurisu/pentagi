@@ -1,0 +1,17 @@
+test_stage_refuses_private_environment_inside_served_or_tool_roots (configuration_test.TestConfiguration.test_stage_refuses_private_environment_inside_served_or_tool_roots) ... FAIL
+
+======================================================================
+FAIL: test_stage_refuses_private_environment_inside_served_or_tool_roots (configuration_test.TestConfiguration.test_stage_refuses_private_environment_inside_served_or_tool_roots)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u7-faults-v_s6_yhn/pentagi/integrations/urca/adoption/configuration_test.py", line 18, in test_stage_refuses_private_environment_inside_served_or_tool_roots
+    refused = f.command('stage', '--release-id', f.release_id, '--config', f.root / 'bad-spec.json', success=False)
+  File "/tmp/urca-u7-faults-v_s6_yhn/pentagi/integrations/urca/adoption/fixtures.py", line 46, in command
+    assert (result.returncode == 0) == success, result.stderr.decode()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+----------------------------------------------------------------------
+Ran 1 test in 0.241s
+
+FAILED (failures=1)

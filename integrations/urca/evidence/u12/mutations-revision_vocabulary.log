@@ -1,0 +1,25 @@
+.FF
+======================================================================
+FAIL: test_validator_closed_context_records (contracts_test.ContractsTest.test_validator_closed_context_records) [S02-revision-zero]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u12-mutant-aci6ezt6/integrations/urca/context/contracts_test.py", line 12, in test_validator_closed_context_records
+    self.assertEqual(VALIDATORS[vector["definition"]].is_valid(vector["value"]), vector["valid"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_evaluate_context_eligibility (reference_test.ReferenceTest.test_evaluate_context_eligibility) [L18-invalid-revision]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u12-mutant-aci6ezt6/integrations/urca/context/reference_test.py", line 16, in test_evaluate_context_eligibility
+    self.assertEqual({k: result[k] for k in ("eligible", "code")}, vector["expected"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': False, 'code': 'stale_context'} != {'eligible': False, 'code': 'request_shape_invalid'}
+- {'code': 'stale_context', 'eligible': False}
++ {'code': 'request_shape_invalid', 'eligible': False}
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.110s
+
+FAILED (failures=2)

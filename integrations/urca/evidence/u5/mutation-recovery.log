@@ -1,0 +1,5 @@
+--- FAIL: TestStore_OpenStore_RecoversInterruptedWorkWithoutReplay (0.05s)
+    store_test.go:37: recovery changed known work: {ID:conversation Owner:{Tenant:test User:7 Flow:41} Revision:4 Binding: Target: Model: Context:map[] Turns:[{ID:turn Key: Input: State:completed Answer: Error:Server restarted; inspect known operations before continuing. CancelRequested:false Steps:[{ID:step CallID: Tool: Key:stable-key State:dispatching Operation:map[] Delivery:map[] Error:}] Messages:[] StartedAt:0001-01-01 00:00:00 +0000 UTC FinishedAt:2026-12-10 17:13:17.140187928 +0000 UTC}] CreatedAt:2026-12-10 02:00:00 +0000 UTC} <nil>
+FAIL
+FAIL	pentagi/pkg/urca	0.061s
+FAIL

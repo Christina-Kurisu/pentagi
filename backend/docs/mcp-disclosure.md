@@ -6,7 +6,7 @@ S3.3 qualifies disclosure for the controlled Linux/local-mock executor path. The
 
 The immutable [`disclosure.Policy`](../pkg/mcp/disclosure/policy.go) is compiled from the mounted workspace's disclosure profile and a narrowing constructor flag. The profile is operator configuration, never an MCP producer field, schema annotation, tool argument, provider/model name or session ID. A copied approved inventory carries it from the owned deployment into the custom/pentester executor. Unknown profiles and attempts to widen operator-only permissions fail closed.
 
-| Input or destination | `operator_only` | `local_mock` |
+| Input or destination | `operator_only` | `local_mock` / `rea_mock` |
 | --- | --- | --- |
 | Default | Shipped operator configuration and zero Go policy | Requires explicit mounted workspace profile |
 | Operator result | Optional explicit trusted in-memory `OperatorResult` callback | Same |
@@ -19,7 +19,7 @@ The immutable [`disclosure.Policy`](../pkg/mcp/disclosure/policy.go) is compiled
 
 `MCPPreviewConfig` remains trusted Go constructor input. `ShareResults` narrows the mounted ceiling and defaults false. `OperatorResult` defaults nil; there is no ambient operator/storage destination. The callback receives a private copy, must honor its bounded context and is trusted to deliver only to its approved operator destination. Its error is reduced to a boolean acknowledgment and cannot enter model output, logs, retry or argument repair. This milestone supplies no automatic operator file publication, retention service or authenticated result-read API; S3.4 owns those controls. Custom Go code already capable of arbitrary I/O remains trusted and must not bypass these contracts.
 
-A `local_mock` label does not establish endpoint identity or grant network access to a real model. The performer requires the explicit `MCPMockProvider()` implementation marker; a provider name resembling a mock does not qualify. The marker is a trusted Go seam, not a security attestation against malicious Go code. Both ordinary model wrapper entries independently refuse a quarantined context. Real provider disclosure requires a separately implemented and qualified policy, not changing a model name, endpoint string or constructor boolean.
+The separate `rea_mock` profile uses this same disclosure ceiling for the [controlled REA workflow](mcp-rea-workflow.md); it does not authorize ordinary model/provider activation. A `local_mock` or `rea_mock` label does not establish endpoint identity or grant network access to a real model. The performer requires the explicit `MCPMockProvider()` implementation marker; a provider name resembling a mock does not qualify. The marker is a trusted Go seam, not a security attestation against malicious Go code. Both ordinary model wrapper entries independently refuse a quarantined context. Real provider disclosure requires a separately implemented and qualified policy, not changing a model name, endpoint string or constructor boolean.
 
 ## Context ownership and destination checks
 

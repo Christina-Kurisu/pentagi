@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "faults": [
+    {
+      "fault": "existing_target",
+      "assertion_failure": true
+    },
+    {
+      "fault": "fixture_hash",
+      "assertion_failure": true
+    },
+    {
+      "fault": "changed_ownership",
+      "assertion_failure": true
+    },
+    {
+      "fault": "canonical_null",
+      "assertion_failure": true
+    },
+    {
+      "fault": "loopback",
+      "assertion_failure": true
+    },
+    {
+      "fault": "tool_error",
+      "assertion_failure": true
+    },
+    {
+      "fault": "retained_read",
+      "assertion_failure": true
+    }
+  ],
+  "disposable_copies_only": true,
+  "node_heap_limit_mib": 128,
+  "per_process_cpu_seconds": 25,
+  "per_process_wall_seconds": 35
+}

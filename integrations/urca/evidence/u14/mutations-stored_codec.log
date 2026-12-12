@@ -1,0 +1,19 @@
+......F
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R024-stored-codec-unavailable]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-k7jg1934/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'intent_codec_conflict', 'intent_slots_del[66 chars]ey']} != {'decision': 'existing_codec_unavailable', 'intent_slot[71 chars]ey']}
+- {'decision': 'intent_codec_conflict',
++ {'decision': 'existing_codec_unavailable',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.152s
+
+FAILED (failures=1)

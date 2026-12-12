@@ -1,0 +1,33 @@
+......FF
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R028-bad-stored-digest]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wwl3vuzq/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'intent_conflict', 'intent_slots_delta': 0[60 chars]ey']} != {'decision': 'existing_intent_corrupt', 'intent_slots_d[68 chars]ey']}
+- {'decision': 'intent_conflict',
++ {'decision': 'existing_intent_corrupt',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R060-retained-bytes-altered]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wwl3vuzq/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'intent_conflict', 'intent_slots_delta': 0[60 chars]ey']} != {'decision': 'existing_intent_corrupt', 'intent_slots_d[68 chars]ey']}
+- {'decision': 'intent_conflict',
++ {'decision': 'existing_intent_corrupt',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.169s
+
+FAILED (failures=2)

@@ -1,0 +1,25 @@
+......F
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R031-retired-capability-no-new]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-ntpk6sbi/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'new_intent_candidate', 'intent_sha256': '[150 chars]ey']} != {'decision': 'capability_not_approved', 'intent_slots_d[68 chars]ey']}
++ {'decision': 'capability_not_approved',
+- {'decision': 'new_intent_candidate',
+-  'intent_sha256': '3f72225c81c52331eb8dd08d27a5ede8b3cfbeef90ac9c8177e24614eaedb731',
+-  'intent_slots_delta': 1,
+?                        ^
+
++  'intent_slots_delta': 0,
+?                        ^
+
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.153s
+
+FAILED (failures=1)

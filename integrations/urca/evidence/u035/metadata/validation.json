@@ -1,0 +1,12 @@
+{
+  "status": "passed_with_measured_limitations",
+  "profile": "metadata",
+  "cases": 4,
+  "accepted_operations": 1,
+  "counted_provider_effects": 1,
+  "marker_bytes_sha256": "cd91296353cd376a38aee1f79c11e2d7fd08409b2154241849be0ec921208568",
+  "selected_admin_surfaces": "six reachable without authentication inside owned namespace",
+  "body_capture_sinks": [],
+  "sessions_in_metadata": true,
+  "owned_cleanup_verified": true
+}

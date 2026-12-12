@@ -1,0 +1,20 @@
+.....F.
+======================================================================
+FAIL: test_reference_evaluate_compares_bytes_when_hashes_collide (reference_test.ReferenceTest.test_reference_evaluate_compares_bytes_when_hashes_collide)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-z730bc_3/integrations/urca/submission/reference_test.py", line 24, in test_reference_evaluate_compares_bytes_when_hashes_collide
+    self.assertEqual(evaluate(value), {'decision':'intent_conflict', 'intent_slots_delta':0, 'provider_calls':0, 'lookups':['issuer_subject_project_key']})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'existing_operation', 'operation_ref': 'op[95 chars]ey']} != {'decision': 'intent_conflict', 'intent_slots_delta': 0[60 chars]ey']}
+- {'decision': 'existing_operation',
++ {'decision': 'intent_conflict',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+-  'operation_ref': 'operation-a',
+   'provider_calls': 0}
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.152s
+
+FAILED (failures=1)

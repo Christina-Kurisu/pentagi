@@ -1,0 +1,237 @@
+[
+  {
+    "case": "baseline",
+    "exit_code": 0,
+    "baseline_passed": true
+  },
+  {
+    "case": "token_shape",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "clock",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "issuer_audience",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "key_shape",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "key_scope",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "key_revocation",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "compact_encoding",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "signature",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "lifetime",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "token_currentness",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "jti_revocation",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "registry_shape",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "principal_scope",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "principal_currentness",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "grant_currentness",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "project",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "attenuation",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "record_scope_attenuation",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "record_pin_attenuation",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "catalog",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "tool_right",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "live_scope",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "qualification",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "actual_effects",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "record_project",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "record_pin",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "record_owner",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "retained_effect",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "sink_shape",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "sink_scope",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "unix_peer",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "management_route",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "management_headers",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "management_bytes",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "management_shape",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "management_cas",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "management_transition",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "key_material_validation",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "state_preservation",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "reconciliation_is_review_only",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "unknown_claim",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "unknown_key_url",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "private_jwk",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "cancel_right_required",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "management_unknown_control",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "library_root",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  }
+]

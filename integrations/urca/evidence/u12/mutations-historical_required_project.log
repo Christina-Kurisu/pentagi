@@ -1,0 +1,14 @@
+.F.
+======================================================================
+FAIL: test_validator_closed_context_records (contracts_test.ContractsTest.test_validator_closed_context_records) [S41-historical-project-required]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u12-mutant-3aegw161/integrations/urca/context/contracts_test.py", line 12, in test_validator_closed_context_records
+    self.assertEqual(VALIDATORS[vector["definition"]].is_valid(vector["value"]), vector["valid"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.110s
+
+FAILED (failures=1)

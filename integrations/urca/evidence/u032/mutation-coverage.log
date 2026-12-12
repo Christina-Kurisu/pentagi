@@ -1,0 +1,5 @@
+--- FAIL: TestFixture_Handle_PreservesWireAndCounts (0.05s)
+    fixture_test.go:36: A module facts: map[address_space_ref:space-demo delivered_items:2 inventory_coverage:complete modules:[map[base:map[address_space_ref:space-demo kind:runtime_virtual_address value:0xffff800000001000] name:fixture.exe observation_module_ref:module-observed-1 size_bytes:4096] map[base:map[address_space_ref:space-demo kind:runtime_virtual_address value:0xffff800000003000] name:helper.dll observation_module_ref:module-observed-2 size_bytes:8192]] native_identity:map[artifact_sha256:<nil> debugger_generation:<nil> process_generation:<nil> verification:unverified] omitted_items:<nil> process_id:4242 target_presence:present]
+FAIL
+FAIL	pentagi-urca-probe	0.052s
+FAIL

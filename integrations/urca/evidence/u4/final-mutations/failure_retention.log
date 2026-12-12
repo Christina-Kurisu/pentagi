@@ -1,0 +1,5 @@
+--- FAIL: TestDiagnostics_Observe_RetainsUncertainSourceWithoutSuccessReference (0.01s)
+    diagnostics_test.go:32: map[]
+FAIL
+FAIL	urca/internal/adapters/rea	0.149s
+FAIL

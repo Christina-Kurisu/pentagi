@@ -1,0 +1,5 @@
+--- FAIL: TestFixture_Handle_PreservesPendingAndCancellationOutcomes (0.21s)
+    fixture_test.go:290: pending deadline: map[admitted_grant_revision:1 attempt_ref:op-0002-attempt-1 cancellation_requested:false client_key:pending-deadline code:provider_reply_unavailable context_revision:1 deadline_utc:2026-12-10T04:04:43.976537814Z duplicate:false effects:unknown execution:unknown intent_sha256:08ca74896d1bc87e94e73c3c787cbd552686b1a48fdb1d6608b9c0ef5abf8a54 native_stop:unverified operation_ref:op-0002 principal:alice project_ref:project-a research_session_ref:research-a response_delivery:prepared retention:unknown semantic:unknown state:terminal]
+FAIL
+FAIL	pentagi-urca-continuity-probe	0.588s
+FAIL

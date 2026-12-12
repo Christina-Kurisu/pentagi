@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "scope": "real native observations retained after model-answer failure; no failed conversation replay",
+  "private_state_original_directory": "/tmp/urca7-real-v1",
+  "native_source": "actual_x64dbg",
+  "native_reads": null,
+  "turn_state": "failed",
+  "steps": [
+    "known",
+    "known"
+  ],
+  "owned_stack_stopped": true,
+  "native_control_attempted": false
+}

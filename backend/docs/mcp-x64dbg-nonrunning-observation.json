@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "scope": "Direct operator-assisted non-running target observation; no host REA/application activation",
+  "recorded_at": "2026-12-09T04:03:37.849590+00:00",
+  "endpoint": "http://127.0.0.1:9094/",
+  "transport": "direct_qemu_tcp_forwarding_unencrypted",
+  "activation": "disabled",
+  "native_identity": "unverified",
+  "expected_pid_from_initial_observation": "6084",
+  "expected_pid_independently_attested": false,
+  "native_calls": [
+    {
+      "tool": "GetDebugState",
+      "outcome": "returned",
+      "http_status": 200,
+      "response_bytes": 219,
+      "response_sha256": "20bfcc49528f84bdabf0b1fc028505a42cfac49c0c7d28a47f0231c4bb243b00"
+    },
+    {
+      "tool": "ListModules",
+      "outcome": "returned",
+      "http_status": 200,
+      "response_bytes": 385,
+      "response_sha256": "a2939795a8192898686c3a7f21e9f1a80029d5de6ce57f002af30971d14440b9"
+    },
+    {
+      "tool": "GetDebugState",
+      "outcome": "returned",
+      "http_status": 200,
+      "response_bytes": 219,
+      "response_sha256": "a32000aa6b8e0fddef86de70503475e085b299c8d83e4f59941266a7dbd407ed"
+    }
+  ],
+  "execution_or_mutation_calls": 0,
+  "module_coverage": "unknown",
+  "state_policy": "Preserve literal LOCKED; accept only isDebugging=true/isRunning=false/status=LOCKED with unchanged PID for this manual diagnostic. Production REA paused-only gate remains unchanged.",
+  "before": {
+    "status": "LOCKED",
+    "is_running": false,
+    "pid": "6084"
+  },
+  "after": {
+    "status": "LOCKED",
+    "is_running": false,
+    "pid": "6084"
+  },
+  "bracketing_fields_unchanged": true,
+  "inventory": {
+    "parsed_rows": 5,
+    "malformed_rows": 0,
+    "fixture_filename_present": true,
+    "fixture_label_rows": 1,
+    "fixture_base_and_size": [
+      {
+        "base": "0x7FF71BE30000",
+        "size": "0x4000"
+      }
+    ],
+    "guest_artifact_digest_verified": false
+  },
+  "outcome": "observed_unverified",
+  "production_adapter_compatibility": "blocked: literal LOCKED is excluded by the current paused-only modules gate; a source-pinned normalization fix and regression qualification are required.",
+  "native_replies_received": 3,
+  "private_evidence_file": "integrations/x64dbg/.local/evidence/nonrunning-observation-20261209T040337Z.json",
+  "private_evidence_sha256": "30899606d55d59aa2702f9238d775cc02b40ec5945449d590ddc7c852f3bfd2d",
+  "confirmed_gap": {
+    "kind": "producer_run_lock_state_mapping",
+    "status": "open",
+    "production_source_changed": false,
+    "record": "backend/docs/mcp-x64dbg-native-smoke.md",
+    "reviewed_sdk_commit": "e77968e1d34efdda59ca50260a4d1dcfdfbca5fa",
+    "installed_sdk_commit_verified": false
+  },
+  "documentation_sha256": {
+    "IMPLEMENTATION_PLAN.md": "46bf721fbe83781a1b701194d97f0d2d791169bc66ec4cae2f005afbcb907b93",
+    "PROJECT_GUIDE.md": "fb685e1f8cea3ad7c200b6bf7a28dbe7da57a378b172e0f5fdb1265a4d7f4c43",
+    "backend/docs/mcp-x64dbg-native-smoke.md": "ea898d11e419f528f13f58e21be2a8871f7bbc4dabde57274e5dfe449d1ce258"
+  }
+}

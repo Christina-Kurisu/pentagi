@@ -1,0 +1,18 @@
+{
+  "read_at_utc": "2026-12-10T05:39:51.449211+00:00",
+  "sources": [
+    {
+      "url": "https://json-schema.org/draft/2020-12/json-schema-core",
+      "role": "Chosen schema dialect and reference model"
+    },
+    {
+      "url": "https://json-schema.org/draft/2020-12/json-schema-validation",
+      "role": "Validation keywords, mathematical integer and format behavior"
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc8259",
+      "role": "JSON syntax and interoperability baseline; URCA restrictions are explicitly stricter"
+    }
+  ],
+  "qualification": "Primary sources read for specification grounding; no copied full source or claim of full-dialect implementation"
+}

@@ -1,0 +1,383 @@
+{
+  "recorded_at_utc": "2026-12-10T05:08:41.955026+00:00",
+  "milestone": "U0.5",
+  "status": "complete_for_reconciliation_and_U1_readiness",
+  "major_stage": "U0",
+  "stage_status": "complete_for_planning_selection_and_isolated_feasibility",
+  "next_unit": "U1.1 version identity and exact JSON vocabulary",
+  "scope": "Closes U0 document/selection/isolated-feasibility exits only; does not qualify schemas, runtime, native providers, model loop or production deployment",
+  "milestone_exit_evidence": [
+    {
+      "id": "U0.1",
+      "complete_at_declared_scope": true,
+      "exit_scope": "Source/ownership/reuse inventory: 26 asset groups and 127 selected sources; no runtime qualification",
+      "evidence": [
+        "URCA_SOURCE_REUSE_INVENTORY.md",
+        "URCA_SOURCE_REUSE_INVENTORY_MANIFEST.json"
+      ],
+      "historical_manifest_status": "complete for source/document inventory",
+      "historical_next_unit_is_snapshot_only": true
+    },
+    {
+      "id": "U0.2",
+      "complete_at_declared_scope": true,
+      "exit_scope": "Provisional semantic draft, two fixture shapes and 24 literal cases; no schema-frozen API",
+      "evidence": [
+        "URCA_INITIAL_CONTRACT_DRAFT.md",
+        "URCA_INITIAL_CONTRACT_EXAMPLES.json",
+        "URCA_INITIAL_CONTRACT_VALIDATION.json"
+      ],
+      "historical_manifest_status": "complete for provisional contract drafting",
+      "historical_next_unit_is_snapshot_only": true
+    },
+    {
+      "id": "U0.3.1",
+      "complete_at_declared_scope": true,
+      "exit_scope": "Version/license/dependency/reuse assessment and pinned artifact recipe; source selection scope",
+      "evidence": [
+        "URCA_REUSE_ASSESSMENT.md",
+        "URCA_REUSE_ASSESSMENT_VALIDATION.json",
+        "URCA_PROBE_ARTIFACT_SPEC.json"
+      ],
+      "historical_manifest_status": "complete for assessment and artifact selection; no gateway executable or runtime qualification",
+      "historical_next_unit_is_snapshot_only": true
+    },
+    {
+      "id": "U0.3.2",
+      "complete_at_declared_scope": true,
+      "exit_scope": "Built pinned gateway and isolated direct/proxied wire measurements; SDK/schema/metadata limitations explicit",
+      "evidence": [
+        "URCA_GATEWAY_COMPATIBILITY.md",
+        "URCA_GATEWAY_COMPATIBILITY_VALIDATION.json"
+      ],
+      "historical_manifest_status": "complete_with_measured_limitations",
+      "historical_next_unit_is_snapshot_only": true
+    },
+    {
+      "id": "U0.3.3",
+      "complete_at_declared_scope": true,
+      "exit_scope": "Two-caller authority/current-scope/cache/session measurements; revocation/session limitations retained",
+      "evidence": [
+        "URCA_GATEWAY_AUTHORITY.md",
+        "URCA_GATEWAY_AUTHORITY_VALIDATION.json"
+      ],
+      "historical_manifest_status": "complete_with_measured_limitations",
+      "historical_next_unit_is_snapshot_only": true
+    },
+    {
+      "id": "U0.3.4",
+      "complete_at_declared_scope": true,
+      "exit_scope": "Counted single-process intent/replay/uncertainty/deadline/cancellation measurements; no crash or native-stop guarantee",
+      "evidence": [
+        "URCA_GATEWAY_CONTINUITY.md",
+        "URCA_GATEWAY_CONTINUITY_VALIDATION.json"
+      ],
+      "historical_manifest_status": "complete_with_measured_limitations",
+      "historical_next_unit_is_snapshot_only": true
+    },
+    {
+      "id": "U0.3.5",
+      "complete_at_declared_scope": true,
+      "exit_scope": "Selected sink/limit measurements, owned cleanup and 149 new/140 earlier artifact verification",
+      "evidence": [
+        "URCA_GATEWAY_SINKS.md",
+        "URCA_GATEWAY_SINKS_VALIDATION.json",
+        "integrations/urca/evidence/u035/cleanup-review.json"
+      ],
+      "historical_manifest_status": "complete_with_measured_limitations",
+      "historical_next_unit_is_snapshot_only": true
+    },
+    {
+      "id": "U0.4",
+      "complete_at_declared_scope": true,
+      "exit_scope": "Twelve implementation/trust choices and seven gateway-gap dispositions; no runtime implementation/deployment",
+      "evidence": [
+        "URCA_IMPLEMENTATION_DECISIONS.md",
+        "URCA_IMPLEMENTATION_DECISIONS_VALIDATION.json"
+      ],
+      "historical_manifest_status": "complete_for_implementation_selection",
+      "historical_next_unit_is_snapshot_only": true
+    },
+    {
+      "id": "U0.5",
+      "complete_at_declared_scope": true,
+      "exit_scope": "Reconciled initial contracts, 50 obligation/36 case assignments, ten gap dispositions and eleven planned U1 units",
+      "evidence": [
+        "URCA_CONTRACT_BASELINE.md",
+        "URCA_CONTRACT_BASELINE.json",
+        "URCA_U0_TRACEABILITY.md",
+        "URCA_U1_MILESTONES.md",
+        "integrations/urca/evidence/u05/initial-documents.json"
+      ]
+    }
+  ],
+  "contract_baseline": "URCA_CONTRACT_BASELINE.json",
+  "contract_state": "reconciled_initial_draft_not_schema_frozen",
+  "release_target": "0.1.0 after U1; not released by U0.5",
+  "u1_entry": {
+    "ready": true,
+    "units": 11,
+    "unit_status_at_entry": "all planned",
+    "active_plan": "URCA_U1_MILESTONES.md",
+    "initial_plan_snapshot": "integrations/urca/evidence/u05/initial-documents.json",
+    "runtime_module_created": false,
+    "next": "U1.1",
+    "later_breakdown_gate": "U1.11 writes URCA_U2_MILESTONES.md before U2 runtime implementation"
+  },
+  "traceability": {
+    "architectural_invariants": 26,
+    "planning_audit_findings": 14,
+    "qualification_gates": 10,
+    "obligations_total": 50,
+    "historical_cases": 24,
+    "reconciliation_cases": 12,
+    "gap_dispositions": 10,
+    "unassigned_items": 0,
+    "runtime_obligations_closed_by_assignment": false,
+    "prior_gateway_handoff_findings_mapped": 7
+  },
+  "validation": {
+    "source_inventory_identities_verified": 127,
+    "protected_modified_files_verified_unchanged": 43,
+    "prior_gateway_frozen_artifacts_verified": 140,
+    "prior_gateway_new_artifacts_verified": 149,
+    "prior_decision_record_verified": true,
+    "negative_controls_detected": 13,
+    "negative_control_record": "integrations/urca/evidence/u05/negative-controls.json",
+    "checker": "integrations/urca/reconciliation/validate.py",
+    "kind": "document/source integrity, graph/coverage and scope checks; no application behavior changed",
+    "application_tests_run": false
+  },
+  "preservation": {
+    "original_draft_examples_decision_and_gateway_records_changed": false,
+    "private_lab_state_or_credentials_opened": false,
+    "new_runtime_resources_created": 0,
+    "runtime_services_started_or_stopped": false,
+    "historical_current_status_note": "Prior records retain their original status/next-unit statements and active-document hashes. The immutable initial U1 entry text is separate from later active execution progress."
+  },
+  "input_sha256": {
+    "../agentgateway/Cargo.lock": "7097d7aa5e4b2a41c6353be9bcc39de59fa996611beb2b6c5a61fa00dc3e8886",
+    "../agentgateway/Cargo.toml": "99452195578083edea2fc62b388f9cee3ae5334e784bc9632237e10017621e23",
+    "../agentgateway/Dockerfile": "583d9a9686e14c9c28d6fb985a7bec6206166d0b2ca838196a49bd5c24dcaa24",
+    "../agentgateway/LICENSE": "3b1ee5b1e14fda40515c18ec2f0796d632e65a20b2aca8f017c654bc26ca77bd",
+    "../agentgateway/architecture/configuration.md": "cc6973a209c5f18c13df56b8b2d5b3c938ec25a9c8f652ceedec036a4c9ec976",
+    "../agentgateway/crates/agentgateway/Cargo.toml": "8484be803290eb350555f33ce2c96d421c9eeb836cdb0122f4392ba78e3eff86",
+    "../agentgateway/crates/agentgateway/src/config_store.rs": "0d58cb1bae7e1ca473169b6643431cdf8dba136f654a57582dfdfb1dd6b8d291",
+    "../agentgateway/crates/agentgateway/src/http/retry/mod.rs": "54c99600db4278a26d7930e3bb18ef083e2aebfe7eceeaff99c6f83339b2c85b",
+    "../agentgateway/crates/agentgateway/src/http/timeout.rs": "47e210aa0f0eae9d538fe3fc8b5741dd3659b695782cd1f0c04c5e67be9f23bf",
+    "../agentgateway/crates/agentgateway/src/mcp/README.md": "11d6e826355b09808a29b448cf5bf884667da310d1b752cc29869d17f2056076",
+    "../agentgateway/crates/agentgateway/src/mcp/auth.rs": "1346b595fe2892fb6e9bc1f1c6d82dce6ae6a3e16f93c363b4f7b25e56080eb4",
+    "../agentgateway/crates/agentgateway/src/mcp/handler.rs": "0f2b416184d0bbc67b57139ceeefa873b14bc94ba62c9027e7449ca11c8e9e6b",
+    "../agentgateway/crates/agentgateway/src/mcp/listcache.rs": "ab46206477ffdac19e9583696a98555e9275f6c048396ce59fa66e0226976570",
+    "../agentgateway/crates/agentgateway/src/mcp/mcp_tests.rs": "ff24a7f10e6eee130d61819caef96a566dd9e023e2fed608a34f30ff7f6babef",
+    "../agentgateway/crates/agentgateway/src/mcp/mod.rs": "5c23f316ec9d2b437e5885f79ecd644dba2ac8504f3ff9747e4d285bfa77b6d7",
+    "../agentgateway/crates/agentgateway/src/mcp/rbac.rs": "5685b8539f186d8392fc7ec97b7a3f069ae2ba119f9d50bf47079e543a08060b",
+    "../agentgateway/crates/agentgateway/src/mcp/router.rs": "776df5c0418e7ac17f229a921f34d908469addb7416d26807f89143b82efc3e2",
+    "../agentgateway/crates/agentgateway/src/mcp/session.rs": "ec36857fd21a2f9a687cc3f63ef52138c44be472e9a2091195bed7eb699d0414",
+    "../agentgateway/crates/agentgateway/src/mcp/upstream/streamablehttp.rs": "a0a862bc51ef6d5d711f82597fc67de6a86783c6178061e8bf939804ab5e71e8",
+    "../agentgateway/crates/agentgateway/src/types/local.rs": "f93d643a82467a0560097720807355b263957efd11e84b2c8cb098b2c61aeb36",
+    "../agentgateway/examples/mcp-authorization/config.yaml": "2b9ebf2e3475de95d29a27f8066246dcbf750ae0471682055e686e4fe88e4c36",
+    "../agentgateway/examples/mcp-telemetry/config.yaml": "c1d5500de6e6b20cfa86793bac5ebe7f8d316168dd3bbe0a9a05d3812575db46",
+    "../agentgateway/rust-toolchain.toml": "edbf40cb5c5a1fe7b376214833bc3225d939d795498acc989d3f3165073d1dc1",
+    "../rea/.nvmrc": "d9f318747a126ce2247661af67852b185def7789492eabfad7bba322be087c33",
+    "../rea/LICENSE": "798f9e4d18e49b30bf2f12696c8ced73dc4e1413da375a333d01281543a1ea8b",
+    "../rea/THIRD_PARTY_NOTICES.md": "f1490a305e703cb06a9911fef3402db18385f4e74f252d994b986d9d5209217e",
+    "../rea/package-lock.json": "3fd8461a852b3f973f765680be567ca42c7cdb972f0bb3e8184f3c5653f07358",
+    "../rea/package.json": "1ba164a008b05a65b0cbc40bd4096cb79f1d539fbcee19b7e048abb19c1745f9",
+    "../rea/src/application/binary/BinarySession.ts": "49ec305c383c3d09f70c1970c7f5589ab412318e3a381400fa3f7806f304a071",
+    "../rea/src/application/binary/SessionProviderRouter.ts": "b22c36c6b1df522aaa5346fc1ac3031040ecce37c459437feffb50ba40ef1b56",
+    "../rea/src/application/investigation/EvidenceLedger.ts": "3fc5cc8380ba5d1126b0cb7432cf35a34c5818d20fcad2950631398668ee3643",
+    "../rea/src/composition/capabilityServices.ts": "e599c07632d015c9ffbfd8a559ccccc38f2e76338f0a666e7836389e908828ce",
+    "../rea/src/composition/debuggerSessions.ts": "2b48f80b5bdc1f53b647bc24cd349f70a857429dc5b4dbcd3b701b89c01dbc7d",
+    "../rea/src/contracts/toolContracts.ts": "91fb861057a3126149cf50192912e7a50faff57b096005b95ff1d29c72a72ae7",
+    "../rea/src/contracts/toolEffects.ts": "c9cb8cdfc0dee17f91415385181f3d11fa3028c109d3d34e5f2cb41e511bbb94",
+    "../rea/src/domain/budget.ts": "be1f62440cb85254f342b55e2fd423a3f25a2ec5b19787e8b6cbd87e5f7dc91d",
+    "../rea/src/domain/canonicalDigest.ts": "7aa2147daaeb78475a57aa8ae6ce465f977a8c69b849bb06a3366ea2b78c3f41",
+    "../rea/src/domain/evidence.ts": "8b99fa4b9fccf61478a340488e0eb269463a16a297f6bfc089efc896f629f7e3",
+    "../rea/src/domain/jsonSerialization.ts": "aa8b27417a14670726ca4982a5267409472b36257d45adf6174f7906a3e3900e",
+    "../rea/src/domain/result.ts": "46d1417aa94e5093269858c11449369b278c8de44d7c4258b7443abae0c426a2",
+    "../rea/src/domain/targetIdentity.ts": "8ce5ab6a88a4c8dd9c3a17f9c51bfdf3b011b19c7caace4eff71ceb2196e20e6",
+    "../rea/src/ports/AnalysisProvider.ts": "a92019cdc85c5902e9d05bb92f41448bc4ea4c9d08f7e1fbff71381a767ca32d",
+    "../rea/src/process/ProcessOwnership.test.ts": "bad5c831b320dabedd9063295c14c14fca0a43d7116f99acc5d446f11ae3ff07",
+    "../rea/src/process/ProcessOwnership.ts": "9ea8dadb44b560a856abbdb4a23b4459c59d5f3d2c0368b7ba033b5e4cdba850",
+    "../rea/src/process/ProcessOwnershipIdentity.ts": "825c508a3978bd9fc4c306d752d6afd17c742edc0baa32f45a94bf50cba5c1a1",
+    "../rea/src/server/createServer.ts": "f402ddd6c65199a7d2dc27075395d12804184e76a61e6941491910f4c45fc265",
+    "../rea/src/server/retainedEvidenceResource.ts": "d39e7a78cd54ea58d1c882510d16a07ec2c906c01a23ecc74f0e17afcbf3181a",
+    ".env.example": "b1bf1a5aabe5f803dd43934ac87ea0b8b0fa97b8a21b44b95c0f70663566f453",
+    "URCA_GATEWAY_AUTHORITY.md": "745fab6429c17ebe52f3aca074e6f8010f4eff357a2d994c0e7645c542c8e199",
+    "URCA_GATEWAY_AUTHORITY_VALIDATION.json": "1cd62dff9f7ba81fc3fa1b21422e13db9975f1ebf44c41eccc7e49de3e7a65a2",
+    "URCA_GATEWAY_COMPATIBILITY_VALIDATION.json": "164402c5dc623251833f38cc09d5c10c32d5463719768d1f8d1d3d3d2c0af0c1",
+    "URCA_GATEWAY_CONTINUITY.md": "68161eb90bb93577b934a31855b97b906d2180aa0692d139dcc0430bb08841e9",
+    "URCA_GATEWAY_CONTINUITY_VALIDATION.json": "252ec3d41fd1859cba607cfe8a490fc9d5b3475f1acaad61c18f369ae5188ea3",
+    "URCA_GATEWAY_SINKS.md": "1834d24c3277753cb4d251e2d59c601c39afcbbac5c1bc987b80750b7ad0a79d",
+    "URCA_GATEWAY_SINKS_VALIDATION.json": "465f1580accdbedda3c093da7c7dc7e24f44212302933b263086626bafbc6c0b",
+    "URCA_IMPLEMENTATION_DECISIONS.md": "b9d933aa6f5307e5c7d2c3b62570e7f43b39b32fbc4f17ae424358fd9f182d7b",
+    "URCA_IMPLEMENTATION_DECISIONS_VALIDATION.json": "e6a334e73930298a3eabdd396bb34bd51bc942967b53c622852967f0c196371c",
+    "URCA_INITIAL_CONTRACT_DRAFT.md": "e6c4c520a0f9adea04c744a1f6820ad3da93ff3e89495fe8078a24dde7b92fc4",
+    "URCA_INITIAL_CONTRACT_EXAMPLES.json": "bc652c2324201d973a72a26cdde0918f8178672c9ffaf9cec08ef00e48458286",
+    "URCA_INITIAL_CONTRACT_VALIDATION.json": "15770a71fae715fdfbea779316499d0caebaa3ab89e8bbdca4df18840ac3ce90",
+    "URCA_PLAN_AUDIT.md": "916d1f2d801de804cc5e1c96b6209b0bad1b1cb145332cad9ad3ffd29828b181",
+    "URCA_PLAN_AUDIT_MANIFEST.json": "a9317eb52fb398476d821cf0269f9d367853f805cafe3513983acfd58191eb55",
+    "URCA_PROBE_ARTIFACT_SPEC.json": "93c9436e378433a93095fa76fea0a4d5ff9d26cfc527ce6e072f2f7a08cf90c1",
+    "URCA_REUSE_ASSESSMENT.md": "859aa62200a5db80a4c762083105d6ed80317936ff14630d4d7d6d7175038beb",
+    "URCA_REUSE_ASSESSMENT_VALIDATION.json": "0d60bc5917f3116e00cc05f6825de2647e18bddb830a88745f32a830ab82eb78",
+    "URCA_SOURCE_REUSE_INVENTORY.md": "6e3e427b52e4a66ac926a52bfcd9c416345c9812b7f8ba790d975095aad81f46",
+    "URCA_SOURCE_REUSE_INVENTORY_MANIFEST.json": "87dd647943f8c8c6ef56cb91fb103d384cb8af98bd0fd3ae3996b60476f78af5",
+    "URCA_v0.4_Architecture_and_Workflows.md": "4681f2379617e45887da803a0f2c0c4b28c2dd61d0523a5ee8324fa3c179f8d7",
+    "backend/cmd/localmodelqual/main_linux.go": "28be97c95920585e565fffce473dc1ce905e5e6f98bbe34c7c7a88f920ea9961",
+    "backend/cmd/pentagi/main.go": "408d56a511829d58bc18630ff4a70d5bd3bbfd3e291be090aeb28c5ac9b1268b",
+    "backend/docs/mcp-local-model-a1-validation.json": "c27dd7e739e09bbcded3fe8d2a0635851cc2e9162f4cbb2c08e1640c05625c8d",
+    "backend/docs/mcp-local-model-binding-validation.json": "c3e928757bd4829c5497dbf045735c7801a1b35e11e1141fdc03aafe3fd3b4c5",
+    "backend/go.mod": "2444891be199e234a13f530f6498cc4b929fd5e65ae72293c27b29623e7ce220",
+    "backend/go.sum": "bf16630f0e99cd173f38518ae707c8804b18ab60423471784155520b709ca02b",
+    "backend/internal/mcptest/corpus.go": "474b5db9e6f4e5c9cc204a44023320a459568792dd1fd71c21b1cf73876404aa",
+    "backend/internal/mcptest/corpus_test.go": "b64f9982fcbb9435e2d86c70abcd88a419cb28d9796817f98512082835c0ffc2",
+    "backend/internal/mcptest/server.go": "82b430c3d034ec381285457b241218c8acdfb54657d5f1a196e9c0fafb3ed2ff",
+    "backend/internal/reaqual/testdata/lab-profile.json": "a2e4f7454b7577f5252a4351587d5b30daa761efcebca4febbf5471a7b390d0b",
+    "backend/pkg/config/config.go": "b7341ee5de408a5543ccaf6e90ce1067ba8eb72a8df72e03674317af73759ee7",
+    "backend/pkg/controller/assistant.go": "e45315ee00d359683c20f185981346758bea49ce6675a0ce190416b133936aa2",
+    "backend/pkg/controller/mcp.go": "42949fc986967a3e04386e2c6da838dce37d924cfe960ec8a8bce177b8d5cdda",
+    "backend/pkg/controller/mcp_model.go": "c6df8ac9234a6d8be10e25d8e2af4bdc35a67514ed54490febf509fda541803f",
+    "backend/pkg/controller/mcp_model_test.go": "da8ec81c9a788f70b55bcb059daa96cfa26dffbc2006df22b12be8101a761f11",
+    "backend/pkg/controller/mcp_web.go": "e2742663a4f252fc009347ff79693d8d81d2bb43658e222c7796a610d39813a4",
+    "backend/pkg/graph/subscriptions/controller.go": "72e474b3f739779c190d19bb061b1a065ebc29db844e183e92ad9493761e016c",
+    "backend/pkg/mcp/authorization.go": "3170cb1b1ceb996515136fe7edee42c9891eaf94322ab7c2b4fb3eafb7623e46",
+    "backend/pkg/mcp/binding.go": "26f1c973a2692ba13f3eaff57c34e973223c309c79785a6e594e6e71ad70ec51",
+    "backend/pkg/mcp/catalog.go": "f22fa9234615a4509431abbb28c3817db139cf2146d08d7bd1c459ed468216f2",
+    "backend/pkg/mcp/client.go": "ff30048d2f78605cbb2ed337228fa0b57a0e43ad7ee252e63dc9f4a9242b4589",
+    "backend/pkg/mcp/config.go": "2c50ba36264bea67bffe4a31102078932dab64a4a4ed773e5eccab5767ceb05a",
+    "backend/pkg/mcp/deployment.go": "5de9b46cc11c02c6108ec9663067aba3e8eb0a129a390a491a098d7aafe842b5",
+    "backend/pkg/mcp/disclosure/policy.go": "12d1fcc619f4d0fe00ceb9afe497c1bab2d015765e359e584e6501286fa383f6",
+    "backend/pkg/mcp/errors.go": "e9388abaeeb07d1f301eb493bfd3e69054c71f232acf47b31bf0a7df7da0f1b6",
+    "backend/pkg/mcp/http.go": "53cb57cf6636ae382afdbf26cc794d1c0f832e64d20bb158058afe09abcd0342",
+    "backend/pkg/mcp/http_test.go": "b776bfa4996463e427eb90b5b8453659e0f4451180778d00cb5b3ed4b3414a0f",
+    "backend/pkg/mcp/invocation.go": "d467842d5f2dee412ea96681550e4f31acef362713913e4d0cfca08c8b49e6e4",
+    "backend/pkg/mcp/invocation_linux_test.go": "f0afe6a17870f1af768a638783da09a3eb1880abe5839252d010265fbbe1dbbb",
+    "backend/pkg/mcp/journal.go": "3d9bc7c162ab54ab6036769c1a2e3d7183251eafbe0952a98f47029283983782",
+    "backend/pkg/mcp/journal_linux.go": "e34374a613706c722759b63004f5c56e110d880e88d808a72c63bda21be3c662",
+    "backend/pkg/mcp/operator.go": "7a8f8876b74876f553869f2df14ebb2e0aa381f48e737640675badcfdfa07adf",
+    "backend/pkg/mcp/policy.go": "cc611de88406978ffcd6828bc11c5cbc81fd93f2a332965f4576582e082e4cee",
+    "backend/pkg/mcp/qualification.go": "31f574cdc1af38dfebe7cef07c646a7a3086655011b5c7ffeb4f621b27bf6054",
+    "backend/pkg/mcp/recovery.go": "7c908d2bbe111912bf75270c8e48c5205e36b19269520f3fcd1fe839af54e676",
+    "backend/pkg/mcp/results.go": "be9477f6d3f2009b8c98474a015184adc963319ff0107e2754cb1ea8659a2d78",
+    "backend/pkg/mcp/schema.go": "2907546f1ff501c85d181e23e8ac3a08da89a757bb37efe1c59b5cc860c45d4c",
+    "backend/pkg/providers/assistant.go": "42b12cdb6351522b681a8082231df1f33eb850624b41f265b7ee1a0a31359762",
+    "backend/pkg/providers/custom/custom.go": "196005c792de6c87ac1c082c934212f3b9a9c198ae56640fc2fbb26f47968b64",
+    "backend/pkg/providers/localmodel/binding.go": "5522164860459bee6b136a5e4ef8fb29326a52b92e226334edf2b5715f1d5b08",
+    "backend/pkg/providers/localmodel/connection.go": "4e5644b59e6e43a685ec71f24436c97b96a815185372238d2519d7280ddcca51",
+    "backend/pkg/providers/localmodel/probe.go": "649f740e7baa4d8b5f84ee95b38a4a275102b4aedbebdf84fcbe1c58bc5dfd4e",
+    "backend/pkg/providers/mcp_plan.go": "d8ac12fba09111427101cd5cf17c9f5de3366080375f7c80816066d043f3ef40",
+    "backend/pkg/providers/mcp_rea.go": "22bdd6d81531c1339af116f30a9f20177edf2c3288c773706e35f055a9501d88",
+    "backend/pkg/providers/mcp_runtime.go": "54b4af6246d34c7cd6c7328f30582b76630550f5bc59959ddeb1230a7fd9f828",
+    "backend/pkg/providers/performer.go": "a5d194da3431cbe8df3b8fc89d8bb3e330209847e0042955ffb7e2f9961950e4",
+    "backend/pkg/providers/provider/wrapper.go": "a5274038d6a76d2dc24981973c0334e390907d5f764139153edba6033088588e",
+    "backend/pkg/server/services/mcp.go": "85e14faac41898b970d402f316a73ee44cb7849f9ad03cc09e954e203b3abfd8",
+    "backend/pkg/server/services/mcp_web.go": "6a73f28460215bc3c91fed2f8aec0a17301b180fe11aa37a192cfed4fd372151",
+    "backend/pkg/tools/mcp.go": "2a49a961995c43a9e18a3c68b0181a4fdcbf0785c384f20356769af8b0780149",
+    "backend/pkg/tools/mcp_execution.go": "50ce87cc515b85728af175a97a554d71dbe671769ef84d64314d63b736b4a2c7",
+    "docker-compose-mcp.yml": "9f55bd652ef4b9d430ee86f4bbd724ecfbdb491e57e04b0cab2d130d20eab08c",
+    "docker-compose-x64dbg-lab.yml": "b73782c783e7a93b275b8f0aa19ace60a30a15a04859b09ad60df554c5d81f7e",
+    "docker-compose.yml": "a28a6e12f5018f9c4838ab410579a8da0c67488f46c3e9eb8d9c10183a33b82e",
+    "frontend/.nvmrc": "98182b41c9ce3357797985cf12dc3b0124490ef88bc918a905373e7688e6aec9",
+    "frontend/e2e/tools/mcp-web-live.mjs": "913c7e2d3e32307c3157b30da4b05108e21f69f8e8ecf2ecd3003489d9d74f0f",
+    "frontend/package.json": "f869b32bc0c4a0403a9adc83f798de695eafc08143df02f4bde8004b4125df50",
+    "frontend/src/features/flows/mcp/flow-mcp-requests.test.tsx": "79fab9c92eba0fb5d6f8ae73f5ea1dc11493dd7803221d5716985e0fa6451f24",
+    "frontend/src/features/flows/mcp/flow-mcp-requests.tsx": "7a7dc0e6e9d988d9200904bd1e3a65fd3734ba659efc8b9ddf6eba3c349cade9",
+    "frontend/src/features/flows/mcp/flow-mcp.tsx": "9d90aff421b029603535f22cac6194a21a906e41325c02b5a5f6678cb0a2b7f2",
+    "frontend/src/features/flows/messages/flow-assistant-messages.tsx": "323832dec1c40d98dad18d9fb7bc0922dd613a26994c825f434545ce6c22da20",
+    "frontend/src/providers/mcp-provider.tsx": "1c8c26bfa94f796c2442799fdd87a48640bab160af5bbb1861ee5a884ece08f8",
+    "integrations/rea/README.md": "85f0c9ad50076dd207b02433d5857408605d85810cd99c9166cf7247fbe69d30",
+    "integrations/rea/apply.py": "baad41877db9f86d9292b5d883889e1c537a6401531451e49ad630416d47f072",
+    "integrations/rea/lifecycle-overlay/src/application/DebuggerCheckpoint.ts": "d1915f61c8d703ea9a7f0844d7386365f3bf08e5dfed63ebdff4def10ab22b53",
+    "integrations/rea/lifecycle-overlay/src/main/DebuggerObservationRuntime.ts": "e92e72cb35a64039708ebaa7ab118efd6c981fdd307048540631e962fea8ce73",
+    "integrations/rea/overlay/src/server/http/integratedAdmission.ts": "0256d8f1e89351315a17a20eff4f7d576273479d5d02ddedd9a1244327350e08",
+    "integrations/rea/real-lab-overlay/src/main/X64dbgLabRuntime.ts": "755eac188b539a96b20f33a50128cf07fda0bc1a817514eb4a40196446d3852d",
+    "integrations/rea/semantic-overlay/src/application/DebuggerObservationService.ts": "e1161e07d5e9ec35602222cd19ac1ed068abab3d7bc3cb0f36ecf135b393313f",
+    "integrations/rea/semantic-overlay/src/contracts/debuggerObservationContracts.ts": "56045fac2c9b60cddcb60c1500684204b59d57e32bd770eae428416e8df9e689",
+    "integrations/rea/x64dbg-overlay/src/ports/DebuggerObservationPort.ts": "8398c7a5403a117c1ca2fcccc19abf64b281b5bd5f203ae883934a8fd4921f5d",
+    "integrations/rea/x64dbg-overlay/src/providers/x64dbg/X64dbgMcpConnection.ts": "0a0e178e97e981b29c8245db92366d0a77586ad5ac774daff5b12c720a61c5f7",
+    "integrations/rea/x64dbg-overlay/src/providers/x64dbg/X64dbgObservationAdapter.ts": "8015aaa27ab50097f464d3a430fc4b45c70d3d21a49d14ffb69239f1067c8b1f",
+    "integrations/x64dbg/REAL_WORKFLOW_TEST.md": "a13f9bb4096767c9adeab26ae7e97094b7c1cbe3553665e6c69e7c2607db98b4",
+    "integrations/x64dbg/catalog-approvals.json": "dccf82ee15c2f4dc028bf3616c173e3abc580c9c501d5c6ea506b1754020256f",
+    "integrations/x64dbg/docker_metadata_fixture.py": "a15662cfdf2cd08e9029350b10a6ac559fa3f712de1c3b0c0d84a77caed825d3",
+    "integrations/x64dbg/fixture/observe.c": "5e99fdf39da16dd579d87ea13322af1345a610c6b1619628239c332da3300495",
+    "integrations/x64dbg/prepare_lab.py": "1ec83ce01613783701d95844066515587916c05258d44320fe356671625e5821",
+    "licenses/modelcontextprotocol-go-sdk-v1.9.0.LICENSE": "af679003d933f045393a6a029f43da113f9ae364eac651d9ae268392985580f5"
+  },
+  "documents_checked": [
+    "URCA_CONTRACT_BASELINE.md",
+    "URCA_U0_TRACEABILITY.md",
+    "URCA_U1_MILESTONES.md",
+    "URCA_U0_MILESTONES.md",
+    "URCA_IMPLEMENTATION_PLAN.md",
+    "URCA_GATEWAY_COMPATIBILITY.md",
+    "PROJECT_GUIDE.md",
+    "URCA_v0.4_REVIEW_NOTES.md"
+  ],
+  "active_documents_excluded_from_frozen_hashes": [
+    "URCA_U1_MILESTONES.md",
+    "URCA_U0_MILESTONES.md",
+    "URCA_IMPLEMENTATION_PLAN.md",
+    "URCA_GATEWAY_COMPATIBILITY.md",
+    "PROJECT_GUIDE.md",
+    "URCA_v0.4_REVIEW_NOTES.md"
+  ],
+  "unqualified": [
+    "U1 0.1.0 schemas, authority/management/intent codecs and conformance release",
+    "actual Go/SQLite/CGO store, crashes/restart and multi-process behavior",
+    "actual gateway ingress/caching/sessions/rotation/telemetry deployment",
+    "native identity/stop/cleanup and real provider interchangeability",
+    "host delegation, destination-bound local-model loop and migration",
+    "large event/page/WAL/disk/memory/hard timing constraints and remote TLS/replicas"
+  ],
+  "artifact_sha256": {
+    "URCA_CONTRACT_BASELINE.json": {
+      "bytes": 75020,
+      "sha256": "d4d131fef4865070f457fdfbb784378d71c10f695b7091bf398b409a4ccd33ee"
+    },
+    "URCA_CONTRACT_BASELINE.md": {
+      "bytes": 14805,
+      "sha256": "daf1237c08dfd1cf58558df906e8974e0de6694daec0b3ff9eb3dc5042a3dbc9"
+    },
+    "URCA_U0_TRACEABILITY.md": {
+      "bytes": 20742,
+      "sha256": "0028a83e6737595be303c8b3c8374c6d231f8c7f49c2f624da90b3deb185e10f"
+    },
+    "integrations/urca/evidence/u05/decision-verification.json": {
+      "bytes": 317,
+      "sha256": "4bc4331e2a2f3db0755ab6caf632228c4d7ebe483c8e2913dd38934dfa1ed38e"
+    },
+    "integrations/urca/evidence/u05/gateway-verification.json": {
+      "bytes": 246,
+      "sha256": "9b7d607b5e2b1663b9d6cddab2be326e7b36bb002eb7da0bfedd1f11a601a2ba"
+    },
+    "integrations/urca/evidence/u05/initial-documents.json": {
+      "bytes": 37856,
+      "sha256": "986365a753fcb6d3b8b6347a3658f0187779c488302fe611c8189d439e002bbc"
+    },
+    "integrations/urca/evidence/u05/inventory-source-verification.json": {
+      "bytes": 193,
+      "sha256": "41f42068e4ae64fc6b76920e4fc7ae2ac317633a67003dbe9a647d9366197e68"
+    },
+    "integrations/urca/evidence/u05/negative-controls.json": {
+      "bytes": 1914,
+      "sha256": "afc54e5823bcce024fa43125869e7a67961f3f7f98a4cc1b4c45c08234b90319"
+    },
+    "integrations/urca/evidence/u05/protected-inputs.json": {
+      "bytes": 6460,
+      "sha256": "3fe59ca86b466c7de822e410e1774c37c262f726c17db84296b07aba50a50838"
+    },
+    "integrations/urca/reconciliation/check_negative_controls.py": {
+      "bytes": 2525,
+      "sha256": "16093197c30242b8b135fad7c5472c5d152eb0c14a03e0db288e3767618d73e7"
+    },
+    "integrations/urca/reconciliation/render.py": {
+      "bytes": 8678,
+      "sha256": "5d37792722482c7dbb20f443fbeeb3c9e43c35450156784e5861f39672086327"
+    },
+    "integrations/urca/reconciliation/validate.py": {
+      "bytes": 9396,
+      "sha256": "336c0fc5aecdd63a33c6e74e02b65db83e642f8a065afbb2c2e15410c98c3b91"
+    }
+  }
+}

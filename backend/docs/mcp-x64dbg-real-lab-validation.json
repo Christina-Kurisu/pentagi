@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "recorded_at": "2026-12-09T08:17:24.320614+00:00",
+  "scope": "Controlled real x64dbg local lab preparation and production controller/performer/executor-to-REA-to-plugin qualification",
+  "status": "controlled_real_lab_ready_deployed_UI_and_full_native_qualification_pending",
+  "authorization": {
+    "direct_qemu_tcp": "Explicit user approval for local lab tests only",
+    "token_access": "User-supplied private token file reference; contents never printed",
+    "guest_control": "Operator-owned VM/debugger/fixture preparation; observation tools only"
+  },
+  "real_profile": "rea_lab",
+  "canonical_deployment": "Docker-hosted PentAGI remains the target; additive Linux host-network lab overlay provided",
+  "native_identity": "unverified",
+  "inventory_coverage": "unknown",
+  "ordinary_agent_automation": "disabled",
+  "source_profile": {
+    "name": "debugger-lab",
+    "revision": "e77c419922491173d9566151d8a949d2f3a12a97 + fixed-owner-v1 + x64dbg-observation-v1 + debugger-semantic-v1 + debugger-lifecycle-v1 + debugger-audit-v1 + real-lab-v1",
+    "tree": {
+      "roots": [
+        "bridge",
+        "native",
+        "scripts",
+        "src",
+        "tests/fixtures/x64dbg"
+      ],
+      "files": 6518,
+      "bytes": 61432712,
+      "sha256": "7ac6f886301f91a77bcd7861afb65f85e7b44ece7456894b67f1990739839557"
+    },
+    "runtime_source_verified": true,
+    "old_profiles_preserved": true,
+    "sibling_rea_unchanged": true
+  },
+  "toolchains": {
+    "go": "1.26.5",
+    "node": "24.22.3",
+    "dependency_install": "npm@11.21.3 with existing lockfile and lifecycle scripts disabled",
+    "npm_script_driver": "12.2.3",
+    "compose_config_cli": "5.8.1"
+  },
+  "validation": {
+    "broad_go_race": {
+      "roots": 541,
+      "subtests": 2257,
+      "skips": [
+        {
+          "package": "pentagi/pkg/tools",
+          "test": "TestTools_Prepare_SyncsTheFilesARealSandboxLacks"
+        },
+        {
+          "package": "pentagi/internal/x64dbgqual",
+          "test": "TestArtifacts_Inspect_VerifiesSelectedFilesWithoutClaimingRuntimeReadiness"
+        },
+        {
+          "package": "pentagi/internal/x64dbgqual",
+          "test": "TestBaseline_VerifySource_RequiresCompletePinnedArchive"
+        }
+      ],
+      "packages": [
+        "pentagi/pkg/mcp/disclosure",
+        "pentagi/pkg/mcp",
+        "pentagi/pkg/tools",
+        "pentagi/cmd/mcpstate",
+        "pentagi/internal/reaqual",
+        "pentagi/internal/x64dbgqual",
+        "pentagi/pkg/providers",
+        "pentagi/pkg/controller"
+      ],
+      "failures": []
+    },
+    "focused_offline_verifier_race": {
+      "roots": 7,
+      "subtests": 55,
+      "skips": [],
+      "packages": [
+        "pentagi/cmd/x64dbgqual",
+        "pentagi/internal/x64dbgqual"
+      ],
+      "failures": []
+    },
+    "offline_control": "Pinned release plugin and owned fixture with a synthetic debugger PE header; offline agreement only, never native attestation",
+    "optional_tiers": "Two skipped source/artifact cases in broad run were rerun successfully in the focused selected-input tier; live Docker sandbox case remains skipped. Do not sum overlapping test counts.",
+    "rea_tests": {
+      "passed": 63,
+      "failed": 0
+    },
+    "frontend_tests": {
+      "passed": 13,
+      "failed": 0
+    },
+    "go_vet": "passed",
+    "rea_build_typecheck_and_check_fast": "passed; full check_fast used nonignored fresh archive",
+    "frontend_build_typecheck_lint": "passed",
+    "prepare_cli": "public-entry valid/invalid/overwrite/privacy tests passed",
+    "mutation_faults_detected": 19,
+    "mutation_controls": "baseline/restored controls pass; no working-source mutation",
+    "source_reproduction": "fresh apply, complete tree verification, drift refusal and repeat refusal passed",
+    "compose_configuration": "validated; no Docker daemon or deployment used",
+    "actual_controller_workflow": "passed through real host REA and real plugin with context-aware database double",
+    "reusable_real_workflow_command": "passed using a fresh owned host runtime, selected PID 9052, fixture observation, private report and checkpoint closure",
+    "northbound_denials": "missing/wrong bearer 401, foreign owner/stale generation 403",
+    "downstream_tools_call_denials": "missing/wrong bearer 401 for approved native read operation",
+    "git_diff_check": "passed",
+    "gofmt": "passed",
+    "python_syntax": "passed",
+    "documentation_local_links": "passed",
+    "retained_source_and_receipt_digest_check": "passed",
+    "public_artifacts_contain_no_loaded_credentials": true
+  },
+  "remaining_gates": [
+    "Actual installed guest binary hashes and full Windows revision",
+    "Native artifact/process-start/debugger-generation identity and restart freshness",
+    "Encrypted production transport; direct TCP is only the approved lab exception",
+    "Actual Docker image deployment, live PostgreSQL and UI/operator acceptance",
+    "Real native outage/cancellation/token rotation/restart acceptance",
+    "Ordinary external model activation and later IDA/WinDbg/kernel/Hyper-V/bounty stages"
+  ],
+  "handoff": {
+    "runbook": "integrations/x64dbg/REAL_WORKFLOW_TEST.md",
+    "repeatable_command": "python3 integrations/x64dbg/test_workflow.py --output /absolute/new/private/test --expected-pid CURRENT_PID --credential-file /absolute/private/token --allow-direct-qemu-lab",
+    "operator_ui_preparation": "prepare_lab.py with actual user/flow/tenant; then host REA and the Docker lab override or host-native backend",
+    "last_measured_pid": "9052",
+    "validation_host_processes": "closed; Windows debuggee remains operator-owned"
+  },
+  "source_sha256": {
+    "IMPLEMENTATION_PLAN.md": "d85d472f2c911b2cff4939f00abb51f60980ff2d2fa20a6435fd1bb79e0eece6",
+    "INTEGRATION_ARCHITECTURE.md": "a15aa0372c8826fb4a4ff1bf5c49020fff0e8be872d6332c38302afcfb898066",
+    "PROJECT_GUIDE.md": "7a3ca5315fe5a58c341fd4397ffd5f3c48908d8f5d4257f1fd2e92e5830421aa",
+    "backend/cmd/mcpstate/main.go": "fe138242a32ac92be4fee369504bce21b2f9190c52034983d1f9fb6e2dbea7b2",
+    "backend/cmd/mcpstate/main_test.go": "39beb0b4e05a862f387e6045a765a1145de7573228ba89957ca7f0a0f138a9a3",
+    "backend/docs/mcp-x64dbg-baseline.md": "94d1f74d6b70858ca95ec1fd39cbd22a8704f16b512997993bb0b1b3a35af140",
+    "backend/docs/mcp-x64dbg-real-lab-controller-fault-runner.py": "8875a9c74e0590e50c218e3cdaff3a2669e8ccfb6ff3aa89f92e5d69e9679c52",
+    "backend/docs/mcp-x64dbg-real-lab-mutation-runner.py": "c7b2e0ca98db5dfe1684bafd9725963c99d887e637e4677a489d6ccc649d30c0",
+    "backend/docs/mcp-x64dbg-real-lab.md": "bccac3d77f1b611142da23149260def333ee9066ef359682511691c015efccff",
+    "backend/internal/reaqual/profile.go": "d98231049826725bf1dd490d1bd2517eacdd9aefcf2dc5eb913d2205f8c1fcb2",
+    "backend/internal/reaqual/profile_linux_test.go": "fbebfad35f41c7437679c2fc38e0642bc8fe3a456ea9ab5a6eccbcf4ab3d34f4",
+    "backend/internal/reaqual/testdata/lab-profile.json": "a2e4f7454b7577f5252a4351587d5b30daa761efcebca4febbf5471a7b390d0b",
+    "backend/internal/x64dbgqual/artifacts_linux_test.go": "4f75a9ce8e2ba2131b87bfb1f94fbd0d64c697aa64dcfd7955a540544a6d0788",
+    "backend/internal/x64dbgqual/manifest.go": "b15b893b0fc56728c5d17f393efe1d9afa142739301964397ebeea9b0dd72135",
+    "backend/internal/x64dbgqual/manifest_test.go": "c0a479d70aeb6419b9f65a95d5bef5b2aca10458e39b8bafd79de0e7681ceb81",
+    "backend/pkg/controller/mcp.go": "634c75a76544e3ba5e85f2b55e4ed2c32856edbd1366c57a3dd60a593cd7449d",
+    "backend/pkg/controller/mcp_live_test.go": "bedc67ae81e16dbdf3dc6299cbbd4b69b8d9727202c942d615f5b4cd52952e5b",
+    "backend/pkg/mcp/deployment.go": "5de9b46cc11c02c6108ec9663067aba3e8eb0a129a390a491a098d7aafe842b5",
+    "backend/pkg/mcp/deployment_linux_test.go": "ecc2048193077449d744c59ef9ddd3d0e16dcb1f91ca4f58d747c6f5334f7573",
+    "backend/pkg/mcp/disclosure/policy.go": "12d1fcc619f4d0fe00ceb9afe497c1bab2d015765e359e584e6501286fa383f6",
+    "backend/pkg/mcp/disclosure/policy_test.go": "d34a20f08790f9354bdcfd6483b62c5e8944322004b77bd6a7294f9bd4bc36a0",
+    "backend/pkg/mcp/invocation.go": "d467842d5f2dee412ea96681550e4f31acef362713913e4d0cfca08c8b49e6e4",
+    "backend/pkg/mcp/invocation_linux_test.go": "f0afe6a17870f1af768a638783da09a3eb1880abe5839252d010265fbbe1dbbb",
+    "backend/pkg/mcp/operator.go": "7a8f8876b74876f553869f2df14ebb2e0aa381f48e737640675badcfdfa07adf",
+    "backend/pkg/mcp/operator_linux_test.go": "7b27ea1a0816d550bc66a9ae3fb5b450b96ecee4523470d680559e11f9644bb7",
+    "backend/pkg/mcp/qualification.go": "31f574cdc1af38dfebe7cef07c646a7a3086655011b5c7ffeb4f621b27bf6054",
+    "backend/pkg/providers/mcp_rea.go": "22bdd6d81531c1339af116f30a9f20177edf2c3288c773706e35f055a9501d88",
+    "backend/pkg/providers/mcp_rea_test.go": "50a863355fad64063ed59e91fbfe28242e343b144525482a8acaa7a42691ca60",
+    "backend/pkg/tools/executor.go": "ac8b617b22659d07f7aadb66a87c05e7c1f7b9474f699c766896dfd44734d298",
+    "backend/pkg/tools/mcp.go": "2a49a961995c43a9e18a3c68b0181a4fdcbf0785c384f20356769af8b0780149",
+    "backend/pkg/tools/mcp_execution.go": "50ce87cc515b85728af175a97a554d71dbe671769ef84d64314d63b736b4a2c7",
+    "backend/pkg/tools/mcp_linux_test.go": "98e44a760a8d3a5d4e4a628125c4ef859e0e0ecbec4a49ddf576356c01175b84",
+    "docker-compose-x64dbg-lab.yml": "b73782c783e7a93b275b8f0aa19ace60a30a15a04859b09ad60df554c5d81f7e",
+    "frontend/src/features/flows/mcp/flow-mcp.test.tsx": "887427b962f7022f0c681cfb17867cc0c6d932d983e887aa018502b9228bca3a",
+    "frontend/src/features/flows/mcp/flow-mcp.tsx": "6cf66cbc723a0a59b774831b062250ad990f81b91a66e476e275cfe19cd8df32",
+    "integrations/rea/README.md": "85f0c9ad50076dd207b02433d5857408605d85810cd99c9166cf7247fbe69d30",
+    "integrations/rea/apply.py": "baad41877db9f86d9292b5d883889e1c537a6401531451e49ad630416d47f072",
+    "integrations/rea/real-lab-overlay/scripts/rea-x64dbg-lab.mjs": "f51060e0401a35f5d31b382fed8941575ff92291275b07e4dc457bdabdd94fed",
+    "integrations/rea/real-lab-overlay/src/main/X64dbgLabRuntime.test.ts": "afb3c8d6308110262053cc04e538ee35b707e5ab8ab42f0c93844d8f70cfb3e2",
+    "integrations/rea/real-lab-overlay/src/main/X64dbgLabRuntime.ts": "755eac188b539a96b20f33a50128cf07fda0bc1a817514eb4a40196446d3852d",
+    "integrations/rea/real-lab-v1.patch": "ec27e0748a1f610be39a4b200c0bec66f98b2a58e18ebb744901f0067e4ea4cb",
+    "integrations/x64dbg/README.md": "b38f66ea02137503b68a26192057012e88791e78cc2c8318dafe5c419980f1b7",
+    "integrations/x64dbg/REAL_WORKFLOW_TEST.md": "c9e914ff60cd688f00370af524a8107ea44af03ed31dfb0711a2a06681827c5c",
+    "integrations/x64dbg/catalog-approvals.json": "dccf82ee15c2f4dc028bf3616c173e3abc580c9c501d5c6ea506b1754020256f",
+    "integrations/x64dbg/prepare_lab.py": "1ec83ce01613783701d95844066515587916c05258d44320fe356671625e5821",
+    "integrations/x64dbg/prepare_lab_test.py": "0f6c1614e6953052aa0dd97ef899c15552c30d28fb5ed470dfd41e96f1ca6a0f",
+    "integrations/x64dbg/test_workflow.py": "3d806a52ad4ff38c57ebe6bdf99e03a49abfe1f8a7cc0287ca6bec3d325c8485"
+  },
+  "receipt_sha256": {
+    "backend/docs/mcp-x64dbg-real-lab-boundary.json": "cfab6e1f4bc51a53691a83205aac49076375c1c34d935cdb6b6c8e2f4c730d20",
+    "backend/docs/mcp-x64dbg-real-lab-compose.json": "e9530cd3a81081d6f962c1af3a73d44003fd6ee9315bd80620352bb2a6bcc080",
+    "backend/docs/mcp-x64dbg-real-lab-controller-fault.json": "4fb526b7bcafe72c1b2a070e6543b444926bf01d8e72ffaccff82cecee50b520",
+    "backend/docs/mcp-x64dbg-real-lab-frontend-build.log": "bf548437b46bb4e54815346401ea36395894d7228e5e036090a5e8f54f89c868",
+    "backend/docs/mcp-x64dbg-real-lab-frontend-lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/docs/mcp-x64dbg-real-lab-frontend-tests.json": "b28a9dfb9d4a0f4535fcd731e5003cca88e13a0675acbaebdd20057470360804",
+    "backend/docs/mcp-x64dbg-real-lab-frontend-typescript.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/docs/mcp-x64dbg-real-lab-go-tests.jsonl": "f0e34ec0575cbcb0bc7309aec29aad0c60d636c4d69d54f8dded6a10b3a4597f",
+    "backend/docs/mcp-x64dbg-real-lab-go-vet.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/docs/mcp-x64dbg-real-lab-live-module-test.log": "77edd894a01d4797a3ffe45cfea8f6c0f11febb639c6db35a3f752be5e3027be",
+    "backend/docs/mcp-x64dbg-real-lab-live-no-target-status.log": "2d76aca19596ce7996c93d36f683656039ae69056ea09c94e3e75a87b8175b01",
+    "backend/docs/mcp-x64dbg-real-lab-live-paused-status.log": "26e420a484a6a38b390e1eb659e7218a791c35c90800137384b58395576e8b2a",
+    "backend/docs/mcp-x64dbg-real-lab-live.json": "c916b49be5b60ba37a5121ac1895f879e46c4c9ad3a8c55324697403cb3dc44d",
+    "backend/docs/mcp-x64dbg-real-lab-mutations.json": "098edba4880b14bab983e6ae7546e525864ffe87782587d30caf92981cd8be9a",
+    "backend/docs/mcp-x64dbg-real-lab-offline-tests.jsonl": "2033d43c851a031f93955491d72612783164ed503b6ab6e0ab752d7202db8116",
+    "backend/docs/mcp-x64dbg-real-lab-prepare-tests.log": "3314fe5cca5d96edac0a3db6e3dd0962226d591f3f65ec3a0c738f33e20d62a2",
+    "backend/docs/mcp-x64dbg-real-lab-rea-build.log": "3dcd36fb27148466e0470dfdb33f22d654f748258738505c2bcdad3246f0759f",
+    "backend/docs/mcp-x64dbg-real-lab-rea-check-fast.log": "0eda49d18d445338cb304a063cb2b7ceeb11bc9c6c86b8747647968b43be586e",
+    "backend/docs/mcp-x64dbg-real-lab-rea-tests.json": "b74bf6410fbc995afe7761fbc3709e9d30cf9ad76b6f0f338c89ae8797d0e723",
+    "backend/docs/mcp-x64dbg-real-lab-rea-typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/docs/mcp-x64dbg-real-lab-repeatable-test.log": "f09fdd68dc64de5e07a78c0ad9ad985b98dce88b06b7ea7171281eff1642898d",
+    "backend/docs/mcp-x64dbg-real-lab-reproduction.json": "44c7c7dff74ad39714c56b7b71226a108b101278311f2b3e52c94f88962c8f64"
+  },
+  "retained_local_artifact_sha256": {
+    "integrations/x64dbg/.local/bin/pentagi": "6d660134214bfbdb70bf7e7e9f68a496cde88a501a0e85f7a4844a29b4f47d15",
+    "integrations/x64dbg/.local/bin/mcpstate": "8cbe0907042dc293d7b19df408892b9cf51382cb52a51b46d7fed10f729f7b9d",
+    "integrations/x64dbg/.local/bin/controller-real-lab.test": "0e8f413cb355371a64d269ec997688eaab4aabf91dabc385d923eed273442e31",
+    "integrations/x64dbg/.local/bin/x64dbgqual": "5c6147772b8dee57055d3a4447dd84f41efab44be69daa3bb7bd35bf715488af",
+    "integrations/x64dbg/.local/repeatable-live-test/workflow-report.json": "61b624183216b6dad2e0ba218fdb52cac52701e35bb917d891eac882cca91741",
+    "integrations/x64dbg/.local/repeatable-live-test/checkpoint.json": "020bcb1260d9848935e09f01370bb2300ced77ec5167f0336480a6a175d53ee3",
+    "integrations/x64dbg/.local/workflow-validation/target-checkpoint.json": "c06a8c322b165090be5dc39fb433b3e206ad356a77b8b7087c42a4001eadf225"
+  },
+  "temporary_build_data_removed": true,
+  "retained_runtime_and_binaries": "integrations/x64dbg/.local/; source-pinned REA dependencies, built application/test utilities and private reports retained"
+}

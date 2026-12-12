@@ -1,0 +1,22 @@
+[
+  {
+    "case": "baseline",
+    "exit_code": 0,
+    "expected_result_observed": true
+  },
+  {
+    "case": "changed_source_digest",
+    "exit_code": 1,
+    "expected_result_observed": true
+  },
+  {
+    "case": "false_stage_status",
+    "exit_code": 1,
+    "expected_result_observed": true
+  },
+  {
+    "case": "false_test_count",
+    "exit_code": 1,
+    "expected_result_observed": true
+  }
+]

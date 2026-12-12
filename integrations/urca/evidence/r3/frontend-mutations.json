@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "faults": [
+    {
+      "fault": "selected artifact",
+      "assertion_failure": true
+    },
+    {
+      "fault": "retained artifact label",
+      "assertion_failure": true
+    },
+    {
+      "fault": "owned cleanup display",
+      "assertion_failure": true
+    }
+  ],
+  "disposable_copies_only": true,
+  "node_heap_limit_mib": 512,
+  "per_process_cpu_seconds": 30,
+  "per_process_wall_seconds": 40
+}

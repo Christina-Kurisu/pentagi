@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "positive_before_and_after": true,
+  "cases": [
+    {
+      "case": "real_source_upgrade",
+      "rejected": true
+    },
+    {
+      "case": "native_count",
+      "rejected": true
+    },
+    {
+      "case": "catalog_schema",
+      "rejected": true
+    },
+    {
+      "case": "raw_source_bytes",
+      "rejected": true
+    },
+    {
+      "case": "native_identity",
+      "rejected": true
+    },
+    {
+      "case": "coverage",
+      "rejected": true
+    },
+    {
+      "case": "historical_replay",
+      "rejected": true
+    },
+    {
+      "case": "gateway_key_status",
+      "rejected": true
+    },
+    {
+      "case": "owned_cleanup",
+      "rejected": true
+    },
+    {
+      "case": "image_identity",
+      "rejected": true
+    }
+  ]
+}

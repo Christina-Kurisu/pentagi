@@ -1,0 +1,45 @@
+PentAGI
+ce
+Dashboard
+Flows
+Templates
+Resources
+Knowledges
+Recent Flows
+95002
+U5 isolated Docker compatibility
+95001
+U5 isolated real research assistant
+Settings
+admin
+admin@pentagi.com
+Toggle Sidebar
+U5 isolated real research assistant
+2/2
+Automation
+Assistant
+Dashboard
+Assistant mode 
+Existing assistant
+URCA research
+Research assistant
+
+Model: unavailable. Research observations stay in this conversation. Native identity and module coverage may be unverified.
+
+The approved research or model binding is unavailable or changed. Retained history remains readable.
+
+Conversation 
+Select a conversation
+New research conversation
+Refresh research history
+
+Connection interrupted. Refresh to read retained work before sending again.
+
+Terminal
+MCP
+Tasks
+Agents
+Searches
+Vector Store
+Files
+Screenshots

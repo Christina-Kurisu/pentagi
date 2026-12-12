@@ -1,0 +1,131 @@
+{
+  "passed": true,
+  "faults": [
+    {
+      "fault": "effects",
+      "component": "contract",
+      "test": "TestContract_ParseConfig",
+      "assertion_failure": true
+    },
+    {
+      "fault": "static vocabulary",
+      "component": "contract",
+      "test": "TestContract_Normalize",
+      "assertion_failure": true
+    },
+    {
+      "fault": "intent equality",
+      "component": "service",
+      "test": "TestService_Submit_RetainsImmutable",
+      "assertion_failure": true
+    },
+    {
+      "fault": "dispatch fence",
+      "component": "service",
+      "test": "TestService_Submit_Fences",
+      "assertion_failure": true
+    },
+    {
+      "fault": "busy provider",
+      "component": "service",
+      "test": "TestService_Submit_Fences",
+      "assertion_failure": true
+    },
+    {
+      "fault": "quarantine",
+      "component": "service",
+      "test": "TestService_Submit_Fences",
+      "assertion_failure": true
+    },
+    {
+      "fault": "fence recovery",
+      "component": "service",
+      "test": "TestService_New_RecoversFence",
+      "assertion_failure": true
+    },
+    {
+      "fault": "known execution on retention failure",
+      "component": "service",
+      "test": "TestService_Submit_RetainsKnownExecution",
+      "assertion_failure": true
+    },
+    {
+      "fault": "selected tool schema",
+      "component": "rea",
+      "test": "TestREA_Inspect",
+      "assertion_failure": true
+    },
+    {
+      "fault": "artifact identity",
+      "component": "rea",
+      "test": "TestREA_Inspect",
+      "assertion_failure": true
+    },
+    {
+      "fault": "changed target cleanup",
+      "component": "rea",
+      "test": "TestREA_Inspect",
+      "assertion_failure": true
+    },
+    {
+      "fault": "server instance",
+      "component": "rea",
+      "test": "TestREA_Inspect",
+      "assertion_failure": true
+    },
+    {
+      "fault": "retained parent identity",
+      "component": "rea",
+      "test": "TestREA_Inspect",
+      "assertion_failure": true
+    },
+    {
+      "fault": "provider uncertainty through service",
+      "component": "rea",
+      "test": "TestService_Submit_MapsProviderFailures",
+      "assertion_failure": true
+    },
+    {
+      "fault": "evidence expected digest",
+      "component": "service",
+      "test": "TestService_Submit_RetainsImmutable",
+      "assertion_failure": true
+    },
+    {
+      "fault": "owner boundary",
+      "component": "service",
+      "test": "TestService_Submit_Fences",
+      "assertion_failure": true
+    },
+    {
+      "fault": "bearer credential",
+      "component": "mcp",
+      "test": "TestMCP_Handler_ExposesOnly",
+      "assertion_failure": true
+    },
+    {
+      "fault": "pending delivery",
+      "component": "service",
+      "test": "TestMCP_Handler_ReturnsPending",
+      "assertion_failure": true
+    },
+    {
+      "fault": "selected listener",
+      "component": "main",
+      "test": "TestMain_Run",
+      "assertion_failure": true
+    },
+    {
+      "fault": "private config",
+      "component": "main",
+      "test": "TestMain_Run",
+      "assertion_failure": true
+    }
+  ],
+  "disposable_copies_only": true,
+  "per_process_address_space_bytes": 4294967296,
+  "go_memory_target_bytes": 268435456,
+  "per_process_cpu_seconds": 45,
+  "per_process_wall_seconds": 60,
+  "test_timeout_seconds": 15
+}

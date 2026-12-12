@@ -1,0 +1,141 @@
+
+ RUN  v5.1.2 /home/awkwardly/Projects/modified_source/pentagi/.s46-work/rea
+
+ ✓ |adapters| src/server/http/serveStreamableHttp.test.ts (72 tests) 1455ms
+ ✓ |adapters| src/server/toolListPagination.test.ts (9 tests) 669ms
+ ✓ |adapters| src/server/EvidenceMcpServer.test.ts (19 tests) 2388ms
+   ✓ unknown MCP tool remediation (3)
+     ✓ points unknown decompile calls to discover_tools under hot/cold on the real catalog without leaking cold tools 1834ms
+ ❯ |cli-boundary| tests/boundary/cli/setupProviderReadiness.test.ts (3 tests | 1 failed) 4690ms
+   ✓ setup dry-run reports Kuna readiness for a blocked cache 1902ms
+   ✓ setup dry-run reports Kuna readiness for a ready cache 1315ms
+   × setup and doctor do not execute host Java while Ghidra is unconfigured 1450ms
+ ✓ |cli-boundary| tests/boundary/cli/runtimeAdmission.test.ts (4 tests) 1ms
+ ✓ |cli-boundary| tests/boundary/cli/setupToolCatalog.test.ts (5 tests) 11536ms
+   ✓ plans, preserves and reverses an explicit catalog selection for codex 3517ms
+   ✓ plans, preserves and reverses an explicit catalog selection for cursor 2400ms
+   ✓ keeps the full catalog by default for codex without a verified refresh selection 1385ms
+   ✓ keeps the full catalog by default for cursor without a verified refresh selection 1605ms
+   ✓ keeps DeepSeek Harness upfront by default and restores it by explicit selection 2610ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |cli-boundary| tests/boundary/cli/setupProviderReadiness.test.ts > setup and doctor do not execute host Java while Ghidra is unconfigured
+AssertionError: expected { status: 'planned', …(5) } to match object { status: 'planned', doctor: { …(1) } }
+(16 matching properties omitted from actual)
+
+- Expected
++ Received
+
+@@ -4,18 +4,92 @@
+        {
+          "available": false,
+          "checks": [
+            {
+              "classification": "healthy",
+-             "code": "not_configured",
++             "code": null,
+              "detail": "/opt/ghidra",
+              "name": "configuration",
++             "ok": true,
++             "remediation": null,
++           },
++           {
++             "classification": "healthy",
++             "code": null,
++             "detail": "linux",
++             "name": "platform",
++             "ok": true,
++             "remediation": null,
++           },
++           {
++             "classification": "healthy",
++             "code": null,
++             "detail": "x64",
++             "name": "architecture",
++             "ok": true,
++             "remediation": null,
++           },
++           {
++             "classification": "healthy",
++             "code": null,
++             "detail": "/opt/ghidra/Ghidra/application.properties",
++             "name": "installation",
++             "ok": true,
++             "remediation": null,
++           },
++           {
++             "classification": "healthy",
++             "code": null,
++             "detail": "12.2",
++             "name": "version",
++             "ok": true,
++             "remediation": null,
++           },
++           {
++             "classification": "healthy",
++             "code": null,
++             "detail": "/opt/ghidra/support/analyzeHeadless",
++             "name": "headless",
+              "ok": true,
+              "remediation": null,
++           },
++           {
++             "classification": "healthy",
++             "code": null,
++             "detail": "/opt/ghidra/Ghidra/Features/Decompiler/os/linux_x86_64/decompile reports elf x86_64, which matches linux/x64",
++             "name": "native_decompiler",
++             "ok": true,
++             "remediation": null,
++           },
++           {
++             "classification": "runtime_failure",
++             "code": "runtime_unavailable",
++             "detail": "/home/awkwardly/Projects/modified_source/pentagi/.s46-work/tmp/rea-setup-unconfigured-java-Ykb4js/bin/java: Java exited 1",
++             "details": {
++               "compatible_jdks": [
++                 {
++                   "home": "/usr/lib/jvm/java-27-openjdk",
++                   "major": 27,
++                   "version": "27.0.1.1",
+                  },
+                ],
+-         "configured": false,
++               "output": {
++                 "exit_code": 1,
++                 "signal": null,
++                 "stderr": "",
++                 "stderr_bytes": 0,
++                 "stdout": "",
++                 "stdout_bytes": 0,
++                 "truncated": false,
++               },
++             },
++             "name": "java",
++             "ok": false,
++             "remediation": "Set JAVA_HOME to a compatible installed JDK before starting REA: /usr/lib/jvm/java-27-openjdk (JDK 27.0.1.1).",
++           },
++         ],
++         "configured": true,
+          "id": "ghidra",
+          "providerVersion": "12.2",
+          "registrationEnvironment": {},
+        },
+        {
+
+ ❯ tests/boundary/cli/setupProviderReadiness.test.ts:93:24
+     91|     });
+     92|     expect(setup.exitCode, setup.stdout).toBe(0);
+     93|     expect(setup.json).toMatchObject({
+       |                        ^
+     94|       status: "planned",
+     95|       doctor: {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 111 passed (112)
+   Start at  09:16:51
+   Duration  22.76s (tests 55%, transform 24%, import 21%)
+

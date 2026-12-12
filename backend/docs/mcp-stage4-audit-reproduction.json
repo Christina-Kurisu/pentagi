@@ -1,0 +1,23 @@
+{
+  "profile": "debugger-audit",
+  "source_tree": {
+    "roots": [
+      "bridge",
+      "native",
+      "scripts",
+      "src",
+      "tests/fixtures/x64dbg"
+    ],
+    "files": 6515,
+    "bytes": 61422270,
+    "sha256": "4b22fb3d718ba01654de4162e39fb62eea07bfa00399d226914fb36452d4afd9"
+  },
+  "fresh_apply_exit": 0,
+  "repeat_apply_exit": 1,
+  "repeat_refused_without_writes": true,
+  "drift_apply_exit": 1,
+  "drift_refused_without_writes": true,
+  "compiled_source_verified": true,
+  "frozen_lifecycle_profile_sha256": "b6053db146b88c2e17a9b432c03451130883017af415acae37f0a92ad1820643",
+  "sibling_changed": false
+}

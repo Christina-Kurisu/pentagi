@@ -1,0 +1,12 @@
+{
+  "status": "passed_for_U0_closure_and_U1_entry",
+  "U0": "complete_for_planning_selection_and_isolated_feasibility",
+  "U1_entry_snapshot": "eleven planned units; current progress belongs to the active U1 plan",
+  "obligations_assigned": 50,
+  "legacy_cases": 24,
+  "additional_cases": 12,
+  "gaps_dispositioned": 10,
+  "protected_modified_files_unchanged": 43,
+  "runtime_implementation_or_qualification_performed_by_U0.5": false,
+  "next_at_U0_exit": "U1.1 version identity and exact JSON vocabulary"
+}

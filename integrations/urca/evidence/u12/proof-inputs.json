@@ -1,0 +1,16 @@
+{
+  "scope": "Final source/schema/vector identities for the saved contract-reference and package proofs; documentation/manifest hashes verified by the full package check",
+  "source_sha256": {
+    "reference.py": "b98ed6aea4052f6fff6e40989c4bd3f0e968cfe414a9208774fda40c6989da54",
+    "contracts.py": "137f9d948e8f05db94a33567808642fd8b181d0472d7ffdf4da59b142e5b3062",
+    "cases.py": "dd62e76279d4134cf26b59de869a81c534dc65a7c579b7236a54b67a633c1296",
+    "reference_test.py": "2b1c692ce73ac269113e315adab9d2274674d145398afe3d3ed994495d0297c9",
+    "contracts_test.py": "e42882fd19f40c98725b87b76a0d80fb0fa477293fae4d000854130ad0327155",
+    "check.py": "a9f086a7815f7837a1b4017eb2f98a71b3897c908893141233c2d72e8cbd484f",
+    "check_mutations.py": "cd9e86c589b7ab418b6d539cb0779c34f1ae4826511ea67026c8fa8bcc5f9f1c",
+    "check_packages.py": "8238fc12bd1d7ea357299905e16ec05788bc068838cfe63291aa4afb9de0e748"
+  },
+  "context_schema_sha256": "7148c1760d7418051a72fb4276134f51fb2295664cbe9356ed273d03926c0aca",
+  "vectors_sha256": "4952eed57b8bec2c074674f8ea393a19038ac5cc85fda6fa5a4dc253effdb144",
+  "registry_sha256": "fc178c5ad8c063c7988f9af055de9386728652cafc8721c8ea590eb32d0cc7bc"
+}

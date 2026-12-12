@@ -1,0 +1,40 @@
+{
+  "component": "urca-authority-management",
+  "component_revision": "1",
+  "status": "authority_management_frozen_full_release_pending",
+  "contract_release_target": "0.1.0",
+  "full_contract_released": false,
+  "json_profile": "urca-json-v1",
+  "schema_ids": [
+    "urn:urca:contracts:0.1.0:authority:1",
+    "urn:urca:contracts:0.1.0:management:1"
+  ],
+  "imports": {
+    "manifest.json": "1086dcecb6f8782ec95e18bda90e003ceba06b026e9818e5b584274615004c9a",
+    "common.schema.json": "de237be8fd621ad68569b4aaf154ee83c820426a02eec0bcbde65c8cff4bc17e",
+    "context-manifest.json": "e984637296d24bd27a122eef73b27998be75a737913047107673bb3141a4ec12",
+    "context.schema.json": "7148c1760d7418051a72fb4276134f51fb2295664cbe9356ed273d03926c0aca"
+  },
+  "artifacts": {
+    "authority.schema.json": {
+      "bytes": 10065,
+      "sha256": "8b900743da40123d1eed73b961ef7a497e15d64a13f4a6f34ec2af8ba89c422f"
+    },
+    "management.schema.json": {
+      "bytes": 18149,
+      "sha256": "e40f1906bc1cb9897919e4f232b00485f8972ef4e9f498436625b50108798e0a"
+    },
+    "authority-and-management.md": {
+      "bytes": 17880,
+      "sha256": "c0d3cf3e2d84a44341bfd7fb7b38975ad5b1fcbe035b35f8880c68c7fd3cd02d"
+    },
+    "fixtures/authority-registry.json": {
+      "bytes": 7539,
+      "sha256": "2d0afb26b4b93f7c1d6bc6782e5a85f37ff16f1ce7a2536d6c8db84f4dcd2a3a"
+    },
+    "fixtures/authority-vectors.json": {
+      "bytes": 209402,
+      "sha256": "ca88e94070775974a9004c59d98136b1a479f6f0b36db50b2465aed767bac351"
+    }
+  }
+}

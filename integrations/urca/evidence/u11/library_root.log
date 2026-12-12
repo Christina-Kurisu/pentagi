@@ -1,0 +1,14 @@
+..F
+======================================================================
+FAIL: test_load_vocabulary_vectors (wire_test.WireTest.test_load_vocabulary_vectors) [library-not-request]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u11-mutant-auhumze8/wire_test.py", line 32, in test_load_vocabulary_vectors
+    self.assertEqual(validator(schema, c["definition"]).is_valid(value), c["stage"] == "accepted")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.059s
+
+FAILED (failures=1)

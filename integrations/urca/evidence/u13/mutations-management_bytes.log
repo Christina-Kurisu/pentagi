@@ -1,0 +1,20 @@
+..F
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R146-over-management-body-limit]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-1w8hxgfq/integrations/urca/authorization/reference_test.py", line 14, in test_reference_evaluate_authority_and_management
+    self.assertEqual(evaluate(case['kind'], value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': False, 'code': 'body_budget'} != {'eligible': False, 'code': 'management_body_too_large'}
+- {'code': 'body_budget', 'eligible': False}
+?                ^^^  -
+
++ {'code': 'management_body_too_large', 'eligible': False}
+?           +++++++++++     ^^^^^^^
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.298s
+
+FAILED (failures=1)

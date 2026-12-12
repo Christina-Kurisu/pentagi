@@ -1,0 +1,170 @@
+{
+  "passed": true,
+  "faults": [
+    {
+      "case": "owner_exit_race",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "case": "confirmed_stop_race",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "case": "runtime_validation_mode",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "case": "private_storage_boundary",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "case": "compose_storage_boundary",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "case": "unmanaged_data",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "case": "reusable_listener",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "case": "private_mode",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "case": "private_links",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "case": "duplicate_fields",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "case": "exclusive_installation",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "case": "certificate_key_separation",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "case": "release_identity",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "case": "release_contents",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "case": "release_modes",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "case": "release_files",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "case": "manifest_representation",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "case": "configured_scope",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "case": "host_mount_scope",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "case": "local_listener",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "case": "generated_configuration",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "case": "credential_selection",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "case": "host_abi",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "case": "active_work",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "case": "unknown_execution",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "case": "quarantine",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "case": "history_bytes",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "case": "qualified_receipt",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "case": "drain_before_cutover",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "case": "real_promotion",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "case": "pid_identity",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "case": "supervisor_installation",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "case": "supervisor_command",
+      "assertion_failure": true,
+      "exit_code": 1
+    }
+  ]
+}

@@ -16,13 +16,14 @@ import (
 var ErrMCPPreview = errors.New("MCP executor preview configuration refused")
 
 // MCPPreviewConfig is trusted constructor input. Construction performs no
-// connection/discovery; execution requires the explicit synthetic fixture opt-in.
+// connection/discovery; execution requires an explicit mounted qualification profile.
 type MCPPreviewConfig struct {
 	Deployment *mcp.Deployment
 	Server     string
 	Caller     mcp.WorkspaceCaller
 	// MockExecution enables only the loopback synthetic fixture path.
 	MockExecution bool
+	LabExecution  bool
 	ShareResults  bool
 	// OperatorResult is a trusted in-memory destination; it must honor the context.
 	OperatorResult func(context.Context, json.RawMessage) error
@@ -54,7 +55,7 @@ func (fte *flowToolsExecutor) prepareMCPPreview(ce *customExecutor, cfg *MCPPrev
 		return nil, err
 	}
 	policy, err := disclosure.NewPolicy(inventory.DisclosureProfile, cfg.ShareResults)
-	if err != nil || cfg.ShareResults && !cfg.MockExecution {
+	if err != nil || cfg.MockExecution && cfg.LabExecution || cfg.LabExecution && inventory.DisclosureProfile != mcp.REALabProfile || cfg.MockExecution && inventory.DisclosureProfile == mcp.REALabProfile || cfg.ShareResults && !cfg.MockExecution && !cfg.LabExecution {
 		return nil, disclosure.ErrDenied
 	}
 	definitions := append([]llms.FunctionDefinition(nil), ce.definitions...)

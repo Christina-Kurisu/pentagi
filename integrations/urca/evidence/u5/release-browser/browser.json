@@ -1,0 +1,16 @@
+{
+  "actual_native_pid": "8480",
+  "browser_errors": [],
+  "caller_endpoint_denial": 400,
+  "conversation": "82b441ce92ef32330b877a0d2238360b",
+  "cross_flow_denial": 403,
+  "existing_docker_selector": true,
+  "native_identity": "unverified",
+  "originating_role": "assistant",
+  "passed": true,
+  "refreshed_during_running_turn": true,
+  "retained_follow_up_without_reobserve": true,
+  "revision_denial": 409,
+  "schema_profile": "urca-u2-first-representation-v1",
+  "web_model_gateway_urca_rea_native_model_answer": true
+}

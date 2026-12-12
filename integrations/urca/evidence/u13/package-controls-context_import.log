@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-vwhcaq7h/integrations/urca/authorization/check.py", line 113, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/urca-u13-proof-vwhcaq7h/integrations/urca/authorization/check.py", line 81, in main
+    verify_package()
+    ~~~~~~~~~~~~~~^^
+  File "/tmp/urca-u13-proof-vwhcaq7h/integrations/urca/authorization/check.py", line 67, in verify_package
+    assert sha(BASE / name) == digest, 'import drift: ' + name
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: import drift: context.schema.json

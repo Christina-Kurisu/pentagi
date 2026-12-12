@@ -1,0 +1,35 @@
+{
+  "component": "urca-submission-intent",
+  "component_revision": "1",
+  "status": "submission_intent_frozen_full_release_pending",
+  "contract_release_target": "0.1.0",
+  "full_contract_released": false,
+  "schema_id": "urn:urca:contracts:0.1.0:submission:1",
+  "intent_codec": "urca-intent-v1",
+  "imports": {
+    "manifest.json": "1086dcecb6f8782ec95e18bda90e003ceba06b026e9818e5b584274615004c9a",
+    "common.schema.json": "de237be8fd621ad68569b4aaf154ee83c820426a02eec0bcbde65c8cff4bc17e",
+    "context-manifest.json": "e984637296d24bd27a122eef73b27998be75a737913047107673bb3141a4ec12",
+    "context.schema.json": "7148c1760d7418051a72fb4276134f51fb2295664cbe9356ed273d03926c0aca",
+    "authority-manifest.json": "2dff92389ba81b8f4ee240c94ca0c775414d4a4f73faad76d4ccc27d60eb3f99",
+    "authority.schema.json": "8b900743da40123d1eed73b961ef7a497e15d64a13f4a6f34ec2af8ba89c422f"
+  },
+  "artifacts": {
+    "submission.schema.json": {
+      "bytes": 7771,
+      "sha256": "889d15b693ea464cc35d53de637daa34927c6632e10318b4fbaad4869d8ea80a"
+    },
+    "intent-codec.md": {
+      "bytes": 15344,
+      "sha256": "2d28e62883407f4961e5dea9fe647656d850b974020bbd8dbc92beb34bc14e70"
+    },
+    "fixtures/intent-registry.json": {
+      "bytes": 3144,
+      "sha256": "16ec9dfe7356e7fb050e6c17cccc543511d90639f7bc674f8da824424148e2db"
+    },
+    "fixtures/intent-vectors.json": {
+      "bytes": 411499,
+      "sha256": "62e5c7f9039932e99be56ce1a6af1ce1fa4fce1a2119f8bfe77795a8764d9e23"
+    }
+  }
+}

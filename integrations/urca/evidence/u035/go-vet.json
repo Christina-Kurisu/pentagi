@@ -1,0 +1,12 @@
+{
+  "command": [
+    "integrations/x64dbg/.local/toolchains/go/bin/go",
+    "-C",
+    "integrations/urca/sinks",
+    "vet",
+    "./..."
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}

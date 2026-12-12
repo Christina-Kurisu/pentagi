@@ -1,0 +1,13 @@
+
+ RUN  v5.1.2 /home/awkwardly/Projects/modified_source/pentagi/.s46-work/rea
+
+ ✓ |mcp-boundary| tests/boundary/mcp/debuggerLifecycle.test.ts (1 test) 3778ms
+   ✓ restores original references in a fresh compiled process without repeating debugger reads 3777ms
+ ✓ |mcp-boundary| tests/boundary/mcp/debuggerSemantic.test.ts (1 test) 1484ms
+   ✓ routes individually approved Go workspace tools through compiled REA to the plugin-shaped peer 1483ms
+
+ Test Files  2 passed (2)
+      Tests  2 passed (2)
+   Start at  09:24:52
+   Duration  5.04s (tests 59%, import 21%, transform 20%)
+

@@ -1,0 +1,10 @@
+--- FAIL: TestComposition_Observe_KeepsPartialInventoryAndUnknownExecutionSeparate (0.05s)
+    --- FAIL: TestComposition_Observe_KeepsPartialInventoryAndUnknownExecutionSeparate/inventory_unknown (0.01s)
+        composition_test.go:115: wrong execution "completed", want "unknown"
+    --- FAIL: TestComposition_Observe_KeepsPartialInventoryAndUnknownExecutionSeparate/after_unknown (0.01s)
+        composition_test.go:115: wrong execution "completed", want "unknown"
+    --- FAIL: TestComposition_Observe_KeepsPartialInventoryAndUnknownExecutionSeparate/unknown_effects (0.00s)
+        composition_test.go:115: wrong execution "completed", want "unknown"
+FAIL
+FAIL	urca/internal/adapters/composition	0.048s
+FAIL

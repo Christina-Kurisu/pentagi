@@ -1,0 +1,49 @@
+{
+  "scope": "Actual source-pinned northbound host REA, denied initialize only",
+  "native_calls_dispatched": 0,
+  "results": [
+    {
+      "case": "missing",
+      "http_status": 401,
+      "response_bytes": 92,
+      "response_sha256": "4805ca470fdeb1de8717aaa9fc8f26587126d82b7550aedda29733dde687e24d"
+    },
+    {
+      "case": "wrong",
+      "http_status": 401,
+      "response_bytes": 92,
+      "response_sha256": "4805ca470fdeb1de8717aaa9fc8f26587126d82b7550aedda29733dde687e24d"
+    },
+    {
+      "case": "foreign",
+      "http_status": 403,
+      "response_bytes": 92,
+      "response_sha256": "4805ca470fdeb1de8717aaa9fc8f26587126d82b7550aedda29733dde687e24d"
+    },
+    {
+      "case": "stale",
+      "http_status": 403,
+      "response_bytes": 92,
+      "response_sha256": "4805ca470fdeb1de8717aaa9fc8f26587126d82b7550aedda29733dde687e24d"
+    }
+  ],
+  "downstream_tools_call_denials": [
+    {
+      "case": "missing",
+      "method": "tools/call",
+      "tool": "GetDebugState",
+      "http_status": 401,
+      "response_bytes": 24,
+      "response_sha256": "3be5b8e53fdc8b0a2996590589456db33504977f3d1ce9bb75016c8a707e1a71"
+    },
+    {
+      "case": "wrong",
+      "method": "tools/call",
+      "tool": "GetDebugState",
+      "http_status": 401,
+      "response_bytes": 24,
+      "response_sha256": "3be5b8e53fdc8b0a2996590589456db33504977f3d1ce9bb75016c8a707e1a71"
+    }
+  ],
+  "downstream_checked_at": "2026-12-09T08:12:19.759917+00:00"
+}

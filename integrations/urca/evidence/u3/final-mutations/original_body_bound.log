@@ -1,0 +1,5 @@
+--- FAIL: TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog (0.07s)
+    ingress_test.go:131: 16385 400
+FAIL
+FAIL	urca/internal/adapters/gateway	0.148s
+FAIL

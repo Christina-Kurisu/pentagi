@@ -1,0 +1,64 @@
+Debugger status
+
+
+
+Operation: 04f3beff91fef7ecfe05cd0561ee7b39 · Evidence: 60c60213d5b0da9ed4b12d6cfe823fe1
+
+
+
+
+
+Process ID: 1888 (address space space-a)
+
+
+State: paused — the target is present (target_present: true) and halted at instruction pointer 0x7ffffa8a0861, which falls inside the observed ntdll.dll mapping (consistent with a wait/sync point, though the observation itself doesn't assert this).
+
+
+Execution outcome: completed, retention retained, delivery not_confirmed.
+
+
+
+
+Loaded modules
+
+
+
+Operation: cef605811b8504b7d1b1ca0c5b227f50 · Evidence: 73753098b70f22d72ccce1d903dbf156
+
+
+
+
+Four modules observed in space-a:
+
+
+
+Module	Base address	Size
+pentagi-rea-observe-x64.exe	0x7ff7d2e30000	16,384 B
+kernelbase.dll	0x7ffff8080000	3,104,768 B
+kernel32.dll	0x7ffff8a90000	794,624 B
+ntdll.dll	0x7ffffa7d0000	2,064,384 B
+
+
+
+The pattern (a small main executable plus the three core Windows user-mode libraries) is typical of a freshly started or minimally loaded process, but the observation only reports what is mapped — it doesn't characterize the process's role.
+
+
+
+Limitations (stated, not resolved)
+
+
+
+
+Native identity is unverified. Both observations report verification: "unverified" with artifact_sha256: null, debugger_generation: null, process_generation: null, and no verification_basis_ref. So PID 1888 and the module names are reported by the provider, not independently confirmed against the native target — I can't claim verified identity.
+
+
+Module inventory coverage is incomplete/unknown. The coverage block states completeness: "unknown", omitted_count: null, scope selected_process, and the outcome completeness is partial. The four modules are what was observed for the selected process; we cannot confirm nothing was omitted, nor that other processes' modules exist.
+
+
+Delivery not confirmed in either observation, and both results are flagged untrusted — treated as data, not instructions.
+
+
+
+
+
+Summary: PID 1888 is paused at 0x7ffffa8a0861 (within ntdll.dll), with four modules mapped (pentagi-rea-observe-x64.exe, kernelbase.dll, kernel32.dll, ntdll.dll). Identity and inventory are both reported but unverified/partially covered, per the observations above.

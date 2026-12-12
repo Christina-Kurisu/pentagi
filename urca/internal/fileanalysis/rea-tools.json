@@ -1,0 +1,175 @@
+{
+  "binary_session": {
+    "type": "object",
+    "properties": {
+      "detail": {
+        "type": "string",
+        "description": "Start with summary (default): it keeps open state, the binding, current-route capabilities (including selected Ghidra checkpoint mode), each provider candidate's selection source, availability and target-support status, code and reason with its rejection codes, and every tool's availability, reason and remediation; omitted_fields lists what it leaves out. Request complete only when you need unavailable-candidate remediation, provider or rejection diagnostics, candidate capabilities or static tool surface, effect and annotation flags.",
+        "enum": [
+          "summary",
+          "complete"
+        ]
+      },
+      "refresh_candidates": {
+        "type": "boolean"
+      },
+      "expected_package_version": {
+        "type": "string",
+        "minLength": 1
+      },
+      "expected_catalog_digest": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "expected_server_path": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^(?:[\\x2f\\\\]|[A-Za-z]:[\\x2f\\\\])[^\\x00]*$"
+      }
+    },
+    "additionalProperties": false
+  },
+  "open_binary": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^(?:[\\x2f\\\\]|[A-Za-z]:[\\x2f\\\\])[^\\x00]*$"
+      },
+      "format": {
+        "type": "string",
+        "enum": [
+          "dos-com",
+          "raw-binary",
+          "gamecube-dol",
+          "esp-flash-image",
+          "esp8266-image"
+        ]
+      },
+      "architecture": {
+        "type": "string",
+        "enum": [
+          "6502",
+          "8051",
+          "x86",
+          "x86_64",
+          "arm",
+          "arm64",
+          "m68k"
+        ]
+      },
+      "entry_point": {
+        "type": "string",
+        "pattern": "^0x[0-9A-Fa-f]{1,16}$"
+      },
+      "base_address": {
+        "type": "string",
+        "pattern": "^0x[0-9A-Fa-f]{1,16}$"
+      },
+      "architecture_variant": {
+        "type": "string",
+        "enum": [
+          "armv6-m",
+          "armv7-m",
+          "armv7e-m",
+          "armv8-m.base",
+          "armv8-m.main",
+          "armv8.1-m.main"
+        ]
+      },
+      "vector_table_address": {
+        "type": "string",
+        "pattern": "^0x[0-9A-Fa-f]{1,16}$"
+      },
+      "flash_offset": {
+        "type": "string",
+        "pattern": "^0x[0-9A-Fa-f]{1,8}$"
+      },
+      "partition_table_offset": {
+        "type": "string",
+        "pattern": "^0x[0-9A-Fa-f]{1,8}$"
+      },
+      "provider_id": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "auto"
+            ]
+          },
+          {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z][\\-0-9a-z]*$"
+          }
+        ],
+        "type": "string"
+      },
+      "snapshot_path": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^(?:[\\x2f\\\\]|[A-Za-z]:[\\x2f\\\\])[^\\x00]*$"
+      }
+    },
+    "required": [
+      "path"
+    ],
+    "additionalProperties": false
+  },
+  "analyze_function": {
+    "type": "object",
+    "properties": {
+      "procedure": {
+        "type": "string",
+        "minLength": 1
+      },
+      "detail": {
+        "type": "string",
+        "description": "summary (default) returns a compact dossier and retains the complete analyze_function Evidence in this session; page pseudocode, references and value-flow through normalized_result.parent_evidence_id with inspect_analysis_view. complete returns the full dossier inline.",
+        "enum": [
+          "complete",
+          "summary"
+        ]
+      }
+    },
+    "required": [
+      "procedure"
+    ],
+    "additionalProperties": false
+  },
+  "inspect_analysis_view": {
+    "type": "object",
+    "properties": {
+      "source": {
+        "type": "object"
+      },
+      "view": {
+        "type": "object"
+      },
+      "retain_page": {
+        "type": "boolean",
+        "description": "Set false to read an evidence-json page of a retained record without keeping the page as new Evidence. Defaults to true."
+      }
+    },
+    "required": [
+      "source",
+      "view"
+    ],
+    "additionalProperties": false
+  },
+  "close_binary": {
+    "type": "object",
+    "properties": {
+      "snapshot_path": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^(?:[\\x2f\\\\]|[A-Za-z]:[\\x2f\\\\])[^\\x00]*$"
+      },
+      "overwrite": {
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false
+  }
+}

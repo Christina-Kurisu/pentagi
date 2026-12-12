@@ -1,0 +1,20 @@
+{
+  "status": "passed_with_measured_limitations",
+  "profile": "retry",
+  "cases": 9,
+  "counted_provider_effects": 4,
+  "summary": {
+    "configured_http_retries": 1,
+    "automatic_per_tool_503_retries_observed": 0,
+    "unprotected_replay_effects": 2,
+    "protected_post_effect_replay_adds_effects": 0
+  },
+  "limits": [
+    "single running synthetic fixture; no restart/crash recovery guarantee",
+    "synced intent and domain deduplication are fixture behavior, not gateway exactly-once delivery",
+    "no native debugger or native-stop qualification",
+    "no configured alternate target/failover or generic retry/cancellation guarantee",
+    "phase durations include connection setup/teardown; no hard timing bound inferred",
+    "full sink/limit/consolidation checks remain U0.3.5"
+  ]
+}

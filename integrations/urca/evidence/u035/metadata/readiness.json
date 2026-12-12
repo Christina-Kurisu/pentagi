@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "curl_exit": 0,
+  "headers": {
+    "content-type": "text/plain",
+    "content-length": "6",
+    "date": "Thu, 10 Dec 2026 04:29:40 GMT"
+  },
+  "body": "ready\n",
+  "json": null,
+  "request_bytes": 0
+}

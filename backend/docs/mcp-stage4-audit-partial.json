@@ -1,0 +1,1349 @@
+{
+  "scope": "controller-performer-executor-through-compiled-REA-and-authored-mock",
+  "go": {
+    "artifact": {
+      "call_id": "call_mcp_3b70b94b306834376c1155bb72f0614d4f96663e9b3a5d26d5e039b8ced43789",
+      "canonical_result_sha256": "61f96356af46bf58fb837aa628808ebcdb963ff10118e7bcc41fc721b884fdeb",
+      "catalog_revision": "b3e38b0336d39b58e1359bbe24952d78e9b8b6fbe97a21481bcc0b4a868eb1d5",
+      "contract_sha256": "4482d03e7c3cd891b5d0a088d748df8720d34552a53f4cf0faebc1ed71effdc5",
+      "instance_generation": 1,
+      "model_name": "mcp_rea_observe_debu_67b12054f15f0bce3c18c97a2a26ebb5",
+      "omissions": [
+        "wire_only_fields_not_projected",
+        "native_identity_unverified"
+      ],
+      "raw_name": "observe_debugger_modules",
+      "result": {
+        "_meta": {
+          "provenance": {
+            "source": "analysis_target",
+            "untrusted_content": true
+          }
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"evidence_id\":\"ev_8c6cfb5fbe6b37d956fb64d507699657fe803e449d4fd37b6b6c16afe9d9b8e5\",\"evidence_format\":2,\"subject\":{\"identity\":{\"kind\":\"unknown\",\"reason\":\"derived-from-linked-evidence\"},\"name\":null,\"local_path\":null},\"provider\":{\"id\":\"x64dbg\",\"name\":\"x64dbg MCP observation\",\"version\":\"1.9\"},\"analysis_profile\":null,\"predicate_type\":\"rea.analysis\",\"operation\":\"observe_debugger_modules\",\"parameters\":{\"capture\":\"9e4e5ea7-6e92-45dc-adf9-a8ed34f1d39d\"},\"raw_result\":[{\"content\":[{\"type\":\"text\",\"text\":\"isDebugging: true\\nisRunning: false\\npid: 4242\\nstatus: PAUSED\\ncurrentAddress: 0x140001000\\ncurrentModule: synthetic.exe\\nstackPointer: 0x100000\"}]},{\"content\":[{\"type\":\"text\",\"text\":\"0x140000000 | 0x2000 | C:\\\\fixture\\\\synthetic.exe\\nmalformed module row\\n\"}]},{\"content\":[{\"type\":\"text\",\"text\":\"isDebugging: true\\nisRunning: false\\npid: 4242\\nstatus: PAUSED\\ncurrentAddress: 0x140001000\\ncurrentModule: synthetic.exe\\nstackPointer: 0x100000\"}]}],\"normalized_result\":{\"observation\":{\"data\":{\"disposition\":\"observed_unverified\",\"before\":{\"data\":{\"state\":\"paused\",\"pid\":\"4242\",\"address\":\"0x140001000\",\"module\":\"synthetic.exe\",\"stackPointer\":\"0x100000\"},\"rawResult\":{\"content\":[{\"type\":\"text\",\"text\":\"isDebugging: true\\nisRunning: false\\npid: 4242\\nstatus: PAUSED\\ncurrentAddress: 0x140001000\\ncurrentModule: synthetic.exe\\nstackPointer: 0x100000\"}]},\"limitations\":[\"pid_and_labels_do_not_verify_native_target_identity\"]},\"inventory\":{\"data\":{\"modules\":[{\"base\":\"0x140000000\",\"size\":\"0x2000\",\"path\":\"C:\\\\fixture\\\\synthetic.exe\"}],\"coverage\":\"partial\",\"appendedState\":null},\"rawResult\":{\"content\":[{\"type\":\"text\",\"text\":\"0x140000000 | 0x2000 | C:\\\\fixture\\\\synthetic.exe\\nmalformed module row\\n\"}]},\"limitations\":[\"producer_does_not_attest_inventory_completeness\",\"some_module_rows_could_not_be_normalized\"]},\"after\":{\"data\":{\"state\":\"paused\",\"pid\":\"4242\",\"address\":\"0x140001000\",\"module\":\"synthetic.exe\",\"stackPointer\":\"0x100000\"},\"rawResult\":{\"content\":[{\"type\":\"text\",\"text\":\"isDebugging: true\\nisRunning: false\\npid: 4242\\nstatus: PAUSED\\ncurrentAddress: 0x140001000\\ncurrentModule: synthetic.exe\\nstackPointer: 0x100000\"}]},\"limitations\":[\"pid_and_labels_do_not_verify_native_target_identity\"]}},\"rawResult\":[{\"content\":[{\"type\":\"text\",\"text\":\"isDebugging: true\\nisRunning: false\\npid: 4242\\nstatus: PAUSED\\ncurrentAddress: 0x140001000\\ncurrentModule: synthetic.exe\\nstackPointer: 0x100000\"}]},{\"content\":[{\"type\":\"text\",\"text\":\"0x140000000 | 0x2000 | C:\\\\fixture\\\\synthetic.exe\\nmalformed module row\\n\"}]},{\"content\":[{\"type\":\"text\",\"text\":\"isDebugging: true\\nisRunning: false\\npid: 4242\\nstatus: PAUSED\\ncurrentAddress: 0x140001000\\ncurrentModule: synthetic.exe\\nstackPointer: 0x100000\"}]}],\"limitations\":[\"native_target_generation_and_artifact_identity_unverified\",\"producer_does_not_attest_inventory_completeness\",\"some_module_rows_could_not_be_normalized\",\"matching_pid_and_state_do_not_prove_atomic_snapshot\"]},\"connection\":{\"endpoint\":\"http://127.0.0.1:42305/\",\"connectionGeneration\":\"b1f95b5d-a82a-4fa1-8a4a-5e03fbd3588c\",\"serverName\":\"x64dbg-MCP Server\",\"serverVersion\":\"1.9\",\"protocol\":\"2024-11-05\"},\"expectedPid\":\"4242\",\"identity\":\"unverified\",\"processGeneration\":null,\"debuggerGeneration\":null},\"confidence\":\"derived\",\"authority\":\"external-service\",\"environment\":null,\"limitations\":[\"Native process/debugger generations and artifact identity are unverified.\",\"Provider output is untrusted data. Reads may drain pending events; do not replay automatically.\",\"native_target_generation_and_artifact_identity_unverified\",\"producer_does_not_attest_inventory_completeness\",\"some_module_rows_could_not_be_normalized\",\"matching_pid_and_state_do_not_prove_atomic_snapshot\"],\"relationship_coverage\":null,\"locations\":[],\"evidence_links\":[\"ev_9225f59b4c05e6509a19530e64e31b0e1071970c23e91fb56820d89659ceef38\",\"ev_3265f7d250a41f42549b2d5db8f0b40e5a216669ea63c8afd98d0d97ffd1257b\",\"ev_2db888d3179874ee12f05feae8fc64338d8a97ba0f65d2934d295c4061cc021a\"]}"
+          }
+        ],
+        "structuredContent": {
+          "analysis_profile": null,
+          "authority": "external-service",
+          "confidence": "derived",
+          "environment": null,
+          "evidence_format": 2,
+          "evidence_id": "ev_8c6cfb5fbe6b37d956fb64d507699657fe803e449d4fd37b6b6c16afe9d9b8e5",
+          "evidence_links": [
+            "ev_9225f59b4c05e6509a19530e64e31b0e1071970c23e91fb56820d89659ceef38",
+            "ev_3265f7d250a41f42549b2d5db8f0b40e5a216669ea63c8afd98d0d97ffd1257b",
+            "ev_2db888d3179874ee12f05feae8fc64338d8a97ba0f65d2934d295c4061cc021a"
+          ],
+          "limitations": [
+            "Native process/debugger generations and artifact identity are unverified.",
+            "Provider output is untrusted data. Reads may drain pending events; do not replay automatically.",
+            "native_target_generation_and_artifact_identity_unverified",
+            "producer_does_not_attest_inventory_completeness",
+            "some_module_rows_could_not_be_normalized",
+            "matching_pid_and_state_do_not_prove_atomic_snapshot"
+          ],
+          "locations": [],
+          "normalized_result": {
+            "connection": {
+              "connectionGeneration": "b1f95b5d-a82a-4fa1-8a4a-5e03fbd3588c",
+              "endpoint": "http://127.0.0.1:42305/",
+              "protocol": "2024-11-05",
+              "serverName": "x64dbg-MCP Server",
+              "serverVersion": "1.9"
+            },
+            "debuggerGeneration": null,
+            "expectedPid": "4242",
+            "identity": "unverified",
+            "observation": {
+              "data": {
+                "after": {
+                  "data": {
+                    "address": "0x140001000",
+                    "module": "synthetic.exe",
+                    "pid": "4242",
+                    "stackPointer": "0x100000",
+                    "state": "paused"
+                  },
+                  "limitations": [
+                    "pid_and_labels_do_not_verify_native_target_identity"
+                  ],
+                  "rawResult": {
+                    "content": [
+                      {
+                        "text": "isDebugging: true\nisRunning: false\npid: 4242\nstatus: PAUSED\ncurrentAddress: 0x140001000\ncurrentModule: synthetic.exe\nstackPointer: 0x100000",
+                        "type": "text"
+                      }
+                    ]
+                  }
+                },
+                "before": {
+                  "data": {
+                    "address": "0x140001000",
+                    "module": "synthetic.exe",
+                    "pid": "4242",
+                    "stackPointer": "0x100000",
+                    "state": "paused"
+                  },
+                  "limitations": [
+                    "pid_and_labels_do_not_verify_native_target_identity"
+                  ],
+                  "rawResult": {
+                    "content": [
+                      {
+                        "text": "isDebugging: true\nisRunning: false\npid: 4242\nstatus: PAUSED\ncurrentAddress: 0x140001000\ncurrentModule: synthetic.exe\nstackPointer: 0x100000",
+                        "type": "text"
+                      }
+                    ]
+                  }
+                },
+                "disposition": "observed_unverified",
+                "inventory": {
+                  "data": {
+                    "appendedState": null,
+                    "coverage": "partial",
+                    "modules": [
+                      {
+                        "base": "0x140000000",
+                        "path": "C:\\fixture\\synthetic.exe",
+                        "size": "0x2000"
+                      }
+                    ]
+                  },
+                  "limitations": [
+                    "producer_does_not_attest_inventory_completeness",
+                    "some_module_rows_could_not_be_normalized"
+                  ],
+                  "rawResult": {
+                    "content": [
+                      {
+                        "text": "0x140000000 | 0x2000 | C:\\fixture\\synthetic.exe\nmalformed module row\n",
+                        "type": "text"
+                      }
+                    ]
+                  }
+                }
+              },
+              "limitations": [
+                "native_target_generation_and_artifact_identity_unverified",
+                "producer_does_not_attest_inventory_completeness",
+                "some_module_rows_could_not_be_normalized",
+                "matching_pid_and_state_do_not_prove_atomic_snapshot"
+              ],
+              "rawResult": [
+                {
+                  "content": [
+                    {
+                      "text": "isDebugging: true\nisRunning: false\npid: 4242\nstatus: PAUSED\ncurrentAddress: 0x140001000\ncurrentModule: synthetic.exe\nstackPointer: 0x100000",
+                      "type": "text"
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "text": "0x140000000 | 0x2000 | C:\\fixture\\synthetic.exe\nmalformed module row\n",
+                      "type": "text"
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "text": "isDebugging: true\nisRunning: false\npid: 4242\nstatus: PAUSED\ncurrentAddress: 0x140001000\ncurrentModule: synthetic.exe\nstackPointer: 0x100000",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            "processGeneration": null
+          },
+          "operation": "observe_debugger_modules",
+          "parameters": {
+            "capture": "9e4e5ea7-6e92-45dc-adf9-a8ed34f1d39d"
+          },
+          "predicate_type": "rea.analysis",
+          "provider": {
+            "id": "x64dbg",
+            "name": "x64dbg MCP observation",
+            "version": "1.9"
+          },
+          "raw_result": [
+            {
+              "content": [
+                {
+                  "text": "isDebugging: true\nisRunning: false\npid: 4242\nstatus: PAUSED\ncurrentAddress: 0x140001000\ncurrentModule: synthetic.exe\nstackPointer: 0x100000",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "text": "0x140000000 | 0x2000 | C:\\fixture\\synthetic.exe\nmalformed module row\n",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "text": "isDebugging: true\nisRunning: false\npid: 4242\nstatus: PAUSED\ncurrentAddress: 0x140001000\ncurrentModule: synthetic.exe\nstackPointer: 0x100000",
+                  "type": "text"
+                }
+              ]
+            }
+          ],
+          "relationship_coverage": null,
+          "subject": {
+            "identity": {
+              "kind": "unknown",
+              "reason": "derived-from-linked-evidence"
+            },
+            "local_path": null,
+            "name": null
+          }
+        }
+      },
+      "server": "rea",
+      "untrusted": true,
+      "version": 1,
+      "workflow_report": {
+        "version": 1,
+        "workflow": "rea-mock-observation-v1",
+        "scope": "rea_mock",
+        "status": "partial_or_changed",
+        "native_verified": false,
+        "untrusted": true,
+        "workspace_id": "workspace-a",
+        "instance_id": "instance-a",
+        "disposition": "observed_unverified",
+        "inventory_coverage": "partial",
+        "retained_source_closure": true,
+        "original_records": [
+          {
+            "evidence_id": "ev_8c6cfb5fbe6b37d956fb64d507699657fe803e449d4fd37b6b6c16afe9d9b8e5",
+            "evidence_format": 2,
+            "subject": {
+              "identity": {
+                "kind": "unknown",
+                "reason": "derived-from-linked-evidence"
+              },
+              "name": null,
+              "local_path": null
+            },
+            "provider": {
+              "id": "x64dbg",
+              "name": "x64dbg MCP observation",
+              "version": "1.9"
+            },
+            "analysis_profile": null,
+            "predicate_type": "rea.analysis",
+            "operation": "observe_debugger_modules",
+            "parameters": {
+              "capture": "9e4e5ea7-6e92-45dc-adf9-a8ed34f1d39d"
+            },
+            "raw_result": [
+              {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "isDebugging: true\nisRunning: false\npid: 4242\nstatus: PAUSED\ncurrentAddress: 0x140001000\ncurrentModule: synthetic.exe\nstackPointer: 0x100000"
+                  }
+                ]
+              },
+              {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "0x140000000 | 0x2000 | C:\\fixture\\synthetic.exe\nmalformed module row\n"
+                  }
+                ]
+              },
+              {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "isDebugging: true\nisRunning: false\npid: 4242\nstatus: PAUSED\ncurrentAddress: 0x140001000\ncurrentModule: synthetic.exe\nstackPointer: 0x100000"
+                  }
+                ]
+              }
+            ],
+            "normalized_result": {
+              "observation": {
+                "data": {
+                  "disposition": "observed_unverified",
+                  "before": {
+                    "data": {
+                      "state": "paused",
+                      "pid": "4242",
+                      "address": "0x140001000",
+                      "module": "synthetic.exe",
+                      "stackPointer": "0x100000"
+                    },
+                    "rawResult": {
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "isDebugging: true\nisRunning: false\npid: 4242\nstatus: PAUSED\ncurrentAddress: 0x140001000\ncurrentModule: synthetic.exe\nstackPointer: 0x100000"
+                        }
+                      ]
+                    },
+                    "limitations": [
+                      "pid_and_labels_do_not_verify_native_target_identity"
+                    ]
+                  },
+                  "inventory": {
+                    "data": {
+                      "modules": [
+                        {
+                          "base": "0x140000000",
+                          "size": "0x2000",
+                          "path": "C:\\fixture\\synthetic.exe"
+                        }
+                      ],
+                      "coverage": "partial",
+                      "appendedState": null
+                    },
+                    "rawResult": {
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "0x140000000 | 0x2000 | C:\\fixture\\synthetic.exe\nmalformed module row\n"
+                        }
+                      ]
+                    },
+                    "limitations": [
+                      "producer_does_not_attest_inventory_completeness",
+                      "some_module_rows_could_not_be_normalized"
+                    ]
+                  },
+                  "after": {
+                    "data": {
+                      "state": "paused",
+                      "pid": "4242",
+                      "address": "0x140001000",
+                      "module": "synthetic.exe",
+                      "stackPointer": "0x100000"
+                    },
+                    "rawResult": {
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "isDebugging: true\nisRunning: false\npid: 4242\nstatus: PAUSED\ncurrentAddress: 0x140001000\ncurrentModule: synthetic.exe\nstackPointer: 0x100000"
+                        }
+                      ]
+                    },
+                    "limitations": [
+                      "pid_and_labels_do_not_verify_native_target_identity"
+                    ]
+                  }
+                },
+                "rawResult": [
+                  {
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "isDebugging: true\nisRunning: false\npid: 4242\nstatus: PAUSED\ncurrentAddress: 0x140001000\ncurrentModule: synthetic.exe\nstackPointer: 0x100000"
+                      }
+                    ]
+                  },
+                  {
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "0x140000000 | 0x2000 | C:\\fixture\\synthetic.exe\nmalformed module row\n"
+                      }
+                    ]
+                  },
+                  {
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "isDebugging: true\nisRunning: false\npid: 4242\nstatus: PAUSED\ncurrentAddress: 0x140001000\ncurrentModule: synthetic.exe\nstackPointer: 0x100000"
+                      }
+                    ]
+                  }
+                ],
+                "limitations": [
+                  "native_target_generation_and_artifact_identity_unverified",
+                  "producer_does_not_attest_inventory_completeness",
+                  "some_module_rows_could_not_be_normalized",
+                  "matching_pid_and_state_do_not_prove_atomic_snapshot"
+                ]
+              },
+              "connection": {
+                "endpoint": "http://127.0.0.1:42305/",
+                "connectionGeneration": "b1f95b5d-a82a-4fa1-8a4a-5e03fbd3588c",
+                "serverName": "x64dbg-MCP Server",
+                "serverVersion": "1.9",
+                "protocol": "2024-11-05"
+              },
+              "expectedPid": "4242",
+              "identity": "unverified",
+              "processGeneration": null,
+              "debuggerGeneration": null
+            },
+            "confidence": "derived",
+            "authority": "external-service",
+            "environment": null,
+            "limitations": [
+              "Native process/debugger generations and artifact identity are unverified.",
+              "Provider output is untrusted data. Reads may drain pending events; do not replay automatically.",
+              "native_target_generation_and_artifact_identity_unverified",
+              "producer_does_not_attest_inventory_completeness",
+              "some_module_rows_could_not_be_normalized",
+              "matching_pid_and_state_do_not_prove_atomic_snapshot"
+            ],
+            "relationship_coverage": null,
+            "locations": [],
+            "evidence_links": [
+              "ev_9225f59b4c05e6509a19530e64e31b0e1071970c23e91fb56820d89659ceef38",
+              "ev_3265f7d250a41f42549b2d5db8f0b40e5a216669ea63c8afd98d0d97ffd1257b",
+              "ev_2db888d3179874ee12f05feae8fc64338d8a97ba0f65d2934d295c4061cc021a"
+            ]
+          },
+          {
+            "evidence_id": "ev_9225f59b4c05e6509a19530e64e31b0e1071970c23e91fb56820d89659ceef38",
+            "evidence_format": 2,
+            "subject": {
+              "identity": {
+                "kind": "unknown",
+                "reason": "not-observed"
+              },
+              "name": null,
+              "local_path": null
+            },
+            "provider": {
+              "id": "x64dbg",
+              "name": "x64dbg MCP observation",
+              "version": "1.9"
+            },
+            "analysis_profile": null,
+            "predicate_type": "rea.analysis",
+            "operation": "debugger_status",
+            "parameters": {
+              "capture": "9e4e5ea7-6e92-45dc-adf9-a8ed34f1d39d",
+              "phase": "before"
+            },
+            "raw_result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "isDebugging: true\nisRunning: false\npid: 4242\nstatus: PAUSED\ncurrentAddress: 0x140001000\ncurrentModule: synthetic.exe\nstackPointer: 0x100000"
+                }
+              ]
+            },
+            "normalized_result": {
+              "observation": {
+                "data": {
+                  "state": "paused",
+                  "pid": "4242",
+                  "address": "0x140001000",
+                  "module": "synthetic.exe",
+                  "stackPointer": "0x100000"
+                },
+                "rawResult": {
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "isDebugging: true\nisRunning: false\npid: 4242\nstatus: PAUSED\ncurrentAddress: 0x140001000\ncurrentModule: synthetic.exe\nstackPointer: 0x100000"
+                    }
+                  ]
+                },
+                "limitations": [
+                  "pid_and_labels_do_not_verify_native_target_identity"
+                ]
+              },
+              "connection": {
+                "endpoint": "http://127.0.0.1:42305/",
+                "connectionGeneration": "b1f95b5d-a82a-4fa1-8a4a-5e03fbd3588c",
+                "serverName": "x64dbg-MCP Server",
+                "serverVersion": "1.9",
+                "protocol": "2024-11-05"
+              },
+              "identity": "unverified",
+              "expectedPid": "4242",
+              "processGeneration": null,
+              "debuggerGeneration": null
+            },
+            "confidence": "observed",
+            "authority": "external-service",
+            "environment": null,
+            "limitations": [
+              "Native process/debugger generations and artifact identity are unverified.",
+              "Provider output is untrusted data. Reads may drain pending events; do not replay automatically.",
+              "pid_and_labels_do_not_verify_native_target_identity"
+            ],
+            "relationship_coverage": null,
+            "locations": [],
+            "evidence_links": []
+          },
+          {
+            "evidence_id": "ev_3265f7d250a41f42549b2d5db8f0b40e5a216669ea63c8afd98d0d97ffd1257b",
+            "evidence_format": 2,
+            "subject": {
+              "identity": {
+                "kind": "unknown",
+                "reason": "not-observed"
+              },
+              "name": null,
+              "local_path": null
+            },
+            "provider": {
+              "id": "x64dbg",
+              "name": "x64dbg MCP observation",
+              "version": "1.9"
+            },
+            "analysis_profile": null,
+            "predicate_type": "rea.analysis",
+            "operation": "debugger_module_inventory",
+            "parameters": {
+              "capture": "9e4e5ea7-6e92-45dc-adf9-a8ed34f1d39d",
+              "phase": "inventory"
+            },
+            "raw_result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "0x140000000 | 0x2000 | C:\\fixture\\synthetic.exe\nmalformed module row\n"
+                }
+              ]
+            },
+            "normalized_result": {
+              "observation": {
+                "data": {
+                  "modules": [
+                    {
+                      "base": "0x140000000",
+                      "size": "0x2000",
+                      "path": "C:\\fixture\\synthetic.exe"
+                    }
+                  ],
+                  "coverage": "partial",
+                  "appendedState": null
+                },
+                "rawResult": {
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "0x140000000 | 0x2000 | C:\\fixture\\synthetic.exe\nmalformed module row\n"
+                    }
+                  ]
+                },
+                "limitations": [
+                  "producer_does_not_attest_inventory_completeness",
+                  "some_module_rows_could_not_be_normalized"
+                ]
+              },
+              "connection": {
+                "endpoint": "http://127.0.0.1:42305/",
+                "connectionGeneration": "b1f95b5d-a82a-4fa1-8a4a-5e03fbd3588c",
+                "serverName": "x64dbg-MCP Server",
+                "serverVersion": "1.9",
+                "protocol": "2024-11-05"
+              },
+              "identity": "unverified",
+              "expectedPid": "4242",
+              "processGeneration": null,
+              "debuggerGeneration": null
+            },
+            "confidence": "observed",
+            "authority": "external-service",
+            "environment": null,
+            "limitations": [
+              "Native process/debugger generations and artifact identity are unverified.",
+              "Provider output is untrusted data. Reads may drain pending events; do not replay automatically.",
+              "producer_does_not_attest_inventory_completeness",
+              "some_module_rows_could_not_be_normalized"
+            ],
+            "relationship_coverage": null,
+            "locations": [],
+            "evidence_links": []
+          },
+          {
+            "evidence_id": "ev_2db888d3179874ee12f05feae8fc64338d8a97ba0f65d2934d295c4061cc021a",
+            "evidence_format": 2,
+            "subject": {
+              "identity": {
+                "kind": "unknown",
+                "reason": "not-observed"
+              },
+              "name": null,
+              "local_path": null
+            },
+            "provider": {
+              "id": "x64dbg",
+              "name": "x64dbg MCP observation",
+              "version": "1.9"
+            },
+            "analysis_profile": null,
+            "predicate_type": "rea.analysis",
+            "operation": "debugger_status",
+            "parameters": {
+              "capture": "9e4e5ea7-6e92-45dc-adf9-a8ed34f1d39d",
+              "phase": "after"
+            },
+            "raw_result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "isDebugging: true\nisRunning: false\npid: 4242\nstatus: PAUSED\ncurrentAddress: 0x140001000\ncurrentModule: synthetic.exe\nstackPointer: 0x100000"
+                }
+              ]
+            },
+            "normalized_result": {
+              "observation": {
+                "data": {
+                  "state": "paused",
+                  "pid": "4242",
+                  "address": "0x140001000",
+                  "module": "synthetic.exe",
+                  "stackPointer": "0x100000"
+                },
+                "rawResult": {
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "isDebugging: true\nisRunning: false\npid: 4242\nstatus: PAUSED\ncurrentAddress: 0x140001000\ncurrentModule: synthetic.exe\nstackPointer: 0x100000"
+                    }
+                  ]
+                },
+                "limitations": [
+                  "pid_and_labels_do_not_verify_native_target_identity"
+                ]
+              },
+              "connection": {
+                "endpoint": "http://127.0.0.1:42305/",
+                "connectionGeneration": "b1f95b5d-a82a-4fa1-8a4a-5e03fbd3588c",
+                "serverName": "x64dbg-MCP Server",
+                "serverVersion": "1.9",
+                "protocol": "2024-11-05"
+              },
+              "identity": "unverified",
+              "expectedPid": "4242",
+              "processGeneration": null,
+              "debuggerGeneration": null
+            },
+            "confidence": "observed",
+            "authority": "external-service",
+            "environment": null,
+            "limitations": [
+              "Native process/debugger generations and artifact identity are unverified.",
+              "Provider output is untrusted data. Reads may drain pending events; do not replay automatically.",
+              "pid_and_labels_do_not_verify_native_target_identity"
+            ],
+            "relationship_coverage": null,
+            "locations": [],
+            "evidence_links": []
+          }
+        ],
+        "observations": [
+          {
+            "version": 1,
+            "untrusted": true,
+            "server": "rea",
+            "raw_name": "observe_debugger_modules",
+            "model_name": "mcp_rea_observe_debu_67b12054f15f0bce3c18c97a2a26ebb5",
+            "call_id": "call_mcp_3b70b94b306834376c1155bb72f0614d4f96663e9b3a5d26d5e039b8ced43789",
+            "catalog_revision": "b3e38b0336d39b58e1359bbe24952d78e9b8b6fbe97a21481bcc0b4a868eb1d5",
+            "contract_sha256": "4482d03e7c3cd891b5d0a088d748df8720d34552a53f4cf0faebc1ed71effdc5",
+            "instance_generation": 1,
+            "canonical_result_sha256": "61f96356af46bf58fb837aa628808ebcdb963ff10118e7bcc41fc721b884fdeb",
+            "omissions": [
+              "wire_only_fields_not_projected",
+              "native_identity_unverified"
+            ],
+            "result": {
+              "_meta": {
+                "provenance": {
+                  "source": "analysis_target",
+                  "untrusted_content": true
+                }
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"evidence_id\":\"ev_8c6cfb5fbe6b37d956fb64d507699657fe803e449d4fd37b6b6c16afe9d9b8e5\",\"evidence_format\":2,\"subject\":{\"identity\":{\"kind\":\"unknown\",\"reason\":\"derived-from-linked-evidence\"},\"name\":null,\"local_path\":null},\"provider\":{\"id\":\"x64dbg\",\"name\":\"x64dbg MCP observation\",\"version\":\"1.9\"},\"analysis_profile\":null,\"predicate_type\":\"rea.analysis\",\"operation\":\"observe_debugger_modules\",\"parameters\":{\"capture\":\"9e4e5ea7-6e92-45dc-adf9-a8ed34f1d39d\"},\"raw_result\":[{\"content\":[{\"type\":\"text\",\"text\":\"isDebugging: true\\nisRunning: false\\npid: 4242\\nstatus: PAUSED\\ncurrentAddress: 0x140001000\\ncurrentModule: synthetic.exe\\nstackPointer: 0x100000\"}]},{\"content\":[{\"type\":\"text\",\"text\":\"0x140000000 | 0x2000 | C:\\\\fixture\\\\synthetic.exe\\nmalformed module row\\n\"}]},{\"content\":[{\"type\":\"text\",\"text\":\"isDebugging: true\\nisRunning: false\\npid: 4242\\nstatus: PAUSED\\ncurrentAddress: 0x140001000\\ncurrentModule: synthetic.exe\\nstackPointer: 0x100000\"}]}],\"normalized_result\":{\"observation\":{\"data\":{\"disposition\":\"observed_unverified\",\"before\":{\"data\":{\"state\":\"paused\",\"pid\":\"4242\",\"address\":\"0x140001000\",\"module\":\"synthetic.exe\",\"stackPointer\":\"0x100000\"},\"rawResult\":{\"content\":[{\"type\":\"text\",\"text\":\"isDebugging: true\\nisRunning: false\\npid: 4242\\nstatus: PAUSED\\ncurrentAddress: 0x140001000\\ncurrentModule: synthetic.exe\\nstackPointer: 0x100000\"}]},\"limitations\":[\"pid_and_labels_do_not_verify_native_target_identity\"]},\"inventory\":{\"data\":{\"modules\":[{\"base\":\"0x140000000\",\"size\":\"0x2000\",\"path\":\"C:\\\\fixture\\\\synthetic.exe\"}],\"coverage\":\"partial\",\"appendedState\":null},\"rawResult\":{\"content\":[{\"type\":\"text\",\"text\":\"0x140000000 | 0x2000 | C:\\\\fixture\\\\synthetic.exe\\nmalformed module row\\n\"}]},\"limitations\":[\"producer_does_not_attest_inventory_completeness\",\"some_module_rows_could_not_be_normalized\"]},\"after\":{\"data\":{\"state\":\"paused\",\"pid\":\"4242\",\"address\":\"0x140001000\",\"module\":\"synthetic.exe\",\"stackPointer\":\"0x100000\"},\"rawResult\":{\"content\":[{\"type\":\"text\",\"text\":\"isDebugging: true\\nisRunning: false\\npid: 4242\\nstatus: PAUSED\\ncurrentAddress: 0x140001000\\ncurrentModule: synthetic.exe\\nstackPointer: 0x100000\"}]},\"limitations\":[\"pid_and_labels_do_not_verify_native_target_identity\"]}},\"rawResult\":[{\"content\":[{\"type\":\"text\",\"text\":\"isDebugging: true\\nisRunning: false\\npid: 4242\\nstatus: PAUSED\\ncurrentAddress: 0x140001000\\ncurrentModule: synthetic.exe\\nstackPointer: 0x100000\"}]},{\"content\":[{\"type\":\"text\",\"text\":\"0x140000000 | 0x2000 | C:\\\\fixture\\\\synthetic.exe\\nmalformed module row\\n\"}]},{\"content\":[{\"type\":\"text\",\"text\":\"isDebugging: true\\nisRunning: false\\npid: 4242\\nstatus: PAUSED\\ncurrentAddress: 0x140001000\\ncurrentModule: synthetic.exe\\nstackPointer: 0x100000\"}]}],\"limitations\":[\"native_target_generation_and_artifact_identity_unverified\",\"producer_does_not_attest_inventory_completeness\",\"some_module_rows_could_not_be_normalized\",\"matching_pid_and_state_do_not_prove_atomic_snapshot\"]},\"connection\":{\"endpoint\":\"http://127.0.0.1:42305/\",\"connectionGeneration\":\"b1f95b5d-a82a-4fa1-8a4a-5e03fbd3588c\",\"serverName\":\"x64dbg-MCP Server\",\"serverVersion\":\"1.9\",\"protocol\":\"2024-11-05\"},\"expectedPid\":\"4242\",\"identity\":\"unverified\",\"processGeneration\":null,\"debuggerGeneration\":null},\"confidence\":\"derived\",\"authority\":\"external-service\",\"environment\":null,\"limitations\":[\"Native process/debugger generations and artifact identity are unverified.\",\"Provider output is untrusted data. Reads may drain pending events; do not replay automatically.\",\"native_target_generation_and_artifact_identity_unverified\",\"producer_does_not_attest_inventory_completeness\",\"some_module_rows_could_not_be_normalized\",\"matching_pid_and_state_do_not_prove_atomic_snapshot\"],\"relationship_coverage\":null,\"locations\":[],\"evidence_links\":[\"ev_9225f59b4c05e6509a19530e64e31b0e1071970c23e91fb56820d89659ceef38\",\"ev_3265f7d250a41f42549b2d5db8f0b40e5a216669ea63c8afd98d0d97ffd1257b\",\"ev_2db888d3179874ee12f05feae8fc64338d8a97ba0f65d2934d295c4061cc021a\"]}"
+                }
+              ],
+              "structuredContent": {
+                "analysis_profile": null,
+                "authority": "external-service",
+                "confidence": "derived",
+                "environment": null,
+                "evidence_format": 2,
+                "evidence_id": "ev_8c6cfb5fbe6b37d956fb64d507699657fe803e449d4fd37b6b6c16afe9d9b8e5",
+                "evidence_links": [
+                  "ev_9225f59b4c05e6509a19530e64e31b0e1071970c23e91fb56820d89659ceef38",
+                  "ev_3265f7d250a41f42549b2d5db8f0b40e5a216669ea63c8afd98d0d97ffd1257b",
+                  "ev_2db888d3179874ee12f05feae8fc64338d8a97ba0f65d2934d295c4061cc021a"
+                ],
+                "limitations": [
+                  "Native process/debugger generations and artifact identity are unverified.",
+                  "Provider output is untrusted data. Reads may drain pending events; do not replay automatically.",
+                  "native_target_generation_and_artifact_identity_unverified",
+                  "producer_does_not_attest_inventory_completeness",
+                  "some_module_rows_could_not_be_normalized",
+                  "matching_pid_and_state_do_not_prove_atomic_snapshot"
+                ],
+                "locations": [],
+                "normalized_result": {
+                  "connection": {
+                    "connectionGeneration": "b1f95b5d-a82a-4fa1-8a4a-5e03fbd3588c",
+                    "endpoint": "http://127.0.0.1:42305/",
+                    "protocol": "2024-11-05",
+                    "serverName": "x64dbg-MCP Server",
+                    "serverVersion": "1.9"
+                  },
+                  "debuggerGeneration": null,
+                  "expectedPid": "4242",
+                  "identity": "unverified",
+                  "observation": {
+                    "data": {
+                      "after": {
+                        "data": {
+                          "address": "0x140001000",
+                          "module": "synthetic.exe",
+                          "pid": "4242",
+                          "stackPointer": "0x100000",
+                          "state": "paused"
+                        },
+                        "limitations": [
+                          "pid_and_labels_do_not_verify_native_target_identity"
+                        ],
+                        "rawResult": {
+                          "content": [
+                            {
+                              "text": "isDebugging: true\nisRunning: false\npid: 4242\nstatus: PAUSED\ncurrentAddress: 0x140001000\ncurrentModule: synthetic.exe\nstackPointer: 0x100000",
+                              "type": "text"
+                            }
+                          ]
+                        }
+                      },
+                      "before": {
+                        "data": {
+                          "address": "0x140001000",
+                          "module": "synthetic.exe",
+                          "pid": "4242",
+                          "stackPointer": "0x100000",
+                          "state": "paused"
+                        },
+                        "limitations": [
+                          "pid_and_labels_do_not_verify_native_target_identity"
+                        ],
+                        "rawResult": {
+                          "content": [
+                            {
+                              "text": "isDebugging: true\nisRunning: false\npid: 4242\nstatus: PAUSED\ncurrentAddress: 0x140001000\ncurrentModule: synthetic.exe\nstackPointer: 0x100000",
+                              "type": "text"
+                            }
+                          ]
+                        }
+                      },
+                      "disposition": "observed_unverified",
+                      "inventory": {
+                        "data": {
+                          "appendedState": null,
+                          "coverage": "partial",
+                          "modules": [
+                            {
+                              "base": "0x140000000",
+                              "path": "C:\\fixture\\synthetic.exe",
+                              "size": "0x2000"
+                            }
+                          ]
+                        },
+                        "limitations": [
+                          "producer_does_not_attest_inventory_completeness",
+                          "some_module_rows_could_not_be_normalized"
+                        ],
+                        "rawResult": {
+                          "content": [
+                            {
+                              "text": "0x140000000 | 0x2000 | C:\\fixture\\synthetic.exe\nmalformed module row\n",
+                              "type": "text"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "limitations": [
+                      "native_target_generation_and_artifact_identity_unverified",
+                      "producer_does_not_attest_inventory_completeness",
+                      "some_module_rows_could_not_be_normalized",
+                      "matching_pid_and_state_do_not_prove_atomic_snapshot"
+                    ],
+                    "rawResult": [
+                      {
+                        "content": [
+                          {
+                            "text": "isDebugging: true\nisRunning: false\npid: 4242\nstatus: PAUSED\ncurrentAddress: 0x140001000\ncurrentModule: synthetic.exe\nstackPointer: 0x100000",
+                            "type": "text"
+                          }
+                        ]
+                      },
+                      {
+                        "content": [
+                          {
+                            "text": "0x140000000 | 0x2000 | C:\\fixture\\synthetic.exe\nmalformed module row\n",
+                            "type": "text"
+                          }
+                        ]
+                      },
+                      {
+                        "content": [
+                          {
+                            "text": "isDebugging: true\nisRunning: false\npid: 4242\nstatus: PAUSED\ncurrentAddress: 0x140001000\ncurrentModule: synthetic.exe\nstackPointer: 0x100000",
+                            "type": "text"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "processGeneration": null
+                },
+                "operation": "observe_debugger_modules",
+                "parameters": {
+                  "capture": "9e4e5ea7-6e92-45dc-adf9-a8ed34f1d39d"
+                },
+                "predicate_type": "rea.analysis",
+                "provider": {
+                  "id": "x64dbg",
+                  "name": "x64dbg MCP observation",
+                  "version": "1.9"
+                },
+                "raw_result": [
+                  {
+                    "content": [
+                      {
+                        "text": "isDebugging: true\nisRunning: false\npid: 4242\nstatus: PAUSED\ncurrentAddress: 0x140001000\ncurrentModule: synthetic.exe\nstackPointer: 0x100000",
+                        "type": "text"
+                      }
+                    ]
+                  },
+                  {
+                    "content": [
+                      {
+                        "text": "0x140000000 | 0x2000 | C:\\fixture\\synthetic.exe\nmalformed module row\n",
+                        "type": "text"
+                      }
+                    ]
+                  },
+                  {
+                    "content": [
+                      {
+                        "text": "isDebugging: true\nisRunning: false\npid: 4242\nstatus: PAUSED\ncurrentAddress: 0x140001000\ncurrentModule: synthetic.exe\nstackPointer: 0x100000",
+                        "type": "text"
+                      }
+                    ]
+                  }
+                ],
+                "relationship_coverage": null,
+                "subject": {
+                  "identity": {
+                    "kind": "unknown",
+                    "reason": "derived-from-linked-evidence"
+                  },
+                  "local_path": null,
+                  "name": null
+                }
+              }
+            }
+          },
+          {
+            "version": 1,
+            "untrusted": true,
+            "server": "rea",
+            "raw_name": "read_debugger_evidence",
+            "model_name": "mcp_rea_read_debugge_3386f3323af900751f5615ef9e97c521",
+            "call_id": "call_mcp_c8243bf4cbb08af9cb3121ec48e7418962af8ca9469816178431421726c6552e",
+            "catalog_revision": "b3e38b0336d39b58e1359bbe24952d78e9b8b6fbe97a21481bcc0b4a868eb1d5",
+            "contract_sha256": "83ad4dc07920369a74c57609d1b80e1f4fa0b7a20a0b59a9af19bb6d3cea934e",
+            "instance_generation": 1,
+            "canonical_result_sha256": "806db415da7b5a21ec450f65ccd47344fcaebc57652e8cd12a02f54702bde5c8",
+            "omissions": [
+              "wire_only_fields_not_projected",
+              "native_identity_unverified"
+            ],
+            "result": {
+              "_meta": {
+                "provenance": {
+                  "source": "analysis_target",
+                  "untrusted_content": true
+                }
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"evidence_id\":\"ev_8c6cfb5fbe6b37d956fb64d507699657fe803e449d4fd37b6b6c16afe9d9b8e5\",\"offset\":0,\"text\":\"{\\\"evidence_id\\\":\\\"ev_8c6cfb5fbe6b37d956fb64d507699657fe803e449d4fd37b6b6c16afe9d9b8e5\\\",\\\"evidence_format\\\":2,\\\"subject\\\":{\\\"identity\\\":{\\\"kind\\\":\\\"unknown\\\",\\\"reason\\\":\\\"derived-from-linked-evidence\\\"},\\\"name\\\":null,\\\"local_path\\\":null},\\\"provider\\\":{\\\"id\\\":\\\"x64dbg\\\",\\\"name\\\":\\\"x64dbg MCP observation\\\",\\\"version\\\":\\\"1.9\\\"},\\\"analysis_profile\\\":null,\\\"predicate_type\\\":\\\"rea.analysis\\\",\\\"operation\\\":\\\"observe_debugger_modules\\\",\\\"parameters\\\":{\\\"capture\\\":\\\"9e4e5ea7-6e92-45dc-adf9-a8ed34f1d39d\\\"},\\\"raw_result\\\":[{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"isDebugging: true\\\\nisRunning: false\\\\npid: 4242\\\\nstatus: PAUSED\\\\ncurrentAddress: 0x140001000\\\\ncurrentModule: synthetic.exe\\\\nstackPointer: 0x100000\\\"}]},{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"0x140000000 | 0x2000 | C:\\\\\\\\fixture\\\\\\\\synthetic.exe\\\\nmalformed module row\\\\n\\\"}]},{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"isDebugging: true\\\\nisRunning: false\\\\npid: 4242\\\\nstatus: PAUSED\\\\ncurrentAddress: 0x140001000\\\\ncurrentModule: synthetic.exe\\\\nstackPointer: 0x100000\\\"}]}],\\\"normalized_result\\\":{\\\"observation\\\":{\\\"data\\\":{\\\"disposition\\\":\\\"observed_unverified\\\",\\\"before\\\":{\\\"data\\\":{\\\"state\\\":\\\"paused\\\",\\\"pid\\\":\\\"4242\\\",\\\"address\\\":\\\"0x140001000\\\",\\\"module\\\":\\\"synthetic.exe\\\",\\\"stackPointer\\\":\\\"0x100000\\\"},\\\"rawResult\\\":{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"isDebugging: true\\\\nisRunning: false\\\\npid: 4242\\\\nstatus: PAUSED\\\\ncurrentAddress: 0x140001000\\\\ncurrentModule: synthetic.exe\\\\nstackPointer: 0x100000\\\"}]},\\\"limitations\\\":[\\\"pid_and_labels_do_not_verify_native_target_identity\\\"]},\\\"inventory\\\":{\\\"data\\\":{\\\"modules\\\":[{\\\"base\\\":\\\"0x140000000\\\",\\\"size\\\":\\\"0x2000\\\",\\\"path\\\":\\\"C:\\\\\\\\fixture\\\\\\\\synthetic.exe\\\"}],\\\"coverage\\\":\\\"partial\\\",\\\"appendedState\\\":null},\\\"rawResult\\\":{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"0x140000000 | 0x2000 | C:\\\\\\\\fixture\\\\\\\\synthetic.exe\\\\nmalformed module row\\\\n\\\"}]},\\\"limitations\\\":[\\\"producer_does_not_attest_inventory_completeness\\\",\\\"some_module_rows_could_not_be_normalized\\\"]},\\\"after\\\":{\\\"data\\\":{\\\"state\\\":\\\"paused\\\",\\\"pid\\\":\\\"4242\\\",\\\"address\\\":\\\"0x140001000\\\",\\\"module\\\":\\\"synthetic.exe\\\",\\\"stackPointer\\\":\\\"0x100000\\\"},\\\"rawResult\\\":{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"isDebugging: true\\\\nisRunning: false\\\\npid: 4242\\\\nstatus: PAUSED\\\\ncurrentAddress: 0x140001000\\\\ncurrentModule: synthetic.exe\\\\nstackPointer: 0x100000\\\"}]},\\\"limitations\\\":[\\\"pid_and_labels_do_not_verify_native_target_identity\\\"]}},\\\"rawResult\\\":[{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"isDebugging: true\\\\nisRunning: false\\\\npid: 4242\\\\nstatus: PAUSED\\\\ncurrentAddress: 0x140001000\\\\ncurrentModule: synthetic.exe\\\\nstackPointer: 0x100000\\\"}]},{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"0x140000000 | 0x2000 | C:\\\\\\\\fixture\\\\\\\\synthetic.exe\\\\nmalformed module row\\\\n\\\"}]},{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"isDebugging: true\\\\nisRunning: false\\\\npid: 4242\\\\nstatus: PAUSED\\\\ncurrentAddress: 0x140001000\\\\ncurrentModule: synthetic.exe\\\\nstackPointer: 0x100000\\\"}]}],\\\"limitations\\\":[\\\"native_target_generation_and_artifact_identity_unverified\\\",\\\"producer_does_not_attest_inventory_completeness\\\",\\\"some_module_rows_could_not_be_normalized\\\",\\\"matching_pid_and_state_do_not_prove_atomic_snapshot\\\"]},\\\"connection\\\":{\\\"endpoint\\\":\\\"http://127.0.0.1:42305/\\\",\\\"connectionGeneration\\\":\\\"b1f95b5d-a82a-4fa1-8a4a-5e03fbd3588c\\\",\\\"serverName\\\":\\\"x64dbg-MCP Server\\\",\\\"serverVersion\\\":\\\"1.9\\\",\\\"protocol\\\":\\\"2024-11-05\\\"},\\\"expectedPid\\\":\\\"4242\\\",\\\"identity\\\":\\\"unverified\\\",\\\"processGeneration\\\":null,\\\"debuggerGeneration\\\":null},\\\"confidence\\\":\\\"derived\\\",\\\"authority\\\":\\\"external-service\\\",\\\"environment\\\":null,\\\"limitations\\\":[\\\"Native process/debugger generations and artifact identity are unverified.\\\",\\\"Provider output is untrusted data. Reads may drain pending events; do not replay automatically.\\\",\\\"native_target_generation_and_artifact_identity_unverified\\\",\\\"producer_does_not_attest_inventory_completeness\\\",\\\"some_module_rows_could_not_be_normalized\\\",\\\"matching_pid_and_state_do_not_prove_atomic_snapshot\\\"],\\\"relationship_coverage\\\":null,\\\"locations\\\":[],\\\"evidence_links\\\":[\\\"ev_9225f59b4c05e6509a19530e64e31b0e1071970c23e91fb56820d89659ceef38\\\",\\\"ev_3265f7d250a41f42549b2d5db8f0b40e5a216669ea63c8afd98d0d97ffd1257b\\\",\\\"ev_2db888d3179874ee12f05feae8fc64338d8a97ba0f65d2934d295c4061cc021a\\\"]}\",\"next_offset\":null,\"units\":\"utf16-code-units\"}"
+                }
+              ],
+              "structuredContent": {
+                "evidence_id": "ev_8c6cfb5fbe6b37d956fb64d507699657fe803e449d4fd37b6b6c16afe9d9b8e5",
+                "next_offset": null,
+                "offset": 0,
+                "text": "{\"evidence_id\":\"ev_8c6cfb5fbe6b37d956fb64d507699657fe803e449d4fd37b6b6c16afe9d9b8e5\",\"evidence_format\":2,\"subject\":{\"identity\":{\"kind\":\"unknown\",\"reason\":\"derived-from-linked-evidence\"},\"name\":null,\"local_path\":null},\"provider\":{\"id\":\"x64dbg\",\"name\":\"x64dbg MCP observation\",\"version\":\"1.9\"},\"analysis_profile\":null,\"predicate_type\":\"rea.analysis\",\"operation\":\"observe_debugger_modules\",\"parameters\":{\"capture\":\"9e4e5ea7-6e92-45dc-adf9-a8ed34f1d39d\"},\"raw_result\":[{\"content\":[{\"type\":\"text\",\"text\":\"isDebugging: true\\nisRunning: false\\npid: 4242\\nstatus: PAUSED\\ncurrentAddress: 0x140001000\\ncurrentModule: synthetic.exe\\nstackPointer: 0x100000\"}]},{\"content\":[{\"type\":\"text\",\"text\":\"0x140000000 | 0x2000 | C:\\\\fixture\\\\synthetic.exe\\nmalformed module row\\n\"}]},{\"content\":[{\"type\":\"text\",\"text\":\"isDebugging: true\\nisRunning: false\\npid: 4242\\nstatus: PAUSED\\ncurrentAddress: 0x140001000\\ncurrentModule: synthetic.exe\\nstackPointer: 0x100000\"}]}],\"normalized_result\":{\"observation\":{\"data\":{\"disposition\":\"observed_unverified\",\"before\":{\"data\":{\"state\":\"paused\",\"pid\":\"4242\",\"address\":\"0x140001000\",\"module\":\"synthetic.exe\",\"stackPointer\":\"0x100000\"},\"rawResult\":{\"content\":[{\"type\":\"text\",\"text\":\"isDebugging: true\\nisRunning: false\\npid: 4242\\nstatus: PAUSED\\ncurrentAddress: 0x140001000\\ncurrentModule: synthetic.exe\\nstackPointer: 0x100000\"}]},\"limitations\":[\"pid_and_labels_do_not_verify_native_target_identity\"]},\"inventory\":{\"data\":{\"modules\":[{\"base\":\"0x140000000\",\"size\":\"0x2000\",\"path\":\"C:\\\\fixture\\\\synthetic.exe\"}],\"coverage\":\"partial\",\"appendedState\":null},\"rawResult\":{\"content\":[{\"type\":\"text\",\"text\":\"0x140000000 | 0x2000 | C:\\\\fixture\\\\synthetic.exe\\nmalformed module row\\n\"}]},\"limitations\":[\"producer_does_not_attest_inventory_completeness\",\"some_module_rows_could_not_be_normalized\"]},\"after\":{\"data\":{\"state\":\"paused\",\"pid\":\"4242\",\"address\":\"0x140001000\",\"module\":\"synthetic.exe\",\"stackPointer\":\"0x100000\"},\"rawResult\":{\"content\":[{\"type\":\"text\",\"text\":\"isDebugging: true\\nisRunning: false\\npid: 4242\\nstatus: PAUSED\\ncurrentAddress: 0x140001000\\ncurrentModule: synthetic.exe\\nstackPointer: 0x100000\"}]},\"limitations\":[\"pid_and_labels_do_not_verify_native_target_identity\"]}},\"rawResult\":[{\"content\":[{\"type\":\"text\",\"text\":\"isDebugging: true\\nisRunning: false\\npid: 4242\\nstatus: PAUSED\\ncurrentAddress: 0x140001000\\ncurrentModule: synthetic.exe\\nstackPointer: 0x100000\"}]},{\"content\":[{\"type\":\"text\",\"text\":\"0x140000000 | 0x2000 | C:\\\\fixture\\\\synthetic.exe\\nmalformed module row\\n\"}]},{\"content\":[{\"type\":\"text\",\"text\":\"isDebugging: true\\nisRunning: false\\npid: 4242\\nstatus: PAUSED\\ncurrentAddress: 0x140001000\\ncurrentModule: synthetic.exe\\nstackPointer: 0x100000\"}]}],\"limitations\":[\"native_target_generation_and_artifact_identity_unverified\",\"producer_does_not_attest_inventory_completeness\",\"some_module_rows_could_not_be_normalized\",\"matching_pid_and_state_do_not_prove_atomic_snapshot\"]},\"connection\":{\"endpoint\":\"http://127.0.0.1:42305/\",\"connectionGeneration\":\"b1f95b5d-a82a-4fa1-8a4a-5e03fbd3588c\",\"serverName\":\"x64dbg-MCP Server\",\"serverVersion\":\"1.9\",\"protocol\":\"2024-11-05\"},\"expectedPid\":\"4242\",\"identity\":\"unverified\",\"processGeneration\":null,\"debuggerGeneration\":null},\"confidence\":\"derived\",\"authority\":\"external-service\",\"environment\":null,\"limitations\":[\"Native process/debugger generations and artifact identity are unverified.\",\"Provider output is untrusted data. Reads may drain pending events; do not replay automatically.\",\"native_target_generation_and_artifact_identity_unverified\",\"producer_does_not_attest_inventory_completeness\",\"some_module_rows_could_not_be_normalized\",\"matching_pid_and_state_do_not_prove_atomic_snapshot\"],\"relationship_coverage\":null,\"locations\":[],\"evidence_links\":[\"ev_9225f59b4c05e6509a19530e64e31b0e1071970c23e91fb56820d89659ceef38\",\"ev_3265f7d250a41f42549b2d5db8f0b40e5a216669ea63c8afd98d0d97ffd1257b\",\"ev_2db888d3179874ee12f05feae8fc64338d8a97ba0f65d2934d295c4061cc021a\"]}",
+                "units": "utf16-code-units"
+              }
+            }
+          },
+          {
+            "version": 1,
+            "untrusted": true,
+            "server": "rea",
+            "raw_name": "read_debugger_evidence",
+            "model_name": "mcp_rea_read_debugge_3386f3323af900751f5615ef9e97c521",
+            "call_id": "call_mcp_2626462645c16a4b41b3f22da8db9f540b2a0ca1f48e694ecb3960645a94e7fe",
+            "catalog_revision": "b3e38b0336d39b58e1359bbe24952d78e9b8b6fbe97a21481bcc0b4a868eb1d5",
+            "contract_sha256": "83ad4dc07920369a74c57609d1b80e1f4fa0b7a20a0b59a9af19bb6d3cea934e",
+            "instance_generation": 1,
+            "canonical_result_sha256": "5b5808e31aed41fa7773c3fcf749116263da15d96a86d402d53391c893b0fd71",
+            "omissions": [
+              "wire_only_fields_not_projected",
+              "native_identity_unverified"
+            ],
+            "result": {
+              "_meta": {
+                "provenance": {
+                  "source": "analysis_target",
+                  "untrusted_content": true
+                }
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"evidence_id\":\"ev_9225f59b4c05e6509a19530e64e31b0e1071970c23e91fb56820d89659ceef38\",\"offset\":0,\"text\":\"{\\\"evidence_id\\\":\\\"ev_9225f59b4c05e6509a19530e64e31b0e1071970c23e91fb56820d89659ceef38\\\",\\\"evidence_format\\\":2,\\\"subject\\\":{\\\"identity\\\":{\\\"kind\\\":\\\"unknown\\\",\\\"reason\\\":\\\"not-observed\\\"},\\\"name\\\":null,\\\"local_path\\\":null},\\\"provider\\\":{\\\"id\\\":\\\"x64dbg\\\",\\\"name\\\":\\\"x64dbg MCP observation\\\",\\\"version\\\":\\\"1.9\\\"},\\\"analysis_profile\\\":null,\\\"predicate_type\\\":\\\"rea.analysis\\\",\\\"operation\\\":\\\"debugger_status\\\",\\\"parameters\\\":{\\\"capture\\\":\\\"9e4e5ea7-6e92-45dc-adf9-a8ed34f1d39d\\\",\\\"phase\\\":\\\"before\\\"},\\\"raw_result\\\":{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"isDebugging: true\\\\nisRunning: false\\\\npid: 4242\\\\nstatus: PAUSED\\\\ncurrentAddress: 0x140001000\\\\ncurrentModule: synthetic.exe\\\\nstackPointer: 0x100000\\\"}]},\\\"normalized_result\\\":{\\\"observation\\\":{\\\"data\\\":{\\\"state\\\":\\\"paused\\\",\\\"pid\\\":\\\"4242\\\",\\\"address\\\":\\\"0x140001000\\\",\\\"module\\\":\\\"synthetic.exe\\\",\\\"stackPointer\\\":\\\"0x100000\\\"},\\\"rawResult\\\":{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"isDebugging: true\\\\nisRunning: false\\\\npid: 4242\\\\nstatus: PAUSED\\\\ncurrentAddress: 0x140001000\\\\ncurrentModule: synthetic.exe\\\\nstackPointer: 0x100000\\\"}]},\\\"limitations\\\":[\\\"pid_and_labels_do_not_verify_native_target_identity\\\"]},\\\"connection\\\":{\\\"endpoint\\\":\\\"http://127.0.0.1:42305/\\\",\\\"connectionGeneration\\\":\\\"b1f95b5d-a82a-4fa1-8a4a-5e03fbd3588c\\\",\\\"serverName\\\":\\\"x64dbg-MCP Server\\\",\\\"serverVersion\\\":\\\"1.9\\\",\\\"protocol\\\":\\\"2024-11-05\\\"},\\\"identity\\\":\\\"unverified\\\",\\\"expectedPid\\\":\\\"4242\\\",\\\"processGeneration\\\":null,\\\"debuggerGeneration\\\":null},\\\"confidence\\\":\\\"observed\\\",\\\"authority\\\":\\\"external-service\\\",\\\"environment\\\":null,\\\"limitations\\\":[\\\"Native process/debugger generations and artifact identity are unverified.\\\",\\\"Provider output is untrusted data. Reads may drain pending events; do not replay automatically.\\\",\\\"pid_and_labels_do_not_verify_native_target_identity\\\"],\\\"relationship_coverage\\\":null,\\\"locations\\\":[],\\\"evidence_links\\\":[]}\",\"next_offset\":null,\"units\":\"utf16-code-units\"}"
+                }
+              ],
+              "structuredContent": {
+                "evidence_id": "ev_9225f59b4c05e6509a19530e64e31b0e1071970c23e91fb56820d89659ceef38",
+                "next_offset": null,
+                "offset": 0,
+                "text": "{\"evidence_id\":\"ev_9225f59b4c05e6509a19530e64e31b0e1071970c23e91fb56820d89659ceef38\",\"evidence_format\":2,\"subject\":{\"identity\":{\"kind\":\"unknown\",\"reason\":\"not-observed\"},\"name\":null,\"local_path\":null},\"provider\":{\"id\":\"x64dbg\",\"name\":\"x64dbg MCP observation\",\"version\":\"1.9\"},\"analysis_profile\":null,\"predicate_type\":\"rea.analysis\",\"operation\":\"debugger_status\",\"parameters\":{\"capture\":\"9e4e5ea7-6e92-45dc-adf9-a8ed34f1d39d\",\"phase\":\"before\"},\"raw_result\":{\"content\":[{\"type\":\"text\",\"text\":\"isDebugging: true\\nisRunning: false\\npid: 4242\\nstatus: PAUSED\\ncurrentAddress: 0x140001000\\ncurrentModule: synthetic.exe\\nstackPointer: 0x100000\"}]},\"normalized_result\":{\"observation\":{\"data\":{\"state\":\"paused\",\"pid\":\"4242\",\"address\":\"0x140001000\",\"module\":\"synthetic.exe\",\"stackPointer\":\"0x100000\"},\"rawResult\":{\"content\":[{\"type\":\"text\",\"text\":\"isDebugging: true\\nisRunning: false\\npid: 4242\\nstatus: PAUSED\\ncurrentAddress: 0x140001000\\ncurrentModule: synthetic.exe\\nstackPointer: 0x100000\"}]},\"limitations\":[\"pid_and_labels_do_not_verify_native_target_identity\"]},\"connection\":{\"endpoint\":\"http://127.0.0.1:42305/\",\"connectionGeneration\":\"b1f95b5d-a82a-4fa1-8a4a-5e03fbd3588c\",\"serverName\":\"x64dbg-MCP Server\",\"serverVersion\":\"1.9\",\"protocol\":\"2024-11-05\"},\"identity\":\"unverified\",\"expectedPid\":\"4242\",\"processGeneration\":null,\"debuggerGeneration\":null},\"confidence\":\"observed\",\"authority\":\"external-service\",\"environment\":null,\"limitations\":[\"Native process/debugger generations and artifact identity are unverified.\",\"Provider output is untrusted data. Reads may drain pending events; do not replay automatically.\",\"pid_and_labels_do_not_verify_native_target_identity\"],\"relationship_coverage\":null,\"locations\":[],\"evidence_links\":[]}",
+                "units": "utf16-code-units"
+              }
+            }
+          },
+          {
+            "version": 1,
+            "untrusted": true,
+            "server": "rea",
+            "raw_name": "read_debugger_evidence",
+            "model_name": "mcp_rea_read_debugge_3386f3323af900751f5615ef9e97c521",
+            "call_id": "call_mcp_a50f9b1da6965252cac46c2a0998d0fa99c78627365de1034c27075ceea30d69",
+            "catalog_revision": "b3e38b0336d39b58e1359bbe24952d78e9b8b6fbe97a21481bcc0b4a868eb1d5",
+            "contract_sha256": "83ad4dc07920369a74c57609d1b80e1f4fa0b7a20a0b59a9af19bb6d3cea934e",
+            "instance_generation": 1,
+            "canonical_result_sha256": "8b38c86fb9949a66a6a3b38c943155530fc05694f94593eac3f2b7fb0ff38f52",
+            "omissions": [
+              "wire_only_fields_not_projected",
+              "native_identity_unverified"
+            ],
+            "result": {
+              "_meta": {
+                "provenance": {
+                  "source": "analysis_target",
+                  "untrusted_content": true
+                }
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"evidence_id\":\"ev_3265f7d250a41f42549b2d5db8f0b40e5a216669ea63c8afd98d0d97ffd1257b\",\"offset\":0,\"text\":\"{\\\"evidence_id\\\":\\\"ev_3265f7d250a41f42549b2d5db8f0b40e5a216669ea63c8afd98d0d97ffd1257b\\\",\\\"evidence_format\\\":2,\\\"subject\\\":{\\\"identity\\\":{\\\"kind\\\":\\\"unknown\\\",\\\"reason\\\":\\\"not-observed\\\"},\\\"name\\\":null,\\\"local_path\\\":null},\\\"provider\\\":{\\\"id\\\":\\\"x64dbg\\\",\\\"name\\\":\\\"x64dbg MCP observation\\\",\\\"version\\\":\\\"1.9\\\"},\\\"analysis_profile\\\":null,\\\"predicate_type\\\":\\\"rea.analysis\\\",\\\"operation\\\":\\\"debugger_module_inventory\\\",\\\"parameters\\\":{\\\"capture\\\":\\\"9e4e5ea7-6e92-45dc-adf9-a8ed34f1d39d\\\",\\\"phase\\\":\\\"inventory\\\"},\\\"raw_result\\\":{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"0x140000000 | 0x2000 | C:\\\\\\\\fixture\\\\\\\\synthetic.exe\\\\nmalformed module row\\\\n\\\"}]},\\\"normalized_result\\\":{\\\"observation\\\":{\\\"data\\\":{\\\"modules\\\":[{\\\"base\\\":\\\"0x140000000\\\",\\\"size\\\":\\\"0x2000\\\",\\\"path\\\":\\\"C:\\\\\\\\fixture\\\\\\\\synthetic.exe\\\"}],\\\"coverage\\\":\\\"partial\\\",\\\"appendedState\\\":null},\\\"rawResult\\\":{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"0x140000000 | 0x2000 | C:\\\\\\\\fixture\\\\\\\\synthetic.exe\\\\nmalformed module row\\\\n\\\"}]},\\\"limitations\\\":[\\\"producer_does_not_attest_inventory_completeness\\\",\\\"some_module_rows_could_not_be_normalized\\\"]},\\\"connection\\\":{\\\"endpoint\\\":\\\"http://127.0.0.1:42305/\\\",\\\"connectionGeneration\\\":\\\"b1f95b5d-a82a-4fa1-8a4a-5e03fbd3588c\\\",\\\"serverName\\\":\\\"x64dbg-MCP Server\\\",\\\"serverVersion\\\":\\\"1.9\\\",\\\"protocol\\\":\\\"2024-11-05\\\"},\\\"identity\\\":\\\"unverified\\\",\\\"expectedPid\\\":\\\"4242\\\",\\\"processGeneration\\\":null,\\\"debuggerGeneration\\\":null},\\\"confidence\\\":\\\"observed\\\",\\\"authority\\\":\\\"external-service\\\",\\\"environment\\\":null,\\\"limitations\\\":[\\\"Native process/debugger generations and artifact identity are unverified.\\\",\\\"Provider output is untrusted data. Reads may drain pending events; do not replay automatically.\\\",\\\"producer_does_not_attest_inventory_completeness\\\",\\\"some_module_rows_could_not_be_normalized\\\"],\\\"relationship_coverage\\\":null,\\\"locations\\\":[],\\\"evidence_links\\\":[]}\",\"next_offset\":null,\"units\":\"utf16-code-units\"}"
+                }
+              ],
+              "structuredContent": {
+                "evidence_id": "ev_3265f7d250a41f42549b2d5db8f0b40e5a216669ea63c8afd98d0d97ffd1257b",
+                "next_offset": null,
+                "offset": 0,
+                "text": "{\"evidence_id\":\"ev_3265f7d250a41f42549b2d5db8f0b40e5a216669ea63c8afd98d0d97ffd1257b\",\"evidence_format\":2,\"subject\":{\"identity\":{\"kind\":\"unknown\",\"reason\":\"not-observed\"},\"name\":null,\"local_path\":null},\"provider\":{\"id\":\"x64dbg\",\"name\":\"x64dbg MCP observation\",\"version\":\"1.9\"},\"analysis_profile\":null,\"predicate_type\":\"rea.analysis\",\"operation\":\"debugger_module_inventory\",\"parameters\":{\"capture\":\"9e4e5ea7-6e92-45dc-adf9-a8ed34f1d39d\",\"phase\":\"inventory\"},\"raw_result\":{\"content\":[{\"type\":\"text\",\"text\":\"0x140000000 | 0x2000 | C:\\\\fixture\\\\synthetic.exe\\nmalformed module row\\n\"}]},\"normalized_result\":{\"observation\":{\"data\":{\"modules\":[{\"base\":\"0x140000000\",\"size\":\"0x2000\",\"path\":\"C:\\\\fixture\\\\synthetic.exe\"}],\"coverage\":\"partial\",\"appendedState\":null},\"rawResult\":{\"content\":[{\"type\":\"text\",\"text\":\"0x140000000 | 0x2000 | C:\\\\fixture\\\\synthetic.exe\\nmalformed module row\\n\"}]},\"limitations\":[\"producer_does_not_attest_inventory_completeness\",\"some_module_rows_could_not_be_normalized\"]},\"connection\":{\"endpoint\":\"http://127.0.0.1:42305/\",\"connectionGeneration\":\"b1f95b5d-a82a-4fa1-8a4a-5e03fbd3588c\",\"serverName\":\"x64dbg-MCP Server\",\"serverVersion\":\"1.9\",\"protocol\":\"2024-11-05\"},\"identity\":\"unverified\",\"expectedPid\":\"4242\",\"processGeneration\":null,\"debuggerGeneration\":null},\"confidence\":\"observed\",\"authority\":\"external-service\",\"environment\":null,\"limitations\":[\"Native process/debugger generations and artifact identity are unverified.\",\"Provider output is untrusted data. Reads may drain pending events; do not replay automatically.\",\"producer_does_not_attest_inventory_completeness\",\"some_module_rows_could_not_be_normalized\"],\"relationship_coverage\":null,\"locations\":[],\"evidence_links\":[]}",
+                "units": "utf16-code-units"
+              }
+            }
+          },
+          {
+            "version": 1,
+            "untrusted": true,
+            "server": "rea",
+            "raw_name": "read_debugger_evidence",
+            "model_name": "mcp_rea_read_debugge_3386f3323af900751f5615ef9e97c521",
+            "call_id": "call_mcp_a9da07061f2d02205e992135718581279b3ff54806891b2cd0de1a87144e0d79",
+            "catalog_revision": "b3e38b0336d39b58e1359bbe24952d78e9b8b6fbe97a21481bcc0b4a868eb1d5",
+            "contract_sha256": "83ad4dc07920369a74c57609d1b80e1f4fa0b7a20a0b59a9af19bb6d3cea934e",
+            "instance_generation": 1,
+            "canonical_result_sha256": "e3613863cdf10b5fa350d8797090f4707a0b3a9d3f71398122afcf883071da0a",
+            "omissions": [
+              "wire_only_fields_not_projected",
+              "native_identity_unverified"
+            ],
+            "result": {
+              "_meta": {
+                "provenance": {
+                  "source": "analysis_target",
+                  "untrusted_content": true
+                }
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"evidence_id\":\"ev_2db888d3179874ee12f05feae8fc64338d8a97ba0f65d2934d295c4061cc021a\",\"offset\":0,\"text\":\"{\\\"evidence_id\\\":\\\"ev_2db888d3179874ee12f05feae8fc64338d8a97ba0f65d2934d295c4061cc021a\\\",\\\"evidence_format\\\":2,\\\"subject\\\":{\\\"identity\\\":{\\\"kind\\\":\\\"unknown\\\",\\\"reason\\\":\\\"not-observed\\\"},\\\"name\\\":null,\\\"local_path\\\":null},\\\"provider\\\":{\\\"id\\\":\\\"x64dbg\\\",\\\"name\\\":\\\"x64dbg MCP observation\\\",\\\"version\\\":\\\"1.9\\\"},\\\"analysis_profile\\\":null,\\\"predicate_type\\\":\\\"rea.analysis\\\",\\\"operation\\\":\\\"debugger_status\\\",\\\"parameters\\\":{\\\"capture\\\":\\\"9e4e5ea7-6e92-45dc-adf9-a8ed34f1d39d\\\",\\\"phase\\\":\\\"after\\\"},\\\"raw_result\\\":{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"isDebugging: true\\\\nisRunning: false\\\\npid: 4242\\\\nstatus: PAUSED\\\\ncurrentAddress: 0x140001000\\\\ncurrentModule: synthetic.exe\\\\nstackPointer: 0x100000\\\"}]},\\\"normalized_result\\\":{\\\"observation\\\":{\\\"data\\\":{\\\"state\\\":\\\"paused\\\",\\\"pid\\\":\\\"4242\\\",\\\"address\\\":\\\"0x140001000\\\",\\\"module\\\":\\\"synthetic.exe\\\",\\\"stackPointer\\\":\\\"0x100000\\\"},\\\"rawResult\\\":{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"isDebugging: true\\\\nisRunning: false\\\\npid: 4242\\\\nstatus: PAUSED\\\\ncurrentAddress: 0x140001000\\\\ncurrentModule: synthetic.exe\\\\nstackPointer: 0x100000\\\"}]},\\\"limitations\\\":[\\\"pid_and_labels_do_not_verify_native_target_identity\\\"]},\\\"connection\\\":{\\\"endpoint\\\":\\\"http://127.0.0.1:42305/\\\",\\\"connectionGeneration\\\":\\\"b1f95b5d-a82a-4fa1-8a4a-5e03fbd3588c\\\",\\\"serverName\\\":\\\"x64dbg-MCP Server\\\",\\\"serverVersion\\\":\\\"1.9\\\",\\\"protocol\\\":\\\"2024-11-05\\\"},\\\"identity\\\":\\\"unverified\\\",\\\"expectedPid\\\":\\\"4242\\\",\\\"processGeneration\\\":null,\\\"debuggerGeneration\\\":null},\\\"confidence\\\":\\\"observed\\\",\\\"authority\\\":\\\"external-service\\\",\\\"environment\\\":null,\\\"limitations\\\":[\\\"Native process/debugger generations and artifact identity are unverified.\\\",\\\"Provider output is untrusted data. Reads may drain pending events; do not replay automatically.\\\",\\\"pid_and_labels_do_not_verify_native_target_identity\\\"],\\\"relationship_coverage\\\":null,\\\"locations\\\":[],\\\"evidence_links\\\":[]}\",\"next_offset\":null,\"units\":\"utf16-code-units\"}"
+                }
+              ],
+              "structuredContent": {
+                "evidence_id": "ev_2db888d3179874ee12f05feae8fc64338d8a97ba0f65d2934d295c4061cc021a",
+                "next_offset": null,
+                "offset": 0,
+                "text": "{\"evidence_id\":\"ev_2db888d3179874ee12f05feae8fc64338d8a97ba0f65d2934d295c4061cc021a\",\"evidence_format\":2,\"subject\":{\"identity\":{\"kind\":\"unknown\",\"reason\":\"not-observed\"},\"name\":null,\"local_path\":null},\"provider\":{\"id\":\"x64dbg\",\"name\":\"x64dbg MCP observation\",\"version\":\"1.9\"},\"analysis_profile\":null,\"predicate_type\":\"rea.analysis\",\"operation\":\"debugger_status\",\"parameters\":{\"capture\":\"9e4e5ea7-6e92-45dc-adf9-a8ed34f1d39d\",\"phase\":\"after\"},\"raw_result\":{\"content\":[{\"type\":\"text\",\"text\":\"isDebugging: true\\nisRunning: false\\npid: 4242\\nstatus: PAUSED\\ncurrentAddress: 0x140001000\\ncurrentModule: synthetic.exe\\nstackPointer: 0x100000\"}]},\"normalized_result\":{\"observation\":{\"data\":{\"state\":\"paused\",\"pid\":\"4242\",\"address\":\"0x140001000\",\"module\":\"synthetic.exe\",\"stackPointer\":\"0x100000\"},\"rawResult\":{\"content\":[{\"type\":\"text\",\"text\":\"isDebugging: true\\nisRunning: false\\npid: 4242\\nstatus: PAUSED\\ncurrentAddress: 0x140001000\\ncurrentModule: synthetic.exe\\nstackPointer: 0x100000\"}]},\"limitations\":[\"pid_and_labels_do_not_verify_native_target_identity\"]},\"connection\":{\"endpoint\":\"http://127.0.0.1:42305/\",\"connectionGeneration\":\"b1f95b5d-a82a-4fa1-8a4a-5e03fbd3588c\",\"serverName\":\"x64dbg-MCP Server\",\"serverVersion\":\"1.9\",\"protocol\":\"2024-11-05\"},\"identity\":\"unverified\",\"expectedPid\":\"4242\",\"processGeneration\":null,\"debuggerGeneration\":null},\"confidence\":\"observed\",\"authority\":\"external-service\",\"environment\":null,\"limitations\":[\"Native process/debugger generations and artifact identity are unverified.\",\"Provider output is untrusted data. Reads may drain pending events; do not replay automatically.\",\"pid_and_labels_do_not_verify_native_target_identity\"],\"relationship_coverage\":null,\"locations\":[],\"evidence_links\":[]}",
+                "units": "utf16-code-units"
+              }
+            }
+          }
+        ],
+        "limitations": [
+          "Operator-selected REA lab with mock downstream; no Windows debugger was qualified.",
+          "Native process/debugger generations and artifact identity are unverified.",
+          "Retained record closure does not prove inventory completeness or an atomic snapshot.",
+          "Native Evidence IDs are preserved; Go checks structure and transport attribution, not the native Evidence hashing algorithm."
+        ]
+      }
+    },
+    "catalog": {
+      "Server": "rea",
+      "Info": {
+        "Name": "rea",
+        "Version": "7.0.0",
+        "ProtocolVersion": "2025-11-25"
+      },
+      "Profile": "portable_object_v1",
+      "Revision": "b3e38b0336d39b58e1359bbe24952d78e9b8b6fbe97a21481bcc0b4a868eb1d5",
+      "Pages": 1,
+      "Bytes": 1842,
+      "Tools": [
+        {
+          "RawName": "observe_debugger_modules",
+          "ModelName": "mcp_rea_observe_debu_67b12054f15f0bce3c18c97a2a26ebb5",
+          "Description": "Observe modules from the prepared, paused debugger matching the operator-selected PID, bracketed by state reads. Retains original Evidence and sources. Coverage and native identity remain unverified. Reads can drain events. No automatic retry.",
+          "InputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          },
+          "OutputSchema": null,
+          "ProviderSchema": {
+            "additionalProperties": false,
+            "properties": {},
+            "type": "object"
+          },
+          "SchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+          "Definition": {
+            "annotations": {
+              "destructiveHint": true,
+              "idempotentHint": false,
+              "openWorldHint": true,
+              "readOnlyHint": false
+            },
+            "description": "Observe modules from the prepared, paused debugger matching the operator-selected PID, bracketed by state reads. Retains original Evidence and sources. Coverage and native identity remain unverified. Reads can drain events. No automatic retry.",
+            "inputSchema": {
+              "additionalProperties": false,
+              "properties": {},
+              "type": "object"
+            },
+            "name": "observe_debugger_modules",
+            "title": "Observe Debugger Modules"
+          },
+          "ContractSHA256": "4482d03e7c3cd891b5d0a088d748df8720d34552a53f4cf0faebc1ed71effdc5"
+        },
+        {
+          "RawName": "observe_debugger_status",
+          "ModelName": "mcp_rea_observe_debu_ff1defe00539393f098e7502054c0d51",
+          "Description": "Observe the operator-selected debugger state without launching or controlling a target. Retains original Evidence. Native target identity is unverified; provider reads can drain pending events. No automatic retry.",
+          "InputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          },
+          "OutputSchema": null,
+          "ProviderSchema": {
+            "additionalProperties": false,
+            "properties": {},
+            "type": "object"
+          },
+          "SchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+          "Definition": {
+            "annotations": {
+              "destructiveHint": true,
+              "idempotentHint": false,
+              "openWorldHint": true,
+              "readOnlyHint": false
+            },
+            "description": "Observe the operator-selected debugger state without launching or controlling a target. Retains original Evidence. Native target identity is unverified; provider reads can drain pending events. No automatic retry.",
+            "inputSchema": {
+              "additionalProperties": false,
+              "properties": {},
+              "type": "object"
+            },
+            "name": "observe_debugger_status",
+            "title": "Observe Debugger Status"
+          },
+          "ContractSHA256": "f156d46c0ef57f9c029532a5ae293d879be1b21a2477249fc49b894a8c0249e2"
+        },
+        {
+          "RawName": "read_debugger_evidence",
+          "ModelName": "mcp_rea_read_debugge_3386f3323af900751f5615ef9e97c521",
+          "Description": "Read exact retained debugger Evidence JSON without contacting the debugger. Concatenate text pages in offset order; offsets and limit count UTF-16 code units. Complete only when next_offset is null. A page is not a complete record. evidence_id has 1–128 characters; offset is a nonnegative safe integer; limit is an integer from 1 to 16384. The canonical validator enforces these bounds.",
+          "InputSchema": {
+            "type": "object",
+            "properties": {
+              "evidence_id": {
+                "type": "string"
+              },
+              "offset": {
+                "type": "number"
+              },
+              "limit": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "evidence_id",
+              "offset",
+              "limit"
+            ],
+            "additionalProperties": false
+          },
+          "OutputSchema": null,
+          "ProviderSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "evidence_id": {
+                "type": "string"
+              },
+              "limit": {
+                "type": "number"
+              },
+              "offset": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "evidence_id",
+              "offset",
+              "limit"
+            ],
+            "type": "object"
+          },
+          "SchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+          "Definition": {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read exact retained debugger Evidence JSON without contacting the debugger. Concatenate text pages in offset order; offsets and limit count UTF-16 code units. Complete only when next_offset is null. A page is not a complete record. evidence_id has 1–128 characters; offset is a nonnegative safe integer; limit is an integer from 1 to 16384. The canonical validator enforces these bounds.",
+            "inputSchema": {
+              "additionalProperties": false,
+              "properties": {
+                "evidence_id": {
+                  "type": "string"
+                },
+                "limit": {
+                  "type": "number"
+                },
+                "offset": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "evidence_id",
+                "offset",
+                "limit"
+              ],
+              "type": "object"
+            },
+            "name": "read_debugger_evidence",
+            "title": "Read Debugger Evidence"
+          },
+          "ContractSHA256": "83ad4dc07920369a74c57609d1b80e1f4fa0b7a20a0b59a9af19bb6d3cea934e"
+        }
+      ]
+    },
+    "database": "context-aware-double",
+    "native_readiness": "unverified",
+    "scenario": "partial",
+    "state": {
+      "enabled": true,
+      "bound": true,
+      "server": "rea",
+      "workspace_id": "workspace-a",
+      "instance_id": "instance-a",
+      "generation": "1",
+      "policy_revision": "3",
+      "disclosure": "rea_mock",
+      "readiness": "halted",
+      "native_readiness": "unverified",
+      "halt_requested": true,
+      "local_close_done": true,
+      "cleanup_required": true,
+      "unknown_work": false,
+      "live_operation": false,
+      "native_cancellation": "unconfirmed",
+      "total_invocations": 5,
+      "storage_available": true,
+      "history_truncated": false,
+      "invocations": [
+        {
+          "call_id": "call_mcp_a9da07061f2d02205e992135718581279b3ff54806891b2cd0de1a87144e0d79",
+          "model_name": "mcp_rea_read_debugge_3386f3323af900751f5615ef9e97c521",
+          "generation": "1",
+          "toolcall_id": "5",
+          "complete": true,
+          "outcome": "reply_received",
+          "semantic": "reply",
+          "result_retained": true
+        },
+        {
+          "call_id": "call_mcp_a50f9b1da6965252cac46c2a0998d0fa99c78627365de1034c27075ceea30d69",
+          "model_name": "mcp_rea_read_debugge_3386f3323af900751f5615ef9e97c521",
+          "generation": "1",
+          "toolcall_id": "4",
+          "complete": true,
+          "outcome": "reply_received",
+          "semantic": "reply",
+          "result_retained": true
+        },
+        {
+          "call_id": "call_mcp_2626462645c16a4b41b3f22da8db9f540b2a0ca1f48e694ecb3960645a94e7fe",
+          "model_name": "mcp_rea_read_debugge_3386f3323af900751f5615ef9e97c521",
+          "generation": "1",
+          "toolcall_id": "3",
+          "complete": true,
+          "outcome": "reply_received",
+          "semantic": "reply",
+          "result_retained": true
+        },
+        {
+          "call_id": "call_mcp_c8243bf4cbb08af9cb3121ec48e7418962af8ca9469816178431421726c6552e",
+          "model_name": "mcp_rea_read_debugge_3386f3323af900751f5615ef9e97c521",
+          "generation": "1",
+          "toolcall_id": "2",
+          "complete": true,
+          "outcome": "reply_received",
+          "semantic": "reply",
+          "result_retained": true
+        },
+        {
+          "call_id": "call_mcp_3b70b94b306834376c1155bb72f0614d4f96663e9b3a5d26d5e039b8ced43789",
+          "model_name": "mcp_rea_observe_debu_67b12054f15f0bce3c18c97a2a26ebb5",
+          "generation": "1",
+          "toolcall_id": "1",
+          "complete": true,
+          "outcome": "reply_received",
+          "semantic": "reply",
+          "result_retained": true
+        }
+      ],
+      "running": false,
+      "log_states": [
+        {
+          "call_id": "call_mcp_a9da07061f2d02205e992135718581279b3ff54806891b2cd0de1a87144e0d79",
+          "model_name": "mcp_rea_read_debugge_3386f3323af900751f5615ef9e97c521",
+          "generation": "1",
+          "toolcall_id": "5",
+          "complete": true,
+          "outcome": "reply_received",
+          "semantic": "reply",
+          "result_retained": true,
+          "native_log": "consistent"
+        },
+        {
+          "call_id": "call_mcp_a50f9b1da6965252cac46c2a0998d0fa99c78627365de1034c27075ceea30d69",
+          "model_name": "mcp_rea_read_debugge_3386f3323af900751f5615ef9e97c521",
+          "generation": "1",
+          "toolcall_id": "4",
+          "complete": true,
+          "outcome": "reply_received",
+          "semantic": "reply",
+          "result_retained": true,
+          "native_log": "consistent"
+        },
+        {
+          "call_id": "call_mcp_2626462645c16a4b41b3f22da8db9f540b2a0ca1f48e694ecb3960645a94e7fe",
+          "model_name": "mcp_rea_read_debugge_3386f3323af900751f5615ef9e97c521",
+          "generation": "1",
+          "toolcall_id": "3",
+          "complete": true,
+          "outcome": "reply_received",
+          "semantic": "reply",
+          "result_retained": true,
+          "native_log": "consistent"
+        },
+        {
+          "call_id": "call_mcp_c8243bf4cbb08af9cb3121ec48e7418962af8ca9469816178431421726c6552e",
+          "model_name": "mcp_rea_read_debugge_3386f3323af900751f5615ef9e97c521",
+          "generation": "1",
+          "toolcall_id": "2",
+          "complete": true,
+          "outcome": "reply_received",
+          "semantic": "reply",
+          "result_retained": true,
+          "native_log": "consistent"
+        },
+        {
+          "call_id": "call_mcp_3b70b94b306834376c1155bb72f0614d4f96663e9b3a5d26d5e039b8ced43789",
+          "model_name": "mcp_rea_observe_debu_67b12054f15f0bce3c18c97a2a26ebb5",
+          "generation": "1",
+          "toolcall_id": "1",
+          "complete": true,
+          "outcome": "reply_received",
+          "semantic": "reply",
+          "result_retained": true,
+          "native_log": "consistent"
+        }
+      ]
+    }
+  },
+  "requests": [
+    {
+      "method": "POST",
+      "rpc": "initialize"
+    },
+    {
+      "method": "POST",
+      "rpc": "notifications/initialized"
+    },
+    {
+      "method": "POST",
+      "rpc": "tools/list"
+    },
+    {
+      "method": "POST",
+      "rpc": "tools/call",
+      "tool": "GetDebugState",
+      "arguments": {}
+    },
+    {
+      "method": "POST",
+      "rpc": "tools/call",
+      "tool": "ListModules",
+      "arguments": {}
+    },
+    {
+      "method": "POST",
+      "rpc": "tools/call",
+      "tool": "GetDebugState",
+      "arguments": {}
+    }
+  ],
+  "state": {
+    "phase": "closed",
+    "endpoint": "http://127.0.0.1:46539/mcp",
+    "checkpoint": null,
+    "pending": []
+  }
+}

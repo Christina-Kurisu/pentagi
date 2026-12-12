@@ -1,0 +1,43 @@
+{
+  "scope": "source-format-and-authored-mock-only",
+  "selected_plugin_release_commit_binary": "unqualified_stage5",
+  "source_blobs": [
+    {
+      "repository": "duty1g/x64dbg-mcp-server",
+      "path": "src/mcp/tools.zig",
+      "git_blob_sha1": "5f10c0399e5dc7f9d23d4fe1f6130dfb1b25f28d",
+      "sha256": "45dad493697b723360ed86edb581c9dade092db7327fd544fd289375df69e5f5",
+      "bytes": 182440,
+      "verified_git_object_encoding": true,
+      "url": "https://api.github.com/repos/duty1g/x64dbg-mcp-server/git/blobs/5f10c0399e5dc7f9d23d4fe1f6130dfb1b25f28d"
+    },
+    {
+      "repository": "duty1g/x64dbg-mcp-server",
+      "path": "src/core/mcp_server.zig",
+      "git_blob_sha1": "75ff6d55ea38d6e89c0cfff35de3629df91d26b5",
+      "sha256": "516d05e37546ec8ac612a7d358ca3fb77be13fc83d20e2ac436c1828c0c17f03",
+      "bytes": 33913,
+      "verified_git_object_encoding": true,
+      "url": "https://api.github.com/repos/duty1g/x64dbg-mcp-server/git/blobs/75ff6d55ea38d6e89c0cfff35de3629df91d26b5"
+    }
+  ],
+  "mock_protocol": "2024-11-05",
+  "mock_server_name": "x64dbg-MCP Server",
+  "mock_server_version": "1.9",
+  "read_tools": [
+    "GetDebugState",
+    "ListModules"
+  ],
+  "side_effect_note": "Read replies can drain pending plugin events; no debuggee control is authorized.",
+  "corpus_sha256": {
+    "backend/internal/mcptest/testdata/x64dbg/modules-partial.json": "4c09bb0771160b82451abf497436bfd18de1b9b3ef0dde649ffb65c0f92204eb",
+    "backend/internal/mcptest/testdata/x64dbg/modules-events-state.json": "76778bf0c9c31098a4de4b8a2c044adb5ba3649352481071c1101b80595b2f5a",
+    "backend/internal/mcptest/testdata/x64dbg/status-paused.json": "3831e48007530e1c895e0c467f3f204a2b0e8c83426bf7de6caf603fb4550d18",
+    "backend/internal/mcptest/testdata/x64dbg/status-locked.json": "15f508045be4d7d23d82e1ca943073871b18cbf1624e71a79dbeaa4314e6eb5a",
+    "backend/internal/mcptest/testdata/x64dbg/status-no-target.json": "dd5170a41627f57b717304337f4dd1076c7d216d24a3a18d4914a4b5a10d859f",
+    "backend/internal/mcptest/testdata/x64dbg/malformed-json.json": "6ef6b9252675b41929b24f4f39620026583c05530858c784aa2d2093daa13e57",
+    "backend/internal/mcptest/testdata/x64dbg/modules-no-target.json": "7fb0c8233f01c1df7529542b7c4527efd43840949c444fe0899902e599ac7515",
+    "backend/internal/mcptest/testdata/x64dbg/malformed-content.json": "cc20ccba70af3f58391e984244185989a57304532e80514eea9246f800c69642",
+    "backend/internal/mcptest/testdata/x64dbg/status-running.json": "c34eb82fed86385222b40b954e1a44112919fc209a460f165f0f069dd83ef2df"
+  }
+}

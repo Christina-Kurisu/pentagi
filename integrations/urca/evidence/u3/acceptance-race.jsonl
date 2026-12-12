@@ -1,0 +1,840 @@
+{"Time":"2026-12-10T22:34:44.950431529+07:00","Action":"start","Package":"urca/cmd/urcactl"}
+{"Time":"2026-12-10T22:34:44.950554623+07:00","Action":"output","Package":"urca/cmd/urcactl","Output":"?   \turca/cmd/urcactl\t[no test files]\n"}
+{"Time":"2026-12-10T22:34:44.950571412+07:00","Action":"skip","Package":"urca/cmd/urcactl","Elapsed":0}
+{"Time":"2026-12-10T22:34:44.959083289+07:00","Action":"start","Package":"urca/cmd/urcad"}
+{"Time":"2026-12-10T22:34:44.959129036+07:00","Action":"output","Package":"urca/cmd/urcad","Output":"?   \turca/cmd/urcad\t[no test files]\n"}
+{"Time":"2026-12-10T22:34:44.959143196+07:00","Action":"skip","Package":"urca/cmd/urcad","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.435584761+07:00","Action":"start","Package":"urca/cmd/urcaroute"}
+{"Time":"2026-12-10T22:34:45.435658116+07:00","Action":"start","Package":"urca/contracts"}
+{"Time":"2026-12-10T22:34:45.435678919+07:00","Action":"output","Package":"urca/contracts","Output":"?   \turca/contracts\t[no test files]\n"}
+{"Time":"2026-12-10T22:34:45.435690222+07:00","Action":"skip","Package":"urca/contracts","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.435695207+07:00","Action":"start","Package":"urca/internal/adapters/gateway"}
+{"Time":"2026-12-10T22:34:45.435789134+07:00","Action":"start","Package":"urca/internal/adapters/mcp"}
+{"Time":"2026-12-10T22:34:45.435928008+07:00","Action":"start","Package":"urca/internal/adapters/providers"}
+{"Time":"2026-12-10T22:34:45.43595752+07:00","Action":"start","Package":"urca/internal/adapters/sqlite"}
+{"Time":"2026-12-10T22:34:45.436047993+07:00","Action":"start","Package":"urca/internal/application"}
+{"Time":"2026-12-10T22:34:45.436128508+07:00","Action":"start","Package":"urca/internal/domain"}
+{"Time":"2026-12-10T22:34:45.436175435+07:00","Action":"start","Package":"urca/internal/platform"}
+{"Time":"2026-12-10T22:34:45.436473375+07:00","Action":"start","Package":"urca/internal/ports"}
+{"Time":"2026-12-10T22:34:45.436559031+07:00","Action":"output","Package":"urca/internal/ports","Output":"?   \turca/internal/ports\t[no test files]\n"}
+{"Time":"2026-12-10T22:34:45.436581094+07:00","Action":"skip","Package":"urca/internal/ports","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.445794939+07:00","Action":"run","Package":"urca/internal/adapters/sqlite","Test":"TestStore_Update_PrivateWriterAtomicityAndReopen"}
+{"Time":"2026-12-10T22:34:45.445898861+07:00","Action":"output","Package":"urca/internal/adapters/sqlite","Test":"TestStore_Update_PrivateWriterAtomicityAndReopen","Output":"=== RUN   TestStore_Update_PrivateWriterAtomicityAndReopen\n"}
+{"Time":"2026-12-10T22:34:45.447693565+07:00","Action":"run","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog"}
+{"Time":"2026-12-10T22:34:45.44775094+07:00","Action":"output","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog","Output":"=== RUN   TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog\n"}
+{"Time":"2026-12-10T22:34:45.448480827+07:00","Action":"run","Package":"urca/internal/adapters/mcp","Test":"TestServer_New_LostKnownReplyDoesNotReplay"}
+{"Time":"2026-12-10T22:34:45.448521599+07:00","Action":"output","Package":"urca/internal/adapters/mcp","Test":"TestServer_New_LostKnownReplyDoesNotReplay","Output":"=== RUN   TestServer_New_LostKnownReplyDoesNotReplay\n"}
+{"Time":"2026-12-10T22:34:45.448573647+07:00","Action":"run","Package":"urca/cmd/urcaroute","Test":"TestMain_Run_RefusesUnqualifiedTopology"}
+{"Time":"2026-12-10T22:34:45.448578321+07:00","Action":"output","Package":"urca/cmd/urcaroute","Test":"TestMain_Run_RefusesUnqualifiedTopology","Output":"=== RUN   TestMain_Run_RefusesUnqualifiedTopology\n"}
+{"Time":"2026-12-10T22:34:45.449367753+07:00","Action":"output","Package":"urca/internal/adapters/sqlite","Test":"TestStore_Update_PrivateWriterAtomicityAndReopen","Output":"--- PASS: TestStore_Update_PrivateWriterAtomicityAndReopen (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.449390927+07:00","Action":"pass","Package":"urca/internal/adapters/sqlite","Test":"TestStore_Update_PrivateWriterAtomicityAndReopen","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.449427148+07:00","Action":"run","Package":"urca/internal/adapters/sqlite","Test":"TestStore_Update_CommitConstraintAndReadOnlyFailuresRollback"}
+{"Time":"2026-12-10T22:34:45.449431724+07:00","Action":"output","Package":"urca/internal/adapters/sqlite","Test":"TestStore_Update_CommitConstraintAndReadOnlyFailuresRollback","Output":"=== RUN   TestStore_Update_CommitConstraintAndReadOnlyFailuresRollback\n"}
+{"Time":"2026-12-10T22:34:45.44943033+07:00","Action":"run","Package":"urca/cmd/urcaroute","Test":"TestMain_Run_RefusesUnqualifiedTopology/missing_state"}
+{"Time":"2026-12-10T22:34:45.44945368+07:00","Action":"output","Package":"urca/cmd/urcaroute","Test":"TestMain_Run_RefusesUnqualifiedTopology/missing_state","Output":"=== RUN   TestMain_Run_RefusesUnqualifiedTopology/missing_state\n"}
+{"Time":"2026-12-10T22:34:45.449463242+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests"}
+{"Time":"2026-12-10T22:34:45.449473166+07:00","Action":"output","Package":"urca/cmd/urcaroute","Test":"TestMain_Run_RefusesUnqualifiedTopology/missing_state","Output":"--- PASS: TestMain_Run_RefusesUnqualifiedTopology/missing_state (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.449478483+07:00","Action":"pass","Package":"urca/cmd/urcaroute","Test":"TestMain_Run_RefusesUnqualifiedTopology/missing_state","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.449482997+07:00","Action":"run","Package":"urca/cmd/urcaroute","Test":"TestMain_Run_RefusesUnqualifiedTopology/nonloopback"}
+{"Time":"2026-12-10T22:34:45.449485972+07:00","Action":"output","Package":"urca/cmd/urcaroute","Test":"TestMain_Run_RefusesUnqualifiedTopology/nonloopback","Output":"=== RUN   TestMain_Run_RefusesUnqualifiedTopology/nonloopback\n"}
+{"Time":"2026-12-10T22:34:45.449489299+07:00","Action":"output","Package":"urca/cmd/urcaroute","Test":"TestMain_Run_RefusesUnqualifiedTopology/nonloopback","Output":"--- PASS: TestMain_Run_RefusesUnqualifiedTopology/nonloopback (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.449492289+07:00","Action":"pass","Package":"urca/cmd/urcaroute","Test":"TestMain_Run_RefusesUnqualifiedTopology/nonloopback","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.449494977+07:00","Action":"run","Package":"urca/cmd/urcaroute","Test":"TestMain_Run_RefusesUnqualifiedTopology/same_endpoints"}
+{"Time":"2026-12-10T22:34:45.449497327+07:00","Action":"output","Package":"urca/cmd/urcaroute","Test":"TestMain_Run_RefusesUnqualifiedTopology/same_endpoints","Output":"=== RUN   TestMain_Run_RefusesUnqualifiedTopology/same_endpoints\n"}
+{"Time":"2026-12-10T22:34:45.449468563+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests","Output":"=== RUN   TestIntent_Commit_LiteralBytesAndDigests\n"}
+{"Time":"2026-12-10T22:34:45.449500452+07:00","Action":"output","Package":"urca/cmd/urcaroute","Test":"TestMain_Run_RefusesUnqualifiedTopology/same_endpoints","Output":"--- PASS: TestMain_Run_RefusesUnqualifiedTopology/same_endpoints (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.449505104+07:00","Action":"pass","Package":"urca/cmd/urcaroute","Test":"TestMain_Run_RefusesUnqualifiedTopology/same_endpoints","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.449507756+07:00","Action":"run","Package":"urca/cmd/urcaroute","Test":"TestMain_Run_RefusesUnqualifiedTopology/recursive_route"}
+{"Time":"2026-12-10T22:34:45.449510236+07:00","Action":"output","Package":"urca/cmd/urcaroute","Test":"TestMain_Run_RefusesUnqualifiedTopology/recursive_route","Output":"=== RUN   TestMain_Run_RefusesUnqualifiedTopology/recursive_route\n"}
+{"Time":"2026-12-10T22:34:45.449513372+07:00","Action":"output","Package":"urca/cmd/urcaroute","Test":"TestMain_Run_RefusesUnqualifiedTopology/recursive_route","Output":"--- PASS: TestMain_Run_RefusesUnqualifiedTopology/recursive_route (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.449486642+07:00","Action":"run","Package":"urca/internal/adapters/providers","Test":"TestFixture_Observe_IndependentShapesAndBoundedCoverage"}
+{"Time":"2026-12-10T22:34:45.449521904+07:00","Action":"pass","Package":"urca/cmd/urcaroute","Test":"TestMain_Run_RefusesUnqualifiedTopology/recursive_route","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.449524962+07:00","Action":"output","Package":"urca/internal/adapters/providers","Test":"TestFixture_Observe_IndependentShapesAndBoundedCoverage","Output":"=== RUN   TestFixture_Observe_IndependentShapesAndBoundedCoverage\n"}
+{"Time":"2026-12-10T22:34:45.449534328+07:00","Action":"run","Package":"urca/cmd/urcaroute","Test":"TestMain_Run_RefusesUnqualifiedTopology/invalid_installation"}
+{"Time":"2026-12-10T22:34:45.449542114+07:00","Action":"output","Package":"urca/cmd/urcaroute","Test":"TestMain_Run_RefusesUnqualifiedTopology/invalid_installation","Output":"=== RUN   TestMain_Run_RefusesUnqualifiedTopology/invalid_installation\n"}
+{"Time":"2026-12-10T22:34:45.44954194+07:00","Action":"run","Package":"urca/internal/adapters/providers","Test":"TestFixture_Observe_IndependentShapesAndBoundedCoverage/fixture-a"}
+{"Time":"2026-12-10T22:34:45.449550516+07:00","Action":"output","Package":"urca/internal/adapters/providers","Test":"TestFixture_Observe_IndependentShapesAndBoundedCoverage/fixture-a","Output":"=== RUN   TestFixture_Observe_IndependentShapesAndBoundedCoverage/fixture-a\n"}
+{"Time":"2026-12-10T22:34:45.449971497+07:00","Action":"output","Package":"urca/internal/adapters/sqlite","Test":"TestStore_Update_CommitConstraintAndReadOnlyFailuresRollback","Output":"--- PASS: TestStore_Update_CommitConstraintAndReadOnlyFailuresRollback (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.449985824+07:00","Action":"pass","Package":"urca/internal/adapters/sqlite","Test":"TestStore_Update_CommitConstraintAndReadOnlyFailuresRollback","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.450008603+07:00","Action":"output","Package":"urca/internal/adapters/sqlite","Output":"PASS\n"}
+{"Time":"2026-12-10T22:34:45.450114292+07:00","Action":"run","Package":"urca/internal/application","Test":"TestApp_New_KilledProcessRecoveryWithoutReplay"}
+{"Time":"2026-12-10T22:34:45.450120457+07:00","Action":"output","Package":"urca/internal/application","Test":"TestApp_New_KilledProcessRecoveryWithoutReplay","Output":"=== RUN   TestApp_New_KilledProcessRecoveryWithoutReplay\n"}
+{"Time":"2026-12-10T22:34:45.45016395+07:00","Action":"run","Package":"urca/internal/application","Test":"TestApp_New_KilledProcessRecoveryWithoutReplay/pending"}
+{"Time":"2026-12-10T22:34:45.450167695+07:00","Action":"output","Package":"urca/internal/application","Test":"TestApp_New_KilledProcessRecoveryWithoutReplay/pending","Output":"=== RUN   TestApp_New_KilledProcessRecoveryWithoutReplay/pending\n"}
+{"Time":"2026-12-10T22:34:45.450828075+07:00","Action":"run","Package":"urca/internal/platform","Test":"TestManagement_Management_RealPeerBoundsAuditAndStaleSocket"}
+{"Time":"2026-12-10T22:34:45.450879749+07:00","Action":"output","Package":"urca/internal/platform","Test":"TestManagement_Management_RealPeerBoundsAuditAndStaleSocket","Output":"=== RUN   TestManagement_Management_RealPeerBoundsAuditAndStaleSocket\n"}
+{"Time":"2026-12-10T22:34:45.452324497+07:00","Action":"output","Package":"urca/internal/adapters/providers","Test":"TestFixture_Observe_IndependentShapesAndBoundedCoverage/fixture-a","Output":"--- PASS: TestFixture_Observe_IndependentShapesAndBoundedCoverage/fixture-a (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.452351184+07:00","Action":"pass","Package":"urca/internal/adapters/providers","Test":"TestFixture_Observe_IndependentShapesAndBoundedCoverage/fixture-a","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.452388996+07:00","Action":"run","Package":"urca/internal/adapters/providers","Test":"TestFixture_Observe_IndependentShapesAndBoundedCoverage/fixture-b"}
+{"Time":"2026-12-10T22:34:45.452394983+07:00","Action":"output","Package":"urca/internal/adapters/providers","Test":"TestFixture_Observe_IndependentShapesAndBoundedCoverage/fixture-b","Output":"=== RUN   TestFixture_Observe_IndependentShapesAndBoundedCoverage/fixture-b\n"}
+{"Time":"2026-12-10T22:34:45.454143823+07:00","Action":"output","Package":"urca/internal/adapters/providers","Test":"TestFixture_Observe_IndependentShapesAndBoundedCoverage/fixture-b","Output":"--- PASS: TestFixture_Observe_IndependentShapesAndBoundedCoverage/fixture-b (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.454162278+07:00","Action":"pass","Package":"urca/internal/adapters/providers","Test":"TestFixture_Observe_IndependentShapesAndBoundedCoverage/fixture-b","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.45528445+07:00","Action":"output","Package":"urca/internal/adapters/providers","Test":"TestFixture_Observe_IndependentShapesAndBoundedCoverage","Output":"--- PASS: TestFixture_Observe_IndependentShapesAndBoundedCoverage (0.01s)\n"}
+{"Time":"2026-12-10T22:34:45.455300672+07:00","Action":"pass","Package":"urca/internal/adapters/providers","Test":"TestFixture_Observe_IndependentShapesAndBoundedCoverage","Elapsed":0.01}
+{"Time":"2026-12-10T22:34:45.455307416+07:00","Action":"output","Package":"urca/internal/adapters/providers","Output":"PASS\n"}
+{"Time":"2026-12-10T22:34:45.472570134+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/status-omitted-defaults"}
+{"Time":"2026-12-10T22:34:45.472604261+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/status-omitted-defaults","Output":"=== RUN   TestIntent_Commit_LiteralBytesAndDigests/status-omitted-defaults\n"}
+{"Time":"2026-12-10T22:34:45.473242706+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/status-omitted-defaults","Output":"--- PASS: TestIntent_Commit_LiteralBytesAndDigests/status-omitted-defaults (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.473258716+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/status-omitted-defaults","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.473265805+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/modules-omitted-defaults"}
+{"Time":"2026-12-10T22:34:45.473269188+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/modules-omitted-defaults","Output":"=== RUN   TestIntent_Commit_LiteralBytesAndDigests/modules-omitted-defaults\n"}
+{"Time":"2026-12-10T22:34:45.474049763+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/modules-omitted-defaults","Output":"--- PASS: TestIntent_Commit_LiteralBytesAndDigests/modules-omitted-defaults (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.4740656+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/modules-omitted-defaults","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.474070292+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/status-explicit-defaults-wait"}
+{"Time":"2026-12-10T22:34:45.474073637+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/status-explicit-defaults-wait","Output":"=== RUN   TestIntent_Commit_LiteralBytesAndDigests/status-explicit-defaults-wait\n"}
+{"Time":"2026-12-10T22:34:45.474135426+07:00","Action":"output","Package":"urca/cmd/urcaroute","Test":"TestMain_Run_RefusesUnqualifiedTopology/invalid_installation","Output":"--- PASS: TestMain_Run_RefusesUnqualifiedTopology/invalid_installation (0.02s)\n"}
+{"Time":"2026-12-10T22:34:45.474151183+07:00","Action":"pass","Package":"urca/cmd/urcaroute","Test":"TestMain_Run_RefusesUnqualifiedTopology/invalid_installation","Elapsed":0.02}
+{"Time":"2026-12-10T22:34:45.47416767+07:00","Action":"run","Package":"urca/cmd/urcaroute","Test":"TestMain_Run_RefusesUnqualifiedTopology/unqualified_gateway"}
+{"Time":"2026-12-10T22:34:45.474173153+07:00","Action":"output","Package":"urca/cmd/urcaroute","Test":"TestMain_Run_RefusesUnqualifiedTopology/unqualified_gateway","Output":"=== RUN   TestMain_Run_RefusesUnqualifiedTopology/unqualified_gateway\n"}
+{"Time":"2026-12-10T22:34:45.474692284+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/status-explicit-defaults-wait","Output":"--- PASS: TestIntent_Commit_LiteralBytesAndDigests/status-explicit-defaults-wait (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.474705977+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/status-explicit-defaults-wait","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.474715927+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/modules-explicit-default"}
+{"Time":"2026-12-10T22:34:45.47471977+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/modules-explicit-default","Output":"=== RUN   TestIntent_Commit_LiteralBytesAndDigests/modules-explicit-default\n"}
+{"Time":"2026-12-10T22:34:45.475335233+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/modules-explicit-default","Output":"--- PASS: TestIntent_Commit_LiteralBytesAndDigests/modules-explicit-default (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.475342137+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/modules-explicit-default","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.475355843+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/modules-1"}
+{"Time":"2026-12-10T22:34:45.475361324+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/modules-1","Output":"=== RUN   TestIntent_Commit_LiteralBytesAndDigests/modules-1\n"}
+{"Time":"2026-12-10T22:34:45.475939076+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/modules-1","Output":"--- PASS: TestIntent_Commit_LiteralBytesAndDigests/modules-1 (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.475948803+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/modules-1","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.475961689+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/modules-256"}
+{"Time":"2026-12-10T22:34:45.475965431+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/modules-256","Output":"=== RUN   TestIntent_Commit_LiteralBytesAndDigests/modules-256\n"}
+{"Time":"2026-12-10T22:34:45.476576293+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/modules-256","Output":"--- PASS: TestIntent_Commit_LiteralBytesAndDigests/modules-256 (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.47658552+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/modules-256","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.476597133+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/minimum-bounds"}
+{"Time":"2026-12-10T22:34:45.47660056+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/minimum-bounds","Output":"=== RUN   TestIntent_Commit_LiteralBytesAndDigests/minimum-bounds\n"}
+{"Time":"2026-12-10T22:34:45.477179183+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/minimum-bounds","Output":"--- PASS: TestIntent_Commit_LiteralBytesAndDigests/minimum-bounds (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.477186889+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/minimum-bounds","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.477192542+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/u64-revision"}
+{"Time":"2026-12-10T22:34:45.47719919+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/u64-revision","Output":"=== RUN   TestIntent_Commit_LiteralBytesAndDigests/u64-revision\n"}
+{"Time":"2026-12-10T22:34:45.477669271+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/u64-revision","Output":"--- PASS: TestIntent_Commit_LiteralBytesAndDigests/u64-revision (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.477678764+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/u64-revision","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.477686242+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/changed-binding"}
+{"Time":"2026-12-10T22:34:45.47768914+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/changed-binding","Output":"=== RUN   TestIntent_Commit_LiteralBytesAndDigests/changed-binding\n"}
+{"Time":"2026-12-10T22:34:45.478178775+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/changed-binding","Output":"--- PASS: TestIntent_Commit_LiteralBytesAndDigests/changed-binding (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.478186095+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/changed-binding","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.478202844+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/changed-schema-identity"}
+{"Time":"2026-12-10T22:34:45.478206862+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/changed-schema-identity","Output":"=== RUN   TestIntent_Commit_LiteralBytesAndDigests/changed-schema-identity\n"}
+{"Time":"2026-12-10T22:34:45.478670377+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/changed-schema-identity","Output":"--- PASS: TestIntent_Commit_LiteralBytesAndDigests/changed-schema-identity (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.478676426+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/changed-schema-identity","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.478685287+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/changed-subject"}
+{"Time":"2026-12-10T22:34:45.478689173+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/changed-subject","Output":"=== RUN   TestIntent_Commit_LiteralBytesAndDigests/changed-subject\n"}
+{"Time":"2026-12-10T22:34:45.479167395+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/changed-subject","Output":"--- PASS: TestIntent_Commit_LiteralBytesAndDigests/changed-subject (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.47917494+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/changed-subject","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.47919023+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/key-excluded"}
+{"Time":"2026-12-10T22:34:45.479193759+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/key-excluded","Output":"=== RUN   TestIntent_Commit_LiteralBytesAndDigests/key-excluded\n"}
+{"Time":"2026-12-10T22:34:45.479649396+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/key-excluded","Output":"--- PASS: TestIntent_Commit_LiteralBytesAndDigests/key-excluded (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.47965517+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/key-excluded","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.479669849+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/wait-zero"}
+{"Time":"2026-12-10T22:34:45.479672398+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/wait-zero","Output":"=== RUN   TestIntent_Commit_LiteralBytesAndDigests/wait-zero\n"}
+{"Time":"2026-12-10T22:34:45.480185936+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/wait-zero","Output":"--- PASS: TestIntent_Commit_LiteralBytesAndDigests/wait-zero (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.480192843+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/wait-zero","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.480207128+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/all-member-orders-reversed"}
+{"Time":"2026-12-10T22:34:45.480210077+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/all-member-orders-reversed","Output":"=== RUN   TestIntent_Commit_LiteralBytesAndDigests/all-member-orders-reversed\n"}
+{"Time":"2026-12-10T22:34:45.480694106+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/all-member-orders-reversed","Output":"--- PASS: TestIntent_Commit_LiteralBytesAndDigests/all-member-orders-reversed (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.480700563+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests/all-member-orders-reversed","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.480715369+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests","Output":"--- PASS: TestIntent_Commit_LiteralBytesAndDigests (0.03s)\n"}
+{"Time":"2026-12-10T22:34:45.480726464+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Commit_LiteralBytesAndDigests","Elapsed":0.03}
+{"Time":"2026-12-10T22:34:45.480737825+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar"}
+{"Time":"2026-12-10T22:34:45.480741168+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar","Output":"=== RUN   TestIntent_Encode_LiteralGrammar\n"}
+{"Time":"2026-12-10T22:34:45.494156487+07:00","Action":"output","Package":"urca/cmd/urcaroute","Test":"TestMain_Run_RefusesUnqualifiedTopology/unqualified_gateway","Output":"--- PASS: TestMain_Run_RefusesUnqualifiedTopology/unqualified_gateway (0.02s)\n"}
+{"Time":"2026-12-10T22:34:45.49418679+07:00","Action":"pass","Package":"urca/cmd/urcaroute","Test":"TestMain_Run_RefusesUnqualifiedTopology/unqualified_gateway","Elapsed":0.02}
+{"Time":"2026-12-10T22:34:45.494194387+07:00","Action":"output","Package":"urca/cmd/urcaroute","Test":"TestMain_Run_RefusesUnqualifiedTopology","Output":"--- PASS: TestMain_Run_RefusesUnqualifiedTopology (0.05s)\n"}
+{"Time":"2026-12-10T22:34:45.494196397+07:00","Action":"pass","Package":"urca/cmd/urcaroute","Test":"TestMain_Run_RefusesUnqualifiedTopology","Elapsed":0.05}
+{"Time":"2026-12-10T22:34:45.494201217+07:00","Action":"output","Package":"urca/cmd/urcaroute","Output":"PASS\n"}
+{"Time":"2026-12-10T22:34:45.502271897+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/null"}
+{"Time":"2026-12-10T22:34:45.502348622+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/null","Output":"=== RUN   TestIntent_Encode_LiteralGrammar/null\n"}
+{"Time":"2026-12-10T22:34:45.502392917+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/null","Output":"--- PASS: TestIntent_Encode_LiteralGrammar/null (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.502416081+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/null","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.502433152+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/true"}
+{"Time":"2026-12-10T22:34:45.502437879+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/true","Output":"=== RUN   TestIntent_Encode_LiteralGrammar/true\n"}
+{"Time":"2026-12-10T22:34:45.502491206+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/true","Output":"--- PASS: TestIntent_Encode_LiteralGrammar/true (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.502518022+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/true","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.502524975+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/false"}
+{"Time":"2026-12-10T22:34:45.502527952+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/false","Output":"=== RUN   TestIntent_Encode_LiteralGrammar/false\n"}
+{"Time":"2026-12-10T22:34:45.502562129+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/false","Output":"--- PASS: TestIntent_Encode_LiteralGrammar/false (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.502574664+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/false","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.50259494+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/zero"}
+{"Time":"2026-12-10T22:34:45.50259993+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/zero","Output":"=== RUN   TestIntent_Encode_LiteralGrammar/zero\n"}
+{"Time":"2026-12-10T22:34:45.502650166+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/zero","Output":"--- PASS: TestIntent_Encode_LiteralGrammar/zero (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.502657308+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/zero","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.502696792+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/negative"}
+{"Time":"2026-12-10T22:34:45.502710097+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/negative","Output":"=== RUN   TestIntent_Encode_LiteralGrammar/negative\n"}
+{"Time":"2026-12-10T22:34:45.502769816+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/negative","Output":"--- PASS: TestIntent_Encode_LiteralGrammar/negative (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.502776673+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/negative","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.502782814+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/positive"}
+{"Time":"2026-12-10T22:34:45.502786164+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/positive","Output":"=== RUN   TestIntent_Encode_LiteralGrammar/positive\n"}
+{"Time":"2026-12-10T22:34:45.50282729+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/positive","Output":"--- PASS: TestIntent_Encode_LiteralGrammar/positive (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.50283737+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/positive","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.502855551+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/safe-max"}
+{"Time":"2026-12-10T22:34:45.502867046+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/safe-max","Output":"=== RUN   TestIntent_Encode_LiteralGrammar/safe-max\n"}
+{"Time":"2026-12-10T22:34:45.502898457+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/safe-max","Output":"--- PASS: TestIntent_Encode_LiteralGrammar/safe-max (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.502910651+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/safe-max","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.502929606+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/safe-min"}
+{"Time":"2026-12-10T22:34:45.502943108+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/safe-min","Output":"=== RUN   TestIntent_Encode_LiteralGrammar/safe-min\n"}
+{"Time":"2026-12-10T22:34:45.502974433+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/safe-min","Output":"--- PASS: TestIntent_Encode_LiteralGrammar/safe-min (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.502982223+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/safe-min","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.502993801+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/empty-text"}
+{"Time":"2026-12-10T22:34:45.502997371+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/empty-text","Output":"=== RUN   TestIntent_Encode_LiteralGrammar/empty-text\n"}
+{"Time":"2026-12-10T22:34:45.50303245+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/empty-text","Output":"--- PASS: TestIntent_Encode_LiteralGrammar/empty-text (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.503043676+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/empty-text","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.503054954+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/ascii"}
+{"Time":"2026-12-10T22:34:45.503058441+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/ascii","Output":"=== RUN   TestIntent_Encode_LiteralGrammar/ascii\n"}
+{"Time":"2026-12-10T22:34:45.503087553+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/ascii","Output":"--- PASS: TestIntent_Encode_LiteralGrammar/ascii (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.503097803+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/ascii","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.503108657+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/nul"}
+{"Time":"2026-12-10T22:34:45.503112799+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/nul","Output":"=== RUN   TestIntent_Encode_LiteralGrammar/nul\n"}
+{"Time":"2026-12-10T22:34:45.503147747+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/nul","Output":"--- PASS: TestIntent_Encode_LiteralGrammar/nul (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.503155265+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/nul","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.503167495+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/composed"}
+{"Time":"2026-12-10T22:34:45.503170928+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/composed","Output":"=== RUN   TestIntent_Encode_LiteralGrammar/composed\n"}
+{"Time":"2026-12-10T22:34:45.503219279+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/composed","Output":"--- PASS: TestIntent_Encode_LiteralGrammar/composed (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.503229725+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/composed","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.503240529+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/decomposed"}
+{"Time":"2026-12-10T22:34:45.503244008+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/decomposed","Output":"=== RUN   TestIntent_Encode_LiteralGrammar/decomposed\n"}
+{"Time":"2026-12-10T22:34:45.503274308+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/decomposed","Output":"--- PASS: TestIntent_Encode_LiteralGrammar/decomposed (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.50328394+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/decomposed","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.503294426+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/astral"}
+{"Time":"2026-12-10T22:34:45.503297904+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/astral","Output":"=== RUN   TestIntent_Encode_LiteralGrammar/astral\n"}
+{"Time":"2026-12-10T22:34:45.503333794+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/astral","Output":"--- PASS: TestIntent_Encode_LiteralGrammar/astral (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.503342117+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/astral","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.503361973+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/replacement"}
+{"Time":"2026-12-10T22:34:45.503364631+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/replacement","Output":"=== RUN   TestIntent_Encode_LiteralGrammar/replacement\n"}
+{"Time":"2026-12-10T22:34:45.503395688+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/replacement","Output":"--- PASS: TestIntent_Encode_LiteralGrammar/replacement (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.503406165+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/replacement","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.503412531+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/empty-object"}
+{"Time":"2026-12-10T22:34:45.503415398+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/empty-object","Output":"=== RUN   TestIntent_Encode_LiteralGrammar/empty-object\n"}
+{"Time":"2026-12-10T22:34:45.503456477+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/empty-object","Output":"--- PASS: TestIntent_Encode_LiteralGrammar/empty-object (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.503461574+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/empty-object","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.503861049+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/key-order"}
+{"Time":"2026-12-10T22:34:45.503874388+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/key-order","Output":"=== RUN   TestIntent_Encode_LiteralGrammar/key-order\n"}
+{"Time":"2026-12-10T22:34:45.503879528+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/key-order","Output":"--- PASS: TestIntent_Encode_LiteralGrammar/key-order (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.50388236+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/key-order","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.503885739+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/nested"}
+{"Time":"2026-12-10T22:34:45.503888235+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/nested","Output":"=== RUN   TestIntent_Encode_LiteralGrammar/nested\n"}
+{"Time":"2026-12-10T22:34:45.503891527+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/nested","Output":"--- PASS: TestIntent_Encode_LiteralGrammar/nested (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.503894165+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/nested","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.50389676+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/unicode-keys"}
+{"Time":"2026-12-10T22:34:45.503903926+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/unicode-keys","Output":"=== RUN   TestIntent_Encode_LiteralGrammar/unicode-keys\n"}
+{"Time":"2026-12-10T22:34:45.503907908+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/unicode-keys","Output":"--- PASS: TestIntent_Encode_LiteralGrammar/unicode-keys (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.503911508+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/unicode-keys","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.503914568+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/framing-a"}
+{"Time":"2026-12-10T22:34:45.503917333+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/framing-a","Output":"=== RUN   TestIntent_Encode_LiteralGrammar/framing-a\n"}
+{"Time":"2026-12-10T22:34:45.503920381+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/framing-a","Output":"--- PASS: TestIntent_Encode_LiteralGrammar/framing-a (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.50392361+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/framing-a","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.50392695+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/framing-b"}
+{"Time":"2026-12-10T22:34:45.503929242+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/framing-b","Output":"=== RUN   TestIntent_Encode_LiteralGrammar/framing-b\n"}
+{"Time":"2026-12-10T22:34:45.503932779+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/framing-b","Output":"--- PASS: TestIntent_Encode_LiteralGrammar/framing-b (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.503935668+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/framing-b","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.503938916+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/array"}
+{"Time":"2026-12-10T22:34:45.503941303+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/array","Output":"=== RUN   TestIntent_Encode_LiteralGrammar/array\n"}
+{"Time":"2026-12-10T22:34:45.503945137+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/array","Output":"--- PASS: TestIntent_Encode_LiteralGrammar/array (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.503948919+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/array","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.503951671+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/fraction"}
+{"Time":"2026-12-10T22:34:45.50395459+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/fraction","Output":"=== RUN   TestIntent_Encode_LiteralGrammar/fraction\n"}
+{"Time":"2026-12-10T22:34:45.503958903+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/fraction","Output":"--- PASS: TestIntent_Encode_LiteralGrammar/fraction (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.503969627+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/fraction","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.503972395+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/too-large"}
+{"Time":"2026-12-10T22:34:45.503975027+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/too-large","Output":"=== RUN   TestIntent_Encode_LiteralGrammar/too-large\n"}
+{"Time":"2026-12-10T22:34:45.503980305+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/too-large","Output":"--- PASS: TestIntent_Encode_LiteralGrammar/too-large (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.503986403+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/too-large","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.503990296+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/too-negative"}
+{"Time":"2026-12-10T22:34:45.503992779+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/too-negative","Output":"=== RUN   TestIntent_Encode_LiteralGrammar/too-negative\n"}
+{"Time":"2026-12-10T22:34:45.504022884+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/too-negative","Output":"--- PASS: TestIntent_Encode_LiteralGrammar/too-negative (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.50402735+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar/too-negative","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.504046488+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar","Output":"--- PASS: TestIntent_Encode_LiteralGrammar (0.02s)\n"}
+{"Time":"2026-12-10T22:34:45.504057647+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestIntent_Encode_LiteralGrammar","Elapsed":0.02}
+{"Time":"2026-12-10T22:34:45.504073361+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile"}
+{"Time":"2026-12-10T22:34:45.504077303+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile","Output":"=== RUN   TestJson_Strict_FrozenWireProfile\n"}
+{"Time":"2026-12-10T22:34:45.505746915+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-zero"}
+{"Time":"2026-12-10T22:34:45.505760976+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-zero","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/u64-zero\n"}
+{"Time":"2026-12-10T22:34:45.505802085+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-zero","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/u64-zero (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.505814074+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-zero","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.505827748+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-max"}
+{"Time":"2026-12-10T22:34:45.505831759+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-max","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/u64-max\n"}
+{"Time":"2026-12-10T22:34:45.505875903+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-max","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/u64-max (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.505883417+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-max","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.505897421+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-2p53"}
+{"Time":"2026-12-10T22:34:45.50590114+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-2p53","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/u64-2p53\n"}
+{"Time":"2026-12-10T22:34:45.50593601+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-2p53","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/u64-2p53 (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.505954379+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-2p53","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.50595862+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-overflow"}
+{"Time":"2026-12-10T22:34:45.505960806+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-overflow","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/u64-overflow\n"}
+{"Time":"2026-12-10T22:34:45.505992834+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-overflow","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/u64-overflow (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.506001998+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-overflow","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.506012855+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-all-nines"}
+{"Time":"2026-12-10T22:34:45.506016146+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-all-nines","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/u64-all-nines\n"}
+{"Time":"2026-12-10T22:34:45.506050822+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-all-nines","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/u64-all-nines (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.506059471+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-all-nines","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.50607651+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-leading-zero"}
+{"Time":"2026-12-10T22:34:45.506081199+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-leading-zero","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/u64-leading-zero\n"}
+{"Time":"2026-12-10T22:34:45.506111426+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-leading-zero","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/u64-leading-zero (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.506121714+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-leading-zero","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.506132574+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-plus"}
+{"Time":"2026-12-10T22:34:45.50613595+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-plus","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/u64-plus\n"}
+{"Time":"2026-12-10T22:34:45.506165175+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-plus","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/u64-plus (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.506175231+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-plus","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.50619243+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-minus"}
+{"Time":"2026-12-10T22:34:45.506195759+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-minus","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/u64-minus\n"}
+{"Time":"2026-12-10T22:34:45.506225123+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-minus","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/u64-minus (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.506233963+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-minus","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.506242962+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-empty"}
+{"Time":"2026-12-10T22:34:45.506246173+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-empty","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/u64-empty\n"}
+{"Time":"2026-12-10T22:34:45.506270766+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-empty","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/u64-empty (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.506278433+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-empty","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.506289816+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-newline"}
+{"Time":"2026-12-10T22:34:45.506293144+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-newline","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/u64-newline\n"}
+{"Time":"2026-12-10T22:34:45.506321779+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-newline","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/u64-newline (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.506331066+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-newline","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.506342361+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-unicode-digit"}
+{"Time":"2026-12-10T22:34:45.506345897+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-unicode-digit","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/u64-unicode-digit\n"}
+{"Time":"2026-12-10T22:34:45.506373425+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-unicode-digit","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/u64-unicode-digit (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.506383187+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/u64-unicode-digit","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.506393631+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/i64-zero"}
+{"Time":"2026-12-10T22:34:45.506397103+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/i64-zero","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/i64-zero\n"}
+{"Time":"2026-12-10T22:34:45.506425073+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/i64-zero","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/i64-zero (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.506434901+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/i64-zero","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.506445677+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/i64-min"}
+{"Time":"2026-12-10T22:34:45.506448896+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/i64-min","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/i64-min\n"}
+{"Time":"2026-12-10T22:34:45.506485424+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/i64-min","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/i64-min (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.506492476+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/i64-min","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.50650612+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/i64-max"}
+{"Time":"2026-12-10T22:34:45.506509787+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/i64-max","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/i64-max\n"}
+{"Time":"2026-12-10T22:34:45.506541693+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/i64-max","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/i64-max (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.506553335+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/i64-max","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.506565788+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/i64-overflow"}
+{"Time":"2026-12-10T22:34:45.506569316+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/i64-overflow","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/i64-overflow\n"}
+{"Time":"2026-12-10T22:34:45.506597858+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/i64-overflow","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/i64-overflow (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.506609856+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/i64-overflow","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.506625417+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/i64-underflow"}
+{"Time":"2026-12-10T22:34:45.506631421+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/i64-underflow","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/i64-underflow\n"}
+{"Time":"2026-12-10T22:34:45.506661181+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/i64-underflow","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/i64-underflow (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.506670366+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/i64-underflow","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.50668203+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/i64-negative-zero"}
+{"Time":"2026-12-10T22:34:45.50668532+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/i64-negative-zero","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/i64-negative-zero\n"}
+{"Time":"2026-12-10T22:34:45.506712445+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/i64-negative-zero","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/i64-negative-zero (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.506718177+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/i64-negative-zero","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.506737974+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/i64-leading-zero"}
+{"Time":"2026-12-10T22:34:45.506741857+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/i64-leading-zero","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/i64-leading-zero\n"}
+{"Time":"2026-12-10T22:34:45.506770807+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/i64-leading-zero","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/i64-leading-zero (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.506782884+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/i64-leading-zero","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.506794092+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/i64-newline"}
+{"Time":"2026-12-10T22:34:45.50679757+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/i64-newline","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/i64-newline\n"}
+{"Time":"2026-12-10T22:34:45.506824457+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/i64-newline","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/i64-newline (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.506836238+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/i64-newline","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.506850767+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/revision-one"}
+{"Time":"2026-12-10T22:34:45.5068543+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/revision-one","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/revision-one\n"}
+{"Time":"2026-12-10T22:34:45.506884663+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/revision-one","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/revision-one (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.50689539+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/revision-one","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.506903665+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/revision-max"}
+{"Time":"2026-12-10T22:34:45.506906106+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/revision-max","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/revision-max\n"}
+{"Time":"2026-12-10T22:34:45.506938956+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/revision-max","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/revision-max (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.506947476+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/revision-max","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.506958382+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/revision-zero"}
+{"Time":"2026-12-10T22:34:45.506961495+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/revision-zero","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/revision-zero\n"}
+{"Time":"2026-12-10T22:34:45.5069878+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/revision-zero","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/revision-zero (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.506996378+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/revision-zero","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.507006842+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/revision-overflow"}
+{"Time":"2026-12-10T22:34:45.507010148+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/revision-overflow","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/revision-overflow\n"}
+{"Time":"2026-12-10T22:34:45.507037782+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/revision-overflow","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/revision-overflow (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.507046943+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/revision-overflow","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.507062811+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/hex-zero"}
+{"Time":"2026-12-10T22:34:45.507065478+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/hex-zero","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/hex-zero\n"}
+{"Time":"2026-12-10T22:34:45.507091057+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/hex-zero","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/hex-zero (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.507099579+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/hex-zero","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.50711053+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/hex-max"}
+{"Time":"2026-12-10T22:34:45.507113857+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/hex-max","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/hex-max\n"}
+{"Time":"2026-12-10T22:34:45.507143677+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/hex-max","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/hex-max (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.50715169+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/hex-max","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.507162567+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/hex-runtime"}
+{"Time":"2026-12-10T22:34:45.507165967+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/hex-runtime","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/hex-runtime\n"}
+{"Time":"2026-12-10T22:34:45.507192661+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/hex-runtime","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/hex-runtime (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.507201288+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/hex-runtime","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.507211213+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/hex-too-wide"}
+{"Time":"2026-12-10T22:34:45.507214497+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/hex-too-wide","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/hex-too-wide\n"}
+{"Time":"2026-12-10T22:34:45.507244234+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/hex-too-wide","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/hex-too-wide (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.507252688+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/hex-too-wide","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.507265059+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/hex-upper"}
+{"Time":"2026-12-10T22:34:45.50726854+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/hex-upper","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/hex-upper\n"}
+{"Time":"2026-12-10T22:34:45.507299782+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/hex-upper","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/hex-upper (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.507308144+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/hex-upper","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.507320102+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/hex-leading-zero"}
+{"Time":"2026-12-10T22:34:45.507323167+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/hex-leading-zero","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/hex-leading-zero\n"}
+{"Time":"2026-12-10T22:34:45.507354214+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/hex-leading-zero","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/hex-leading-zero (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.507363174+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/hex-leading-zero","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.507374393+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/hex-no-tag"}
+{"Time":"2026-12-10T22:34:45.507377721+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/hex-no-tag","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/hex-no-tag\n"}
+{"Time":"2026-12-10T22:34:45.507406241+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/hex-no-tag","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/hex-no-tag (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.507412332+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/hex-no-tag","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.507425967+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/hex-newline"}
+{"Time":"2026-12-10T22:34:45.507429316+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/hex-newline","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/hex-newline\n"}
+{"Time":"2026-12-10T22:34:45.507523614+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/hex-newline","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/hex-newline (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.507535172+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/hex-newline","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.507544797+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/ref-short"}
+{"Time":"2026-12-10T22:34:45.507548348+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/ref-short","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/ref-short\n"}
+{"Time":"2026-12-10T22:34:45.507579052+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/ref-short","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/ref-short (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.507587779+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/ref-short","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.507598821+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/ref-128"}
+{"Time":"2026-12-10T22:34:45.507602076+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/ref-128","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/ref-128\n"}
+{"Time":"2026-12-10T22:34:45.507646178+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/ref-128","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/ref-128 (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.507652267+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/ref-128","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.507662984+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/ref-129"}
+{"Time":"2026-12-10T22:34:45.507666244+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/ref-129","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/ref-129\n"}
+{"Time":"2026-12-10T22:34:45.507707355+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/ref-129","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/ref-129 (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.507717372+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/ref-129","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.507732132+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/ref-path"}
+{"Time":"2026-12-10T22:34:45.507735324+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/ref-path","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/ref-path\n"}
+{"Time":"2026-12-10T22:34:45.507763481+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/ref-path","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/ref-path (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.507773415+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/ref-path","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.507784003+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/ref-unicode"}
+{"Time":"2026-12-10T22:34:45.507787512+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/ref-unicode","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/ref-unicode\n"}
+{"Time":"2026-12-10T22:34:45.507820502+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/ref-unicode","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/ref-unicode (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.507829803+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/ref-unicode","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.507843629+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/ref-newline"}
+{"Time":"2026-12-10T22:34:45.50785172+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/ref-newline","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/ref-newline\n"}
+{"Time":"2026-12-10T22:34:45.507887978+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/ref-newline","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/ref-newline (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.507896806+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/ref-newline","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.507909977+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/ref-first-underscore"}
+{"Time":"2026-12-10T22:34:45.507913372+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/ref-first-underscore","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/ref-first-underscore\n"}
+{"Time":"2026-12-10T22:34:45.507941282+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/ref-first-underscore","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/ref-first-underscore (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.507948161+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/ref-first-underscore","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.507960529+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/ref-opaque"}
+{"Time":"2026-12-10T22:34:45.507963927+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/ref-opaque","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/ref-opaque\n"}
+{"Time":"2026-12-10T22:34:45.507994938+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/ref-opaque","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/ref-opaque (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.508004532+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/ref-opaque","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.508016287+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/key-valid"}
+{"Time":"2026-12-10T22:34:45.508020644+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/key-valid","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/key-valid\n"}
+{"Time":"2026-12-10T22:34:45.508048848+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/key-valid","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/key-valid (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.508058277+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/key-valid","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.508068813+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/key-empty"}
+{"Time":"2026-12-10T22:34:45.508072195+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/key-empty","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/key-empty\n"}
+{"Time":"2026-12-10T22:34:45.508102354+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/key-empty","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/key-empty (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.508109335+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/key-empty","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.508123608+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/digest-valid"}
+{"Time":"2026-12-10T22:34:45.508126868+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/digest-valid","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/digest-valid\n"}
+{"Time":"2026-12-10T22:34:45.508162856+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/digest-valid","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/digest-valid (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.508179976+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/digest-valid","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.508184215+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/digest-short"}
+{"Time":"2026-12-10T22:34:45.50818656+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/digest-short","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/digest-short\n"}
+{"Time":"2026-12-10T22:34:45.508219342+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/digest-short","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/digest-short (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.508228559+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/digest-short","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.508240093+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/digest-upper"}
+{"Time":"2026-12-10T22:34:45.508243222+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/digest-upper","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/digest-upper\n"}
+{"Time":"2026-12-10T22:34:45.508274754+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/digest-upper","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/digest-upper (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.508284571+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/digest-upper","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.508295887+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/digest-newline"}
+{"Time":"2026-12-10T22:34:45.508299104+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/digest-newline","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/digest-newline\n"}
+{"Time":"2026-12-10T22:34:45.508332753+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/digest-newline","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/digest-newline (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.508341172+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/digest-newline","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.508351134+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/version-target"}
+{"Time":"2026-12-10T22:34:45.508354515+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/version-target","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/version-target\n"}
+{"Time":"2026-12-10T22:34:45.50838098+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/version-target","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/version-target (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.508389346+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/version-target","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.508400544+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/version-patch"}
+{"Time":"2026-12-10T22:34:45.508404021+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/version-patch","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/version-patch\n"}
+{"Time":"2026-12-10T22:34:45.508430906+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/version-patch","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/version-patch (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.508439517+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/version-patch","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.508451554+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/version-leading-zero"}
+{"Time":"2026-12-10T22:34:45.508454875+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/version-leading-zero","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/version-leading-zero\n"}
+{"Time":"2026-12-10T22:34:45.508488256+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/version-leading-zero","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/version-leading-zero (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.508497339+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/version-leading-zero","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.508510289+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/version-prerelease"}
+{"Time":"2026-12-10T22:34:45.508513736+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/version-prerelease","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/version-prerelease\n"}
+{"Time":"2026-12-10T22:34:45.50854576+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/version-prerelease","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/version-prerelease (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.508554727+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/version-prerelease","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.508565345+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/version-build"}
+{"Time":"2026-12-10T22:34:45.508569003+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/version-build","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/version-build\n"}
+{"Time":"2026-12-10T22:34:45.508598091+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/version-build","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/version-build (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.508606488+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/version-build","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.508616659+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/version-prefix"}
+{"Time":"2026-12-10T22:34:45.508620154+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/version-prefix","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/version-prefix\n"}
+{"Time":"2026-12-10T22:34:45.508651669+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/version-prefix","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/version-prefix (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.508657865+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/version-prefix","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.508671737+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/version-newline"}
+{"Time":"2026-12-10T22:34:45.508677232+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/version-newline","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/version-newline\n"}
+{"Time":"2026-12-10T22:34:45.508706667+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/version-newline","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/version-newline (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.508715152+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/version-newline","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.508727259+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/version-component-overflow"}
+{"Time":"2026-12-10T22:34:45.508730703+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/version-component-overflow","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/version-component-overflow\n"}
+{"Time":"2026-12-10T22:34:45.508762652+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/version-component-overflow","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/version-component-overflow (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.508772244+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/version-component-overflow","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.508783558+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/safe-max"}
+{"Time":"2026-12-10T22:34:45.508786782+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/safe-max","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/safe-max\n"}
+{"Time":"2026-12-10T22:34:45.508816986+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/safe-max","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/safe-max (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.508827451+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/safe-max","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.508837831+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/safe-min"}
+{"Time":"2026-12-10T22:34:45.508841138+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/safe-min","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/safe-min\n"}
+{"Time":"2026-12-10T22:34:45.508884571+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/safe-min","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/safe-min (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.508894701+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/safe-min","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.50890995+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/safe-zero"}
+{"Time":"2026-12-10T22:34:45.508913271+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/safe-zero","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/safe-zero\n"}
+{"Time":"2026-12-10T22:34:45.508947566+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/safe-zero","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/safe-zero (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.508961633+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/safe-zero","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.508972548+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/unsafe-integer"}
+{"Time":"2026-12-10T22:34:45.50897598+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/unsafe-integer","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/unsafe-integer\n"}
+{"Time":"2026-12-10T22:34:45.509010779+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/unsafe-integer","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/unsafe-integer (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.509021335+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/unsafe-integer","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.509033444+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/unsafe-integer-negative"}
+{"Time":"2026-12-10T22:34:45.509036724+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/unsafe-integer-negative","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/unsafe-integer-negative\n"}
+{"Time":"2026-12-10T22:34:45.509067653+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/unsafe-integer-negative","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/unsafe-integer-negative (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.50929581+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/unsafe-integer-negative","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.509318587+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/raw-u64"}
+{"Time":"2026-12-10T22:34:45.509320825+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/raw-u64","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/raw-u64\n"}
+{"Time":"2026-12-10T22:34:45.50940231+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/raw-u64","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/raw-u64 (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.509415958+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/raw-u64","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.509425579+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/negative-zero"}
+{"Time":"2026-12-10T22:34:45.509427969+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/negative-zero","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/negative-zero\n"}
+{"Time":"2026-12-10T22:34:45.509466836+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/negative-zero","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/negative-zero (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.509477042+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/negative-zero","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.509489582+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/fraction"}
+{"Time":"2026-12-10T22:34:45.509491812+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/fraction","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/fraction\n"}
+{"Time":"2026-12-10T22:34:45.509531552+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/fraction","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/fraction (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.509541143+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/fraction","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.509554088+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/exponent"}
+{"Time":"2026-12-10T22:34:45.50955638+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/exponent","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/exponent\n"}
+{"Time":"2026-12-10T22:34:45.509594429+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/exponent","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/exponent (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.509600678+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/exponent","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.509614321+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/huge-exponent"}
+{"Time":"2026-12-10T22:34:45.509616509+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/huge-exponent","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/huge-exponent\n"}
+{"Time":"2026-12-10T22:34:45.509650543+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/huge-exponent","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/huge-exponent (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.509659621+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/huge-exponent","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.5096703+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/nan"}
+{"Time":"2026-12-10T22:34:45.509672447+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/nan","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/nan\n"}
+{"Time":"2026-12-10T22:34:45.509702283+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/nan","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/nan (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.509710067+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/nan","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.509724982+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/infinity"}
+{"Time":"2026-12-10T22:34:45.509727536+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/infinity","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/infinity\n"}
+{"Time":"2026-12-10T22:34:45.509753166+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/infinity","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/infinity (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.509761638+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/infinity","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.50977633+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/negative-infinity"}
+{"Time":"2026-12-10T22:34:45.509778478+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/negative-infinity","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/negative-infinity\n"}
+{"Time":"2026-12-10T22:34:45.509802552+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/negative-infinity","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/negative-infinity (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.509810335+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/negative-infinity","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.509821289+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/duplicate-key"}
+{"Time":"2026-12-10T22:34:45.509823375+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/duplicate-key","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/duplicate-key\n"}
+{"Time":"2026-12-10T22:34:45.509870716+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/duplicate-key","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/duplicate-key (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.509877329+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/duplicate-key","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.509890634+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/escaped-duplicate"}
+{"Time":"2026-12-10T22:34:45.509893926+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/escaped-duplicate","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/escaped-duplicate\n"}
+{"Time":"2026-12-10T22:34:45.509934118+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/escaped-duplicate","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/escaped-duplicate (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.50994321+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/escaped-duplicate","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.509945617+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/nested-duplicate"}
+{"Time":"2026-12-10T22:34:45.509947631+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/nested-duplicate","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/nested-duplicate\n"}
+{"Time":"2026-12-10T22:34:45.509978943+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/nested-duplicate","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/nested-duplicate (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.509985465+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/nested-duplicate","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.509998059+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/trailing-value"}
+{"Time":"2026-12-10T22:34:45.510000348+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/trailing-value","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/trailing-value\n"}
+{"Time":"2026-12-10T22:34:45.510032019+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/trailing-value","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/trailing-value (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.510039056+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/trailing-value","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.510050507+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/leading-zero-number"}
+{"Time":"2026-12-10T22:34:45.510052719+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/leading-zero-number","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/leading-zero-number\n"}
+{"Time":"2026-12-10T22:34:45.510086897+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/leading-zero-number","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/leading-zero-number (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.510094889+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/leading-zero-number","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.5101067+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/raw-control"}
+{"Time":"2026-12-10T22:34:45.510109864+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/raw-control","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/raw-control\n"}
+{"Time":"2026-12-10T22:34:45.510134809+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/raw-control","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/raw-control (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.510142065+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/raw-control","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.510155305+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/lone-high"}
+{"Time":"2026-12-10T22:34:45.510157469+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/lone-high","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/lone-high\n"}
+{"Time":"2026-12-10T22:34:45.510187137+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/lone-high","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/lone-high (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.510193529+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/lone-high","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.510213027+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/lone-low"}
+{"Time":"2026-12-10T22:34:45.510215184+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/lone-low","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/lone-low\n"}
+{"Time":"2026-12-10T22:34:45.510239657+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/lone-low","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/lone-low (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.510246414+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/lone-low","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.510257483+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/swapped-surrogates"}
+{"Time":"2026-12-10T22:34:45.510259637+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/swapped-surrogates","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/swapped-surrogates\n"}
+{"Time":"2026-12-10T22:34:45.510284701+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/swapped-surrogates","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/swapped-surrogates (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.510292365+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/swapped-surrogates","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.510303248+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/surrogate-key"}
+{"Time":"2026-12-10T22:34:45.510305278+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/surrogate-key","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/surrogate-key\n"}
+{"Time":"2026-12-10T22:34:45.510329049+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/surrogate-key","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/surrogate-key (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.510335815+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/surrogate-key","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.510346413+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/bom"}
+{"Time":"2026-12-10T22:34:45.510348617+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/bom","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/bom\n"}
+{"Time":"2026-12-10T22:34:45.510373486+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/bom","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/bom (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.510380234+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/bom","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.510392091+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/malformed-utf8"}
+{"Time":"2026-12-10T22:34:45.510394304+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/malformed-utf8","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/malformed-utf8\n"}
+{"Time":"2026-12-10T22:34:45.510416383+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/malformed-utf8","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/malformed-utf8 (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.510420139+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/malformed-utf8","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.510431087+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/overlong-utf8"}
+{"Time":"2026-12-10T22:34:45.510433311+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/overlong-utf8","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/overlong-utf8\n"}
+{"Time":"2026-12-10T22:34:45.510453255+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/overlong-utf8","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/overlong-utf8 (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.510459748+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/overlong-utf8","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.510471567+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/encoded-surrogate"}
+{"Time":"2026-12-10T22:34:45.510473722+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/encoded-surrogate","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/encoded-surrogate\n"}
+{"Time":"2026-12-10T22:34:45.510496829+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/encoded-surrogate","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/encoded-surrogate (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.510501209+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/encoded-surrogate","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.510514071+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/unicode-literal"}
+{"Time":"2026-12-10T22:34:45.510516193+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/unicode-literal","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/unicode-literal\n"}
+{"Time":"2026-12-10T22:34:45.510548+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/unicode-literal","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/unicode-literal (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.510554965+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/unicode-literal","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.510566256+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/unicode-pair"}
+{"Time":"2026-12-10T22:34:45.510568529+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/unicode-pair","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/unicode-pair\n"}
+{"Time":"2026-12-10T22:34:45.510599773+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/unicode-pair","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/unicode-pair (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.510608332+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/unicode-pair","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.510621029+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/escaped-nul"}
+{"Time":"2026-12-10T22:34:45.510623079+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/escaped-nul","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/escaped-nul\n"}
+{"Time":"2026-12-10T22:34:45.510651707+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/escaped-nul","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/escaped-nul (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.510660418+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/escaped-nul","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.510673041+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/literal-replacement"}
+{"Time":"2026-12-10T22:34:45.510675191+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/literal-replacement","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/literal-replacement\n"}
+{"Time":"2026-12-10T22:34:45.510704707+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/literal-replacement","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/literal-replacement (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.510712062+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/literal-replacement","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.510726149+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/decomposed"}
+{"Time":"2026-12-10T22:34:45.5107284+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/decomposed","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/decomposed\n"}
+{"Time":"2026-12-10T22:34:45.510754915+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/decomposed","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/decomposed (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.510762471+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/decomposed","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.510773013+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/composed"}
+{"Time":"2026-12-10T22:34:45.510775069+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/composed","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/composed\n"}
+{"Time":"2026-12-10T22:34:45.510891353+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/composed","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/composed (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.510898373+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/composed","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.510912138+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/max-scalar"}
+{"Time":"2026-12-10T22:34:45.510914274+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/max-scalar","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/max-scalar\n"}
+{"Time":"2026-12-10T22:34:45.510947912+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/max-scalar","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/max-scalar (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.510955227+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/max-scalar","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.510967368+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/safe-integer-bool"}
+{"Time":"2026-12-10T22:34:45.510969681+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/safe-integer-bool","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/safe-integer-bool\n"}
+{"Time":"2026-12-10T22:34:45.510997487+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/safe-integer-bool","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/safe-integer-bool (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.511004829+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/safe-integer-bool","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.511015071+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/text-null"}
+{"Time":"2026-12-10T22:34:45.511018066+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/text-null","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/text-null\n"}
+{"Time":"2026-12-10T22:34:45.511045219+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/text-null","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/text-null (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.511048918+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/text-null","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.511064607+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/library-not-request"}
+{"Time":"2026-12-10T22:34:45.511067011+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/library-not-request","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/library-not-request\n"}
+{"Time":"2026-12-10T22:34:45.51109369+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/library-not-request","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/library-not-request (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.511100826+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/library-not-request","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.511112783+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-1"}
+{"Time":"2026-12-10T22:34:45.511114807+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-1","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/identity-1\n"}
+{"Time":"2026-12-10T22:34:45.511181884+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-1","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/identity-1 (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.511188829+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-1","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.511200632+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-2"}
+{"Time":"2026-12-10T22:34:45.511202676+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-2","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/identity-2\n"}
+{"Time":"2026-12-10T22:34:45.511265635+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-2","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/identity-2 (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.511272145+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-2","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.511283681+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-3"}
+{"Time":"2026-12-10T22:34:45.511285732+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-3","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/identity-3\n"}
+{"Time":"2026-12-10T22:34:45.51134144+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-3","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/identity-3 (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.511348263+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-3","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.511360019+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-4"}
+{"Time":"2026-12-10T22:34:45.511362082+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-4","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/identity-4\n"}
+{"Time":"2026-12-10T22:34:45.511418706+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-4","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/identity-4 (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.511425395+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-4","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.511434468+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-5"}
+{"Time":"2026-12-10T22:34:45.511436573+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-5","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/identity-5\n"}
+{"Time":"2026-12-10T22:34:45.511492358+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-5","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/identity-5 (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.511499498+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-5","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.511512447+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-wrong-alias"}
+{"Time":"2026-12-10T22:34:45.511514517+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-wrong-alias","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/identity-wrong-alias\n"}
+{"Time":"2026-12-10T22:34:45.511575453+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-wrong-alias","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/identity-wrong-alias (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.511580306+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-wrong-alias","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.511588418+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-unknown-control"}
+{"Time":"2026-12-10T22:34:45.511590988+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-unknown-control","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/identity-unknown-control\n"}
+{"Time":"2026-12-10T22:34:45.511657711+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-unknown-control","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/identity-unknown-control (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.511664328+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-unknown-control","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.511676677+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-new-contract"}
+{"Time":"2026-12-10T22:34:45.511678661+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-new-contract","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/identity-new-contract\n"}
+{"Time":"2026-12-10T22:34:45.511731754+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-new-contract","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/identity-new-contract (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.511737763+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-new-contract","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.511749363+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-unknown-capability"}
+{"Time":"2026-12-10T22:34:45.511751485+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-unknown-capability","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/identity-unknown-capability\n"}
+{"Time":"2026-12-10T22:34:45.511810793+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-unknown-capability","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/identity-unknown-capability (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.511814658+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-unknown-capability","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.51182697+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-missing-digest"}
+{"Time":"2026-12-10T22:34:45.511829144+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-missing-digest","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/identity-missing-digest\n"}
+{"Time":"2026-12-10T22:34:45.511877534+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-missing-digest","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/identity-missing-digest (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.511881953+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/identity-missing-digest","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.51190007+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/server-independent-version"}
+{"Time":"2026-12-10T22:34:45.511902429+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/server-independent-version","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/server-independent-version\n"}
+{"Time":"2026-12-10T22:34:45.511954448+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/server-independent-version","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/server-independent-version (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.511960546+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/server-independent-version","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.511972171+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/server-wrong-protocol"}
+{"Time":"2026-12-10T22:34:45.511974286+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/server-wrong-protocol","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/server-wrong-protocol\n"}
+{"Time":"2026-12-10T22:34:45.512023083+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/server-wrong-protocol","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/server-wrong-protocol (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.512030738+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/server-wrong-protocol","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.512041815+07:00","Action":"run","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/server-unknown-control"}
+{"Time":"2026-12-10T22:34:45.512044019+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/server-unknown-control","Output":"=== RUN   TestJson_Strict_FrozenWireProfile/server-unknown-control\n"}
+{"Time":"2026-12-10T22:34:45.512099075+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/server-unknown-control","Output":"--- PASS: TestJson_Strict_FrozenWireProfile/server-unknown-control (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.512106457+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile/server-unknown-control","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.512172769+07:00","Action":"output","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile","Output":"--- PASS: TestJson_Strict_FrozenWireProfile (0.01s)\n"}
+{"Time":"2026-12-10T22:34:45.512186228+07:00","Action":"pass","Package":"urca/internal/domain","Test":"TestJson_Strict_FrozenWireProfile","Elapsed":0.01}
+{"Time":"2026-12-10T22:34:45.512204145+07:00","Action":"output","Package":"urca/internal/domain","Output":"PASS\n"}
+{"Time":"2026-12-10T22:34:45.534194168+07:00","Action":"output","Package":"urca/internal/platform","Test":"TestManagement_Management_RealPeerBoundsAuditAndStaleSocket","Output":"--- PASS: TestManagement_Management_RealPeerBoundsAuditAndStaleSocket (0.08s)\n"}
+{"Time":"2026-12-10T22:34:45.534244341+07:00","Action":"pass","Package":"urca/internal/platform","Test":"TestManagement_Management_RealPeerBoundsAuditAndStaleSocket","Elapsed":0.08}
+{"Time":"2026-12-10T22:34:45.534256388+07:00","Action":"output","Package":"urca/internal/platform","Output":"PASS\n"}
+{"Time":"2026-12-10T22:34:45.694524694+07:00","Action":"run","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/unknown"}
+{"Time":"2026-12-10T22:34:45.694555865+07:00","Action":"output","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/unknown","Output":"=== RUN   TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/unknown\n"}
+{"Time":"2026-12-10T22:34:45.696860827+07:00","Action":"output","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/unknown","Output":"--- PASS: TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/unknown (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.696895942+07:00","Action":"pass","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/unknown","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.696901339+07:00","Action":"run","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/oversized"}
+{"Time":"2026-12-10T22:34:45.69690447+07:00","Action":"output","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/oversized","Output":"=== RUN   TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/oversized\n"}
+{"Time":"2026-12-10T22:34:45.699825988+07:00","Action":"output","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/oversized","Output":"--- PASS: TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/oversized (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.699871753+07:00","Action":"pass","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/oversized","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.699892821+07:00","Action":"run","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/duplicate"}
+{"Time":"2026-12-10T22:34:45.699895752+07:00","Action":"output","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/duplicate","Output":"=== RUN   TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/duplicate\n"}
+{"Time":"2026-12-10T22:34:45.703199186+07:00","Action":"output","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/duplicate","Output":"--- PASS: TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/duplicate (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.703222534+07:00","Action":"pass","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/duplicate","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.703227174+07:00","Action":"run","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/fraction"}
+{"Time":"2026-12-10T22:34:45.703238341+07:00","Action":"output","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/fraction","Output":"=== RUN   TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/fraction\n"}
+{"Time":"2026-12-10T22:34:45.705497019+07:00","Action":"output","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/fraction","Output":"--- PASS: TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/fraction (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.705520012+07:00","Action":"pass","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/fraction","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.705523924+07:00","Action":"run","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/unicode"}
+{"Time":"2026-12-10T22:34:45.705526335+07:00","Action":"output","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/unicode","Output":"=== RUN   TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/unicode\n"}
+{"Time":"2026-12-10T22:34:45.708147665+07:00","Action":"output","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/unicode","Output":"--- PASS: TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/unicode (0.00s)\n"}
+{"Time":"2026-12-10T22:34:45.708172477+07:00","Action":"pass","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/unicode","Elapsed":0}
+{"Time":"2026-12-10T22:34:45.83679353+07:00","Action":"output","Package":"urca/internal/application","Test":"TestApp_New_KilledProcessRecoveryWithoutReplay/pending","Output":"--- PASS: TestApp_New_KilledProcessRecoveryWithoutReplay/pending (0.39s)\n"}
+{"Time":"2026-12-10T22:34:45.83682675+07:00","Action":"pass","Package":"urca/internal/application","Test":"TestApp_New_KilledProcessRecoveryWithoutReplay/pending","Elapsed":0.39}
+{"Time":"2026-12-10T22:34:45.836835297+07:00","Action":"run","Package":"urca/internal/application","Test":"TestApp_New_KilledProcessRecoveryWithoutReplay/fenced"}
+{"Time":"2026-12-10T22:34:45.836838494+07:00","Action":"output","Package":"urca/internal/application","Test":"TestApp_New_KilledProcessRecoveryWithoutReplay/fenced","Output":"=== RUN   TestApp_New_KilledProcessRecoveryWithoutReplay/fenced\n"}
+{"Time":"2026-12-10T22:34:45.88267479+07:00","Action":"output","Package":"urca/internal/adapters/mcp","Test":"TestServer_New_LostKnownReplyDoesNotReplay","Output":"--- PASS: TestServer_New_LostKnownReplyDoesNotReplay (0.43s)\n"}
+{"Time":"2026-12-10T22:34:45.882716651+07:00","Action":"pass","Package":"urca/internal/adapters/mcp","Test":"TestServer_New_LostKnownReplyDoesNotReplay","Elapsed":0.43}
+{"Time":"2026-12-10T22:34:45.882726691+07:00","Action":"run","Package":"urca/internal/adapters/mcp","Test":"TestServer_New_GenericMCPClientAndOriginalBodyGates"}
+{"Time":"2026-12-10T22:34:45.882729993+07:00","Action":"output","Package":"urca/internal/adapters/mcp","Test":"TestServer_New_GenericMCPClientAndOriginalBodyGates","Output":"=== RUN   TestServer_New_GenericMCPClientAndOriginalBodyGates\n"}
+{"Time":"2026-12-10T22:34:45.937025855+07:00","Action":"output","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog","Output":"--- PASS: TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog (0.49s)\n"}
+{"Time":"2026-12-10T22:34:45.937063988+07:00","Action":"pass","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog","Elapsed":0.49}
+{"Time":"2026-12-10T22:34:45.937073736+07:00","Action":"run","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_SessionCapacityAndUnsupportedRequests"}
+{"Time":"2026-12-10T22:34:45.937076426+07:00","Action":"output","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_SessionCapacityAndUnsupportedRequests","Output":"=== RUN   TestIngress_ServeHTTP_SessionCapacityAndUnsupportedRequests\n"}
+{"Time":"2026-12-10T22:34:46.151425542+07:00","Action":"output","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_SessionCapacityAndUnsupportedRequests","Output":"--- PASS: TestIngress_ServeHTTP_SessionCapacityAndUnsupportedRequests (0.21s)\n"}
+{"Time":"2026-12-10T22:34:46.151485506+07:00","Action":"pass","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_SessionCapacityAndUnsupportedRequests","Elapsed":0.21}
+{"Time":"2026-12-10T22:34:46.151498827+07:00","Action":"run","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_ActualGatewayContinuity"}
+{"Time":"2026-12-10T22:34:46.15150261+07:00","Action":"output","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_ActualGatewayContinuity","Output":"=== RUN   TestIngress_ServeHTTP_ActualGatewayContinuity\n"}
+{"Time":"2026-12-10T22:34:46.151506566+07:00","Action":"run","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_ActualGatewayContinuity/dropped_receipt"}
+{"Time":"2026-12-10T22:34:46.151510709+07:00","Action":"output","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_ActualGatewayContinuity/dropped_receipt","Output":"=== RUN   TestIngress_ServeHTTP_ActualGatewayContinuity/dropped_receipt\n"}
+{"Time":"2026-12-10T22:34:46.248025173+07:00","Action":"output","Package":"urca/internal/application","Test":"TestApp_New_KilledProcessRecoveryWithoutReplay/fenced","Output":"--- PASS: TestApp_New_KilledProcessRecoveryWithoutReplay/fenced (0.41s)\n"}
+{"Time":"2026-12-10T22:34:46.248079658+07:00","Action":"pass","Package":"urca/internal/application","Test":"TestApp_New_KilledProcessRecoveryWithoutReplay/fenced","Elapsed":0.41}
+{"Time":"2026-12-10T22:34:46.24809142+07:00","Action":"output","Package":"urca/internal/application","Test":"TestApp_New_KilledProcessRecoveryWithoutReplay","Output":"--- PASS: TestApp_New_KilledProcessRecoveryWithoutReplay (0.80s)\n"}
+{"Time":"2026-12-10T22:34:46.248095163+07:00","Action":"pass","Package":"urca/internal/application","Test":"TestApp_New_KilledProcessRecoveryWithoutReplay","Elapsed":0.8}
+{"Time":"2026-12-10T22:34:46.248099617+07:00","Action":"run","Package":"urca/internal/application","Test":"TestApp_New_RejectsMalformedRetainedOperation"}
+{"Time":"2026-12-10T22:34:46.248103113+07:00","Action":"output","Package":"urca/internal/application","Test":"TestApp_New_RejectsMalformedRetainedOperation","Output":"=== RUN   TestApp_New_RejectsMalformedRetainedOperation\n"}
+{"Time":"2026-12-10T22:34:46.319502064+07:00","Action":"output","Package":"urca/internal/adapters/mcp","Test":"TestServer_New_GenericMCPClientAndOriginalBodyGates","Output":"--- PASS: TestServer_New_GenericMCPClientAndOriginalBodyGates (0.44s)\n"}
+{"Time":"2026-12-10T22:34:46.319527422+07:00","Action":"pass","Package":"urca/internal/adapters/mcp","Test":"TestServer_New_GenericMCPClientAndOriginalBodyGates","Elapsed":0.44}
+{"Time":"2026-12-10T22:34:46.319531818+07:00","Action":"output","Package":"urca/internal/adapters/mcp","Output":"PASS\n"}
+{"Time":"2026-12-10T22:34:46.450658712+07:00","Action":"output","Package":"urca/internal/adapters/sqlite","Output":"ok  \turca/internal/adapters/sqlite\t1.015s\n"}
+{"Time":"2026-12-10T22:34:46.450692766+07:00","Action":"pass","Package":"urca/internal/adapters/sqlite","Elapsed":1.015}
+{"Time":"2026-12-10T22:34:46.455929726+07:00","Action":"output","Package":"urca/internal/adapters/providers","Output":"ok  \turca/internal/adapters/providers\t1.020s\n"}
+{"Time":"2026-12-10T22:34:46.455954046+07:00","Action":"pass","Package":"urca/internal/adapters/providers","Elapsed":1.02}
+{"Time":"2026-12-10T22:34:46.495522647+07:00","Action":"output","Package":"urca/cmd/urcaroute","Output":"ok  \turca/cmd/urcaroute\t1.060s\n"}
+{"Time":"2026-12-10T22:34:46.495551639+07:00","Action":"pass","Package":"urca/cmd/urcaroute","Elapsed":1.06}
+{"Time":"2026-12-10T22:34:46.505818162+07:00","Action":"output","Package":"urca/internal/application","Test":"TestApp_New_RejectsMalformedRetainedOperation","Output":"--- PASS: TestApp_New_RejectsMalformedRetainedOperation (0.26s)\n"}
+{"Time":"2026-12-10T22:34:46.505855304+07:00","Action":"pass","Package":"urca/internal/application","Test":"TestApp_New_RejectsMalformedRetainedOperation","Elapsed":0.26}
+{"Time":"2026-12-10T22:34:46.50586725+07:00","Action":"run","Package":"urca/internal/application","Test":"TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims"}
+{"Time":"2026-12-10T22:34:46.505869724+07:00","Action":"output","Package":"urca/internal/application","Test":"TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims","Output":"=== RUN   TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims\n"}
+{"Time":"2026-12-10T22:34:46.513061271+07:00","Action":"output","Package":"urca/internal/domain","Output":"ok  \turca/internal/domain\t1.077s\n"}
+{"Time":"2026-12-10T22:34:46.51308819+07:00","Action":"pass","Package":"urca/internal/domain","Elapsed":1.077}
+{"Time":"2026-12-10T22:34:46.535543355+07:00","Action":"output","Package":"urca/internal/platform","Output":"ok  \turca/internal/platform\t1.099s\n"}
+{"Time":"2026-12-10T22:34:46.535579357+07:00","Action":"pass","Package":"urca/internal/platform","Elapsed":1.099}
+{"Time":"2026-12-10T22:34:46.704958586+07:00","Action":"run","Package":"urca/internal/application","Test":"TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/aud"}
+{"Time":"2026-12-10T22:34:46.704990506+07:00","Action":"output","Package":"urca/internal/application","Test":"TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/aud","Output":"=== RUN   TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/aud\n"}
+{"Time":"2026-12-10T22:34:46.708673718+07:00","Action":"output","Package":"urca/internal/application","Test":"TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/aud","Output":"--- PASS: TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/aud (0.00s)\n"}
+{"Time":"2026-12-10T22:34:46.708711494+07:00","Action":"pass","Package":"urca/internal/application","Test":"TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/aud","Elapsed":0}
+{"Time":"2026-12-10T22:34:46.708720877+07:00","Action":"run","Package":"urca/internal/application","Test":"TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/iss"}
+{"Time":"2026-12-10T22:34:46.708723834+07:00","Action":"output","Package":"urca/internal/application","Test":"TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/iss","Output":"=== RUN   TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/iss\n"}
+{"Time":"2026-12-10T22:34:46.712511607+07:00","Action":"output","Package":"urca/internal/application","Test":"TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/iss","Output":"--- PASS: TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/iss (0.00s)\n"}
+{"Time":"2026-12-10T22:34:46.712530102+07:00","Action":"pass","Package":"urca/internal/application","Test":"TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/iss","Elapsed":0}
+{"Time":"2026-12-10T22:34:46.712547819+07:00","Action":"run","Package":"urca/internal/application","Test":"TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/sub"}
+{"Time":"2026-12-10T22:34:46.712551565+07:00","Action":"output","Package":"urca/internal/application","Test":"TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/sub","Output":"=== RUN   TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/sub\n"}
+{"Time":"2026-12-10T22:34:46.716368854+07:00","Action":"output","Package":"urca/internal/application","Test":"TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/sub","Output":"--- PASS: TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/sub (0.00s)\n"}
+{"Time":"2026-12-10T22:34:46.716402234+07:00","Action":"pass","Package":"urca/internal/application","Test":"TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/sub","Elapsed":0}
+{"Time":"2026-12-10T22:34:46.716406168+07:00","Action":"run","Package":"urca/internal/application","Test":"TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/exp"}
+{"Time":"2026-12-10T22:34:46.716408379+07:00","Action":"output","Package":"urca/internal/application","Test":"TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/exp","Output":"=== RUN   TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/exp\n"}
+{"Time":"2026-12-10T22:34:46.721803713+07:00","Action":"output","Package":"urca/internal/application","Test":"TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/exp","Output":"--- PASS: TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/exp (0.01s)\n"}
+{"Time":"2026-12-10T22:34:46.721831484+07:00","Action":"pass","Package":"urca/internal/application","Test":"TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/exp","Elapsed":0.01}
+{"Time":"2026-12-10T22:34:46.72183838+07:00","Action":"run","Package":"urca/internal/application","Test":"TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/grant_revision"}
+{"Time":"2026-12-10T22:34:46.721840946+07:00","Action":"output","Package":"urca/internal/application","Test":"TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/grant_revision","Output":"=== RUN   TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/grant_revision\n"}
+{"Time":"2026-12-10T22:34:46.725679929+07:00","Action":"output","Package":"urca/internal/application","Test":"TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/grant_revision","Output":"--- PASS: TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/grant_revision (0.00s)\n"}
+{"Time":"2026-12-10T22:34:46.725711559+07:00","Action":"pass","Package":"urca/internal/application","Test":"TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/grant_revision","Elapsed":0}
+{"Time":"2026-12-10T22:34:46.725720667+07:00","Action":"run","Package":"urca/internal/application","Test":"TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/act"}
+{"Time":"2026-12-10T22:34:46.725724419+07:00","Action":"output","Package":"urca/internal/application","Test":"TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/act","Output":"=== RUN   TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/act\n"}
+{"Time":"2026-12-10T22:34:46.730808891+07:00","Action":"output","Package":"urca/internal/application","Test":"TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/act","Output":"--- PASS: TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/act (0.01s)\n"}
+{"Time":"2026-12-10T22:34:46.730843333+07:00","Action":"pass","Package":"urca/internal/application","Test":"TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/act","Elapsed":0.01}
+{"Time":"2026-12-10T22:34:46.73778159+07:00","Action":"output","Package":"urca/internal/application","Test":"TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims","Output":"--- PASS: TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims (0.23s)\n"}
+{"Time":"2026-12-10T22:34:46.737810845+07:00","Action":"pass","Package":"urca/internal/application","Test":"TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims","Elapsed":0.23}
+{"Time":"2026-12-10T22:34:46.737820327+07:00","Action":"run","Package":"urca/internal/application","Test":"TestAuthority_Authenticate_ExpiredQueueAndClockRollback"}
+{"Time":"2026-12-10T22:34:46.737824579+07:00","Action":"output","Package":"urca/internal/application","Test":"TestAuthority_Authenticate_ExpiredQueueAndClockRollback","Output":"=== RUN   TestAuthority_Authenticate_ExpiredQueueAndClockRollback\n"}
+{"Time":"2026-12-10T22:34:46.855298397+07:00","Action":"output","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_ActualGatewayContinuity/dropped_receipt","Output":"--- PASS: TestIngress_ServeHTTP_ActualGatewayContinuity/dropped_receipt (0.70s)\n"}
+{"Time":"2026-12-10T22:34:46.855331352+07:00","Action":"pass","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_ActualGatewayContinuity/dropped_receipt","Elapsed":0.7}
+{"Time":"2026-12-10T22:34:46.855339029+07:00","Action":"run","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_ActualGatewayContinuity/gateway_timeout"}
+{"Time":"2026-12-10T22:34:46.855341688+07:00","Action":"output","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_ActualGatewayContinuity/gateway_timeout","Output":"=== RUN   TestIngress_ServeHTTP_ActualGatewayContinuity/gateway_timeout\n"}
+{"Time":"2026-12-10T22:34:47.314357791+07:00","Action":"output","Package":"urca/internal/application","Test":"TestAuthority_Authenticate_ExpiredQueueAndClockRollback","Output":"--- PASS: TestAuthority_Authenticate_ExpiredQueueAndClockRollback (0.58s)\n"}
+{"Time":"2026-12-10T22:34:47.314402532+07:00","Action":"pass","Package":"urca/internal/application","Test":"TestAuthority_Authenticate_ExpiredQueueAndClockRollback","Elapsed":0.58}
+{"Time":"2026-12-10T22:34:47.31441189+07:00","Action":"run","Package":"urca/internal/application","Test":"TestEvidence_Read_CapacityHistoricalBytesAndRetentionFailure"}
+{"Time":"2026-12-10T22:34:47.314414189+07:00","Action":"output","Package":"urca/internal/application","Test":"TestEvidence_Read_CapacityHistoricalBytesAndRetentionFailure","Output":"=== RUN   TestEvidence_Read_CapacityHistoricalBytesAndRetentionFailure\n"}
+{"Time":"2026-12-10T22:34:47.321797936+07:00","Action":"output","Package":"urca/internal/adapters/mcp","Output":"ok  \turca/internal/adapters/mcp\t1.886s\n"}
+{"Time":"2026-12-10T22:34:47.321827847+07:00","Action":"pass","Package":"urca/internal/adapters/mcp","Elapsed":1.8860000000000001}
+{"Time":"2026-12-10T22:34:47.551123164+07:00","Action":"output","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_ActualGatewayContinuity/gateway_timeout","Output":"--- PASS: TestIngress_ServeHTTP_ActualGatewayContinuity/gateway_timeout (0.70s)\n"}
+{"Time":"2026-12-10T22:34:47.551155283+07:00","Action":"pass","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_ActualGatewayContinuity/gateway_timeout","Elapsed":0.7}
+{"Time":"2026-12-10T22:34:47.551164223+07:00","Action":"run","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_ActualGatewayContinuity/gateway_interrupted"}
+{"Time":"2026-12-10T22:34:47.551166444+07:00","Action":"output","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_ActualGatewayContinuity/gateway_interrupted","Output":"=== RUN   TestIngress_ServeHTTP_ActualGatewayContinuity/gateway_interrupted\n"}
+{"Time":"2026-12-10T22:34:48.332182046+07:00","Action":"output","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_ActualGatewayContinuity/gateway_interrupted","Output":"--- PASS: TestIngress_ServeHTTP_ActualGatewayContinuity/gateway_interrupted (0.78s)\n"}
+{"Time":"2026-12-10T22:34:48.332216642+07:00","Action":"pass","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_ActualGatewayContinuity/gateway_interrupted","Elapsed":0.78}
+{"Time":"2026-12-10T22:34:48.332231104+07:00","Action":"run","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_ActualGatewayContinuity/unknown_completion"}
+{"Time":"2026-12-10T22:34:48.332234596+07:00","Action":"output","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_ActualGatewayContinuity/unknown_completion","Output":"=== RUN   TestIngress_ServeHTTP_ActualGatewayContinuity/unknown_completion\n"}
+{"Time":"2026-12-10T22:34:49.05307716+07:00","Action":"output","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_ActualGatewayContinuity/unknown_completion","Output":"--- PASS: TestIngress_ServeHTTP_ActualGatewayContinuity/unknown_completion (0.72s)\n"}
+{"Time":"2026-12-10T22:34:49.053108894+07:00","Action":"pass","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_ActualGatewayContinuity/unknown_completion","Elapsed":0.72}
+{"Time":"2026-12-10T22:34:49.053116635+07:00","Action":"run","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_ActualGatewayContinuity/provider_timeout"}
+{"Time":"2026-12-10T22:34:49.053123605+07:00","Action":"output","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_ActualGatewayContinuity/provider_timeout","Output":"=== RUN   TestIngress_ServeHTTP_ActualGatewayContinuity/provider_timeout\n"}
+{"Time":"2026-12-10T22:34:49.594167915+07:00","Action":"output","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_ActualGatewayContinuity/provider_timeout","Output":"--- PASS: TestIngress_ServeHTTP_ActualGatewayContinuity/provider_timeout (0.54s)\n"}
+{"Time":"2026-12-10T22:34:49.594201445+07:00","Action":"pass","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_ActualGatewayContinuity/provider_timeout","Elapsed":0.54}
+{"Time":"2026-12-10T22:34:49.594212254+07:00","Action":"run","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_ActualGatewayContinuity/pending_cancellation"}
+{"Time":"2026-12-10T22:34:49.594215493+07:00","Action":"output","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_ActualGatewayContinuity/pending_cancellation","Output":"=== RUN   TestIngress_ServeHTTP_ActualGatewayContinuity/pending_cancellation\n"}
+{"Time":"2026-12-10T22:34:50.065915202+07:00","Action":"output","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_ActualGatewayContinuity/pending_cancellation","Output":"--- PASS: TestIngress_ServeHTTP_ActualGatewayContinuity/pending_cancellation (0.47s)\n"}
+{"Time":"2026-12-10T22:34:50.065965386+07:00","Action":"pass","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_ActualGatewayContinuity/pending_cancellation","Elapsed":0.47}
+{"Time":"2026-12-10T22:34:50.065978656+07:00","Action":"run","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_ActualGatewayContinuity/fenced_cancellation"}
+{"Time":"2026-12-10T22:34:50.065983162+07:00","Action":"output","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_ActualGatewayContinuity/fenced_cancellation","Output":"=== RUN   TestIngress_ServeHTTP_ActualGatewayContinuity/fenced_cancellation\n"}
+{"Time":"2026-12-10T22:34:50.783586001+07:00","Action":"output","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_ActualGatewayContinuity/fenced_cancellation","Output":"--- PASS: TestIngress_ServeHTTP_ActualGatewayContinuity/fenced_cancellation (0.72s)\n"}
+{"Time":"2026-12-10T22:34:50.783648035+07:00","Action":"pass","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_ActualGatewayContinuity/fenced_cancellation","Elapsed":0.72}
+{"Time":"2026-12-10T22:34:50.783659931+07:00","Action":"output","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_ActualGatewayContinuity","Output":"--- PASS: TestIngress_ServeHTTP_ActualGatewayContinuity (4.63s)\n"}
+{"Time":"2026-12-10T22:34:50.78366482+07:00","Action":"pass","Package":"urca/internal/adapters/gateway","Test":"TestIngress_ServeHTTP_ActualGatewayContinuity","Elapsed":4.63}
+{"Time":"2026-12-10T22:34:50.783669898+07:00","Action":"output","Package":"urca/internal/adapters/gateway","Output":"PASS\n"}
+{"Time":"2026-12-10T22:34:51.435391759+07:00","Action":"output","Package":"urca/internal/application","Test":"TestEvidence_Read_CapacityHistoricalBytesAndRetentionFailure","Output":"--- PASS: TestEvidence_Read_CapacityHistoricalBytesAndRetentionFailure (4.12s)\n"}
+{"Time":"2026-12-10T22:34:51.435422302+07:00","Action":"pass","Package":"urca/internal/application","Test":"TestEvidence_Read_CapacityHistoricalBytesAndRetentionFailure","Elapsed":4.12}
+{"Time":"2026-12-10T22:34:51.435427719+07:00","Action":"run","Package":"urca/internal/application","Test":"TestManagement_Manage_RevisionAuditAndImmutableKey"}
+{"Time":"2026-12-10T22:34:51.435430028+07:00","Action":"output","Package":"urca/internal/application","Test":"TestManagement_Manage_RevisionAuditAndImmutableKey","Output":"=== RUN   TestManagement_Manage_RevisionAuditAndImmutableKey\n"}
+{"Time":"2026-12-10T22:34:51.721869316+07:00","Action":"output","Package":"urca/internal/application","Test":"TestManagement_Manage_RevisionAuditAndImmutableKey","Output":"--- PASS: TestManagement_Manage_RevisionAuditAndImmutableKey (0.29s)\n"}
+{"Time":"2026-12-10T22:34:51.721895628+07:00","Action":"pass","Package":"urca/internal/application","Test":"TestManagement_Manage_RevisionAuditAndImmutableKey","Elapsed":0.29}
+{"Time":"2026-12-10T22:34:51.721902717+07:00","Action":"run","Package":"urca/internal/application","Test":"TestOperations_Submit_ConcurrentDuplicateAndConflictingIntent"}
+{"Time":"2026-12-10T22:34:51.721910854+07:00","Action":"output","Package":"urca/internal/application","Test":"TestOperations_Submit_ConcurrentDuplicateAndConflictingIntent","Output":"=== RUN   TestOperations_Submit_ConcurrentDuplicateAndConflictingIntent\n"}
+{"Time":"2026-12-10T22:34:51.791079842+07:00","Action":"output","Package":"urca/internal/adapters/gateway","Output":"ok  \turca/internal/adapters/gateway\t6.355s\n"}
+{"Time":"2026-12-10T22:34:51.791107655+07:00","Action":"pass","Package":"urca/internal/adapters/gateway","Elapsed":6.355}
+{"Time":"2026-12-10T22:34:52.21126822+07:00","Action":"output","Package":"urca/internal/application","Test":"TestOperations_Submit_ConcurrentDuplicateAndConflictingIntent","Output":"--- PASS: TestOperations_Submit_ConcurrentDuplicateAndConflictingIntent (0.49s)\n"}
+{"Time":"2026-12-10T22:34:52.211302554+07:00","Action":"pass","Package":"urca/internal/application","Test":"TestOperations_Submit_ConcurrentDuplicateAndConflictingIntent","Elapsed":0.49}
+{"Time":"2026-12-10T22:34:52.21130821+07:00","Action":"run","Package":"urca/internal/application","Test":"TestOperations_Submit_UnknownQuarantinesFreshKeys"}
+{"Time":"2026-12-10T22:34:52.211310289+07:00","Action":"output","Package":"urca/internal/application","Test":"TestOperations_Submit_UnknownQuarantinesFreshKeys","Output":"=== RUN   TestOperations_Submit_UnknownQuarantinesFreshKeys\n"}
+{"Time":"2026-12-10T22:34:52.607030109+07:00","Action":"output","Package":"urca/internal/application","Test":"TestOperations_Submit_UnknownQuarantinesFreshKeys","Output":"--- PASS: TestOperations_Submit_UnknownQuarantinesFreshKeys (0.40s)\n"}
+{"Time":"2026-12-10T22:34:52.607057802+07:00","Action":"pass","Package":"urca/internal/application","Test":"TestOperations_Submit_UnknownQuarantinesFreshKeys","Elapsed":0.4}
+{"Time":"2026-12-10T22:34:52.607065342+07:00","Action":"run","Package":"urca/internal/application","Test":"TestOperations_Get_CancellationBeforeAndAfterFence"}
+{"Time":"2026-12-10T22:34:52.607067175+07:00","Action":"output","Package":"urca/internal/application","Test":"TestOperations_Get_CancellationBeforeAndAfterFence","Output":"=== RUN   TestOperations_Get_CancellationBeforeAndAfterFence\n"}
+{"Time":"2026-12-10T22:34:52.607069526+07:00","Action":"run","Package":"urca/internal/application","Test":"TestOperations_Get_CancellationBeforeAndAfterFence/false"}
+{"Time":"2026-12-10T22:34:52.607071133+07:00","Action":"output","Package":"urca/internal/application","Test":"TestOperations_Get_CancellationBeforeAndAfterFence/false","Output":"=== RUN   TestOperations_Get_CancellationBeforeAndAfterFence/false\n"}
+{"Time":"2026-12-10T22:34:52.919818188+07:00","Action":"output","Package":"urca/internal/application","Test":"TestOperations_Get_CancellationBeforeAndAfterFence/false","Output":"--- PASS: TestOperations_Get_CancellationBeforeAndAfterFence/false (0.31s)\n"}
+{"Time":"2026-12-10T22:34:52.919867082+07:00","Action":"pass","Package":"urca/internal/application","Test":"TestOperations_Get_CancellationBeforeAndAfterFence/false","Elapsed":0.31}
+{"Time":"2026-12-10T22:34:52.919875503+07:00","Action":"run","Package":"urca/internal/application","Test":"TestOperations_Get_CancellationBeforeAndAfterFence/true"}
+{"Time":"2026-12-10T22:34:52.919878036+07:00","Action":"output","Package":"urca/internal/application","Test":"TestOperations_Get_CancellationBeforeAndAfterFence/true","Output":"=== RUN   TestOperations_Get_CancellationBeforeAndAfterFence/true\n"}
+{"Time":"2026-12-10T22:34:53.291085641+07:00","Action":"output","Package":"urca/internal/application","Test":"TestOperations_Get_CancellationBeforeAndAfterFence/true","Output":"--- PASS: TestOperations_Get_CancellationBeforeAndAfterFence/true (0.37s)\n"}
+{"Time":"2026-12-10T22:34:53.291113716+07:00","Action":"pass","Package":"urca/internal/application","Test":"TestOperations_Get_CancellationBeforeAndAfterFence/true","Elapsed":0.37}
+{"Time":"2026-12-10T22:34:53.291122675+07:00","Action":"output","Package":"urca/internal/application","Test":"TestOperations_Get_CancellationBeforeAndAfterFence","Output":"--- PASS: TestOperations_Get_CancellationBeforeAndAfterFence (0.68s)\n"}
+{"Time":"2026-12-10T22:34:53.291140472+07:00","Action":"pass","Package":"urca/internal/application","Test":"TestOperations_Get_CancellationBeforeAndAfterFence","Elapsed":0.68}
+{"Time":"2026-12-10T22:34:53.291158261+07:00","Action":"run","Package":"urca/internal/application","Test":"TestOperations_Submit_QueuedRevocationPreventsDispatch"}
+{"Time":"2026-12-10T22:34:53.291161888+07:00","Action":"output","Package":"urca/internal/application","Test":"TestOperations_Submit_QueuedRevocationPreventsDispatch","Output":"=== RUN   TestOperations_Submit_QueuedRevocationPreventsDispatch\n"}
+{"Time":"2026-12-10T22:34:53.58178996+07:00","Action":"output","Package":"urca/internal/application","Test":"TestOperations_Submit_QueuedRevocationPreventsDispatch","Output":"--- PASS: TestOperations_Submit_QueuedRevocationPreventsDispatch (0.29s)\n"}
+{"Time":"2026-12-10T22:34:53.581829762+07:00","Action":"pass","Package":"urca/internal/application","Test":"TestOperations_Submit_QueuedRevocationPreventsDispatch","Elapsed":0.29}
+{"Time":"2026-12-10T22:34:53.581839317+07:00","Action":"run","Package":"urca/internal/application","Test":"TestOperations_Submit_PrincipalNamespaceAndFixtureReplacement"}
+{"Time":"2026-12-10T22:34:53.581841302+07:00","Action":"output","Package":"urca/internal/application","Test":"TestOperations_Submit_PrincipalNamespaceAndFixtureReplacement","Output":"=== RUN   TestOperations_Submit_PrincipalNamespaceAndFixtureReplacement\n"}
+{"Time":"2026-12-10T22:34:54.019666258+07:00","Action":"output","Package":"urca/internal/application","Test":"TestOperations_Submit_PrincipalNamespaceAndFixtureReplacement","Output":"--- PASS: TestOperations_Submit_PrincipalNamespaceAndFixtureReplacement (0.44s)\n"}
+{"Time":"2026-12-10T22:34:54.019694214+07:00","Action":"pass","Package":"urca/internal/application","Test":"TestOperations_Submit_PrincipalNamespaceAndFixtureReplacement","Elapsed":0.44}
+{"Time":"2026-12-10T22:34:54.019701236+07:00","Action":"run","Package":"urca/internal/application","Test":"TestOperations_Submit_NarrowedRightsAndBoundedPresentation"}
+{"Time":"2026-12-10T22:34:54.019703215+07:00","Action":"output","Package":"urca/internal/application","Test":"TestOperations_Submit_NarrowedRightsAndBoundedPresentation","Output":"=== RUN   TestOperations_Submit_NarrowedRightsAndBoundedPresentation\n"}
+{"Time":"2026-12-10T22:34:54.387432327+07:00","Action":"output","Package":"urca/internal/application","Test":"TestOperations_Submit_NarrowedRightsAndBoundedPresentation","Output":"--- PASS: TestOperations_Submit_NarrowedRightsAndBoundedPresentation (0.37s)\n"}
+{"Time":"2026-12-10T22:34:54.387459816+07:00","Action":"pass","Package":"urca/internal/application","Test":"TestOperations_Submit_NarrowedRightsAndBoundedPresentation","Elapsed":0.37}
+{"Time":"2026-12-10T22:34:54.38746497+07:00","Action":"run","Package":"urca/internal/application","Test":"TestOperations_Submit_MalformedKnownReplyPreservesExecutionUncertainty"}
+{"Time":"2026-12-10T22:34:54.387466816+07:00","Action":"output","Package":"urca/internal/application","Test":"TestOperations_Submit_MalformedKnownReplyPreservesExecutionUncertainty","Output":"=== RUN   TestOperations_Submit_MalformedKnownReplyPreservesExecutionUncertainty\n"}
+{"Time":"2026-12-10T22:34:54.73323459+07:00","Action":"output","Package":"urca/internal/application","Test":"TestOperations_Submit_MalformedKnownReplyPreservesExecutionUncertainty","Output":"--- PASS: TestOperations_Submit_MalformedKnownReplyPreservesExecutionUncertainty (0.35s)\n"}
+{"Time":"2026-12-10T22:34:54.733284219+07:00","Action":"pass","Package":"urca/internal/application","Test":"TestOperations_Submit_MalformedKnownReplyPreservesExecutionUncertainty","Elapsed":0.35}
+{"Time":"2026-12-10T22:34:54.733294863+07:00","Action":"run","Package":"urca/internal/application","Test":"TestOperations_Submit_TerminalWriteFailurePreservesFenceAndQuarantine"}
+{"Time":"2026-12-10T22:34:54.733299145+07:00","Action":"output","Package":"urca/internal/application","Test":"TestOperations_Submit_TerminalWriteFailurePreservesFenceAndQuarantine","Output":"=== RUN   TestOperations_Submit_TerminalWriteFailurePreservesFenceAndQuarantine\n"}
+{"Time":"2026-12-10T22:34:55.080234085+07:00","Action":"output","Package":"urca/internal/application","Test":"TestOperations_Submit_TerminalWriteFailurePreservesFenceAndQuarantine","Output":"--- PASS: TestOperations_Submit_TerminalWriteFailurePreservesFenceAndQuarantine (0.35s)\n"}
+{"Time":"2026-12-10T22:34:55.080263758+07:00","Action":"pass","Package":"urca/internal/application","Test":"TestOperations_Submit_TerminalWriteFailurePreservesFenceAndQuarantine","Elapsed":0.35}
+{"Time":"2026-12-10T22:34:55.080269709+07:00","Action":"output","Package":"urca/internal/application","Output":"PASS\n"}
+{"Time":"2026-12-10T22:34:56.090005146+07:00","Action":"output","Package":"urca/internal/application","Output":"ok  \turca/internal/application\t10.654s\n"}
+{"Time":"2026-12-10T22:34:56.090035027+07:00","Action":"pass","Package":"urca/internal/application","Elapsed":10.654}

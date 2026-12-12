@@ -1,0 +1,275 @@
+{
+  "status": "planning_complete_runtime_implementation_not_started",
+  "date": "2026-12-11",
+  "architecture_revision": "0.5",
+  "scope": "documentation, current-source audit and saved-only predecessor verification",
+  "current_index": "URCA_CURRENT.md",
+  "architecture": "URCA_REMOTE_PROVIDER_ARCHITECTURE.md",
+  "implementation_plan": "URCA_REMOTE_PROVIDER_IMPLEMENTATION_PLAN.md",
+  "audit": "URCA_REMOTE_PROVIDER_AUDIT.md",
+  "document_sha256": {
+    "URCA_CURRENT.md": "15863675326626cadb98992d3741da2a9bc4eb357ac841e9e1cdaad42a1082e8",
+    "URCA_REMOTE_PROVIDER_ARCHITECTURE.md": "ca1f77e1a63e5ffec0629859c432e945667da3e7f675a21e52d5ef894310fdda",
+    "URCA_REMOTE_PROVIDER_IMPLEMENTATION_PLAN.md": "1419078e21067a68976a86be668e18cc714d10df003add4c92699b3d3f33ef7e",
+    "URCA_REMOTE_PROVIDER_AUDIT.md": "0194cab79ba9f57a3504d011f4fe424df7ecc5664e60216bdc9074bd71ebcecb"
+  },
+  "inspected_source_sha256": {
+    "URCA_v0.4_Architecture_and_Workflows.md": "4681f2379617e45887da803a0f2c0c4b28c2dd61d0523a5ee8324fa3c179f8d7",
+    "URCA_IMPLEMENTATION_PLAN.md": "e4d43f6271b4864ada2a97d41d9958e90116525739d3906805045b4e6037b116",
+    "URCA_PLAN_AUDIT.md": "916d1f2d801de804cc5e1c96b6209b0bad1b1cb145332cad9ad3ffd29828b181",
+    "URCA_v0.4_REVIEW_NOTES.md": "0538ac64131da16aba36cb14ea0e73060db0ec598819eb3ef495b9e0872343d8",
+    "URCA_U7_COMPLETION_VALIDATION.json": "ad339b2b9a155dbf2509ed63a62d30c83082006a32de3d4d3d6ae831908df744",
+    "URCA_U7_COMPLETION.md": "077fa2b8427804fa2d488cb461ed87c0e7b9d8d7adf7d907af72349530d825ef",
+    "URCA_U7_MILESTONES.md": "27f897b9da6ed256ba2335d90c3b123e2968b8e54df63be8ba3116e7537e0ae9",
+    "urca/internal/ports/ports.go": "396edbf157fd1356be21fbbe4fc213f8d0e18205eecc69143cfec883bff9d349",
+    "urca/internal/adapters/rea/client.go": "b7ef5a3ce9e43687b79ee50a498b1aadd0c51b9e07c948e2523a656f0f3b8894",
+    "urca/internal/application/operations.go": "6e7d3fc800ffda24438a8ce0e420f989e5bfca94688f8622eb24e00046ab780e",
+    "urca/internal/adapters/composition/composition.go": "c7fc7540a537dcb7474212723071ea50eb953de5ca06c0bfd3714a0eeef01c3c",
+    "urca/cmd/urcaextend/main.go": "d433632c577db6d1afed81c3f12297f883353cd78599aff3144ad15b732ec274",
+    "backend/pkg/urca/client.go": "0e838e604d7e4e5262f02a9a86555d1bd74e9e997549d8156b9ddc534177040b",
+    "backend/pkg/urca/runtime.go": "1c66f2627997682e38ba44dc5247968a993fd9402f8066bf0dc902d0cd803578",
+    "backend/pkg/urca/config.go": "b37c18f65f9258a60df6c9565528a6a91079d8ba30d36013b2b6160abe6e9d2e",
+    "backend/pkg/server/services/urca.go": "733ac87efff25b789a4f5b1ddd2d25589728a2034d8f454d18ea47b02f459e64",
+    "integrations/urca/adoption/configuration.py": "231f0f47f42354772e0cabbf24fdf24f7de900309cd3953be2bd1e9181f685a1",
+    "integrations/urca/adoption/supervisor.py": "0798b0c1488604a62fe7172c6b87a0026dd02d34dd4f1d0d0a9dd96e3d2efd48",
+    "integrations/urca/adoption/verify.py": "8b958c6089d84489ac5f1fcd313c21b0c0a96512ec93794b4e749b81e542b130",
+    "../rea/AGENTS.md": "5d857030be6a4dec182a044eb4775620664f30395ed4b04de6ddfec5136009d0",
+    "../rea/src/contracts/openBinaryToolContract.ts": "634dd9bcd3053fe72e77c58d1064f697cd3219564701a120f2ddac7df5373339",
+    "../rea/src/contracts/sessionLifecycleInputs.ts": "35f01839d35963e13ad948ba87782d2ed0e0cdba2c952aa5dfe23a6100af1623",
+    "../rea/src/resources/ArtifactFileSource.ts": "75b7fad509d13fb6abd1c12e82810774b3ca6d18b1405a8b85f669b920bb34b1",
+    "../rea/src/main/mcpHttpArguments.ts": "1cad718f2eff7a8703a398fce630a8568ac6651f77128e66d305b30d7a97c8d2"
+  },
+  "preserved_inspected_inputs": 24,
+  "tracked_working_tree_preserved": true,
+  "markdown_links_checked": 44,
+  "markdown_link_targets": [
+    {
+      "document": "URCA_CURRENT.md",
+      "target": "URCA_REMOTE_PROVIDER_ARCHITECTURE.md"
+    },
+    {
+      "document": "URCA_CURRENT.md",
+      "target": "URCA_REMOTE_PROVIDER_IMPLEMENTATION_PLAN.md"
+    },
+    {
+      "document": "URCA_CURRENT.md",
+      "target": "URCA_REMOTE_PROVIDER_AUDIT.md"
+    },
+    {
+      "document": "URCA_CURRENT.md",
+      "target": "URCA_REMOTE_PROVIDER_PLANNING_VALIDATION.json"
+    },
+    {
+      "document": "URCA_CURRENT.md",
+      "target": "URCA_U7_COMPLETION.md"
+    },
+    {
+      "document": "URCA_CURRENT.md",
+      "target": "URCA_v0.4_Architecture_and_Workflows.md"
+    },
+    {
+      "document": "URCA_CURRENT.md",
+      "target": "URCA_IMPLEMENTATION_PLAN.md"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_ARCHITECTURE.md",
+      "target": "URCA_v0.4_Architecture_and_Workflows.md"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_ARCHITECTURE.md",
+      "target": "URCA_CURRENT.md"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_ARCHITECTURE.md",
+      "target": "URCA_REMOTE_PROVIDER_IMPLEMENTATION_PLAN.md"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_ARCHITECTURE.md",
+      "target": "URCA_REMOTE_PROVIDER_AUDIT.md"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_IMPLEMENTATION_PLAN.md",
+      "target": "URCA_IMPLEMENTATION_PLAN.md"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_IMPLEMENTATION_PLAN.md",
+      "target": "URCA_REMOTE_PROVIDER_ARCHITECTURE.md"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_IMPLEMENTATION_PLAN.md",
+      "target": "URCA_REMOTE_PROVIDER_AUDIT.md"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_IMPLEMENTATION_PLAN.md",
+      "target": "URCA_CURRENT.md"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_AUDIT.md",
+      "target": "URCA_REMOTE_PROVIDER_ARCHITECTURE.md"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_AUDIT.md",
+      "target": "URCA_REMOTE_PROVIDER_IMPLEMENTATION_PLAN.md"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_AUDIT.md",
+      "target": "URCA_CURRENT.md"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_AUDIT.md",
+      "target": "URCA_REMOTE_PROVIDER_PLANNING_VALIDATION.json"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_AUDIT.md",
+      "target": "URCA_U7_COMPLETION.md"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_AUDIT.md",
+      "target": "integrations/urca/evidence/u7/real-verification.json"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_AUDIT.md",
+      "target": "urca/internal/adapters/rea/profile.json"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_AUDIT.md",
+      "target": "urca/internal/adapters/rea/client.go"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_AUDIT.md",
+      "target": "urca/internal/ports/ports.go"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_AUDIT.md",
+      "target": "backend/pkg/urca/client.go"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_AUDIT.md",
+      "target": "backend/pkg/urca/runtime.go"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_AUDIT.md",
+      "target": "../rea/src/contracts/sessionLifecycleInputs.ts"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_AUDIT.md",
+      "target": "../rea/src/contracts/openBinaryToolContract.ts"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_AUDIT.md",
+      "target": "../rea/src/resources/ArtifactFileSource.ts"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_AUDIT.md",
+      "target": "../rea/src/server/serviceToolBindings.ts"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_AUDIT.md",
+      "target": "../rea/src/contracts/openBinaryToolContract.ts"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_AUDIT.md",
+      "target": "integrations/urca/adoption/configuration.py"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_AUDIT.md",
+      "target": "urca/cmd/urcaextend/main.go"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_AUDIT.md",
+      "target": "integrations/urca/adoption/supervisor.py"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_AUDIT.md",
+      "target": "urca/internal/adapters/rea/client.go"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_AUDIT.md",
+      "target": "integrations/urca/adoption/configuration.py"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_AUDIT.md",
+      "target": "URCA_U7_COMPLETION.md"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_AUDIT.md",
+      "target": "urca/contracts/v0/submission.schema.json"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_AUDIT.md",
+      "target": "backend/pkg/urca/client.go"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_AUDIT.md",
+      "target": "backend/pkg/urca/runtime.go"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_AUDIT.md",
+      "target": "URCA_U6_REUSE_ASSESSMENT.md"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_AUDIT.md",
+      "target": "../rea/src/main/mcpHttpArguments.ts"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_AUDIT.md",
+      "target": "urca/internal/application/operations.go"
+    },
+    {
+      "document": "URCA_REMOTE_PROVIDER_AUDIT.md",
+      "target": "backend/pkg/urca/runtime.go"
+    }
+  ],
+  "markdown_table_rows_checked": 64,
+  "markdown_table_controls": {
+    "positive_passed": true,
+    "broken_column_rejected": true
+  },
+  "single_line_markdown_prose": true,
+  "stages": {
+    "R0": "completed_planning",
+    "R1": "planned",
+    "R2": "planned",
+    "R3": "planned_first_usable_release",
+    "R4": "planned_after_initial_use",
+    "R5": "deferred_need_driven"
+  },
+  "implementation_milestones": {
+    "R1": 4,
+    "R2": 5,
+    "R3": 4,
+    "R4": 4
+  },
+  "first_usable_stage": "R3",
+  "advanced_capability_management": "deferred; manual provider/tool mappings first",
+  "universal_execution_worker": "not required or implemented",
+  "predecessor_verification": {
+    "command": "python3 integrations/urca/adoption/verify.py --require-adoption",
+    "before_passed": true,
+    "after_passed": true,
+    "same_result": true,
+    "result": {
+      "status": "complete_for_selected_local_adoption_profile",
+      "milestones": 10,
+      "implementation_qualified": true,
+      "actual_native_adoption": true,
+      "inherited_commitments": 1753,
+      "protected_files": 43,
+      "runtime_files": 8387,
+      "race_packages": 19,
+      "adoption_tests": 23,
+      "source_faults": 33,
+      "receipt_faults": 10,
+      "fixture_cases": 22,
+      "scope": "saved evidence only; no provider, model, container or native observations"
+    }
+  },
+  "new_runtime_qualification": false,
+  "runtime_source_changes": false,
+  "new_model_calls": 0,
+  "new_provider_calls": 0,
+  "guest_installation_or_vm_control": false,
+  "running_service_changes": false,
+  "private_state_archived": false,
+  "computer_shutdown_issued": false
+}

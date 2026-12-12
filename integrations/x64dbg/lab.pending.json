@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "baseline": "duty1g-v1.9-x64-observation-v1",
+  "lab_id": "windows10-guest-x64",
+  "scope": "owned-benign-x64dbg-observation-v1",
+  "windows": {
+    "product": "Windows 10 Pro",
+    "version": "2009",
+    "build": "19045",
+    "revision": null,
+    "architecture": "x64"
+  },
+  "debugger": {
+    "build": "May 27 2026 (operator reported)",
+    "binary": null
+  },
+  "plugin": {
+    "release": "v1.9",
+    "binary": null
+  },
+  "fixture": {
+    "id": "pentagi-rea-observe-x64-v1",
+    "binary": null,
+    "expected_state": "paused"
+  },
+  "owner": null,
+  "topology": {
+    "guest_id": null,
+    "guest_bind": null,
+    "northbound": null,
+    "downstream": null
+  },
+  "requested_tools": [
+    "GetDebugState",
+    "ListModules"
+  ]
+}

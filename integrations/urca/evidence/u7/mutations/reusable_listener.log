@@ -1,0 +1,26 @@
+test_free_refuses_active_listener_and_accepts_closed_reusable_port (supervisor_test.TestSupervisor.test_free_refuses_active_listener_and_accepts_closed_reusable_port) ... FAIL
+
+======================================================================
+FAIL: test_free_refuses_active_listener_and_accepts_closed_reusable_port (supervisor_test.TestSupervisor.test_free_refuses_active_listener_and_accepts_closed_reusable_port)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u7-faults-v_s6_yhn/pentagi/integrations/urca/adoption/supervisor_test.py", line 28, in test_free_refuses_active_listener_and_accepts_closed_reusable_port
+    free(port)
+    ~~~~^^^^^^
+  File "/tmp/urca-u7-faults-v_s6_yhn/pentagi/integrations/urca/adoption/supervisor.py", line 64, in free
+    probe.bind(('127.0.0.1', port))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 98] Address already in use
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/urca-u7-faults-v_s6_yhn/pentagi/integrations/urca/adoption/supervisor_test.py", line 30, in test_free_refuses_active_listener_and_accepts_closed_reusable_port
+    self.fail('closed reusable port refused: ' + type(error).__name__)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: closed reusable port refused: OSError
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

@@ -1,0 +1,179 @@
+{
+  "rea_source_tree_sha256": "7ac6f886301f91a77bcd7861afb65f85e7b44ece7456894b67f1990739839557",
+  "component_js_modules": 189,
+  "runtime_files": 1793,
+  "runtime_packages": [
+    {
+      "name": "@modelcontextprotocol/client",
+      "version": "2.4.0",
+      "license": "Apache-2.0",
+      "license_files": [
+        "licenses/modelcontextprotocol_client-LICENSE"
+      ],
+      "manifest": "node_modules/@modelcontextprotocol/client/package.json",
+      "manifest_sha256": "a93ec75fda93a16032c092b30a36d16c7ade5eab6306ef429dce3e80ae53af45"
+    },
+    {
+      "name": "@modelcontextprotocol/core",
+      "version": "2.4.0",
+      "license": "Apache-2.0",
+      "license_files": [
+        "licenses/modelcontextprotocol_core-LICENSE"
+      ],
+      "manifest": "node_modules/@modelcontextprotocol/core/package.json",
+      "manifest_sha256": "b98e66c50eae2a8bf234d929cd6114e091fd5027be201a4ad9057628efa449a9"
+    },
+    {
+      "name": "@zip.js/zip.js",
+      "version": "2.25.0",
+      "license": "BSD-3-Clause",
+      "license_files": [
+        "licenses/zip.js_zip.js-LICENSE"
+      ],
+      "manifest": "node_modules/@zip.js/zip.js/package.json",
+      "manifest_sha256": "5aed1db8cdef94fb07c9e146e5e5c676c0c34fd9c7db25cd7d9eb37ee81028ef"
+    },
+    {
+      "name": "cross-spawn",
+      "version": "7.1.2",
+      "license": "MIT",
+      "license_files": [
+        "licenses/cross-spawn-LICENSE"
+      ],
+      "manifest": "node_modules/cross-spawn/package.json",
+      "manifest_sha256": "850ebd56954d0f17e10835c7c733e2a2d49bfa6db5ae53853994ede1cd70e7f5"
+    },
+    {
+      "name": "eventsource",
+      "version": "3.0.7",
+      "license": "MIT",
+      "license_files": [
+        "licenses/eventsource-LICENSE"
+      ],
+      "manifest": "node_modules/eventsource/package.json",
+      "manifest_sha256": "99cec0bc0f4919b5de13302b0ce28cb0dd966b316cd2c961e0e7c73f884f7524"
+    },
+    {
+      "name": "eventsource-parser",
+      "version": "3.1.0",
+      "license": "MIT",
+      "license_files": [
+        "licenses/eventsource-parser-LICENSE"
+      ],
+      "manifest": "node_modules/eventsource-parser/package.json",
+      "manifest_sha256": "dc49a3ed4248062335c63998cc4c2bc5e6cb7f2411d1c1a6dadb35d029f7e8bb"
+    },
+    {
+      "name": "isexe",
+      "version": "2.0.0",
+      "license": "ISC",
+      "license_files": [
+        "licenses/isexe-LICENSE"
+      ],
+      "manifest": "node_modules/isexe/package.json",
+      "manifest_sha256": "395c2af9abeeaafe7391974c1eacfb2a2bdeef187f21c3f5582c49e0368e59bf"
+    },
+    {
+      "name": "jose",
+      "version": "6.2.3",
+      "license": "MIT",
+      "license_files": [
+        "licenses/jose-LICENSE.md"
+      ],
+      "manifest": "node_modules/jose/package.json",
+      "manifest_sha256": "cbd17f658085419b9ee540e78e40cbe4d4f7916a51578af1d650c84d49525fdf"
+    },
+    {
+      "name": "lossless-json",
+      "version": "4.3.4",
+      "license": "MIT",
+      "license_files": [
+        "licenses/lossless-json-LICENSE.md"
+      ],
+      "manifest": "node_modules/lossless-json/package.json",
+      "manifest_sha256": "fb37d3bc31158e1df3ec7d34f3b70efab75ea3a20462915719ecbdf197f32bc8"
+    },
+    {
+      "name": "path-key",
+      "version": "3.1.1",
+      "license": "MIT",
+      "license_files": [
+        "licenses/path-key-license"
+      ],
+      "manifest": "node_modules/path-key/package.json",
+      "manifest_sha256": "25594dab72681c910d9cc919263a4daf27d77a75e0d2c26a4d958d6d6b798f86"
+    },
+    {
+      "name": "pkce-challenge",
+      "version": "5.0.1",
+      "license": "MIT",
+      "license_files": [
+        "licenses/pkce-challenge-LICENSE"
+      ],
+      "manifest": "node_modules/pkce-challenge/package.json",
+      "manifest_sha256": "74fd5b54078ebad49e15421f928d285f63926caae3220356d95a9afc6fa0e417"
+    },
+    {
+      "name": "shebang-command",
+      "version": "2.0.0",
+      "license": "MIT",
+      "license_files": [
+        "licenses/shebang-command-license"
+      ],
+      "manifest": "node_modules/shebang-command/package.json",
+      "manifest_sha256": "44de390ae5ed6c5f9758b8b9c90b93fa53977d5361731600429f1de08f4b3f30"
+    },
+    {
+      "name": "shebang-regex",
+      "version": "3.0.0",
+      "license": "MIT",
+      "license_files": [
+        "licenses/shebang-regex-license"
+      ],
+      "manifest": "node_modules/shebang-regex/package.json",
+      "manifest_sha256": "b8018c6b8cc9900dfd1ac18a54956ba34c453fdc2da5e5fe555ee8f04133a1c5"
+    },
+    {
+      "name": "stream-chain",
+      "version": "4.4.2",
+      "license": "BSD-3-Clause",
+      "license_files": [
+        "licenses/stream-chain-LICENSE"
+      ],
+      "manifest": "node_modules/stream-chain/package.json",
+      "manifest_sha256": "c623e28ab82b1376226e2713f4da72b1e1e1d222914e7bdb40233957325a91d2"
+    },
+    {
+      "name": "stream-json",
+      "version": "3.9.0",
+      "license": "BSD-3-Clause",
+      "license_files": [
+        "licenses/stream-json-LICENSE"
+      ],
+      "manifest": "node_modules/stream-json/package.json",
+      "manifest_sha256": "11dfd479fa5f463e343151e97b3aa228ed3c51909bc6e55ea929bca6eecd8307"
+    },
+    {
+      "name": "which",
+      "version": "2.0.2",
+      "license": "ISC",
+      "license_files": [
+        "licenses/which-LICENSE"
+      ],
+      "manifest": "node_modules/which/package.json",
+      "manifest_sha256": "43010039ed5e89f7186960be682b3cb5cda5ab6cdfb06cbfd4f081cf0e7b4260"
+    },
+    {
+      "name": "zod",
+      "version": "4.6.7",
+      "license": "MIT",
+      "license_files": [
+        "licenses/zod-LICENSE"
+      ],
+      "manifest": "node_modules/zod/package.json",
+      "manifest_sha256": "c2d190d9ee4e0bdb60332aaa2130a6a98d65ddb903fe1d29248b15de57832c45"
+    }
+  ],
+  "node_binary_sha256": "83b2cca216f480c369b45895c4e9aa252df1794aa829ada8d1a22ef6d6f84db1",
+  "worker_sha256": "4ecad4915b29e9a1aeb1a201b726e099ab0ba94db8801fe992fd8e2608f84d06"
+}

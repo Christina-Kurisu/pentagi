@@ -1,0 +1,18 @@
+
+ RUN  v5.1.2 /home/awkwardly/Projects/modified_source/pentagi/.s46-work/rea
+
+ ✓ |adapters| src/server/http/integratedAdmission.test.ts (24 tests) 239ms
+ ✓ |adapters| src/providers/x64dbg/X64dbgMcpConnection.test.ts (21 tests) 714ms
+   ✓ expires an unanswered read without replaying it 507ms
+ ✓ |adapters| src/providers/x64dbg/X64dbgObservationAdapter.test.ts (17 tests) 274ms
+ ✓ |adapters| src/server/createDebuggerObservationServer.test.ts (9 tests) 526ms
+ ✓ |adapters| src/providers/x64dbg/parseX64dbgObservation.test.ts (13 tests) 22ms
+ ✓ |adapters| src/main/DebuggerObservationRuntime.test.ts (14 tests) 783ms
+ ✓ |adapters| src/server/retainedEvidenceResource.test.ts (2 tests) 367ms
+   ✓ offers an advertised exact reader when the debugger resource exceeds one response 365ms
+
+ Test Files  7 passed (7)
+      Tests  100 passed (100)
+   Start at  09:10:17
+   Duration  13.70s (transform 64%, import 24%, tests 12%)
+

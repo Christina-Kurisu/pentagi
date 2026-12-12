@@ -1,0 +1,9 @@
+{
+  "profile": "debugger-semantic",
+  "fresh_apply_exit": 0,
+  "fresh_apply_output": "Applied and verified debugger-semantic source; build before using it. Application activation remains disabled.",
+  "repeat_apply_exit": 1,
+  "repeat_refused_without_writes": true,
+  "files_hashed": 10422,
+  "source_profile": "../internal/reaqual/testdata/semantic-profile.json"
+}

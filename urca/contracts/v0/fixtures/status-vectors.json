@@ -1,0 +1,74 @@
+{
+  "raw_a": {
+    "state": "PAUSED",
+    "pid": "4242",
+    "ip": "0xffff800000001000"
+  },
+  "raw_b": {
+    "halted": true,
+    "process": "4242",
+    "pc_decimal": "18446603336221200384"
+  },
+  "expected_a": {
+    "context": {
+      "project_ref": "project-a",
+      "target_ref": "target-a",
+      "execution_context_ref": "execution-a",
+      "research_session_ref": "session-a",
+      "provider_binding_ref": "binding-a",
+      "context_revision": "3",
+      "binding_revision": "2"
+    },
+    "native_identity": {
+      "verification": "unverified",
+      "process_id": "4242",
+      "process_generation": null,
+      "debugger_generation": null,
+      "artifact_sha256": null,
+      "address_space_ref": "space-a",
+      "verification_basis_ref": null
+    },
+    "state": "paused",
+    "target_present": true,
+    "instruction_pointer": "0xffff800000001000",
+    "context_validity": "unchanged",
+    "source": {
+      "realization_ref": "fixture-a",
+      "provider_ref": "provider-a",
+      "provider_version": "1.0.0",
+      "capture_kind": "supplied_fixture",
+      "adapter_version": "1.0.0"
+    }
+  },
+  "expected_b": {
+    "context": {
+      "project_ref": "project-a",
+      "target_ref": "target-a",
+      "execution_context_ref": "execution-a",
+      "research_session_ref": "session-a",
+      "provider_binding_ref": "binding-a",
+      "context_revision": "3",
+      "binding_revision": "2"
+    },
+    "native_identity": {
+      "verification": "unverified",
+      "process_id": "4242",
+      "process_generation": null,
+      "debugger_generation": null,
+      "artifact_sha256": null,
+      "address_space_ref": "space-a",
+      "verification_basis_ref": null
+    },
+    "state": "paused",
+    "target_present": true,
+    "instruction_pointer": "0xffff800000001000",
+    "context_validity": "unchanged",
+    "source": {
+      "realization_ref": "fixture-b",
+      "provider_ref": "provider-b",
+      "provider_version": "1.0.0",
+      "capture_kind": "supplied_fixture",
+      "adapter_version": "1.0.0"
+    }
+  }
+}

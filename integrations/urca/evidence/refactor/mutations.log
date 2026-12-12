@@ -1,0 +1,8 @@
+Detected: request validation
+Detected: schema selection
+Detected: schema ownership
+Detected: capability identity
+Detected: intent conflict
+Detected: dispatch fence
+Detected: retention outcome
+Detected: intent identity

@@ -1,0 +1,241 @@
+{
+  "scope": "Stage 4 controlled Linux host-real/downstream-mock audit",
+  "recorded_at_utc": "2026-12-09T02:53:49.375241+00:00",
+  "status": "four_confirmed_findings_fixed_at_qualified_scope",
+  "findings": [
+    {
+      "id": "A1",
+      "severity": "P1",
+      "status": "fixed",
+      "boundary": "complete, consistent parent/source observations"
+    },
+    {
+      "id": "A2",
+      "severity": "P1",
+      "status": "fixed",
+      "boundary": "exact numeric and duplicate-free bounded record JSON"
+    },
+    {
+      "id": "A3",
+      "severity": "P1",
+      "status": "fixed",
+      "boundary": "pinned schema/budget preparation, readiness and direct invocation"
+    },
+    {
+      "id": "A4",
+      "severity": "P1",
+      "status": "fixed",
+      "boundary": "opened checkpoint descriptor privacy and identity before reading"
+    }
+  ],
+  "source_sha256": {
+    "backend/pkg/mcp/qualification.go": "9bfc6f66945e46e030b48ecf6cb76220482d4231d39463cbebe3ff18bb54dda2",
+    "backend/pkg/mcp/operator.go": "66a848a98cfa4ede165dec3d698a47d245a379b121bd4244a7741f0d7672fd9e",
+    "backend/pkg/mcp/invocation.go": "c1a5fabcaccad425285ba9994a9a91c1595309d00e36514dd3a7f8355158d4c0",
+    "backend/pkg/mcp/fixtures_test.go": "7abb7a7e48f9f1ebcd1a707db533147c49da8610d9256ef28470a5626b848842",
+    "backend/pkg/mcp/operator_linux_test.go": "748bd6072f316183c105c5b7eb14a8cfc8cd0601c45535cc2cb705319ab5610a",
+    "backend/pkg/mcp/invocation_linux_test.go": "dcaa353420adfde523bc2f3dec2319a3e913f030e5e7d7ec569ae8232027dc16",
+    "backend/pkg/providers/mcp_rea.go": "9a63f256b467728756060134b2975082abd02b4beb554f7e62c06bf3356a0369",
+    "backend/pkg/providers/mcp_rea_test.go": "2786d540400837bb0dc3d01374af2bc0a6e6c16f62664863c83738e123c7785d",
+    "backend/pkg/providers/testdata/mcp_rea.json": "8fde51ba39f9eedeab890186b5fee09c34d61ee45f10df6dbdb664117fecbe1b",
+    "backend/internal/reaqual/profile.go": "caf345d7b56010f45754ec9dbb80767ff37f4fe01143479ead5e66442b28a940",
+    "backend/internal/reaqual/profile_linux_test.go": "462444856900a3954a927c2fecaa83b47771fb15e1c0228be238e475a312c6c7",
+    "backend/internal/reaqual/testdata/audit-profile.json": "e2e07cf6b1cb554dcf18b5d6e1ca5d880d73b8dea060d8d47593fe582ab3a930",
+    "backend/internal/reaqual/testdata/lifecycle-profile.json": "b6053db146b88c2e17a9b432c03451130883017af415acae37f0a92ad1820643",
+    "integrations/rea/apply.py": "b1027c72dd413f2ca264f34165f0d4d8fc7fab23bfa1560dd820939e51b32bcf",
+    "integrations/rea/audit-v1.patch": "5022ca758f4c4d19b49ad0cc1e470c6d679723c26cb64728315a211d28c680d1",
+    "integrations/rea/workflow/prepare.py": "943a5bb9d9b1ef2af638295f8dd6ba5283f49b18fa79e156d2dc9c3c1597fe90",
+    "integrations/rea/workflow/pentagiWorkflow.test.ts": "ec0f608e15bc6057141e426315cdcb92940f1e834d992a2b3b0a708de0c42320",
+    "INTEGRATION_ARCHITECTURE.md": "c33c6d391831af120e16775608be4b1d6ea8cbaf39a5af0746fc0314dd906092",
+    "IMPLEMENTATION_PLAN.md": "fa8c9699af55a7d481fd7d7789e938e04e3f91c202079de03d6132158d3e4e4b",
+    "PROJECT_GUIDE.md": "3795da668149eef2030502f3b5024ec1a979f8b2735e41872ec0ab91717294f8",
+    "integrations/rea/README.md": "8aa22bbe68c4e3131352b2a6022bb0730a51a9ed9f239a4319ad0da21f5e3d69",
+    "backend/docs/mcp-rea-workflow.md": "7559ca49898852a6035703d3c054ff59052143b2ce3ea2a318cbd308e3c31121",
+    "backend/docs/mcp-rea-lifecycle.md": "5faa87d8893509858c9e28d31559cb36ddbaace219b34832f9e505562ad43174",
+    "backend/docs/mcp-stage4-audit.md": "df164e3f80a18689a0953f534fe76c7f82a79cbb7aa7524beeb87bf587e90516"
+  },
+  "rea": {
+    "commit": "e77c419922491173d9566151d8a949d2f3a12a97",
+    "version": "7.0.0",
+    "profile": "debugger-audit",
+    "revision": "e77c419922491173d9566151d8a949d2f3a12a97 + fixed-owner-v1 + x64dbg-observation-v1 + debugger-semantic-v1 + debugger-lifecycle-v1 + debugger-audit-v1",
+    "source_tree": {
+      "roots": [
+        "bridge",
+        "native",
+        "scripts",
+        "src",
+        "tests/fixtures/x64dbg"
+      ],
+      "files": 6515,
+      "bytes": 61422270,
+      "sha256": "4b22fb3d718ba01654de4162e39fb62eea07bfa00399d226914fb36452d4afd9"
+    },
+    "frozen_previous_profiles_changed": false,
+    "sibling_changed": false,
+    "toolchains": "backend/docs/mcp-rea-lifecycle-toolchains.json"
+  },
+  "go": [
+    {
+      "tests": 532,
+      "subtests": 2206,
+      "packages": [
+        "pentagi/pkg/mcp/disclosure",
+        "pentagi/pkg/mcp",
+        "pentagi/pkg/providers",
+        "pentagi/internal/reaqual",
+        "pentagi/pkg/tools",
+        "pentagi/pkg/controller"
+      ],
+      "skipped": [
+        {
+          "package": "pentagi/pkg/tools",
+          "test": "TestTools_Prepare_SyncsTheFilesARealSandboxLacks"
+        }
+      ],
+      "failures": [],
+      "path": "backend/docs/mcp-stage4-audit-go-tests.jsonl"
+    },
+    {
+      "tests": 9,
+      "subtests": 67,
+      "packages": [
+        "pentagi/pkg/mcp",
+        "pentagi/internal/reaqual",
+        "pentagi/pkg/providers"
+      ],
+      "skipped": [],
+      "failures": [],
+      "path": "backend/docs/mcp-stage4-audit-final-go-tests.jsonl"
+    },
+    {
+      "tests": 1,
+      "subtests": 36,
+      "packages": [
+        "pentagi/pkg/providers"
+      ],
+      "skipped": [],
+      "failures": [],
+      "path": "backend/docs/mcp-stage4-audit-script-tests.jsonl"
+    },
+    {
+      "path": "backend/docs/mcp-stage4-audit-rest-tests.jsonl",
+      "packages": [
+        "pentagi/pkg/server/services"
+      ],
+      "tests": 3,
+      "subtests": 16,
+      "failures": [],
+      "skipped": []
+    }
+  ],
+  "validation_timing": "The final focused race/proof controls cover fixture refinements and the final audited source commitment after the broad six-package regression run.",
+  "native": {
+    "source_tests": 113,
+    "source_files": 9,
+    "compiled_tests": 10,
+    "compiled_files": 3,
+    "standalone_default_json_reader_tests": 3,
+    "build": "passed: 3 tasks",
+    "check_fast": "passed: types, lint, architecture guards across 3530 source files",
+    "schema_or_database_codegen": "not needed; no model-tool/GraphQL/REST DTO/database schema changes"
+  },
+  "ui": "unchanged; no new browser qualification claim",
+  "workflow_scenarios": [
+    {
+      "scenario": "normal",
+      "path": "backend/docs/mcp-stage4-audit-normal.json",
+      "status": "observed_unverified",
+      "native_readiness": "unverified"
+    },
+    {
+      "scenario": "status",
+      "path": "backend/docs/mcp-stage4-audit-status.json",
+      "status": "observed_unverified",
+      "native_readiness": "unverified"
+    },
+    {
+      "scenario": "partial",
+      "path": "backend/docs/mcp-stage4-audit-partial.json",
+      "status": "partial_or_changed",
+      "native_readiness": "unverified"
+    },
+    {
+      "scenario": "changed",
+      "path": "backend/docs/mcp-stage4-audit-changed.json",
+      "status": "partial_or_changed",
+      "native_readiness": "unverified"
+    },
+    {
+      "scenario": "blocked",
+      "path": "backend/docs/mcp-stage4-audit-blocked.json",
+      "status": "partial_or_changed",
+      "native_readiness": "unverified"
+    },
+    {
+      "scenario": "tool_error",
+      "path": "backend/docs/mcp-stage4-audit-tool_error.json",
+      "status": "tool_error",
+      "native_readiness": "unverified"
+    },
+    {
+      "scenario": "disconnected",
+      "path": "backend/docs/mcp-stage4-audit-disconnected.json",
+      "status": "tool_error",
+      "native_readiness": "unverified"
+    },
+    {
+      "scenario": "cancelled",
+      "path": "backend/docs/mcp-stage4-audit-cancelled.json",
+      "status": null,
+      "native_readiness": "unverified"
+    }
+  ],
+  "faults": {
+    "selected": 12,
+    "detected": 12,
+    "positive_controls": 8,
+    "sequential": true,
+    "seconds_per_family": 60,
+    "resident_bytes_per_family": 1073741824,
+    "peak_family_rss_bytes": 918433792,
+    "maximum_seconds": 27.772,
+    "working_source_unchanged": true,
+    "manifest": "backend/docs/mcp-stage4-audit-mutations.json"
+  },
+  "go_vet": "passed",
+  "reproduction": "backend/docs/mcp-stage4-audit-reproduction.json",
+  "limitations": [
+    "Native Evidence IDs and structural source context checked; independent Go implementation of native hashing remains unqualified.",
+    "Native identity/generations, real Windows/x64dbg/plugin versions and artifact attestation remain Stage 5 gates.",
+    "The live controller workflow uses context-aware database doubles and an authored downstream mock.",
+    "One existing Docker-dependent sandbox test skipped; live Docker/PostgreSQL/deployment/external LLM qualification is not claimed.",
+    "Model/result/checkpoint durability bounds remain explicit; no native exactly-once or confirmed remote cancellation claim."
+  ],
+  "next": "Stage 5 / M05 real Windows/plugin/fixture capability manifest",
+  "artifact_sha256": {
+    "backend/docs/mcp-stage4-audit-blocked.json": "a88219ccbc4dd688aa9dde8cb486e515e80ea859c468013a3c735dc01d2a3561",
+    "backend/docs/mcp-stage4-audit-build.log": "de3f8a6bdd9971e13119db90b08b8a39f0c419348a2e30afa34aa3677b3ce839",
+    "backend/docs/mcp-stage4-audit-cancelled.json": "d58ffba1a0e10812eaa5f28d6e2153ba18128dd0cad979c210b97b182f108754",
+    "backend/docs/mcp-stage4-audit-changed.json": "cb1b4dfbb1a9cdb3e174113437707e320dc1d556a8805fa75f022fe538143932",
+    "backend/docs/mcp-stage4-audit-check-fast.log": "158d057322d06d5bb44e717b27b794d2a39fbc47cde504e05e58a5699ee33cb6",
+    "backend/docs/mcp-stage4-audit-compiled-tests.log": "cb32ac77b8ec52283267baf9309350a71fbbb7cb5678f8d76d46effbb7cbf818",
+    "backend/docs/mcp-stage4-audit-disconnected.json": "b5b8360ca8851e2f78816904605cae7acdecd0a8ac098292012de68e2f7f6a45",
+    "backend/docs/mcp-stage4-audit-final-go-tests.jsonl": "d81c74ee307025346a529c7282866d40852cbb5eb2ed759f41ae62a4498894ea",
+    "backend/docs/mcp-stage4-audit-go-tests.jsonl": "ff05edc44db8fe8115dc3929e13f49b43f509badbf962a7d56adcb406627ff90",
+    "backend/docs/mcp-stage4-audit-go-vet.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/docs/mcp-stage4-audit-json-tests.log": "d0d8eef6f2cb8d7fb2296ec0f956dcf8e1400e3b1bfcc2923f96a26615c21402",
+    "backend/docs/mcp-stage4-audit-mutation-runner.py": "77fa46e388ee9c22c39c2d732d549eb3c5d4b9a27f865b88077d6aec7ddf8d76",
+    "backend/docs/mcp-stage4-audit-mutation-tests.jsonl": "eb33bab6faf139ede3346ef3fe31f55bd3401ce50a38a745caccb51437d216b5",
+    "backend/docs/mcp-stage4-audit-mutations.json": "abe8d24a23df404b4633a4646ddf3dc17c5e75d301170a67cb6057230ed38489",
+    "backend/docs/mcp-stage4-audit-native-tests.log": "fc0ec4ff9550cc4294c0984c10ab5255320e636960eb2b4a9b0c75b338f3cec0",
+    "backend/docs/mcp-stage4-audit-normal.json": "fda5d3e1165a2c0734cb8ee847bc4736ad602a9801f4a744f153f0170d22f9c0",
+    "backend/docs/mcp-stage4-audit-partial.json": "2aaf805ac9e3dad15378777f6958ce69e8062380d399363843982eb9ca0efadc",
+    "backend/docs/mcp-stage4-audit-reproduction.json": "33061af540ad41e5ea08185fd13349f95fc338101c0b995ab75fa5802e5d5c9b",
+    "backend/docs/mcp-stage4-audit-script-tests.jsonl": "fd586983291d162d1dec33721b5293e08854963fa83f1c5f1399cccdd7ad1040",
+    "backend/docs/mcp-stage4-audit-status.json": "f3bf32f7806d6897e7baae5ca012b4f93391ea6fd8cb4bb6741dc6293da6d45a",
+    "backend/docs/mcp-stage4-audit-tool_error.json": "3cf2b271ec10507786374f24fd5016e4bc416baeac13fccfd8f4df6c89cc16bb",
+    "backend/docs/mcp-stage4-audit.md": "df164e3f80a18689a0953f534fe76c7f82a79cbb7aa7524beeb87bf587e90516",
+    "backend/docs/mcp-stage4-audit-rest-tests.jsonl": "68b4b16854c935e477d0f6a55a176ba0d65635debf719264948be2a09e9fc3b5"
+  }
+}

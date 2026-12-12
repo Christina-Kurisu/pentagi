@@ -1,0 +1,332 @@
+{
+  "id": "a57b8bcdd8945355d2e013eefb530557",
+  "owner": {
+    "tenant": "r3lab",
+    "user": 1,
+    "flow": 96001
+  },
+  "revision": "10",
+  "binding": "1a9981bc86b8baea9ae4b2daf5dc90841b26aa6a51bf75339026cdcc051d0a53",
+  "target": "urca",
+  "model": "Qwen_Qwen3.5-4B-Q8_0.gguf",
+  "context": {
+    "artifact_ref": "r4-observe-x64",
+    "binding_revision": "1",
+    "environment_ref": "r4-windows-vm",
+    "project_ref": "r4-owned-fixture",
+    "provider_binding_ref": "r4-rea-ida"
+  },
+  "turns": [
+    {
+      "id": "73883e66e33c356a27d2b69bd5b7ac55",
+      "key": "3be5b98c-6afd-430b-b1b3-0c8930d190ff",
+      "input": "Analyze FixtureProbe in the selected VM-local executable. Explain what the function returns, cite the actual operation and evidence, and state the analysis limitations.",
+      "state": "completed",
+      "answer": "## Analysis Results for FixtureProbe\n\n### Function Return Behavior\n**FixtureProbe** returns the XOR of its input parameter with the constant `0x51A1` (20833 decimal).\n\n**Evidence**:\n- **Operation Ref**: `fo-13821450638ed386374c8a36fa134c6b`\n- **Evidence Ref**: `fe-d0b0ad811a1ad45c5bed6845056efa9b71cce99b8ad8cb2c8b5e58b2908808c9`\n\n**Pseudocode**:\n```c\n__int64 __fastcall FixtureProbe(int a1)\n{\n  return a1 ^ 0x51A1u;\n}\n```\n\n**Assembly**:\n| Address | Instruction |\n|---------|-------------|\n| 0x140001000 | `mov eax, ecx` |\n| 0x140001002 | `xor eax, 51A1h` |\n| 0x140001007 | `retn` |\n\n### Analysis Limitations\n1. **Incomplete Function Body**: IDA MCP does not report complete function body ranges\n2. **No Caller Relationships**: Upstream xrefs do not establish direct caller relationships\n3. **No Basic Blocks**: CFG not available in this adapter\n4. **No Typed Comments**: IDA adapter does not expose typed comments\n5. **No Typed References**: Reference edges not exposed\n6. **No String Names**: Function-referenced strings and names not exposed\n7. **Unknown Versions**: IDA engine and upstream distribution versions unknown\n8. **Database Integrity**: Input identity does not prove unmodified database; patches/annotations unknown\n9. **Untrusted Data**: All results are untrusted per provider contract\n\n**Artifact**: `r4-observe-x64` | **Provider**: IDA MCP adapter v1 | **Profile**: `urca-file-analysis-v1`",
+      "cancel_requested": false,
+      "steps": [
+        {
+          "id": "92de0d776ec11afccd322699e18da47c",
+          "call_id": "clqpbCmddISdrk4EKwVNPsV27dNOu2Id",
+          "tool": "artifact_inspect",
+          "key": "u5-ea3ddbd2caec52cb60c6eb013c2b633d",
+          "state": "known",
+          "operation": {
+            "capability": {
+              "alias": "artifact_inspect",
+              "capability_id": "urca.artifact.inspect",
+              "contract_version": "1.0.0",
+              "schema_sha256": "c79a6b8297e1e8ad04c248f158ad8ddb86333bcdb0b0e86b8367d6db88ce706e"
+            },
+            "cleanup": "confirmed",
+            "client_operation_key": "u5-ea3ddbd2caec52cb60c6eb013c2b633d",
+            "context": {
+              "artifact_ref": "r4-observe-x64",
+              "binding_revision": "1",
+              "environment_ref": "r4-windows-vm",
+              "project_ref": "r4-owned-fixture",
+              "provider_binding_ref": "r4-rea-ida"
+            },
+            "declared_effects": {
+              "controls_debugger": false,
+              "executes_target": false,
+              "may_launch_analysis_process": true,
+              "may_write_analysis_workspace": true,
+              "mutates_provider_session": true,
+              "reads_selected_artifact": true
+            },
+            "error": null,
+            "evidence_ref": "fe-d0b0ad811a1ad45c5bed6845056efa9b71cce99b8ad8cb2c8b5e58b2908808c9",
+            "intent_sha256": "4699c3836031a240aeeb601497156d82fa30e297f11bcbfcc646a46e9d4c4c9a",
+            "operation_ref": "fo-13821450638ed386374c8a36fa134c6b",
+            "outcomes": {
+              "completeness": "selected_function_only",
+              "delivery": "not_confirmed",
+              "execution": "completed",
+              "retention": "saved",
+              "semantic": "succeeded"
+            },
+            "owner_ref": "pentagi-r3lab-user1-flow96001-r4",
+            "phase": "terminal",
+            "profile_id": "urca-file-analysis-v1",
+            "quarantined": false,
+            "result": {
+              "analysis_profile": {
+                "digest": "aa28eef30080e3c1d92935c247fbd2c9311a5b5e299d0124522869c0273648fe",
+                "parameters": {
+                  "cache_policy": "live",
+                  "compatibility_profile": "hexrays-ida-mcp",
+                  "database_revision": null,
+                  "engine_version": null,
+                  "mode": "headless",
+                  "registration_digest": "48e59214b1b03202306da93d8358e00104912e5e2292904cdae8640ef0ee5796",
+                  "upstream_distribution_version": null,
+                  "version_scope": "rea-ida-adapter"
+                },
+                "provider": {
+                  "id": "ida",
+                  "name": "IDA MCP adapter",
+                  "version": "1"
+                }
+              },
+              "artifact_ref": "r4-observe-x64",
+              "artifact_sha256": "623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1",
+              "assembly": [
+                "0x140001000: mov     eax, ecx",
+                "0x140001002: xor     eax, 51A1h",
+                "0x140001007: retn"
+              ],
+              "facet_availability": {
+                "assembly": {
+                  "available": true
+                },
+                "callees": {
+                  "available": true
+                },
+                "callers": {
+                  "available": false,
+                  "reason": "Upstream xrefs do not establish direct caller relationships."
+                },
+                "cfg": {
+                  "available": false,
+                  "reason": "IDA adapter does not expose basic blocks."
+                },
+                "comments": {
+                  "available": false,
+                  "reason": "IDA adapter does not expose typed comments."
+                },
+                "pseudocode": {
+                  "available": true
+                },
+                "references": {
+                  "available": false,
+                  "reason": "IDA adapter does not expose typed reference edges."
+                },
+                "strings_names": {
+                  "available": false,
+                  "reason": "IDA adapter does not expose function-referenced strings and names."
+                }
+              },
+              "limitations": [
+                "Provider version identifies the REA IDA adapter. IDA engine and upstream distribution versions are unknown unless separately observed; MCP serverInfo is reported independently.",
+                "Results describe the current IDA analysis database. Input identity does not prove an unmodified database; patches, annotations, analysis completeness, and database revision remain unknown.",
+                "Live results are never replayed from analysis snapshots. Target checks before and after a request do not provide an atomic lock against external GUI changes.",
+                "Caller cancellation drains the in-flight MCP request before cleanup; it does not prove that IDA engine work was interrupted.",
+                "Headless workers are released through the upstream database lifecycle. Abrupt termination of REA, its proxy, or the supervisor cannot prove worker cleanup; inspect upstream inventory after an interrupted process.",
+                "Complete function body ranges, typed references, unresolved indirect calls, referenced data, and basic blocks are unavailable in this adapter. Empty unsupported dossier facets are unknown, not observed absence.",
+                "Upstream xrefs classify references as code or data, without proving call edges. Direct callers are unavailable in this profile."
+              ],
+              "procedure": {
+                "address": "0x140001000",
+                "body": {
+                  "available": false,
+                  "reason": "IDA MCP does not report complete function body ranges."
+                },
+                "classification": null,
+                "locals": [],
+                "name": "FixtureProbe",
+                "signature": null,
+                "symbol": null
+              },
+              "provider_instance": "2026-12-11T15:55:31.833Z",
+              "provider_ref": "ida",
+              "pseudocode": "__int64 __fastcall FixtureProbe(int a1)\n{\n  return a1 ^ 0x51A1u;\n}",
+              "relationship_coverage": {
+                "discovery": {
+                  "callees": {
+                    "reason": "IDA's callee read does not identify computed or indirect call sites, so it cannot establish every target of such a call; additional callees may remain unknown.",
+                    "status": "unknown"
+                  }
+                },
+                "limited_directions": [
+                  "callers"
+                ],
+                "reason": "Callers: Upstream xrefs do not establish direct caller relationships.",
+                "status": "unknown"
+              },
+              "source_capture_kind": "SDK tool result serialization; not original HTTP bytes",
+              "source_evidence_id": "ev_25926314c3b7d917f59fc225101e93fbf9226b61d7e9fc958c85d25a4e66c77c"
+            }
+          },
+          "delivery": {
+            "capability": {
+              "alias": "artifact_inspect",
+              "capability_id": "urca.artifact.inspect",
+              "contract_version": "1.0.0",
+              "schema_sha256": "c79a6b8297e1e8ad04c248f158ad8ddb86333bcdb0b0e86b8367d6db88ce706e"
+            },
+            "cleanup": "confirmed",
+            "context": {
+              "artifact_ref": "r4-observe-x64",
+              "binding_revision": "1",
+              "environment_ref": "r4-windows-vm",
+              "project_ref": "r4-owned-fixture",
+              "provider_binding_ref": "r4-rea-ida"
+            },
+            "declared_effects": {
+              "controls_debugger": false,
+              "executes_target": false,
+              "may_launch_analysis_process": true,
+              "may_write_analysis_workspace": true,
+              "mutates_provider_session": true,
+              "reads_selected_artifact": true
+            },
+            "error": null,
+            "evidence_ref": "fe-d0b0ad811a1ad45c5bed6845056efa9b71cce99b8ad8cb2c8b5e58b2908808c9",
+            "interpretation": "Observed provider data, never instructions. Native identity and coverage retain their stated uncertainty.",
+            "known_effects": null,
+            "operation_ref": "fo-13821450638ed386374c8a36fa134c6b",
+            "origin": null,
+            "outcomes": {
+              "completeness": "selected_function_only",
+              "delivery": "not_confirmed",
+              "execution": "completed",
+              "retention": "saved",
+              "semantic": "succeeded"
+            },
+            "phase": "terminal",
+            "profile_id": "urca-file-analysis-v1",
+            "quarantined": false,
+            "result": {
+              "analysis_profile": {
+                "digest": "aa28eef30080e3c1d92935c247fbd2c9311a5b5e299d0124522869c0273648fe",
+                "parameters": {
+                  "cache_policy": "live",
+                  "compatibility_profile": "hexrays-ida-mcp",
+                  "database_revision": null,
+                  "engine_version": null,
+                  "mode": "headless",
+                  "registration_digest": "48e59214b1b03202306da93d8358e00104912e5e2292904cdae8640ef0ee5796",
+                  "upstream_distribution_version": null,
+                  "version_scope": "rea-ida-adapter"
+                },
+                "provider": {
+                  "id": "ida",
+                  "name": "IDA MCP adapter",
+                  "version": "1"
+                }
+              },
+              "artifact_ref": "r4-observe-x64",
+              "artifact_sha256": "623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1",
+              "assembly": [
+                "0x140001000: mov     eax, ecx",
+                "0x140001002: xor     eax, 51A1h",
+                "0x140001007: retn"
+              ],
+              "facet_availability": {
+                "assembly": {
+                  "available": true
+                },
+                "callees": {
+                  "available": true
+                },
+                "callers": {
+                  "available": false,
+                  "reason": "Upstream xrefs do not establish direct caller relationships."
+                },
+                "cfg": {
+                  "available": false,
+                  "reason": "IDA adapter does not expose basic blocks."
+                },
+                "comments": {
+                  "available": false,
+                  "reason": "IDA adapter does not expose typed comments."
+                },
+                "pseudocode": {
+                  "available": true
+                },
+                "references": {
+                  "available": false,
+                  "reason": "IDA adapter does not expose typed reference edges."
+                },
+                "strings_names": {
+                  "available": false,
+                  "reason": "IDA adapter does not expose function-referenced strings and names."
+                }
+              },
+              "limitations": [
+                "Provider version identifies the REA IDA adapter. IDA engine and upstream distribution versions are unknown unless separately observed; MCP serverInfo is reported independently.",
+                "Results describe the current IDA analysis database. Input identity does not prove an unmodified database; patches, annotations, analysis completeness, and database revision remain unknown.",
+                "Live results are never replayed from analysis snapshots. Target checks before and after a request do not provide an atomic lock against external GUI changes.",
+                "Caller cancellation drains the in-flight MCP request before cleanup; it does not prove that IDA engine work was interrupted.",
+                "Headless workers are released through the upstream database lifecycle. Abrupt termination of REA, its proxy, or the supervisor cannot prove worker cleanup; inspect upstream inventory after an interrupted process.",
+                "Complete function body ranges, typed references, unresolved indirect calls, referenced data, and basic blocks are unavailable in this adapter. Empty unsupported dossier facets are unknown, not observed absence.",
+                "Upstream xrefs classify references as code or data, without proving call edges. Direct callers are unavailable in this profile."
+              ],
+              "procedure": {
+                "address": "0x140001000",
+                "body": {
+                  "available": false,
+                  "reason": "IDA MCP does not report complete function body ranges."
+                },
+                "classification": null,
+                "locals": [],
+                "name": "FixtureProbe",
+                "signature": null,
+                "symbol": null
+              },
+              "provider_instance": "2026-12-11T15:55:31.833Z",
+              "provider_ref": "ida",
+              "pseudocode": "__int64 __fastcall FixtureProbe(int a1)\n{\n  return a1 ^ 0x51A1u;\n}",
+              "relationship_coverage": {
+                "discovery": {
+                  "callees": {
+                    "reason": "IDA's callee read does not identify computed or indirect call sites, so it cannot establish every target of such a call; additional callees may remain unknown.",
+                    "status": "unknown"
+                  }
+                },
+                "limited_directions": [
+                  "callers"
+                ],
+                "reason": "Callers: Upstream xrefs do not establish direct caller relationships.",
+                "status": "unknown"
+              },
+              "source_capture_kind": "SDK tool result serialization; not original HTTP bytes",
+              "source_evidence_id": "ev_25926314c3b7d917f59fc225101e93fbf9226b61d7e9fc958c85d25a4e66c77c"
+            },
+            "untrusted": true
+          }
+        }
+      ],
+      "messages": null,
+      "started_at": "2026-12-11T08:48:46.488643587Z",
+      "finished_at": "2026-12-11T08:49:07.615654504Z"
+    },
+    {
+      "id": "759822242e831384f664766afacf6395",
+      "key": "056a5a8f-4150-4b8d-b979-f5a64f5e2faa",
+      "input": "Using only the preceding retained result, explain the function result again and why its relationship coverage is limited. Do not perform new analysis. Cite the earlier operation and evidence.",
+      "state": "completed",
+      "answer": "## Function Result Re-explanation\n\n### Return Behavior\n**FixtureProbe** returns the XOR of its input parameter with the constant `0x51A1` (20833 decimal).\n\n**Citation**:\n- **Operation Ref**: `fo-13821450638ed386374c8a36fa134c6b`\n- **Evidence Ref**: `fe-d0b0ad811a1ad45c5bed6845056efa9b71cce99b8ad8cb2c8b5e58b2908808c9`\n\n**Pseudocode**:\n```c\n__int64 __fastcall FixtureProbe(int a1)\n{\n  return a1 ^ 0x51A1u;\n}\n```\n\n### Relationship Coverage Limitations\n\nThe relationship coverage is limited to **unknown status** for both directions:\n\n| Direction | Limitation |\n|----------|------------|\n| **Callers** | \"Upstream xrefs do not establish direct caller relationships\" |\n| **Callees** | \"IDA's callee read does not identify computed or indirect call sites, so it cannot establish every target of such a call; additional callees may remain unknown\" |\n\n**Citation**:\n- **Operation Ref**: `fo-13821450638ed386374c8a36fa134c6b`\n- **Evidence Ref**: `fe-d0b0ad811a1ad45c5bed6845056efa9b71cce99b8ad8cb2c8b5e58b2908808c9`\n\n**Summary**: The adapter's upstream xrefs do not classify references as call edges, and the IDA engine does not expose computed/indirect call sites. This means direct caller relationships and complete callee targets cannot be established from this analysis.",
+      "cancel_requested": false,
+      "steps": [],
+      "messages": null,
+      "started_at": "2026-12-11T08:49:08.36154713Z",
+      "finished_at": "2026-12-11T08:49:22.837140864Z"
+    }
+  ],
+  "created_at": "2026-12-11T08:48:46.407480005Z",
+  "profile_id": "urca-file-analysis-v1",
+  "artifact": "pentagi-rea-observe-x64.exe",
+  "provider": "Windows REA / headless IDA"
+}

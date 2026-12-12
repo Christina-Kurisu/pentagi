@@ -1,0 +1,6 @@
+--- FAIL: TestClient_Observe_ChecksCanonicalIdentityAndPreservesOperation (0.39s)
+    --- FAIL: TestClient_Observe_ChecksCanonicalIdentityAndPreservesOperation/changed_schema (0.12s)
+        client_test.go:84: changed profile accepted
+FAIL
+FAIL	pentagi/pkg/urca	0.404s
+FAIL

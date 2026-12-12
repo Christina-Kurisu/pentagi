@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "inherited_commitments": 1753,
+  "protected_files": 43,
+  "scope": "all entry bytes unchanged; predecessor verifier separately checks ownership commitments"
+}

@@ -1,0 +1,7 @@
+--- FAIL: TestFixture_Handle_PreservesOperationContinuity (0.12s)
+    fixture_test.go:176: duplicate identity: map[admitted_grant_revision:1 attempt_ref:op-0002-attempt-1 cancellation_requested:false client_key:normal context_revision:1 deadline_utc:2026-12-10T04:04:35.809737717Z duplicate:false effects:confirmed evidence_ref:evidence-op-0002 evidence_sha256:580eb5748ef6cb98246756437d1b743ddb6a9ea53b79f26c93a5573eaf589042 execution:completed intent_sha256:6283ffe7acd15e4e996eb843f78c514778807e560a7049affe790dcfc8d8f9e2 native_stop:unverified operation_ref:op-0002 principal:alice project_ref:project-a provider_counter:2 research_session_ref:research-a response_delivery:prepared retention:retained semantic:success state:terminal]
+--- FAIL: TestFixture_Handle_PreservesPendingAndCancellationOutcomes (5.56s)
+    fixture_test.go:302: authority before dispatch: map[admitted_grant_revision:1 attempt_ref:op-0003-attempt-1 cancellation_requested:false client_key:grant-race code:deadline_before_dispatch context_revision:1 deadline_utc:2026-12-10T04:04:36.099864072Z duplicate:false effects:none execution:not_started intent_sha256:6283ffe7acd15e4e996eb843f78c514778807e560a7049affe790dcfc8d8f9e2 native_stop:unverified operation_ref:op-0003 principal:alice project_ref:project-a research_session_ref:research-a response_delivery:prepared retention:not_applicable semantic:cancelled state:terminal]
+FAIL
+FAIL	pentagi-urca-continuity-probe	5.692s
+FAIL

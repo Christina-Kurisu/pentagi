@@ -1,0 +1,78 @@
+{
+  "attempt_ref": "8f066d36d3c9c5d968380af1809750c7",
+  "cancel_requested": false,
+  "capability": {
+    "alias": "runtime_status_observe",
+    "capability_id": "urca.runtime.status",
+    "contract_version": "0.1.0",
+    "schema_sha256": "e770a149f05441a89b2229a019dc85f94513c4fe25081a35c7ca27139b53bdeb"
+  },
+  "client_operation_key": "u4-0",
+  "context": {
+    "binding_revision": "2",
+    "context_revision": "3",
+    "execution_context_ref": "execution-a",
+    "project_ref": "project-a",
+    "provider_binding_ref": "binding-a",
+    "research_session_ref": "session-a",
+    "target_ref": "target-a"
+  },
+  "coordination_domain_ref": "coordination-unknown",
+  "declared_effects": {
+    "access_provider_transport": true,
+    "mutate_provider_state_possible": true,
+    "observe_target": true,
+    "read_retained_evidence": true,
+    "write_research_records": true
+  },
+  "error": null,
+  "evidence_ref": "3f4a9a32a2f8557c7edc103ba4ce2308",
+  "known_effects": "occurred",
+  "operation_ref": "d9dcbc4c1e0dcc700707e91d10626396",
+  "origin": {
+    "issuer": "urn:urca:authority:installation-a",
+    "subject": "principal-a"
+  },
+  "outcomes": {
+    "completeness": "partial",
+    "delivery": "not_confirmed",
+    "execution": "completed",
+    "retention": "retained",
+    "semantic": "available"
+  },
+  "phase": "terminal",
+  "project_ref": "project-a",
+  "quarantined": false,
+  "resource_ref": "resource-a",
+  "result": {
+    "context": {
+      "binding_revision": "2",
+      "context_revision": "3",
+      "execution_context_ref": "execution-a",
+      "project_ref": "project-a",
+      "provider_binding_ref": "binding-a",
+      "research_session_ref": "session-a",
+      "target_ref": "target-a"
+    },
+    "context_validity": "changed",
+    "instruction_pointer": null,
+    "native_identity": {
+      "address_space_ref": "space-a",
+      "artifact_sha256": null,
+      "debugger_generation": null,
+      "process_generation": null,
+      "process_id": null,
+      "verification": "unverified",
+      "verification_basis_ref": null
+    },
+    "source": {
+      "adapter_version": "1.0.0",
+      "capture_kind": "provider_wire",
+      "provider_ref": "rea-x64dbg",
+      "provider_version": "7.0.0",
+      "realization_ref": "rea-lab-v1"
+    },
+    "state": "no_target",
+    "target_present": false
+  }
+}

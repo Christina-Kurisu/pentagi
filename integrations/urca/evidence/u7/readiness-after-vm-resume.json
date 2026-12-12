@@ -1,0 +1,19 @@
+{
+  "mcp_initialized": true,
+  "server": {
+    "name": "x64dbg-MCP Server",
+    "version": "1.9"
+  },
+  "protocol": "2024-11-05",
+  "selected_pid": "1888",
+  "state": "paused",
+  "benign_fixture_module_present": true,
+  "native_identity": "unverified",
+  "preflight_observation_tools": [
+    "GetDebugState",
+    "ListModules"
+  ],
+  "native_control_attempted": false,
+  "operator_report": "The VM had been paused and is now resumed",
+  "shutdown_authorization": "canceled by user; no shutdown action issued"
+}

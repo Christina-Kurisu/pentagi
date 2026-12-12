@@ -1,0 +1,1276 @@
+{
+  "recorded_at_utc": "2026-12-10T04:37:31.613552+00:00",
+  "milestone": "U0.3.5",
+  "status": "complete_with_measured_limitations",
+  "major_stage": "U0 remains in progress",
+  "next_unit": "U0.4 implementation and trust decisions",
+  "scope": "Isolated synthetic feasibility, selected stdout/OTLP/admin/database observations and boundary checks; no production, model, native provider or deployment qualification",
+  "gateway": {
+    "source_commit": "51882729b20d7b99d4197551457bce75c2ba89dc",
+    "source_worktree_clean_at_verification": true,
+    "binary_sha256": "b11210c085a4e7a64b7231081d32152ee320c0f1286d3b54fa36c777c2ec9e32",
+    "runtime_image": "docker.io/library/rust@sha256:1e626a07e55b67d7fe19de7a590519e0cf4b75cf3788b058fa75cf4d599d9b5a",
+    "schema_sha256": "cd0a3a0ab20aa9e5b90d61f8a410c334a2a889296392bf9df904a4a9bb777ef2",
+    "reused_without_rebuild": true
+  },
+  "fixture": {
+    "source": "integrations/urca/continuity",
+    "binary_sha256": "e54ecfb89b31ee85e44bc258d7b5d4ccc8043735e3ac63fc9f02af7565d5c2af",
+    "sdk": "github.com/modelcontextprotocol/go-sdk v1.9.0",
+    "jwt_library": "github.com/golang-jwt/jwt/v5 v5.3.1",
+    "reused_without_rebuild": true,
+    "protocol": "2025-11-25 requested and accepted by each selected initialization",
+    "provider": "counted private synthetic HTTP fixture; native marker derived from client key"
+  },
+  "collector": {
+    "source": "integrations/urca/sinks",
+    "binary_sha256": "c41e27a9ac9cd09c68cef785cbe3e1745698c018eaffaa72412111e237ad8761",
+    "go_version": "go1.26.5 linux/amd64",
+    "build_info": "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/.local/u035/sink-collector: go1.26.5\n\tpath\tpentagi-urca-sink-collector\n\tmod\tpentagi-urca-sink-collector\t(devel)\t\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\tCGO_ENABLED=0\n\tbuild\tGOARCH=amd64\n\tbuild\tGOOS=linux\n\tbuild\tGOAMD64=v1\n\tbuild\tvcs=git\n\tbuild\tvcs.revision=e8e7444c05c550fabdf44345ece2b612c4662c47\n\tbuild\tvcs.time=2026-12-08T07:31:43Z\n\tbuild\tvcs.modified=true",
+    "dependencies": "Go standard library only",
+    "protocol": "OTLP HTTP application/x-protobuf; successful empty response",
+    "exported_representation": "projected printable protobuf strings, raw receipt length/SHA-256 and pre-redaction credential-hit inventory; not complete decoded OTLP or a raw protobuf export"
+  },
+  "profiles": {
+    "minimal": {
+      "evidence": "integrations/urca/evidence/u035/minimal",
+      "run_id": "urca-u035-e4e30c2c9b11",
+      "configuration_sha256": "cfb87aca34835e40dae7f49fb00fd9d0b872c37be3ddef65bc7ef2734d683bc6",
+      "public_jwks_sha256": "49c9c8f76a608d70e3ee9d34bb898194ff6df3d69abde946d6f1d5b8c43d0be3",
+      "validation": {
+        "status": "passed_with_measured_limitations",
+        "profile": "minimal",
+        "cases": 83,
+        "accepted_operations": 64,
+        "counted_provider_effects": 64,
+        "marker_bytes_sha256": "e59f067980872d933667956d4718ef32633bd863d09b95f42596cbac568c3039",
+        "selected_admin_surfaces": "off/refused",
+        "body_capture_sinks": [],
+        "sessions_in_metadata": false,
+        "owned_cleanup_verified": true
+      },
+      "raw_credential_hit_inventory": {
+        "config-dump": {
+          "bearer_tokens": 0,
+          "client_sessions": 0,
+          "logged_sessions": 0,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "effective-config": {
+          "bearer_tokens": 0,
+          "client_sessions": 0,
+          "logged_sessions": 0,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "log-search": {
+          "bearer_tokens": 0,
+          "client_sessions": 0,
+          "logged_sessions": 0,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "log-level": {
+          "bearer_tokens": 0,
+          "client_sessions": 0,
+          "logged_sessions": 0,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "metrics": {
+          "bearer_tokens": 0,
+          "client_sessions": 0,
+          "logged_sessions": 0,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "readiness": {
+          "bearer_tokens": 0,
+          "client_sessions": 0,
+          "logged_sessions": 0,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "gateway-stdout": {
+          "bearer_tokens": 0,
+          "client_sessions": 0,
+          "logged_sessions": 0,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "collector-stdout": {
+          "bearer_tokens": 0,
+          "client_sessions": 0,
+          "logged_sessions": 0,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "fixture-stdout": {
+          "bearer_tokens": 0,
+          "client_sessions": 0,
+          "logged_sessions": 0,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "otlp": {
+          "bearer_tokens": 0,
+          "client_sessions": 0,
+          "logged_sessions": 0,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "otlp-logs": {
+          "bearer_tokens": 0,
+          "client_sessions": 0,
+          "logged_sessions": 0,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "otlp-traces": {
+          "bearer_tokens": 0,
+          "client_sessions": 0,
+          "logged_sessions": 0,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        }
+      },
+      "started_at_utc": "2026-12-10T04:30:27Z",
+      "finished_at_utc": "2026-12-10T04:30:44Z"
+    },
+    "metadata": {
+      "evidence": "integrations/urca/evidence/u035/metadata",
+      "run_id": "urca-u035-c99ab44ce5ff",
+      "configuration_sha256": "5571f0bbf043100177613479ac0fb909118dde052fa7413ba22f14f55089fb06",
+      "public_jwks_sha256": "b7a65e0fe8e5c1f2b6de092dbf78b7fb5997ffce513f7ee8152c20863ecef9e0",
+      "validation": {
+        "status": "passed_with_measured_limitations",
+        "profile": "metadata",
+        "cases": 4,
+        "accepted_operations": 1,
+        "counted_provider_effects": 1,
+        "marker_bytes_sha256": "cd91296353cd376a38aee1f79c11e2d7fd08409b2154241849be0ec921208568",
+        "selected_admin_surfaces": "six reachable without authentication inside owned namespace",
+        "body_capture_sinks": [],
+        "sessions_in_metadata": true,
+        "owned_cleanup_verified": true
+      },
+      "raw_credential_hit_inventory": {
+        "config-dump": {
+          "bearer_tokens": 0,
+          "client_sessions": 0,
+          "logged_sessions": 0,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "effective-config": {
+          "bearer_tokens": 0,
+          "client_sessions": 0,
+          "logged_sessions": 0,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "log-search": {
+          "bearer_tokens": 0,
+          "client_sessions": 0,
+          "logged_sessions": 0,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "log-level": {
+          "bearer_tokens": 0,
+          "client_sessions": 0,
+          "logged_sessions": 0,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "metrics": {
+          "bearer_tokens": 0,
+          "client_sessions": 0,
+          "logged_sessions": 0,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "readiness": {
+          "bearer_tokens": 0,
+          "client_sessions": 0,
+          "logged_sessions": 0,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "gateway-stdout": {
+          "bearer_tokens": 0,
+          "client_sessions": 2,
+          "logged_sessions": 4,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "collector-stdout": {
+          "bearer_tokens": 0,
+          "client_sessions": 0,
+          "logged_sessions": 0,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "fixture-stdout": {
+          "bearer_tokens": 0,
+          "client_sessions": 0,
+          "logged_sessions": 0,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "database": {
+          "bearer_tokens": 0,
+          "client_sessions": 0,
+          "logged_sessions": 0,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "otlp": {
+          "bearer_tokens": 0,
+          "client_sessions": 2,
+          "logged_sessions": 4,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "otlp-logs": {
+          "bearer_tokens": 0,
+          "client_sessions": 2,
+          "logged_sessions": 4,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "otlp-traces": {
+          "bearer_tokens": 0,
+          "client_sessions": 2,
+          "logged_sessions": 4,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        }
+      },
+      "started_at_utc": "2026-12-10T04:29:38Z",
+      "finished_at_utc": "2026-12-10T04:29:41Z"
+    },
+    "capture": {
+      "evidence": "integrations/urca/evidence/u035/capture",
+      "run_id": "urca-u035-a96b4f43eb3d",
+      "configuration_sha256": "06caf5798e01a5e76f8ce3aff391010fb950485d7295b931b36665ef837972ea",
+      "public_jwks_sha256": "85d843fc0ffff1ba313636554787c004b49d28f4bf7ae6bff1650a301119909a",
+      "validation": {
+        "status": "passed_with_measured_limitations",
+        "profile": "capture",
+        "cases": 4,
+        "accepted_operations": 1,
+        "counted_provider_effects": 1,
+        "marker_bytes_sha256": "940a89de8aecc2b317cabcd9eee6104feb6c0b7f7bc412695f043275427172d1",
+        "selected_admin_surfaces": "six reachable without authentication inside owned namespace",
+        "body_capture_sinks": [
+          "stdout",
+          "OTLP logs",
+          "OTLP traces"
+        ],
+        "sessions_in_metadata": true,
+        "owned_cleanup_verified": true
+      },
+      "raw_credential_hit_inventory": {
+        "config-dump": {
+          "bearer_tokens": 0,
+          "client_sessions": 0,
+          "logged_sessions": 0,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "effective-config": {
+          "bearer_tokens": 0,
+          "client_sessions": 0,
+          "logged_sessions": 0,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "log-search": {
+          "bearer_tokens": 0,
+          "client_sessions": 0,
+          "logged_sessions": 0,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "log-level": {
+          "bearer_tokens": 0,
+          "client_sessions": 0,
+          "logged_sessions": 0,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "metrics": {
+          "bearer_tokens": 0,
+          "client_sessions": 0,
+          "logged_sessions": 0,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "readiness": {
+          "bearer_tokens": 0,
+          "client_sessions": 0,
+          "logged_sessions": 0,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "gateway-stdout": {
+          "bearer_tokens": 3,
+          "client_sessions": 2,
+          "logged_sessions": 4,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "collector-stdout": {
+          "bearer_tokens": 0,
+          "client_sessions": 0,
+          "logged_sessions": 0,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "fixture-stdout": {
+          "bearer_tokens": 0,
+          "client_sessions": 0,
+          "logged_sessions": 0,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "database": {
+          "bearer_tokens": 0,
+          "client_sessions": 0,
+          "logged_sessions": 0,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "otlp": {
+          "bearer_tokens": 3,
+          "client_sessions": 2,
+          "logged_sessions": 4,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "otlp-logs": {
+          "bearer_tokens": 3,
+          "client_sessions": 2,
+          "logged_sessions": 4,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        },
+        "otlp-traces": {
+          "bearer_tokens": 3,
+          "client_sessions": 2,
+          "logged_sessions": 4,
+          "provider_key": 0,
+          "aes_session_keys": 0,
+          "signing_private_key": 0
+        }
+      },
+      "started_at_utc": "2026-12-10T04:30:29Z",
+      "finished_at_utc": "2026-12-10T04:30:32Z"
+    }
+  },
+  "selected_bounds": {
+    "fixture_request_utf8_bytes": 16384,
+    "direct_padded_requests": {
+      "16383": 200,
+      "16384": 200,
+      "16385": 413
+    },
+    "gateway_padded_requests": {
+      "16383": 200,
+      "16384": 200,
+      "16385": 200
+    },
+    "original_request_bound_enforced_by_fixture_after_gateway": false,
+    "large_payload_bytes": 17000,
+    "large_payload_http_status_both_routes": 413,
+    "fixture_payload_utf8_bytes": 256,
+    "fixture_key_ascii_bytes_tested": 64,
+    "operation_budget_ms_inclusive": [
+      50,
+      5000
+    ],
+    "operation_capacity": 64,
+    "client_capture_bytes": 1048576,
+    "client_capture_seconds": 5,
+    "container_memory_bytes": 536870912,
+    "container_cpus": 1,
+    "container_pids": 128,
+    "container_watchdog_seconds": 240,
+    "stdout_rotated_bytes": 5242880,
+    "collector_request_bytes": 1048576,
+    "collector_requests": 64,
+    "collector_total_bytes": 8388608,
+    "gateway_export_batch_records": 32,
+    "gateway_export_batch_bytes": 262144,
+    "gateway_export_queue_records": 128,
+    "gateway_export_queue_bytes": 1048576,
+    "hard_resource_or_timing_guarantees": false,
+    "duplicate_and_retained_read_available_at_capacity": true,
+    "duplicate_and_retained_read_add_provider_effects_at_capacity": false
+  },
+  "verification": {
+    "scenario_count": 91,
+    "accepted_operations_and_effects": {
+      "minimal": [
+        64,
+        64
+      ],
+      "metadata": [
+        1,
+        1
+      ],
+      "capture": [
+        1,
+        1
+      ]
+    },
+    "independent_checker": "integrations/urca/sinks/validate.py",
+    "configuration_schema_validation": "all three captured configurations pass the pinned upstream schema",
+    "public_http_race_test": "integrations/urca/evidence/u035/collector-baseline.log",
+    "source_mutations_detected": 6,
+    "source_mutation_evidence": "integrations/urca/evidence/u035/collector-mutations.json",
+    "evidence_mutations_detected": 8,
+    "evidence_mutation_record": "integrations/urca/evidence/u035/evidence-mutations.json",
+    "go_vet": "integrations/urca/evidence/u035/go-vet.json",
+    "timezone": "collector tests do not use dates, named zones or local timezone"
+  },
+  "cleanup": {
+    "review": "integrations/urca/evidence/u035/cleanup-review.json",
+    "final_runtime_containers_removed_and_verified_absent": 9,
+    "final_u03_container_inventory_remaining": 0,
+    "owned_labeled_networks_remaining": 0,
+    "exploratory_directories_removed": 3,
+    "raw_otlp_sqlite_and_private_credential_files_removed": true,
+    "unrelated_or_production_resources_modified": false,
+    "retained": "public fixture evidence/configs/JWKS/projections/proofs and ignored final runs, executables and ordinary build/dependency caches"
+  },
+  "consolidated_qualification": {
+    "group": "U0.3",
+    "status": "complete_for_isolated_feasibility_with_measured_limitations",
+    "prior_manifests": [
+      {
+        "path": "URCA_GATEWAY_COMPATIBILITY_VALIDATION.json",
+        "sha256": "164402c5dc623251833f38cc09d5c10c32d5463719768d1f8d1d3d3d2c0af0c1",
+        "milestone": "U0.3.2",
+        "status": "complete_with_measured_limitations",
+        "frozen_artifacts_verified": 32,
+        "historical_cleanup": {
+          "runtime": [
+            {
+              "container": "b78697a31513f3592066d69915ad35956018197baf32ad57e10b3c93ffff44c8",
+              "removed": true
+            },
+            {
+              "container": "edccf754fe66eb99a5d83b16cc7b97bc3e76a5a839db7e4ed732b144ffd16cc0",
+              "removed": true
+            }
+          ],
+          "build_containers_removed": true,
+          "mutation_containers": "--rm and explicit owned-ID cleanup; final inventory verified separately",
+          "retained": "selected builder image, ignored source/dependency/build caches and binary; exported fixture-only evidence",
+          "existing_lab_resources_modified": false,
+          "final_docker_inventory": {
+            "owned_containers_remaining": 0,
+            "owned_labeled_networks_remaining": 0,
+            "verified": true
+          }
+        },
+        "unqualified": [
+          "two-caller originating principal/audience/delegation verification",
+          "forged/cross-scope/stale-context rejection and token forwarding",
+          "session reuse/revocation/expiry/reload and cache-scope isolation",
+          "transport/intent replay, pre-dispatch failure, lost reply after effect",
+          "deadline/cancellation/native-stop guarantees",
+          "logging/admin/tracing marker sinks and boundary-limit qualification",
+          "actual domain server/real providers/production packaging",
+          "exact large integer values in SDK-decoded tool schemas"
+        ]
+      },
+      {
+        "path": "URCA_GATEWAY_AUTHORITY_VALIDATION.json",
+        "sha256": "1cd62dff9f7ba81fc3fa1b21422e13db9975f1ebf44c41eccc7e49de3e7a65a2",
+        "milestone": "U0.3.3",
+        "status": "complete_with_measured_limitations",
+        "frozen_artifacts_verified": 46,
+        "historical_cleanup": {
+          "runtime_containers": {
+            "scoped-cache": [
+              {
+                "container": "a6cc2f64f51fbd330e7bd5ad8960ecc465dd1c884ae914d306b402d7dff2a3e7",
+                "removed": true
+              },
+              {
+                "container": "b917d5b1eddccafa138261a3340f4096cc1a019751e2fb52f40237bf860d77f9",
+                "removed": true
+              }
+            ],
+            "no-fallback-cache": [
+              {
+                "container": "2660b0c726d69afb9ad3dfeab22014c98fd47eda8dcf787c27b8d25935c83f37",
+                "removed": true
+              },
+              {
+                "container": "bcf985d1028b874d875c31efbcbe3a21773a8dc43f42f96411130aee8e8278ef",
+                "removed": true
+              }
+            ]
+          },
+          "private_keys_tokens_and_raw_session_handles": "private files removed on every completed recorded run; only fingerprints/public JWKS exported",
+          "ephemeral_aes_keys": "environment only; owned gateway containers removed; values excluded",
+          "final_owned_u033_containers_remaining": 0,
+          "retained": "fixture-only reduced reports/audits/configs/public JWKS/test logs; ordinary ignored build caches and executables",
+          "production_resources_touched": false
+        },
+        "unqualified": [
+          "current private-catalog revocation with warm gateway cache",
+          "arbitrary cache key/claim encodings and server public positive-TTL hints",
+          "uniform originating-principal binding of gateway session management",
+          "hard session expiration deadlines and exact internal reaper/resumption path",
+          "delegation chains, token exchange, signing-key rotation and gateway attestation",
+          "production control-plane, gateway-only physical access and domain persistence",
+          "native/provider identity, callback or server-initiated event forwarding",
+          "atomic/in-request/distributed authorization races",
+          "tool execution/delivery replay, reply loss, deadline and cancellation guarantees",
+          "data sinks, marker leakage, boundary limits and consolidated U0.3.5 evidence"
+        ]
+      },
+      {
+        "path": "URCA_GATEWAY_CONTINUITY_VALIDATION.json",
+        "sha256": "252ec3d41fd1859cba607cfe8a490fc9d5b3475f1acaad61c18f369ae5188ea3",
+        "milestone": "U0.3.4",
+        "status": "complete_with_measured_limitations",
+        "frozen_artifacts_verified": 62,
+        "historical_cleanup": {
+          "runtime": {
+            "baseline": [
+              {
+                "container": "375b128fdf3d7ed4d8158b5de18d3a9a7008cb9933e8c7e688eedb862886353e",
+                "removed": true
+              },
+              {
+                "container": "dc7ab2ddbb81e7b8ab1fd15757613eeba32b6b4ae2b82305066f475dd6286f9c",
+                "removed": true
+              }
+            ],
+            "retry": [
+              {
+                "container": "5f1182b89da0237fc90bfea705a64535a6e1c7a279692da6ff51aa3ba993586f",
+                "removed": true
+              },
+              {
+                "container": "4cfd2941d9e650f7ee89cc7ae02802e29e0f695d6ee3bee1a248b9e08670ff30",
+                "removed": true
+              }
+            ]
+          },
+          "private_key_token_provider_key_and_session_files_removed": true,
+          "temporary_failed_test_directories": "two verified empty owned fault-directory trees removed after teardown correction",
+          "final_owned_u034_containers_remaining": 0,
+          "fixture_workers_and_mock_provider_jobs_active_at_exit": 0,
+          "retained": "fixture-only evidence/public JWKS/configs/test logs, ignored executables/source/dependency/build caches",
+          "production_resources_modified": false
+        },
+        "unqualified": [
+          "journal recovery, process restart/crash durability and multi-process operation coordination",
+          "real-provider identity, native generation/ownership and native-stop semantics",
+          "generic HTTP/MCP retries, failover or alternate providers outside the selected single-target path",
+          "hard timing bounds or every automatic client cancellation/reconnect behavior",
+          "authority expiry during queued work and arbitrary revocation races after dispatch admission",
+          "production commitment encoding, full management schemas and parameter boundary qualification",
+          "production domain technology/persistence/trust choice",
+          "U0.3.5 sink markers, remaining limits and consolidated cleanup/evidence"
+        ]
+      }
+    ],
+    "unique_frozen_artifacts_verified": 140,
+    "source_artifact_recipe": "URCA_PROBE_ARTIFACT_SPEC.json",
+    "reuse_assessment": "URCA_REUSE_ASSESSMENT.md",
+    "current_navigation": "URCA_GATEWAY_COMPATIBILITY.md",
+    "candidate_fixture_baseline": [
+      "one stateful target; conditional names",
+      "strict original JWT passthrough and current domain scope/effect admission",
+      "private zero-TTL catalog hints; no fallback cache",
+      "zero automatic retries; explicit scoped immutable operation keys",
+      "minimal logging/admin profile: body telemetry and admin/stats/readiness off"
+    ],
+    "implementation_choice_selected": false
+  },
+  "handoff_gaps": [
+    {
+      "finding": "SDK-decoded schema maps round large integer bounds; raw schema/result values remain exact",
+      "owner": "U0.4 SDK decision; U1 strict contract/conformance"
+    },
+    {
+      "finding": "Gateway transforms selected cache metadata, upstream capabilities and JSON/SSE framing",
+      "owner": "U0.4 profile; U1/U3 compatibility"
+    },
+    {
+      "finding": "Warm catalog revocation and transport session expiry/deletion/resumption have measured limitations",
+      "owner": "U0.4 trust/profile; U3 cache/session qualification"
+    },
+    {
+      "finding": "Explicit expressions export body/bearer data; metadata-only stdout/OTLP includes raw sessions; admin is reachable without authentication in the private profile",
+      "owner": "U0.4 sink and management trust; U3 enforcement"
+    },
+    {
+      "finding": "Fixture body bound does not enforce original client bytes after gateway reserialization",
+      "owner": "U1 supported budgets; U3 ingress enforcement"
+    },
+    {
+      "finding": "Durable journal recovery, multi-process intent ownership and reconciliation are absent from the fixture",
+      "owner": "U0.4 persistence/ownership; U2/U3 implementation"
+    },
+    {
+      "finding": "Unknown provider replies quarantine bindings; transport cancellation does not prove native stop",
+      "owner": "U1 outcomes; U2/U4 provider cancellation and cleanup"
+    }
+  ],
+  "unqualified": [
+    "production implementation language/SDK/storage/trust/deployment selection",
+    "arbitrary provider/native identity, real provider interchangeability, native stop and cleanup",
+    "restart/crash/multiprocess durability and exactly-once execution",
+    "actual alternate-target/provider failover and generic HTTP retry behavior",
+    "arbitrary revocation races, queued-token-expiry and delegation attenuation",
+    "large retained representations, maximum evidence pages, module rows, inline facts and SDK event overflow",
+    "compressed input, streaming/body/header maxima and hard CPU/memory/deadline guarantees",
+    "LLM route SQLite content, database redaction, other database backends and telemetry collector failures",
+    "model disclosure, memory/conversation isolation and model context/token fit"
+  ],
+  "artifact_sha256": {
+    "URCA_GATEWAY_SINKS.md": {
+      "bytes": 9899,
+      "sha256": "1834d24c3277753cb4d251e2d59c601c39afcbbac5c1bc987b80750b7ad0a79d"
+    },
+    "integrations/urca/evidence/u035/capture/audit.jsonl": {
+      "bytes": 3599,
+      "sha256": "671aa4bce928ead79e696be9e492ffe9ee10d21938c09c3d362004f254d78f2e"
+    },
+    "integrations/urca/evidence/u035/capture/cases.json": {
+      "bytes": 14731,
+      "sha256": "7592b60806b997a0f6e5e64ea3d310d1f5307833fb07ebb353af824627f0fe12"
+    },
+    "integrations/urca/evidence/u035/capture/collector-stdout.json": {
+      "bytes": 3,
+      "sha256": "bd85bcdb8d4e613a79cb62d0903946ad10c83e63dc75f67614c159c0dbf4d184"
+    },
+    "integrations/urca/evidence/u035/capture/config-dump.json": {
+      "bytes": 23302,
+      "sha256": "ef5656897a3ca201c5bfc68d169c991f66384d32f675a46e387a2f8dca7fd39f"
+    },
+    "integrations/urca/evidence/u035/capture/config-initial.json": {
+      "bytes": 3715,
+      "sha256": "06caf5798e01a5e76f8ce3aff391010fb950485d7295b931b36665ef837972ea"
+    },
+    "integrations/urca/evidence/u035/capture/database.json": {
+      "bytes": 55,
+      "sha256": "a2c6cf5bcf31c5fc04375f8b353706640b9aeb3cfbae63007755240fe6620109"
+    },
+    "integrations/urca/evidence/u035/capture/effective-config.json": {
+      "bytes": 6435,
+      "sha256": "4827932ebceea04dd6ab90411808e31554c1d8e07ee785f1d674d5ec143b50ce"
+    },
+    "integrations/urca/evidence/u035/capture/evidence-op-0001.bin": {
+      "bytes": 53,
+      "sha256": "940a89de8aecc2b317cabcd9eee6104feb6c0b7f7bc412695f043275427172d1"
+    },
+    "integrations/urca/evidence/u035/capture/fixture-stdout.json": {
+      "bytes": 3,
+      "sha256": "bd85bcdb8d4e613a79cb62d0903946ad10c83e63dc75f67614c159c0dbf4d184"
+    },
+    "integrations/urca/evidence/u035/capture/gateway-stdout.json": {
+      "bytes": 11861,
+      "sha256": "927243a913cf58b258d226b7ecc876327d7c6aaf6c7c0da859f25b7336ee7ff5"
+    },
+    "integrations/urca/evidence/u035/capture/log-level.json": {
+      "bytes": 485,
+      "sha256": "a88667ceae8b02e035f3b2d447d42c4bc0dc7e6c70edb62a8d8db9bbae806612"
+    },
+    "integrations/urca/evidence/u035/capture/log-search.json": {
+      "bytes": 434,
+      "sha256": "a53b56478dbbbb857c9d9f4385dfa21597c13464cb9a9ba4433350456bfc4ed4"
+    },
+    "integrations/urca/evidence/u035/capture/metrics.json": {
+      "bytes": 46820,
+      "sha256": "0e7e39b80e79a5ce31543b348c0ebeb460d26e0a24cb0689daedc03eb20982dc"
+    },
+    "integrations/urca/evidence/u035/capture/operations.jsonl": {
+      "bytes": 1777,
+      "sha256": "261a6b686fd64dd3067093c3871b6942f3c1c4ee5184bbb0237181e1cd718da7"
+    },
+    "integrations/urca/evidence/u035/capture/otlp-logs.json": {
+      "bytes": 16053,
+      "sha256": "aa99468d2849ab76f97685cef04385c3d2b61f00817bcd365b69b0d56a596825"
+    },
+    "integrations/urca/evidence/u035/capture/otlp-traces.json": {
+      "bytes": 17893,
+      "sha256": "d04e232f3497bbacc17a2c52df51aca2c60e0138b48c4176f374d748116461a4"
+    },
+    "integrations/urca/evidence/u035/capture/otlp.json": {
+      "bytes": 33943,
+      "sha256": "664ea9fb220093fb25eb007b84a7134d111fd90ef3ee1707f00861b52e3838b2"
+    },
+    "integrations/urca/evidence/u035/capture/provider.jsonl": {
+      "bytes": 187,
+      "sha256": "c32f42262a7951f4cce56da722d0a6ccf64bda89d3981129ac45aa5c9846eb77"
+    },
+    "integrations/urca/evidence/u035/capture/public-jwks.json": {
+      "bytes": 436,
+      "sha256": "85d843fc0ffff1ba313636554787c004b49d28f4bf7ae6bff1650a301119909a"
+    },
+    "integrations/urca/evidence/u035/capture/readiness.json": {
+      "bytes": 222,
+      "sha256": "75350fa6d55e8c6fd4c45100748238de4bb5e872eff664c7b49f9fa52af064a7"
+    },
+    "integrations/urca/evidence/u035/capture/run.json": {
+      "bytes": 9393,
+      "sha256": "e8fc8e03a43475192243aa49b950e3186cd09b1fd3ae1adfcd055f3ff734acd4"
+    },
+    "integrations/urca/evidence/u035/capture/validation.json": {
+      "bytes": 481,
+      "sha256": "a0bde84e297a56640dce03f49bba37a7f88f49e78fe31f8723afd968dd8aefc6"
+    },
+    "integrations/urca/evidence/u035/cleanup-review.json": {
+      "bytes": 4999,
+      "sha256": "655415ca04510ed7e315580a704723c951afd35e0c972fda244c2cf8103829e2"
+    },
+    "integrations/urca/evidence/u035/collector-baseline.log": {
+      "bytes": 40,
+      "sha256": "dba780a57dbc7a8d3f39eec4d44032edfc9fb9c82fa3384d9b0a3e5feef42b1b"
+    },
+    "integrations/urca/evidence/u035/collector-body_bound.log": {
+      "bytes": 241,
+      "sha256": "c2288cae8b64b71dc78aa66b7bb24aa5f6d023f34b2174ab2c10779e7e5c174e"
+    },
+    "integrations/urca/evidence/u035/collector-capture_write_failure.log": {
+      "bytes": 240,
+      "sha256": "4ca185c3b27591d64ba3defd43f9e5d52c9901bb91e09f0684e9753dd06abb32"
+    },
+    "integrations/urca/evidence/u035/collector-mutations.json": {
+      "bytes": 1410,
+      "sha256": "acd7601ce3797ba875a69c4610a02118ef67aa5c4e58603865fc8c5e1f0bd89b"
+    },
+    "integrations/urca/evidence/u035/collector-request_capacity.log": {
+      "bytes": 243,
+      "sha256": "cdfb80844cb274f086778f7a84e615bafbdf7af23133665ee5a777c68403c7e6"
+    },
+    "integrations/urca/evidence/u035/collector-signal_bytes.log": {
+      "bytes": 228,
+      "sha256": "f150ce92a0c0b351765fbaa6f07c915efbddee57b78600a1cb3a3c7b29e3c615"
+    },
+    "integrations/urca/evidence/u035/collector-signal_path.log": {
+      "bytes": 264,
+      "sha256": "2c6c7ef2b07ee1de8ba9225ecccd8ce0b03ad2a32fb7ecc5cbed4f5c26ab04d9"
+    },
+    "integrations/urca/evidence/u035/collector-storage_capacity.log": {
+      "bytes": 240,
+      "sha256": "406a8707f62954302e1f186de5953f6787de8ebf4630c25997b0842da4f1bbde"
+    },
+    "integrations/urca/evidence/u035/evidence-mutations.json": {
+      "bytes": 1207,
+      "sha256": "02403033308a62d2a03a75db6881f7e4710c1f670ae6de45da08cd1f5d202cd9"
+    },
+    "integrations/urca/evidence/u035/go-vet.json": {
+      "bytes": 192,
+      "sha256": "a867f06db9540865df3dc15d3e7664f51ceab7ebaba61d032e11770636c873a4"
+    },
+    "integrations/urca/evidence/u035/metadata/audit.jsonl": {
+      "bytes": 3601,
+      "sha256": "66332af0efe6e8d31cb4c6573dbf1a2ff49b5704bb6bef80afbf93efc518df72"
+    },
+    "integrations/urca/evidence/u035/metadata/cases.json": {
+      "bytes": 14746,
+      "sha256": "47e9ecb22f604446252d78845ebbe08dbd20bfe2dddbe881e4708686cd29bea1"
+    },
+    "integrations/urca/evidence/u035/metadata/collector-stdout.json": {
+      "bytes": 3,
+      "sha256": "bd85bcdb8d4e613a79cb62d0903946ad10c83e63dc75f67614c159c0dbf4d184"
+    },
+    "integrations/urca/evidence/u035/metadata/config-dump.json": {
+      "bytes": 22500,
+      "sha256": "cc41cc182e2d61d80b140efb98fbba30431cf713ffd55d8ad0791bc0530d6cff"
+    },
+    "integrations/urca/evidence/u035/metadata/config-initial.json": {
+      "bytes": 3375,
+      "sha256": "5571f0bbf043100177613479ac0fb909118dde052fa7413ba22f14f55089fb06"
+    },
+    "integrations/urca/evidence/u035/metadata/database.json": {
+      "bytes": 55,
+      "sha256": "a2c6cf5bcf31c5fc04375f8b353706640b9aeb3cfbae63007755240fe6620109"
+    },
+    "integrations/urca/evidence/u035/metadata/effective-config.json": {
+      "bytes": 5771,
+      "sha256": "f4af170c38e5811aae4bfc38dac9f6827c15477f98d451e62935632229caa790"
+    },
+    "integrations/urca/evidence/u035/metadata/evidence-op-0001.bin": {
+      "bytes": 54,
+      "sha256": "cd91296353cd376a38aee1f79c11e2d7fd08409b2154241849be0ec921208568"
+    },
+    "integrations/urca/evidence/u035/metadata/fixture-stdout.json": {
+      "bytes": 3,
+      "sha256": "bd85bcdb8d4e613a79cb62d0903946ad10c83e63dc75f67614c159c0dbf4d184"
+    },
+    "integrations/urca/evidence/u035/metadata/gateway-stdout.json": {
+      "bytes": 7855,
+      "sha256": "d0e283ff027fae5cc96825c739d6ba3e2775270bb106d93a9f020ebe6a7fe54c"
+    },
+    "integrations/urca/evidence/u035/metadata/log-level.json": {
+      "bytes": 485,
+      "sha256": "7c4d628421d2c544baba136dc867ae8b796594a94929db9f1a06c674600b6c5e"
+    },
+    "integrations/urca/evidence/u035/metadata/log-search.json": {
+      "bytes": 434,
+      "sha256": "ddd6e3f2731fffbdce761cb369e41186be9a0e29cb5b104ee6e2521d35e4c207"
+    },
+    "integrations/urca/evidence/u035/metadata/metrics.json": {
+      "bytes": 46824,
+      "sha256": "c0e237b0602667a2e6134479785a7be927588fb1593a0a88b9d79a344620e4ac"
+    },
+    "integrations/urca/evidence/u035/metadata/operations.jsonl": {
+      "bytes": 1780,
+      "sha256": "c469356e01cbb1a54eb29fc96898577f733d515cd48c5726c2b6340651426858"
+    },
+    "integrations/urca/evidence/u035/metadata/otlp-logs.json": {
+      "bytes": 11755,
+      "sha256": "da2b85650ee69ed027cfe1a8718261afa27dd24b35958b86d211612c4805a3e7"
+    },
+    "integrations/urca/evidence/u035/metadata/otlp-traces.json": {
+      "bytes": 13595,
+      "sha256": "af25e0488ff3d23ee4efd7aa43c4ad122193c40e6db8bd83c7ccfb362557e715"
+    },
+    "integrations/urca/evidence/u035/metadata/otlp.json": {
+      "bytes": 25347,
+      "sha256": "56c3a28156f3a4c7d9e1e8fec2f2dd7c942b571e1c3b567331a7cf4da57555b2"
+    },
+    "integrations/urca/evidence/u035/metadata/provider.jsonl": {
+      "bytes": 188,
+      "sha256": "9caf6509d11f0b143aef3f94e21b86dff399f90d4c87809ef1675b4df467192f"
+    },
+    "integrations/urca/evidence/u035/metadata/public-jwks.json": {
+      "bytes": 436,
+      "sha256": "b7a65e0fe8e5c1f2b6de092dbf78b7fb5997ffce513f7ee8152c20863ecef9e0"
+    },
+    "integrations/urca/evidence/u035/metadata/readiness.json": {
+      "bytes": 222,
+      "sha256": "1543b565ce88b3e825b5f763c6fc459c1c5dc0434d98a4eb1b85dc65ab9cc6da"
+    },
+    "integrations/urca/evidence/u035/metadata/run.json": {
+      "bytes": 9401,
+      "sha256": "d84fd0b50fa686de8248124b70500eb48de5d1b017f5993ad8a47a0c8c761f55"
+    },
+    "integrations/urca/evidence/u035/metadata/validation.json": {
+      "bytes": 430,
+      "sha256": "c12f53f3c2e0545d506de620b66c5011cb7547f3859f1b07d3abb42ec1b31a70"
+    },
+    "integrations/urca/evidence/u035/minimal/audit.jsonl": {
+      "bytes": 77978,
+      "sha256": "901a29f5b5ff6215794d51898a743c2ba60075743d638536bac71c14f4483404"
+    },
+    "integrations/urca/evidence/u035/minimal/cases.json": {
+      "bytes": 1188332,
+      "sha256": "3fd1f2eb94b1f4b180646eebffeadef72ed57646dca51be36e9a587eaf54e082"
+    },
+    "integrations/urca/evidence/u035/minimal/collector-stdout.json": {
+      "bytes": 3,
+      "sha256": "bd85bcdb8d4e613a79cb62d0903946ad10c83e63dc75f67614c159c0dbf4d184"
+    },
+    "integrations/urca/evidence/u035/minimal/config-dump.json": {
+      "bytes": 108,
+      "sha256": "ab8c0a834ed0cebe3190ec7e5cb08720e696cc8b4c2793ac046990891d7f69f3"
+    },
+    "integrations/urca/evidence/u035/minimal/config-initial.json": {
+      "bytes": 2388,
+      "sha256": "cfb87aca34835e40dae7f49fb00fd9d0b872c37be3ddef65bc7ef2734d683bc6"
+    },
+    "integrations/urca/evidence/u035/minimal/effective-config.json": {
+      "bytes": 108,
+      "sha256": "ab8c0a834ed0cebe3190ec7e5cb08720e696cc8b4c2793ac046990891d7f69f3"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0001.bin": {
+      "bytes": 53,
+      "sha256": "e59f067980872d933667956d4718ef32633bd863d09b95f42596cbac568c3039"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0002.bin": {
+      "bytes": 38,
+      "sha256": "bdf65889a2a5c33bd9322f848baffa642754a804a361cc08b7988a57b25b03c0"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0003.bin": {
+      "bytes": 43,
+      "sha256": "7030f0536a2caaefec3e0ed64b1f07b5dce51e2491181c4dad35abc5dc122483"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0004.bin": {
+      "bytes": 91,
+      "sha256": "081d85d493a58fc967f96e1ae3830bc375512d92b0c3d6aaf74e554e8b628a71"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0005.bin": {
+      "bytes": 36,
+      "sha256": "34d930bb4ce133ad73561c4d5c3fa05eafa6067e6fdbc1b6e7bf36f4fca7f6e9"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0006.bin": {
+      "bytes": 38,
+      "sha256": "bc31759bb4af684c8e32aa04870a1793a04af9dae957894972f7865a79c77120"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0007.bin": {
+      "bytes": 38,
+      "sha256": "1e7da4e9db5ab5e53291e59fdd8d30bbf9e405d7aee86885964f4126b8a5ac4b"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0008.bin": {
+      "bytes": 38,
+      "sha256": "74afd4a3e04a1bb9a940f4e90f733839b8de74dcfa61459fd1cc6d3634e11bf2"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0009.bin": {
+      "bytes": 38,
+      "sha256": "702922d146ba8357ac841f9b582ec97b16241693c49968ae45348d69c921e557"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0010.bin": {
+      "bytes": 39,
+      "sha256": "1c03602c80ec594b540fe7ad558771e7f4b0ad40050bf7e00c00eb5e614c67f5"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0011.bin": {
+      "bytes": 39,
+      "sha256": "500ff71a3dfa7bd54b27516a7506bf2a4d33544bc283082f0dde3d8b5e408d96"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0012.bin": {
+      "bytes": 39,
+      "sha256": "d1c06f9ef83d4ce13c8d7c9d8fda456129b3c7019dbe2b4c0bb37a5889938dea"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0013.bin": {
+      "bytes": 39,
+      "sha256": "47bf2371549214a98160f5ffb28da759ad7b4aae5506bb7c11b47fa435ed5c1b"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0014.bin": {
+      "bytes": 39,
+      "sha256": "7a91fd9967ffbdc1330f0bc8ab66964f4f9785277a454e46417fe0bf1f5f171f"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0015.bin": {
+      "bytes": 39,
+      "sha256": "cc84f9fbf37703671f4c646c6de7e40b184ed36f6a76fd5353a4dc1925752a96"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0016.bin": {
+      "bytes": 39,
+      "sha256": "c092043d94e5f73552f1476724f805f1a0bf5a12aa7180d5533b0423c30e2adb"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0017.bin": {
+      "bytes": 39,
+      "sha256": "8e0d0fa3b61c956871e59d327538474331162a275bb525623e817bb4620b48df"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0018.bin": {
+      "bytes": 39,
+      "sha256": "a70bfa00f5af1e35e12987a526cbb872fb0019dc7f0012d98a63dd73dcffefdb"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0019.bin": {
+      "bytes": 39,
+      "sha256": "15df328e222632c4451565c2fafaa9d9514f998c733367abc2e6a19d20e64c29"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0020.bin": {
+      "bytes": 39,
+      "sha256": "669b846a5a1b3e9a20004846c0737b801a1c01c21df1ac165a85e7e45b6639fb"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0021.bin": {
+      "bytes": 39,
+      "sha256": "92d0b6cb35db1fd03486af4abdee0461f38f441a16544f6538c4a4ad9487b4fc"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0022.bin": {
+      "bytes": 39,
+      "sha256": "1f29c5e3b7358091f91291f75b9e17a23b8f92043b7f8a22fc15283fff68f093"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0023.bin": {
+      "bytes": 39,
+      "sha256": "3a503ff0fa16c780571bdbfd6f991f43b664ce7aed699b3ff8bc8a32f97cb0ed"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0024.bin": {
+      "bytes": 39,
+      "sha256": "b73d14789ffecfab3f05d62600fc5eda8cab3b531e0a75efab23ab6407d47461"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0025.bin": {
+      "bytes": 39,
+      "sha256": "81276290976cdaa63dbfd633c78575454e7b43fc4c18c2ce2d81e3d11186e4e4"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0026.bin": {
+      "bytes": 39,
+      "sha256": "c475129a287ff0afe69c5d9d377cf45b4c91118ad9f50442ffee7403ed1db83e"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0027.bin": {
+      "bytes": 39,
+      "sha256": "62092878db78e77898f2751437681ccf3f9c3a7a92928bdb0229f55d81ae9302"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0028.bin": {
+      "bytes": 39,
+      "sha256": "a39d2c3fef4842f2d186a7be32dca8345db55c04ffe07439e45970908c2b7ad5"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0029.bin": {
+      "bytes": 39,
+      "sha256": "1f39400c86c2f60d5a85f68320c7f9cca1bd87ece7945584f50ff8859d983a07"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0030.bin": {
+      "bytes": 39,
+      "sha256": "c8dc24b12519ee75c7c99849091033a689d9ac0ccfe687fe0832afee0f17911d"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0031.bin": {
+      "bytes": 39,
+      "sha256": "43465e79762233e1347e581f55225ddcd9d071d101f96dfe73868f3c57b59a4b"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0032.bin": {
+      "bytes": 39,
+      "sha256": "9af7ba21ac3cf889f80d0227496bbe1305a84294a4d493ef36dfaa5b37dee3c6"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0033.bin": {
+      "bytes": 39,
+      "sha256": "55a2dbbdb2b02a5409108a747811f80154d7e616418d2260654ee135353438a0"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0034.bin": {
+      "bytes": 39,
+      "sha256": "8218a343b02756deb5b1874496bb8d5a0071a4a25073e14887d0fbb7e34dba10"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0035.bin": {
+      "bytes": 39,
+      "sha256": "ce5cd22950a0f4c299c9c741071649b9aee142f81097d90db23bfd57e120782c"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0036.bin": {
+      "bytes": 39,
+      "sha256": "87796050745c9b6e75a78dade735b340c081041966e5529606dc9625c64b420c"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0037.bin": {
+      "bytes": 39,
+      "sha256": "449c04a4e212d2349beb8680895424576c0dcf3dd60a099e1839f4aa05ab5836"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0038.bin": {
+      "bytes": 39,
+      "sha256": "2cf1b820131c12418f103eadde868539d89d97f26c081d2c8a1dc103251dfa6a"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0039.bin": {
+      "bytes": 39,
+      "sha256": "4c74a8836ee91a512c2da8ce67c159889493650aece1464e01959e03ac4dad57"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0040.bin": {
+      "bytes": 39,
+      "sha256": "cc9ed1f4bb8a26ef617f78578e50f802c328473ac0c0272c2879a9f294ba8f96"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0041.bin": {
+      "bytes": 39,
+      "sha256": "e19e0d4122910cc7850e6679ab489a6d4f8c67044084d36712b8a0886f747c74"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0042.bin": {
+      "bytes": 39,
+      "sha256": "f2e44457a7731870627a5a994265bc1dd1b678b7e06511863b7fb3a77f776482"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0043.bin": {
+      "bytes": 39,
+      "sha256": "a1de53c897ae1f62243dc0c3c73e03d991c6bc9b590fe9869167955985f6f82d"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0044.bin": {
+      "bytes": 39,
+      "sha256": "a6767c80ae07423d1fa9120c2f589d706f3b256271972f7c75da052c8cc2be75"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0045.bin": {
+      "bytes": 39,
+      "sha256": "f8af9232e6aeb16dc38ba8eff1db26cc3ffef822be483b52b0c164edc22a3bcb"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0046.bin": {
+      "bytes": 39,
+      "sha256": "eab45ecef7efa105569d27eeb997a261fc96e3e2a1da038084d4ebb362e0880f"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0047.bin": {
+      "bytes": 39,
+      "sha256": "8bbfc3f69d7cce6265876366249e12e3e31a301afb91467fd321d27c37cc521c"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0048.bin": {
+      "bytes": 39,
+      "sha256": "d8d11c11c64ced061d0ebe50156c7774e21cbc354b7136225de43476b5d9bc3f"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0049.bin": {
+      "bytes": 39,
+      "sha256": "b696cbe95e6277f68612f0f1e866b9c92d3342072cce725cfe9f985b332f4463"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0050.bin": {
+      "bytes": 39,
+      "sha256": "4d81643edd0848aa0d02974144d0789d374d2b1a0681ef837e4471231ef9e0d2"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0051.bin": {
+      "bytes": 39,
+      "sha256": "015d6a3200850adb1c9315707249c83ab257d4dc5795e3b99db8c9599f688b47"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0052.bin": {
+      "bytes": 39,
+      "sha256": "8790dc5fbc36879a6276d71ac427c745882b31deb72b95925b2a4c05c47e8acf"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0053.bin": {
+      "bytes": 39,
+      "sha256": "23e6b0db06af26f5a3f4dcf4713614933399f032a6d77353099dd0184ef7fbb6"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0054.bin": {
+      "bytes": 39,
+      "sha256": "903d092c6858e62667397b6738e409790e73b222de89fe6dced27d8f5dd39eaf"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0055.bin": {
+      "bytes": 39,
+      "sha256": "e63e6860d2acc584921be4b8b93145b75f4d1c9e00ee5efe9434372475873f3e"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0056.bin": {
+      "bytes": 39,
+      "sha256": "05ff7943637c13cd955ed5194b5eee898d7d92611e9970e1b7905d1e5a2e66ae"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0057.bin": {
+      "bytes": 39,
+      "sha256": "6ea21850520fcadda79d8f4f721ec23f0e959867213a1b1cf72ae6016d7388b2"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0058.bin": {
+      "bytes": 39,
+      "sha256": "d8418081db6c43709928e439f96eb0f45315a9fe24da66a7c0e7dcb288d06b5e"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0059.bin": {
+      "bytes": 39,
+      "sha256": "715187604ed5d053cb8b95eae203b77671816bc275fecea55e39774077795be3"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0060.bin": {
+      "bytes": 39,
+      "sha256": "2677b4e1e38bfb9ef932b0d4c721fa1f8738499fef148c73d57742e8f2713908"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0061.bin": {
+      "bytes": 39,
+      "sha256": "7b10df83ddcf8eb04f44a270d8b688678aed31e1ed33365b6c0efbc653b6ee29"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0062.bin": {
+      "bytes": 39,
+      "sha256": "376fac75f4dc123841fdf2697adf32abe6aae294d8ff608177805ff426ac6085"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0063.bin": {
+      "bytes": 39,
+      "sha256": "ddbe65e2495cb479fe9768c07351d0e9b67b2e669aa2710a7cfffccf5b4b64d1"
+    },
+    "integrations/urca/evidence/u035/minimal/evidence-op-0064.bin": {
+      "bytes": 39,
+      "sha256": "4b69fabc926398e42a91c9d5d256fe711a4f85214ba76c62c0c1c53b5d3cf11f"
+    },
+    "integrations/urca/evidence/u035/minimal/fixture-stdout.json": {
+      "bytes": 3,
+      "sha256": "bd85bcdb8d4e613a79cb62d0903946ad10c83e63dc75f67614c159c0dbf4d184"
+    },
+    "integrations/urca/evidence/u035/minimal/gateway-stdout.json": {
+      "bytes": 3,
+      "sha256": "bd85bcdb8d4e613a79cb62d0903946ad10c83e63dc75f67614c159c0dbf4d184"
+    },
+    "integrations/urca/evidence/u035/minimal/log-level.json": {
+      "bytes": 108,
+      "sha256": "ab8c0a834ed0cebe3190ec7e5cb08720e696cc8b4c2793ac046990891d7f69f3"
+    },
+    "integrations/urca/evidence/u035/minimal/log-search.json": {
+      "bytes": 109,
+      "sha256": "9e42e148824b94d26ccbb9ba3ae13c6cdd9383e2b595b0f22f399e609636e11e"
+    },
+    "integrations/urca/evidence/u035/minimal/metrics.json": {
+      "bytes": 108,
+      "sha256": "ab8c0a834ed0cebe3190ec7e5cb08720e696cc8b4c2793ac046990891d7f69f3"
+    },
+    "integrations/urca/evidence/u035/minimal/operations.jsonl": {
+      "bytes": 111104,
+      "sha256": "0ad98512cc755ed03f332d0a7b471144542953f5e56e544312a9179561585122"
+    },
+    "integrations/urca/evidence/u035/minimal/otlp-logs.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "integrations/urca/evidence/u035/minimal/otlp-traces.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "integrations/urca/evidence/u035/minimal/otlp.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "integrations/urca/evidence/u035/minimal/provider.jsonl": {
+      "bytes": 11134,
+      "sha256": "a6c52b0da548effa448716104904716f65986d30da03b0bc0ebcac053c911747"
+    },
+    "integrations/urca/evidence/u035/minimal/public-jwks.json": {
+      "bytes": 436,
+      "sha256": "49c9c8f76a608d70e3ee9d34bb898194ff6df3d69abde946d6f1d5b8c43d0be3"
+    },
+    "integrations/urca/evidence/u035/minimal/readiness.json": {
+      "bytes": 108,
+      "sha256": "ab8c0a834ed0cebe3190ec7e5cb08720e696cc8b4c2793ac046990891d7f69f3"
+    },
+    "integrations/urca/evidence/u035/minimal/run.json": {
+      "bytes": 17863,
+      "sha256": "9f00aa2b13ccab14f32f1df086b20a5d817500da9f54147a94e6b93a4182c2a0"
+    },
+    "integrations/urca/evidence/u035/minimal/validation.json": {
+      "bytes": 385,
+      "sha256": "54dac6a2ca3c9b30b3652babe6334bf88d1390143ffaee3b4c9f742d47c89bf9"
+    },
+    "integrations/urca/sinks/README.md": {
+      "bytes": 5520,
+      "sha256": "2624a2f0960a97caa9cf0831503fabecab70f72375009fdb1f6f01c452850ebf"
+    },
+    "integrations/urca/sinks/check_evidence.py": {
+      "bytes": 3012,
+      "sha256": "b31e6d2401290586ee1eb28694d38faadad20e42325b3928a40a1f257b1d2324"
+    },
+    "integrations/urca/sinks/check_mutations.py": {
+      "bytes": 3210,
+      "sha256": "d06bd25b259c59c446c09bd321d03dd555776e35cd1fea5479d461026791a394"
+    },
+    "integrations/urca/sinks/go.mod": {
+      "bytes": 46,
+      "sha256": "a69f2f7cb024e1f2b74df562f37f4ea83c53a95bc248b1095e49c97b831a2157"
+    },
+    "integrations/urca/sinks/main.go": {
+      "bytes": 1904,
+      "sha256": "c5cd1752cfe9e2712c0d01178b9aadbe07caae41f88ea7f1945fa9ef06fa1391"
+    },
+    "integrations/urca/sinks/main_test.go": {
+      "bytes": 2679,
+      "sha256": "464c6bd3feed27454bd1915e17738f1ff611cb08544a82f2d86bf8a1c2ee1895"
+    },
+    "integrations/urca/sinks/run.py": {
+      "bytes": 18869,
+      "sha256": "c861cdc0b017e51278f33e76731938f6f2b13ee2fde1d97646c0baa32070a326"
+    },
+    "integrations/urca/sinks/validate.py": {
+      "bytes": 8764,
+      "sha256": "611b77ca116bedf6583d0fe0ec99264567ae66e73c78f0bace4f5cc530e12e2a"
+    },
+    "integrations/urca/sinks/verify.py": {
+      "bytes": 3021,
+      "sha256": "39fb165847ddd62f76eced047b8d1be76b0f23abfc77797800cc5b2055cde93d"
+    }
+  }
+}

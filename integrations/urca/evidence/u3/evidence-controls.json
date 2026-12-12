@@ -1,0 +1,47 @@
+[
+  {
+    "case": "baseline",
+    "exit_code": 0,
+    "expected_result_observed": true
+  },
+  {
+    "case": "false_original_bound",
+    "exit_code": 1,
+    "expected_result_observed": true
+  },
+  {
+    "case": "false_cleanup",
+    "exit_code": 1,
+    "expected_result_observed": true
+  },
+  {
+    "case": "extra_effect",
+    "exit_code": 1,
+    "expected_result_observed": true
+  },
+  {
+    "case": "schema_drift",
+    "exit_code": 1,
+    "expected_result_observed": true
+  },
+  {
+    "case": "public_catalog",
+    "exit_code": 1,
+    "expected_result_observed": true
+  },
+  {
+    "case": "log_body_leak",
+    "exit_code": 1,
+    "expected_result_observed": true
+  },
+  {
+    "case": "log_bearer_leak",
+    "exit_code": 1,
+    "expected_result_observed": true
+  },
+  {
+    "case": "concealed_marker_hit",
+    "exit_code": 1,
+    "expected_result_observed": true
+  }
+]

@@ -1,0 +1,50 @@
+.FFFFF
+======================================================================
+FAIL: test_load_decimal_range_sweep (wire_test.WireTest.test_load_decimal_range_sweep)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u11-mutant-enrh68ba/wire_test.py", line 62, in test_load_decimal_range_sweep
+    self.assertEqual(unsigned.is_valid(text), 0 <= value <= 18446744073709551615, str(value))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True : 18446744073709551615
+
+======================================================================
+FAIL: test_load_vocabulary_vectors (wire_test.WireTest.test_load_vocabulary_vectors) [u64-max]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u11-mutant-enrh68ba/wire_test.py", line 32, in test_load_vocabulary_vectors
+    self.assertEqual(validator(schema, c["definition"]).is_valid(value), c["stage"] == "accepted")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_load_vocabulary_vectors (wire_test.WireTest.test_load_vocabulary_vectors) [u64-overflow]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u11-mutant-enrh68ba/wire_test.py", line 32, in test_load_vocabulary_vectors
+    self.assertEqual(validator(schema, c["definition"]).is_valid(value), c["stage"] == "accepted")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_load_vocabulary_vectors (wire_test.WireTest.test_load_vocabulary_vectors) [revision-max]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u11-mutant-enrh68ba/wire_test.py", line 32, in test_load_vocabulary_vectors
+    self.assertEqual(validator(schema, c["definition"]).is_valid(value), c["stage"] == "accepted")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_load_vocabulary_vectors (wire_test.WireTest.test_load_vocabulary_vectors) [revision-overflow]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u11-mutant-enrh68ba/wire_test.py", line 32, in test_load_vocabulary_vectors
+    self.assertEqual(validator(schema, c["definition"]).is_valid(value), c["stage"] == "accepted")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.055s
+
+FAILED (failures=5)

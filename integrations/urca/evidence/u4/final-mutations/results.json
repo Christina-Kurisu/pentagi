@@ -1,0 +1,92 @@
+[
+  {
+    "case": "baseline",
+    "exit_code": 0,
+    "expected_assertion_failure": false
+  },
+  {
+    "case": "server_identity",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  },
+  {
+    "case": "catalog_commitment",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  },
+  {
+    "case": "private_credential",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  },
+  {
+    "case": "expected_page_offset",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  },
+  {
+    "case": "utf16_overlap",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  },
+  {
+    "case": "original_consistency",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  },
+  {
+    "case": "wide_coordinate",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  },
+  {
+    "case": "module_size",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  },
+  {
+    "case": "module_bound",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  },
+  {
+    "case": "unknown_coverage",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  },
+  {
+    "case": "changed_validity",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  },
+  {
+    "case": "no_target_presence",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  },
+  {
+    "case": "native_context",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  },
+  {
+    "case": "source_capture",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  },
+  {
+    "case": "source_reference",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  },
+  {
+    "case": "uncertainty_seal",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  },
+  {
+    "case": "failure_retention",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  }
+]

@@ -1,0 +1,5 @@
+--- FAIL: TestFixture_Handle_PreservesOperationContinuity (0.21s)
+    fixture_test.go:243: operation outcome: &{map[] [0xc0000690e0] map[admitted_grant_revision:1 attempt_ref:op-0004-attempt-1 cancellation_requested:false client_key:retention-fail code:evidence_retention_failed context_revision:1 deadline_utc:2026-12-10T04:04:55.971912423Z duplicate:false effects:none execution:not_started intent_sha256:6283ffe7acd15e4e996eb843f78c514778807e560a7049affe790dcfc8d8f9e2 native_stop:unverified operation_ref:op-0004 principal:alice project_ref:project-a provider_counter:4 research_session_ref:research-a response_delivery:prepared retention:failed semantic:failure state:terminal] false map[]   <nil>}
+FAIL
+FAIL	pentagi-urca-continuity-probe	1.628s
+FAIL

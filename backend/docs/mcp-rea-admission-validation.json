@@ -1,0 +1,204 @@
+{
+  "date": "2026-12-08",
+  "milestone": "S4.2",
+  "status": "qualified_pinned_linux_host_local_integrated_admission",
+  "stage4_status": "in_progress",
+  "next": "S4.3 narrow x64dbg connection owner against a plugin-shaped mock",
+  "rea_base_revision": "e77c419922491173d9566151d8a949d2f3a12a97",
+  "toolchains": {
+    "go": "1.26.5",
+    "go_mcp_sdk": "v1.9.0",
+    "node": "24.22.1",
+    "npm": "11.21.3",
+    "rea": "7.0.0",
+    "rea_mcp_server_sdk": "2.4.0",
+    "rea_mcp_client_sdk": "2.4.0"
+  },
+  "integrated_source_tree": {
+    "roots": [
+      "bridge",
+      "native",
+      "scripts",
+      "src"
+    ],
+    "files": 6487,
+    "bytes": 61292197,
+    "sha256": "58424e089108f05a7e844febf2063603ba50ddeb4e7df74519970f77a43a3ff0"
+  },
+  "qualified_boundary": {
+    "bound_production_client_connect": {
+      "qualified": true,
+      "reason": "fixed_owner_v1_connected"
+    },
+    "integrated_authentication": {
+      "qualified": true,
+      "reason": "fixed_credential_before_dispatch"
+    },
+    "workspace_isolation": {
+      "qualified": true,
+      "reason": "fixed_owner_v1_listener_lifetime"
+    },
+    "production_catalog_profile": {
+      "qualified": false,
+      "reason": "unsupported_schema"
+    },
+    "restart_evidence_retention": {
+      "qualified": false,
+      "reason": "session_only_unqualified_restart"
+    },
+    "native_readiness": "unverified",
+    "application_activation": "disabled",
+    "owned_child_exited": true,
+    "retained_after_session_replacement": true,
+    "stale_session_denied": true,
+    "configuration_reload_cannot_rebind": true,
+    "anonymous_initialize_http_status": 401,
+    "foreign_scope_initialize_http_status": 403
+  },
+  "denial_cases": 50,
+  "tests": {
+    "affected_race": {
+      "command": "go test -p 1 -race -tags rea -json ./internal/reaqual ./pkg/mcp/... -count=1 -timeout=120s",
+      "result": "passed",
+      "counts": {
+        "pass_subtests": 420,
+        "pass_tests": 105,
+        "pass_packages": 3
+      }
+    },
+    "offline_default": {
+      "command": "go test -p 1 -race -json ./internal/reaqual -count=1 -timeout=30s",
+      "result": "passed",
+      "counts": {
+        "pass_subtests": 13,
+        "pass_tests": 6,
+        "pass_packages": 1
+      }
+    },
+    "rea_source_and_compiled": {
+      "command": "npm run test:run -- src/server/http/integratedAdmission.test.ts src/server/http/serveStreamableHttp.test.ts tests/boundary/mcp/streamableHttpMcp.test.ts tests/boundary/mcp/mcpHttpOptions.test.ts tests/boundary/mcp/stdioFrameDiagnostics.test.ts",
+      "result": "passed",
+      "files": 5,
+      "tests": 131,
+      "evidence": "mcp-rea-admission-rea-tests.log"
+    }
+  },
+  "checks": {
+    "rea_build": {
+      "command": "HUSKY=0 TURBO_TELEMETRY_DISABLED=1 npm run build:cached",
+      "result": "passed"
+    },
+    "rea_static": {
+      "command": "npm run check:fast",
+      "result": "passed",
+      "includes": [
+        "typecheck",
+        "lint",
+        "module boundaries",
+        "numeric/fixed limits",
+        "architecture guards"
+      ]
+    },
+    "go_vet": {
+      "command": "go vet -race ./internal/reaqual ./pkg/mcp/...",
+      "result": "passed"
+    },
+    "patch_reproduction": {
+      "result": "passed",
+      "evidence": "mcp-rea-admission-reproduction.json",
+      "scope": "fresh isolated archive verifies final patched pins; repeat application refuses without writes"
+    },
+    "formatting": "gofmt and selected REA oxfmt checks passed; git diff --check passed",
+    "sibling_rea": {
+      "revision": "e77c419922491173d9566151d8a949d2f3a12a97",
+      "status": ""
+    },
+    "documentation_links": {
+      "result": "passed",
+      "missing": []
+    }
+  },
+  "fault_proofs": {
+    "mutants": 16,
+    "all_detected_by_failing_test_events": true,
+    "baseline_and_restored_passed": true,
+    "source_and_corpus_unchanged": true,
+    "limits": {
+      "seconds": 60,
+      "family_rss_bytes": 1073741824,
+      "sequential": true,
+      "process_family": "test group and recursive descendants, including separately owned REA process groups",
+      "copy_ownership": "throwaway hardlink copies; edited files are replaced atomically to preserve original inodes",
+      "tree": "/home/awkwardly/Projects/modified_source/pentagi/.s42-work/mutants-06mq_zyh"
+    },
+    "maximum_family_rss_bytes": 552988672
+  },
+  "initial_validation_corrections": [
+    "Disposed temporary copies hit system temporary quota; authoritative checks use workspace-backed scratch/cache paths.",
+    "Static checks identified direct file-handle closing and an ambient platform read; final source uses existing owned regular-file cleanup and composition-supplied platform identity.",
+    "Initial fault-runner attempts had copy/report-location infrastructure failures; only final bounded runs with explicit passing controls and failing test assertions qualify.",
+    "Tenant input was tightened to the existing PentAGI namespace contract before the final pin and proof sweep.",
+    "Final artifact recording was interrupted by an automatic approval-review usage limit; it resumed after the user requested continuation. All final validation process exit codes were collected as zero."
+  ],
+  "unexecuted_tiers": [
+    "real or plugin-shaped downstream x64dbg adapter",
+    "Windows/native debugger and target attestation",
+    "remote or TLS deployment",
+    "restart/reference restoration or unresolved native cleanup",
+    "ordinary real-provider agent activation",
+    "PostgreSQL or Docker-dependent runtime",
+    "frontend/browser and full deployed stack",
+    "full REA CLI/setup installer suite",
+    "complete repository-wide Go suite"
+  ],
+  "evidence_notes": [
+    "Report preserves complete SDK-decoded producer results and exact retained Evidence; it is not an HTTP byte capture.",
+    "Temporary observation and proof paths refer to completed isolated sessions and are removed after recording; they are not durable references.",
+    "Recorded mutation runner uses local workspace/toolchain paths; recreate builds and adjust those paths for another machine.",
+    "S4.1 source snapshots are historical; this manifest owns the current affected source state."
+  ],
+  "source_sha256": {
+    "backend/internal/reaqual/qualifier_linux.go": "0895efb7d1d52d08debe5e5bb0aaf01660aeca60d454520b4daeae6afbf652e6",
+    "backend/internal/reaqual/qualifier_linux_test.go": "d31d64485e79862d8584c77be90307243c9a23ae1ac91f5a9ba369213293fa98",
+    "backend/internal/reaqual/integrated_linux_test.go": "7819b36411bf3de4a07f9db1d0e9fb16129b31954985e1216da27bce6025095c",
+    "backend/internal/reaqual/integrated_linux.go": "c6302d12e941cc2ba2f9842f30eb586d587395e83cac167dd183cbdbac201baf",
+    "backend/internal/reaqual/host_linux.go": "887bc9501eab127a592907e4f4ac8e6523b4467200ededf9e7968edf3025ce67",
+    "backend/internal/reaqual/profile_linux_test.go": "6176c4ad988b0283689b6219bfff90c3c309f456d4f4d88c82c1e3693b8aa5bb",
+    "backend/internal/reaqual/profile.go": "95a00686df0898f23186eded58d4c892fdf3a7e1ad1b98fa6cace1452c3cfeef",
+    "backend/internal/reaqual/qualifier_live_test.go": "317d5ab697f4f6ae7b58aa7841a27ded81274008e9b5319218596a6570770de9",
+    "backend/internal/reaqual/host_linux_test.go": "3b3156468bfc3fe2b057e75ff19c9ba917d15235287fbbbed756604af01225bd",
+    "backend/internal/reaqual/integrated_live_test.go": "5eb514bdb295f710843d9a43f6e10078cfdabc7c5422b1a510cf36a77fb25b0b",
+    "backend/internal/reaqual/testdata/integrated-profile.json": "f5349f5d6feadf439ba41b0f9872537f1099766f2b7743017c04af19508a6a35",
+    "backend/internal/reaqual/testdata/profile.json": "dd179ffd0d43f6bdc6d4ae19c8812b9e702b31e4e8e17b6f98e8a3ddb257c0ec",
+    "backend/internal/reaqual/testdata/artifact.txt": "7d26a531a66b8af9dd1e3b30caa2612608410c0e0c0b6c6b158b281ac739f2a6",
+    "integrations/rea/fixed-owner-v1.patch": "fe1d7944b88e98c477fc01fbb7de8e52868001ac220116e757fb8dfa189a83d7",
+    "integrations/rea/README.md": "1b7f921d7bff0da852ef5089fa84a82f158622c236575b5e7f78e7561ed5bb2e",
+    "integrations/rea/apply.py": "9617989d79f8b507bb73b49c2ba3f5408ae5df4b88b6351c6506684498daf057",
+    "integrations/rea/overlay/src/server/http/integratedAdmission.ts": "0256d8f1e89351315a17a20eff4f7d576273479d5d02ddedd9a1244327350e08",
+    "integrations/rea/overlay/src/server/http/integratedAdmission.test.ts": "176708e81248d0b5db8787b2e7fa1bfe687845eb4e600ba96a7c1f9c7f34e38f",
+    "backend/go.mod": "2444891be199e234a13f530f6498cc4b929fd5e65ae72293c27b29623e7ce220",
+    "backend/go.sum": "bf16630f0e99cd173f38518ae707c8804b18ab60423471784155520b709ca02b",
+    "backend/pkg/mcp/http.go": "53cb57cf6636ae382afdbf26cc794d1c0f832e64d20bb158058afe09abcd0342",
+    "backend/pkg/mcp/http_test.go": "b776bfa4996463e427eb90b5b8453659e0f4451180778d00cb5b3ed4b3414a0f"
+  },
+  "artifact_sha256": {
+    "mcp-rea-admission-tests.jsonl": "051833b6c593cba3eaf74ceb389d8b76412682350d4c3d2f94b758e9973ff39f",
+    "mcp-rea-admission-default-tests.jsonl": "3739749f56ecf05d862108a8e1d099ebb565fcfbdb0af04f24797a2f130761e1",
+    "mcp-rea-admission-reproduction.json": "bf2a99b704c8b90a4d801b7f05bd72df63902787fd164dc38e72715d15e4eb98",
+    "mcp-rea-admission-mutation-runner.py": "a2cf7dd8d6d159d9fb8720a79ddcfaf54867bdd25088db15c596b1297506c6fb",
+    "mcp-rea-admission-mutation-tests.jsonl": "f3cece6662901c7807e9e62106220f822f3a053a1900cda8dbd0a2ef64047570",
+    "mcp-rea-admission-rea-tests.log": "31741ef4993e8297c6910e7257d1ab7efb8c218e8bf3b72b1538444a590b7940",
+    "mcp-rea-admission.md": "72f0cb280ba879bcfed533e6ca35af9afc13eb91e4fcf39e64c14f7dcb9509d5",
+    "mcp-rea-admission-observation.json": "6d87ec404790670c5a8abb4ef75bec2fbb41f6bccf10b94ca64c7fda0248650b",
+    "mcp-rea-admission-build.log": "3c17d98410a2a2b5fc6b78c3020eb8d5a491f72a6a94850ddc8beee699644d99",
+    "mcp-rea-admission-mutations.json": "6ed236eed8f4d3f9014fe476ee6578f58f4ec7f2fbeac7022020fc7e00224a3f",
+    "mcp-rea-admission-check-fast.log": "105d28c28532756a35f733aa913530c69645be0757e7da244e048ed7f2f76703"
+  },
+  "documentation_sha256": {
+    "IMPLEMENTATION_PLAN.md": "7138ea453173a92d45e552f5ed6e2621f49cc25d023b974d1eb651637dfb0c03",
+    "INTEGRATION_ARCHITECTURE.md": "309f327fcc63bc1a7afb3dbfbc6f4e631787411e7bb4d0edc0d0df889618acd1",
+    "PROJECT_GUIDE.md": "346095d9f99ac2eb12765f364df885a86113370d105eef3a17a2f00523bce3be",
+    "backend/docs/mcp-rea-admission.md": "72f0cb280ba879bcfed533e6ca35af9afc13eb91e4fcf39e64c14f7dcb9509d5",
+    "integrations/rea/README.md": "1b7f921d7bff0da852ef5089fa84a82f158622c236575b5e7f78e7561ed5bb2e"
+  }
+}

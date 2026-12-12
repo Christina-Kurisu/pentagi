@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "release_directory": "integrations/urca/.local/r4-provider-release-v2",
+  "archive": "integrations/urca/.local/r4-provider-release-v2.tar.gz",
+  "release_id": "787b3ec0dc27fca666f942fef0baff10a66a0e31acbeea2c1afef8657610a4f9",
+  "archive_sha256": "e27d6723f44e10fe4e6cc907fd1d455002f8b433b54b3c78277223b5f8ebd02e",
+  "archive_bytes": 124951758,
+  "deterministic_archive": true,
+  "extracted_release_verified": true,
+  "private_installation_inputs_included": false,
+  "signature_or_universal_ABI_claimed": false
+}

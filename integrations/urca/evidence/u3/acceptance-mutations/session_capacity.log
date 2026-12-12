@@ -1,0 +1,5 @@
+--- FAIL: TestIngress_ServeHTTP_SessionCapacityAndUnsupportedRequests (0.05s)
+    ingress_test.go:228: unbounded or cross-owner session
+FAIL
+FAIL	urca/internal/adapters/gateway	0.145s
+FAIL

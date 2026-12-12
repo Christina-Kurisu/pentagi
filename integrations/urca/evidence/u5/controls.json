@@ -1,0 +1,25 @@
+{
+  "scope": "altered manifests in disposable files, no live observations",
+  "cases": [
+    {
+      "case": "stage",
+      "rejected": true
+    },
+    {
+      "case": "milestone",
+      "rejected": true
+    },
+    {
+      "case": "source commitment",
+      "rejected": true
+    },
+    {
+      "case": "browser receipt commitment",
+      "rejected": true
+    },
+    {
+      "case": "model fault receipt commitment",
+      "rejected": true
+    }
+  ]
+}

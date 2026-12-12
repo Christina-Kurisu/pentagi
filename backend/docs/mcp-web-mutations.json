@@ -1,0 +1,27 @@
+[
+  {
+    "fault": "workspace instance",
+    "detected": true,
+    "exit": 1
+  },
+  {
+    "fault": "duplicate argument keys",
+    "detected": true,
+    "exit": 1
+  },
+  {
+    "fault": "contract fingerprint",
+    "detected": true,
+    "exit": 1
+  },
+  {
+    "fault": "unapproved model call",
+    "detected": true,
+    "exit": 1
+  },
+  {
+    "fault": "unknown HTTP fields",
+    "detected": true,
+    "exit": 1
+  }
+]

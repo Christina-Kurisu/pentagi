@@ -1,0 +1,5 @@
+--- FAIL: TestAuthority_Authenticate_ExpiredQueueAndClockRollback (0.13s)
+    authority_ext_test.go:108: clock rollback accepted <nil>
+FAIL
+FAIL	urca/internal/application	0.134s
+FAIL

@@ -24,7 +24,7 @@ const (
 )
 
 // Policy is immutable. Its zero value permits operator delivery only; model
-// access requires the mounted local_mock profile and an explicit result opt-in.
+// access requires a mounted local qualification profile and a result opt-in.
 type Policy struct {
 	profile string
 	results bool
@@ -34,20 +34,23 @@ func NewPolicy(profile string, shareResults bool) (Policy, error) {
 	if profile == "" {
 		profile = "operator_only"
 	}
-	if profile != "operator_only" && profile != "local_mock" || shareResults && profile != "local_mock" {
+	local := profile == "local_mock" || profile == "rea_mock" || profile == "rea_lab"
+	if profile != "operator_only" && !local || shareResults && !local {
 		return Policy{}, ErrDenied
 	}
 	return Policy{profile: profile, results: shareResults}, nil
 }
+
+func (p Policy) Profile() string { return p.profile }
 
 func (p Policy) Allows(destination Destination) bool {
 	switch destination {
 	case Operator:
 		return true
 	case ModelMetadata:
-		return p.profile == "local_mock"
+		return p.profile == "local_mock" || p.profile == "rea_mock" || p.profile == "rea_lab"
 	case Model:
-		return p.profile == "local_mock" && p.results
+		return (p.profile == "local_mock" || p.profile == "rea_mock" || p.profile == "rea_lab") && p.results
 	default:
 		return false
 	}

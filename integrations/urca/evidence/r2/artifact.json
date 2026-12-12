@@ -1,0 +1,9 @@
+{
+  "name": "urcafile",
+  "sha256": "908b5908219d3204d0265baec281bd8198248d0be2fae06a28d6dfa28a11aba8",
+  "bytes": 17302128,
+  "go": "1.26.5",
+  "profile_id": "urca-file-analysis-v1",
+  "compiled_with": "go build -trimpath",
+  "scope": "tested control-host executable; no guest installation or release package"
+}

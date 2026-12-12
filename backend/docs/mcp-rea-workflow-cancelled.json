@@ -1,0 +1,495 @@
+{
+  "scope": "controller-performer-executor-through-compiled-REA-and-authored-mock",
+  "go": {
+    "artifact": {
+      "version": 1,
+      "untrusted": true,
+      "server": "rea",
+      "raw_name": "observe_debugger_modules",
+      "model_name": "mcp_rea_observe_debu_67b12054f15f0bce3c18c97a2a26ebb5",
+      "call_id": "call_mcp_3b70b94b306834376c1155bb72f0614d4f96663e9b3a5d26d5e039b8ced43789",
+      "catalog_revision": "b11a45682875e07b5ec6f91789d38ccb7635ce754a34797e3eb2d3da33d3bcb6",
+      "contract_sha256": "943f2ab2f187a3659f135f4c5a3b8008c776f77747e16ec0d81cc8a6ad63f911",
+      "instance_generation": 1,
+      "canonical_result_sha256": "629f83debcde735fadc8fdddc7c7f932c54c2b3c4b3f7b2cb457a7df0ad34e1d",
+      "omissions": [
+        "wire_only_fields_not_projected",
+        "native_identity_unverified"
+      ],
+      "result": {
+        "_meta": {
+          "provenance": {
+            "source": "analysis_target",
+            "untrusted_content": true
+          }
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"evidence_id\":\"ev_5d0b998d566969ee569ee604b74a23ed5941528d32669c59b9495be95d3f5146\",\"evidence_format\":2,\"subject\":{\"identity\":{\"kind\":\"unknown\",\"reason\":\"derived-from-linked-evidence\"},\"name\":null,\"local_path\":null},\"provider\":{\"id\":\"x64dbg\",\"name\":\"x64dbg MCP observation\",\"version\":\"1.9\"},\"analysis_profile\":null,\"predicate_type\":\"rea.analysis\",\"operation\":\"observe_debugger_modules\",\"parameters\":{\"capture\":\"ed20c356-413d-4d48-969f-6d5593744cd6\"},\"raw_result\":[{\"content\":[{\"type\":\"text\",\"text\":\"isDebugging: true\\nisRunning: false\\npid: 4242\\nstatus: PAUSED\\ncurrentAddress: 0x140001000\\ncurrentModule: synthetic.exe\\nstackPointer: 0x100000\"}]},{\"content\":[{\"type\":\"text\",\"text\":\"0x140000000 | 0x2000 | C:\\\\fixture\\\\synthetic.exe\\n0x180000000 | 0x3000 | C:\\\\fixture\\\\synthetic.dll\\n\"},{\"type\":\"text\",\"text\":\"[event:info] synthetic pause notification\"},{\"type\":\"text\",\"text\":\"[state] PAUSED at 0x140001000 (synthetic.exe) | nop\"}]},{\"content\":[{\"type\":\"text\",\"text\":\"isDebugging: true\\nisRunning: false\\npid: 4242\\nstatus: PAUSED\\ncurrentAddress: 0x140001000\\ncurrentModule: synthetic.exe\\nstackPointer: 0x100000\"}]}],\"normalized_result\":{\"observation\":{\"data\":{\"disposition\":\"observed_unverified\",\"before\":{\"data\":{\"state\":\"paused\",\"pid\":\"4242\",\"address\":\"0x140001000\",\"module\":\"synthetic.exe\",\"stackPointer\":\"0x100000\"},\"rawResult\":{\"content\":[{\"type\":\"text\",\"text\":\"isDebugging: true\\nisRunning: false\\npid: 4242\\nstatus: PAUSED\\ncurrentAddress: 0x140001000\\ncurrentModule: synthetic.exe\\nstackPointer: 0x100000\"}]},\"limitations\":[\"pid_and_labels_do_not_verify_native_target_identity\"]},\"inventory\":{\"data\":{\"modules\":[{\"base\":\"0x140000000\",\"size\":\"0x2000\",\"path\":\"C:\\\\fixture\\\\synthetic.exe\"},{\"base\":\"0x180000000\",\"size\":\"0x3000\",\"path\":\"C:\\\\fixture\\\\synthetic.dll\"}],\"coverage\":\"unknown\",\"appendedState\":\"paused\"},\"rawResult\":{\"content\":[{\"type\":\"text\",\"text\":\"0x140000000 | 0x2000 | C:\\\\fixture\\\\synthetic.exe\\n0x180000000 | 0x3000 | C:\\\\fixture\\\\synthetic.dll\\n\"},{\"type\":\"text\",\"text\":\"[event:info] synthetic pause notification\"},{\"type\":\"text\",\"text\":\"[state] PAUSED at 0x140001000 (synthetic.exe) | nop\"}]},\"limitations\":[\"appended_events_are_untrusted_and_may_be_consumed_by_this_read\",\"producer_does_not_attest_inventory_completeness\"]},\"after\":{\"data\":{\"state\":\"paused\",\"pid\":\"4242\",\"address\":\"0x140001000\",\"module\":\"synthetic.exe\",\"stackPointer\":\"0x100000\"},\"rawResult\":{\"content\":[{\"type\":\"text\",\"text\":\"isDebugging: true\\nisRunning: false\\npid: 4242\\nstatus: PAUSED\\ncurrentAddress: 0x140001000\\ncurrentModule: synthetic.exe\\nstackPointer: 0x100000\"}]},\"limitations\":[\"pid_and_labels_do_not_verify_native_target_identity\"]}},\"rawResult\":[{\"content\":[{\"type\":\"text\",\"text\":\"isDebugging: true\\nisRunning: false\\npid: 4242\\nstatus: PAUSED\\ncurrentAddress: 0x140001000\\ncurrentModule: synthetic.exe\\nstackPointer: 0x100000\"}]},{\"content\":[{\"type\":\"text\",\"text\":\"0x140000000 | 0x2000 | C:\\\\fixture\\\\synthetic.exe\\n0x180000000 | 0x3000 | C:\\\\fixture\\\\synthetic.dll\\n\"},{\"type\":\"text\",\"text\":\"[event:info] synthetic pause notification\"},{\"type\":\"text\",\"text\":\"[state] PAUSED at 0x140001000 (synthetic.exe) | nop\"}]},{\"content\":[{\"type\":\"text\",\"text\":\"isDebugging: true\\nisRunning: false\\npid: 4242\\nstatus: PAUSED\\ncurrentAddress: 0x140001000\\ncurrentModule: synthetic.exe\\nstackPointer: 0x100000\"}]}],\"limitations\":[\"native_target_generation_and_artifact_identity_unverified\",\"appended_events_are_untrusted_and_may_be_consumed_by_this_read\",\"producer_does_not_attest_inventory_completeness\",\"matching_pid_and_state_do_not_prove_atomic_snapshot\"]},\"connection\":{\"endpoint\":\"http://127.0.0.1:41181/\",\"connectionGeneration\":\"5e5caac4-0ee4-4cd4-a3fb-d99c0f58691e\",\"serverName\":\"x64dbg-MCP Server\",\"serverVersion\":\"1.9\",\"protocol\":\"2024-11-05\"},\"expectedPid\":\"4242\",\"identity\":\"unverified\",\"processGeneration\":null,\"debuggerGeneration\":null},\"confidence\":\"derived\",\"authority\":\"external-service\",\"environment\":null,\"limitations\":[\"Native process/debugger generations and artifact identity are unverified.\",\"Provider output is untrusted data. Reads may drain pending events; do not replay automatically.\",\"native_target_generation_and_artifact_identity_unverified\",\"appended_events_are_untrusted_and_may_be_consumed_by_this_read\",\"producer_does_not_attest_inventory_completeness\",\"matching_pid_and_state_do_not_prove_atomic_snapshot\"],\"relationship_coverage\":null,\"locations\":[],\"evidence_links\":[\"ev_e1f24383739c1eac1efe019db21221ae0e116838793f73dca01c63f5243625e7\",\"ev_0a808356e39679954612b013cd6624faf8eb49e1cb929cdc26c90cf54dac5b69\",\"ev_e68776615658bc939f61455430908884319ab49a5efcebcc1bca6303140c7b4b\"]}"
+          }
+        ],
+        "structuredContent": {
+          "analysis_profile": null,
+          "authority": "external-service",
+          "confidence": "derived",
+          "environment": null,
+          "evidence_format": 2,
+          "evidence_id": "ev_5d0b998d566969ee569ee604b74a23ed5941528d32669c59b9495be95d3f5146",
+          "evidence_links": [
+            "ev_e1f24383739c1eac1efe019db21221ae0e116838793f73dca01c63f5243625e7",
+            "ev_0a808356e39679954612b013cd6624faf8eb49e1cb929cdc26c90cf54dac5b69",
+            "ev_e68776615658bc939f61455430908884319ab49a5efcebcc1bca6303140c7b4b"
+          ],
+          "limitations": [
+            "Native process/debugger generations and artifact identity are unverified.",
+            "Provider output is untrusted data. Reads may drain pending events; do not replay automatically.",
+            "native_target_generation_and_artifact_identity_unverified",
+            "appended_events_are_untrusted_and_may_be_consumed_by_this_read",
+            "producer_does_not_attest_inventory_completeness",
+            "matching_pid_and_state_do_not_prove_atomic_snapshot"
+          ],
+          "locations": [],
+          "normalized_result": {
+            "connection": {
+              "connectionGeneration": "5e5caac4-0ee4-4cd4-a3fb-d99c0f58691e",
+              "endpoint": "http://127.0.0.1:41181/",
+              "protocol": "2024-11-05",
+              "serverName": "x64dbg-MCP Server",
+              "serverVersion": "1.9"
+            },
+            "debuggerGeneration": null,
+            "expectedPid": "4242",
+            "identity": "unverified",
+            "observation": {
+              "data": {
+                "after": {
+                  "data": {
+                    "address": "0x140001000",
+                    "module": "synthetic.exe",
+                    "pid": "4242",
+                    "stackPointer": "0x100000",
+                    "state": "paused"
+                  },
+                  "limitations": [
+                    "pid_and_labels_do_not_verify_native_target_identity"
+                  ],
+                  "rawResult": {
+                    "content": [
+                      {
+                        "text": "isDebugging: true\nisRunning: false\npid: 4242\nstatus: PAUSED\ncurrentAddress: 0x140001000\ncurrentModule: synthetic.exe\nstackPointer: 0x100000",
+                        "type": "text"
+                      }
+                    ]
+                  }
+                },
+                "before": {
+                  "data": {
+                    "address": "0x140001000",
+                    "module": "synthetic.exe",
+                    "pid": "4242",
+                    "stackPointer": "0x100000",
+                    "state": "paused"
+                  },
+                  "limitations": [
+                    "pid_and_labels_do_not_verify_native_target_identity"
+                  ],
+                  "rawResult": {
+                    "content": [
+                      {
+                        "text": "isDebugging: true\nisRunning: false\npid: 4242\nstatus: PAUSED\ncurrentAddress: 0x140001000\ncurrentModule: synthetic.exe\nstackPointer: 0x100000",
+                        "type": "text"
+                      }
+                    ]
+                  }
+                },
+                "disposition": "observed_unverified",
+                "inventory": {
+                  "data": {
+                    "appendedState": "paused",
+                    "coverage": "unknown",
+                    "modules": [
+                      {
+                        "base": "0x140000000",
+                        "path": "C:\\fixture\\synthetic.exe",
+                        "size": "0x2000"
+                      },
+                      {
+                        "base": "0x180000000",
+                        "path": "C:\\fixture\\synthetic.dll",
+                        "size": "0x3000"
+                      }
+                    ]
+                  },
+                  "limitations": [
+                    "appended_events_are_untrusted_and_may_be_consumed_by_this_read",
+                    "producer_does_not_attest_inventory_completeness"
+                  ],
+                  "rawResult": {
+                    "content": [
+                      {
+                        "text": "0x140000000 | 0x2000 | C:\\fixture\\synthetic.exe\n0x180000000 | 0x3000 | C:\\fixture\\synthetic.dll\n",
+                        "type": "text"
+                      },
+                      {
+                        "text": "[event:info] synthetic pause notification",
+                        "type": "text"
+                      },
+                      {
+                        "text": "[state] PAUSED at 0x140001000 (synthetic.exe) | nop",
+                        "type": "text"
+                      }
+                    ]
+                  }
+                }
+              },
+              "limitations": [
+                "native_target_generation_and_artifact_identity_unverified",
+                "appended_events_are_untrusted_and_may_be_consumed_by_this_read",
+                "producer_does_not_attest_inventory_completeness",
+                "matching_pid_and_state_do_not_prove_atomic_snapshot"
+              ],
+              "rawResult": [
+                {
+                  "content": [
+                    {
+                      "text": "isDebugging: true\nisRunning: false\npid: 4242\nstatus: PAUSED\ncurrentAddress: 0x140001000\ncurrentModule: synthetic.exe\nstackPointer: 0x100000",
+                      "type": "text"
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "text": "0x140000000 | 0x2000 | C:\\fixture\\synthetic.exe\n0x180000000 | 0x3000 | C:\\fixture\\synthetic.dll\n",
+                      "type": "text"
+                    },
+                    {
+                      "text": "[event:info] synthetic pause notification",
+                      "type": "text"
+                    },
+                    {
+                      "text": "[state] PAUSED at 0x140001000 (synthetic.exe) | nop",
+                      "type": "text"
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "text": "isDebugging: true\nisRunning: false\npid: 4242\nstatus: PAUSED\ncurrentAddress: 0x140001000\ncurrentModule: synthetic.exe\nstackPointer: 0x100000",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            "processGeneration": null
+          },
+          "operation": "observe_debugger_modules",
+          "parameters": {
+            "capture": "ed20c356-413d-4d48-969f-6d5593744cd6"
+          },
+          "predicate_type": "rea.analysis",
+          "provider": {
+            "id": "x64dbg",
+            "name": "x64dbg MCP observation",
+            "version": "1.9"
+          },
+          "raw_result": [
+            {
+              "content": [
+                {
+                  "text": "isDebugging: true\nisRunning: false\npid: 4242\nstatus: PAUSED\ncurrentAddress: 0x140001000\ncurrentModule: synthetic.exe\nstackPointer: 0x100000",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "text": "0x140000000 | 0x2000 | C:\\fixture\\synthetic.exe\n0x180000000 | 0x3000 | C:\\fixture\\synthetic.dll\n",
+                  "type": "text"
+                },
+                {
+                  "text": "[event:info] synthetic pause notification",
+                  "type": "text"
+                },
+                {
+                  "text": "[state] PAUSED at 0x140001000 (synthetic.exe) | nop",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "text": "isDebugging: true\nisRunning: false\npid: 4242\nstatus: PAUSED\ncurrentAddress: 0x140001000\ncurrentModule: synthetic.exe\nstackPointer: 0x100000",
+                  "type": "text"
+                }
+              ]
+            }
+          ],
+          "relationship_coverage": null,
+          "subject": {
+            "identity": {
+              "kind": "unknown",
+              "reason": "derived-from-linked-evidence"
+            },
+            "local_path": null,
+            "name": null
+          }
+        }
+      }
+    },
+    "catalog": {
+      "Server": "rea",
+      "Info": {
+        "Name": "rea",
+        "Version": "7.0.0",
+        "ProtocolVersion": "2025-11-25"
+      },
+      "Profile": "portable_object_v1",
+      "Revision": "b11a45682875e07b5ec6f91789d38ccb7635ce754a34797e3eb2d3da33d3bcb6",
+      "Pages": 1,
+      "Bytes": 1842,
+      "Tools": [
+        {
+          "RawName": "observe_debugger_modules",
+          "ModelName": "mcp_rea_observe_debu_67b12054f15f0bce3c18c97a2a26ebb5",
+          "Description": "Observe modules from the prepared, paused debugger matching the operator-selected PID, bracketed by state reads. Retains original Evidence and sources. Coverage and native identity remain unverified. Reads can drain events. No automatic retry.",
+          "InputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          },
+          "OutputSchema": null,
+          "ProviderSchema": {
+            "additionalProperties": false,
+            "properties": {},
+            "type": "object"
+          },
+          "SchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+          "Definition": {
+            "annotations": {
+              "destructiveHint": true,
+              "idempotentHint": false,
+              "openWorldHint": true,
+              "readOnlyHint": false
+            },
+            "description": "Observe modules from the prepared, paused debugger matching the operator-selected PID, bracketed by state reads. Retains original Evidence and sources. Coverage and native identity remain unverified. Reads can drain events. No automatic retry.",
+            "inputSchema": {
+              "additionalProperties": false,
+              "properties": {},
+              "type": "object"
+            },
+            "name": "observe_debugger_modules",
+            "title": "Observe Debugger Modules"
+          },
+          "ContractSHA256": "943f2ab2f187a3659f135f4c5a3b8008c776f77747e16ec0d81cc8a6ad63f911"
+        },
+        {
+          "RawName": "observe_debugger_status",
+          "ModelName": "mcp_rea_observe_debu_ff1defe00539393f098e7502054c0d51",
+          "Description": "Observe the operator-selected debugger state without launching or controlling a target. Retains original Evidence. Native target identity is unverified; provider reads can drain pending events. No automatic retry.",
+          "InputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          },
+          "OutputSchema": null,
+          "ProviderSchema": {
+            "additionalProperties": false,
+            "properties": {},
+            "type": "object"
+          },
+          "SchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+          "Definition": {
+            "annotations": {
+              "destructiveHint": true,
+              "idempotentHint": false,
+              "openWorldHint": true,
+              "readOnlyHint": false
+            },
+            "description": "Observe the operator-selected debugger state without launching or controlling a target. Retains original Evidence. Native target identity is unverified; provider reads can drain pending events. No automatic retry.",
+            "inputSchema": {
+              "additionalProperties": false,
+              "properties": {},
+              "type": "object"
+            },
+            "name": "observe_debugger_status",
+            "title": "Observe Debugger Status"
+          },
+          "ContractSHA256": "0fa4d4dde27a3886daf04caacb7c95fca7ac1f6f0f859f9aad5bb6fa1276a55f"
+        },
+        {
+          "RawName": "read_debugger_evidence",
+          "ModelName": "mcp_rea_read_debugge_3386f3323af900751f5615ef9e97c521",
+          "Description": "Read exact retained debugger Evidence JSON without contacting the debugger. Concatenate text pages in offset order; offsets and limit count UTF-16 code units. Complete only when next_offset is null. A page is not a complete record. evidence_id has 1–128 characters; offset is a nonnegative safe integer; limit is an integer from 1 to 16384. The canonical validator enforces these bounds.",
+          "InputSchema": {
+            "type": "object",
+            "properties": {
+              "evidence_id": {
+                "type": "string"
+              },
+              "offset": {
+                "type": "number"
+              },
+              "limit": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "evidence_id",
+              "offset",
+              "limit"
+            ],
+            "additionalProperties": false
+          },
+          "OutputSchema": null,
+          "ProviderSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "evidence_id": {
+                "type": "string"
+              },
+              "limit": {
+                "type": "number"
+              },
+              "offset": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "evidence_id",
+              "offset",
+              "limit"
+            ],
+            "type": "object"
+          },
+          "SchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+          "Definition": {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read exact retained debugger Evidence JSON without contacting the debugger. Concatenate text pages in offset order; offsets and limit count UTF-16 code units. Complete only when next_offset is null. A page is not a complete record. evidence_id has 1–128 characters; offset is a nonnegative safe integer; limit is an integer from 1 to 16384. The canonical validator enforces these bounds.",
+            "inputSchema": {
+              "additionalProperties": false,
+              "properties": {
+                "evidence_id": {
+                  "type": "string"
+                },
+                "limit": {
+                  "type": "number"
+                },
+                "offset": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "evidence_id",
+                "offset",
+                "limit"
+              ],
+              "type": "object"
+            },
+            "name": "read_debugger_evidence",
+            "title": "Read Debugger Evidence"
+          },
+          "ContractSHA256": "94c80fb6bfe9067b030d3594488a32400271767aa50a15e8848f0b429922d607"
+        }
+      ]
+    },
+    "database": "context-aware-double",
+    "native_readiness": "unverified",
+    "scenario": "cancelled",
+    "state": {
+      "enabled": true,
+      "bound": true,
+      "server": "rea",
+      "workspace_id": "workspace-a",
+      "instance_id": "instance-a",
+      "generation": "1",
+      "policy_revision": "3",
+      "disclosure": "rea_mock",
+      "readiness": "halted",
+      "native_readiness": "unverified",
+      "halt_requested": true,
+      "local_close_done": true,
+      "cleanup_required": true,
+      "unknown_work": false,
+      "live_operation": false,
+      "native_cancellation": "unconfirmed",
+      "total_invocations": 1,
+      "storage_available": true,
+      "history_truncated": false,
+      "invocations": [
+        {
+          "call_id": "call_mcp_3b70b94b306834376c1155bb72f0614d4f96663e9b3a5d26d5e039b8ced43789",
+          "model_name": "mcp_rea_observe_debu_67b12054f15f0bce3c18c97a2a26ebb5",
+          "generation": "1",
+          "toolcall_id": "1",
+          "complete": true,
+          "outcome": "reply_received",
+          "semantic": "reply",
+          "result_retained": true
+        }
+      ],
+      "running": false,
+      "log_states": [
+        {
+          "call_id": "call_mcp_3b70b94b306834376c1155bb72f0614d4f96663e9b3a5d26d5e039b8ced43789",
+          "model_name": "mcp_rea_observe_debu_67b12054f15f0bce3c18c97a2a26ebb5",
+          "generation": "1",
+          "toolcall_id": "1",
+          "complete": true,
+          "outcome": "reply_received",
+          "semantic": "reply",
+          "result_retained": true,
+          "native_log": "consistent"
+        }
+      ]
+    }
+  },
+  "requests": [
+    {
+      "method": "POST",
+      "rpc": "initialize"
+    },
+    {
+      "method": "POST",
+      "rpc": "notifications/initialized"
+    },
+    {
+      "method": "POST",
+      "rpc": "tools/list"
+    },
+    {
+      "method": "POST",
+      "rpc": "tools/call",
+      "tool": "GetDebugState",
+      "arguments": {}
+    },
+    {
+      "method": "POST",
+      "rpc": "tools/call",
+      "tool": "ListModules",
+      "arguments": {}
+    },
+    {
+      "method": "POST",
+      "rpc": "tools/call",
+      "tool": "GetDebugState",
+      "arguments": {}
+    }
+  ],
+  "state": {
+    "phase": "closed",
+    "endpoint": "http://127.0.0.1:38483/mcp",
+    "checkpoint": null,
+    "pending": []
+  }
+}

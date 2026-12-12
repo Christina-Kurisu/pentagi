@@ -1,0 +1,31 @@
+
+> rea-agents@7.0.0 test:run
+> node scripts/run-vitest.mjs src/providers/x64dbg/parseX64dbgObservation.test.ts src/providers/x64dbg/X64dbgMcpConnection.test.ts src/providers/x64dbg/X64dbgObservationAdapter.test.ts tests/boundary/mcp/x64dbgObservationAdapter.test.ts src/server/http/integratedAdmission.test.ts src/server/http/serveStreamableHttp.test.ts tests/boundary/mcp/streamableHttpMcp.test.ts tests/boundary/mcp/mcpHttpOptions.test.ts tests/boundary/mcp/stdioFrameDiagnostics.test.ts
+
+
+ RUN  v5.1.2 /home/awkwardly/Projects/modified_source/pentagi/.s43-work/rea
+
+ ✓ |adapters| src/providers/x64dbg/X64dbgMcpConnection.test.ts (21 tests) 686ms
+   ✓ expires an unanswered read without replaying it 509ms
+ ✓ |adapters| src/server/http/integratedAdmission.test.ts (24 tests) 194ms
+ ✓ |adapters| src/providers/x64dbg/X64dbgObservationAdapter.test.ts (17 tests) 225ms
+ ✓ |adapters| src/providers/x64dbg/parseX64dbgObservation.test.ts (13 tests) 13ms
+ ✓ |adapters| src/server/http/serveStreamableHttp.test.ts (72 tests) 800ms
+ ✓ |mcp-boundary| tests/boundary/mcp/stdioFrameDiagnostics.test.ts (2 tests) 3424ms
+   ✓ reports frame validation while the deferred stdio connection remains usable 1710ms
+   ✓ reports frame validation while the eager stdio connection remains usable 1713ms
+ ✓ |mcp-boundary| tests/boundary/mcp/mcpHttpOptions.test.ts (30 tests) 1816ms
+   ✓ reports an HTTP option without its mode through the compiled CLI 1043ms
+   ✓ rejects an invalid earlier host list before the compiled CLI opens a listener 549ms
+ ✓ |mcp-boundary| tests/boundary/mcp/streamableHttpMcp.test.ts (3 tests) 6883ms
+   ✓ rea mcp --http (3)
+     ✓ keeps hot/cold visibility within its HTTP session and refreshes named contracts 2457ms
+     ✓ serves initialize, tools/list, a tool call and DELETE, then keeps serving later clients 2538ms
+     ✓ refuses a non-loopback Host header on the loopback bind 1887ms
+ ✓ |mcp-boundary| tests/boundary/mcp/x64dbgObservationAdapter.test.ts (1 test) 39ms
+
+ Test Files  9 passed (9)
+      Tests  183 passed (183)
+   Start at  19:54:25
+   Duration  10.44s (tests 70%, import 22%, transform 8%)
+

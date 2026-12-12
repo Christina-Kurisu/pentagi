@@ -1,0 +1,50 @@
+..FFFFF....
+======================================================================
+FAIL: test_codec_encode_value_literal_grammar (codec_test.CodecTest.test_codec_encode_value_literal_grammar) [composed]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-tk0yxien/integrations/urca/submission/codec_test.py", line 20, in test_codec_encode_value_literal_grammar
+    self.assertEqual(encoded, bytes.fromhex(case['expected_hex']))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b's1:\xc3\xa9' != b's2:\xc3\xa9'
+
+======================================================================
+FAIL: test_codec_encode_value_literal_grammar (codec_test.CodecTest.test_codec_encode_value_literal_grammar) [decomposed]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-tk0yxien/integrations/urca/submission/codec_test.py", line 20, in test_codec_encode_value_literal_grammar
+    self.assertEqual(encoded, bytes.fromhex(case['expected_hex']))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b's2:e\xcc\x81' != b's3:e\xcc\x81'
+
+======================================================================
+FAIL: test_codec_encode_value_literal_grammar (codec_test.CodecTest.test_codec_encode_value_literal_grammar) [astral]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-tk0yxien/integrations/urca/submission/codec_test.py", line 20, in test_codec_encode_value_literal_grammar
+    self.assertEqual(encoded, bytes.fromhex(case['expected_hex']))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b's1:\xf0\x9f\x98\x80' != b's4:\xf0\x9f\x98\x80'
+
+======================================================================
+FAIL: test_codec_encode_value_literal_grammar (codec_test.CodecTest.test_codec_encode_value_literal_grammar) [replacement]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-tk0yxien/integrations/urca/submission/codec_test.py", line 20, in test_codec_encode_value_literal_grammar
+    self.assertEqual(encoded, bytes.fromhex(case['expected_hex']))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b's1:\xef\xbf\xbd' != b's3:\xef\xbf\xbd'
+
+======================================================================
+FAIL: test_codec_encode_value_literal_grammar (codec_test.CodecTest.test_codec_encode_value_literal_grammar) [unicode-keys]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-tk0yxien/integrations/urca/submission/codec_test.py", line 20, in test_codec_encode_value_literal_grammar
+    self.assertEqual(encoded, bytes.fromhex(case['expected_hex']))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'o4:s1:ai1;s1:\xc3\xa9i2;s1:\xef\xbf\xbdi3;s1:\xf0\x90\x80\x80i4;' != b'o4:s1:ai1;s2:\xc3\xa9i2;s3:\xef\xbf\xbdi3;s4:\xf0\x90\x80\x80i4;'
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.156s
+
+FAILED (failures=5)

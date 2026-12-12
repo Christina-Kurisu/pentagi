@@ -1,0 +1,15 @@
+{
+  "profile_id": "urca-rea-debugger-lab-v1",
+  "protocol": "2025-11-25",
+  "server_name": "rea",
+  "server_version": "7.0.0",
+  "native_name": "x64dbg-MCP Server",
+  "native_version": "1.9",
+  "native_protocol": "2024-11-05",
+  "rea_source_tree_sha256": "7ac6f886301f91a77bcd7861afb65f85e7b44ece7456894b67f1990739839557",
+  "tools": {
+    "observe_debugger_status": "f8a9e3c21f2b1185aca0f1ee509db8e24225f53480824b444cb262cb2825572a",
+    "observe_debugger_modules": "67dbb1d5e4cca98c0d697fe7ff95a4f0c7d2e6fab348fccbe8cf5204ccf06edb",
+    "read_debugger_evidence": "ee96b5c16ed2fd12d5461961f6e94e3ee4e56bb7ebabc472d7282df7b108e415"
+  }
+}

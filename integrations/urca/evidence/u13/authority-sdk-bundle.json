@@ -1,0 +1,1972 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:urca:diagnostic:authority-management-sdk-bundle:1",
+  "$defs": {
+    "common_DomainRef": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+      "not": {
+        "pattern": "[^A-Za-z0-9._:-]"
+      }
+    },
+    "common_ClientOperationKey": {
+      "$ref": "#/$defs/common_DomainRef"
+    },
+    "common_DecimalU64": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20,
+      "pattern": "^(?:0|[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]{1}|1844674407370955161[0-4]|18446744073709551615)$",
+      "not": {
+        "pattern": "[^0-9]"
+      }
+    },
+    "common_DecimalI64": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20,
+      "pattern": "^(?:(?:0|[1-9][0-9]{0,17}|[1-8][0-9]{18}|9[0-1][0-9]{17}|92[0-1][0-9]{16}|922[0-2][0-9]{15}|9223[0-2][0-9]{14}|92233[0-6][0-9]{13}|922337[0-1][0-9]{12}|92233720[0-2][0-9]{10}|922337203[0-5][0-9]{9}|9223372036[0-7][0-9]{8}|92233720368[0-4][0-9]{7}|922337203685[0-3][0-9]{6}|9223372036854[0-6][0-9]{5}|92233720368547[0-6][0-9]{4}|922337203685477[0-4][0-9]{3}|9223372036854775[0-7][0-9]{2}|922337203685477580[0-6]|9223372036854775807)|-(?:(?:0|[1-9][0-9]{0,17}|[1-8][0-9]{18}|9[0-1][0-9]{17}|92[0-1][0-9]{16}|922[0-2][0-9]{15}|9223[0-2][0-9]{14}|92233[0-6][0-9]{13}|922337[0-1][0-9]{12}|92233720[0-2][0-9]{10}|922337203[0-5][0-9]{9}|9223372036[0-7][0-9]{8}|92233720368[0-4][0-9]{7}|922337203685[0-3][0-9]{6}|9223372036854[0-6][0-9]{5}|92233720368547[0-6][0-9]{4}|922337203685477[0-4][0-9]{3}|9223372036854775[0-7][0-9]{2}|922337203685477580[0-7]|9223372036854775808)))$",
+      "not": {
+        "pattern": "[^0-9-]"
+      },
+      "allOf": [
+        {
+          "not": {
+            "const": "-0"
+          }
+        }
+      ]
+    },
+    "common_Revision": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/common_DecimalU64"
+        },
+        {
+          "not": {
+            "const": "0"
+          }
+        }
+      ]
+    },
+    "common_HexU64": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 18,
+      "pattern": "^0x(?:0|[1-9a-f][0-9a-f]{0,15})$",
+      "not": {
+        "pattern": "[^0-9a-fx]"
+      }
+    },
+    "common_DigestSha256": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "not": {
+        "pattern": "[^0-9a-f]"
+      }
+    },
+    "common_SafeInteger": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "common_UnicodeText": {
+      "type": "string"
+    },
+    "common_SemanticVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20,
+      "pattern": "^(?:0|[1-9][0-9]{0,5})\\.(?:0|[1-9][0-9]{0,5})\\.(?:0|[1-9][0-9]{0,5})$",
+      "not": {
+        "pattern": "[^0-9.]"
+      }
+    },
+    "common_CapabilityIdentity": {
+      "type": "object",
+      "properties": {
+        "capability_id": {
+          "type": "string"
+        },
+        "alias": {
+          "type": "string"
+        },
+        "contract_version": {
+          "const": "0.1.0"
+        },
+        "schema_sha256": {
+          "$ref": "#/$defs/common_DigestSha256"
+        }
+      },
+      "required": [
+        "capability_id",
+        "alias",
+        "contract_version",
+        "schema_sha256"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "capability_id": {
+              "const": "urca.runtime.status"
+            },
+            "alias": {
+              "const": "runtime_status_observe"
+            }
+          }
+        },
+        {
+          "properties": {
+            "capability_id": {
+              "const": "urca.runtime.modules"
+            },
+            "alias": {
+              "const": "runtime_modules_observe"
+            }
+          }
+        },
+        {
+          "properties": {
+            "capability_id": {
+              "const": "urca.evidence.read"
+            },
+            "alias": {
+              "const": "evidence_read"
+            }
+          }
+        },
+        {
+          "properties": {
+            "capability_id": {
+              "const": "urca.operation.get"
+            },
+            "alias": {
+              "const": "operation_get"
+            }
+          }
+        },
+        {
+          "properties": {
+            "capability_id": {
+              "const": "urca.operation.cancel"
+            },
+            "alias": {
+              "const": "operation_cancel"
+            }
+          }
+        }
+      ]
+    },
+    "common_ServerProtocolIdentity": {
+      "type": "object",
+      "properties": {
+        "server_name": {
+          "const": "urca-research-domain"
+        },
+        "implementation_version": {
+          "$ref": "#/$defs/common_SemanticVersion"
+        },
+        "mcp_protocol_version": {
+          "const": "2025-11-25"
+        }
+      },
+      "required": [
+        "server_name",
+        "implementation_version",
+        "mcp_protocol_version"
+      ],
+      "additionalProperties": false
+    },
+    "context_LiveContext": {
+      "type": "object",
+      "properties": {
+        "project_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "target_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "execution_context_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "research_session_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "provider_binding_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "context_revision": {
+          "$ref": "#/$defs/common_Revision"
+        },
+        "binding_revision": {
+          "$ref": "#/$defs/common_Revision"
+        }
+      },
+      "required": [
+        "project_ref",
+        "target_ref",
+        "execution_context_ref",
+        "research_session_ref",
+        "provider_binding_ref",
+        "context_revision",
+        "binding_revision"
+      ],
+      "additionalProperties": false
+    },
+    "context_HistoricalAccessContext": {
+      "type": "object",
+      "properties": {
+        "project_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "asserted_context": {
+          "$ref": "#/$defs/context_LiveContext"
+        }
+      },
+      "required": [
+        "project_ref"
+      ],
+      "additionalProperties": false
+    },
+    "context_ProjectRecord": {
+      "type": "object",
+      "properties": {
+        "installation_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "project_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "project_revision": {
+          "$ref": "#/$defs/common_Revision"
+        },
+        "state": {
+          "enum": [
+            "active",
+            "closed"
+          ]
+        }
+      },
+      "required": [
+        "installation_ref",
+        "project_ref",
+        "project_revision",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "context_ArtifactDescriptor": {
+      "type": "object",
+      "properties": {
+        "project_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "artifact_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "artifact_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/common_DigestSha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "availability": {
+          "enum": [
+            "local_reference",
+            "external_reference",
+            "unavailable"
+          ]
+        }
+      },
+      "required": [
+        "project_ref",
+        "artifact_ref",
+        "artifact_sha256",
+        "availability"
+      ],
+      "additionalProperties": false
+    },
+    "context_TargetRecord": {
+      "type": "object",
+      "properties": {
+        "project_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "target_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "target_revision": {
+          "$ref": "#/$defs/common_Revision"
+        },
+        "artifact_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/common_DomainRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "project_ref",
+        "target_ref",
+        "target_revision",
+        "artifact_ref",
+        "enabled"
+      ],
+      "additionalProperties": false
+    },
+    "context_ExecutionContextRecord": {
+      "type": "object",
+      "properties": {
+        "project_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "target_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "execution_context_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "environment_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "execution_revision": {
+          "$ref": "#/$defs/common_Revision"
+        },
+        "address_space_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/common_DomainRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "project_ref",
+        "target_ref",
+        "execution_context_ref",
+        "environment_ref",
+        "execution_revision",
+        "address_space_ref"
+      ],
+      "additionalProperties": false
+    },
+    "context_ResearchSessionRecord": {
+      "type": "object",
+      "properties": {
+        "project_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "target_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "execution_context_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "research_session_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "context_revision": {
+          "$ref": "#/$defs/common_Revision"
+        },
+        "target_revision_snapshot": {
+          "$ref": "#/$defs/common_Revision"
+        },
+        "execution_revision_snapshot": {
+          "$ref": "#/$defs/common_Revision"
+        },
+        "state": {
+          "enum": [
+            "active",
+            "suspended",
+            "closed"
+          ]
+        }
+      },
+      "required": [
+        "project_ref",
+        "target_ref",
+        "execution_context_ref",
+        "research_session_ref",
+        "context_revision",
+        "target_revision_snapshot",
+        "execution_revision_snapshot",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "context_ProviderBindingRecord": {
+      "type": "object",
+      "properties": {
+        "project_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "target_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "execution_context_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "research_session_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "provider_binding_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "resource_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "realization_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "qualification_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "binding_revision": {
+          "$ref": "#/$defs/common_Revision"
+        },
+        "state": {
+          "enum": [
+            "active",
+            "unavailable",
+            "retired"
+          ]
+        }
+      },
+      "required": [
+        "project_ref",
+        "target_ref",
+        "execution_context_ref",
+        "research_session_ref",
+        "provider_binding_ref",
+        "resource_ref",
+        "realization_ref",
+        "qualification_ref",
+        "binding_revision",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "context_CoordinationPolicy": {
+      "type": "object",
+      "properties": {
+        "installation_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "unverified_coordination_domain_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        }
+      },
+      "required": [
+        "installation_ref",
+        "unverified_coordination_domain_ref"
+      ],
+      "additionalProperties": false
+    },
+    "context_ResourceRecord": {
+      "type": "object",
+      "properties": {
+        "installation_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "resource_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "coordination_domain_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "owner_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "resource_revision": {
+          "$ref": "#/$defs/common_Revision"
+        },
+        "owner_kind": {
+          "enum": [
+            "operator",
+            "external_provider",
+            "domain"
+          ]
+        },
+        "cleanup_authority": {
+          "enum": [
+            "none",
+            "explicit_owner_only"
+          ]
+        },
+        "coordination_scope": {
+          "const": "domain_requests_only"
+        },
+        "native_correspondence": {
+          "enum": [
+            "unverified",
+            "verified"
+          ]
+        },
+        "correspondence_basis_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/common_DomainRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reconciliation_state": {
+          "enum": [
+            "clear",
+            "required"
+          ]
+        },
+        "active_operation_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/common_DomainRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "partition_basis_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/common_DomainRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "installation_ref",
+        "resource_ref",
+        "coordination_domain_ref",
+        "owner_ref",
+        "resource_revision",
+        "owner_kind",
+        "cleanup_authority",
+        "coordination_scope",
+        "native_correspondence",
+        "correspondence_basis_ref",
+        "reconciliation_state",
+        "active_operation_ref",
+        "partition_basis_ref"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "native_correspondence": {
+              "const": "unverified"
+            }
+          }
+        },
+        {
+          "properties": {
+            "native_correspondence": {
+              "const": "verified"
+            },
+            "correspondence_basis_ref": {
+              "$ref": "#/$defs/common_DomainRef"
+            }
+          }
+        }
+      ]
+    },
+    "context_UnverifiedNativeIdentity": {
+      "type": "object",
+      "properties": {
+        "verification": {
+          "const": "unverified"
+        },
+        "process_id": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/common_DecimalU64"
+                },
+                {
+                  "not": {
+                    "const": "0"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "process_generation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/common_DomainRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "debugger_generation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/common_DomainRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "artifact_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/common_DigestSha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "address_space_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/common_DomainRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verification_basis_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/common_DomainRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "verification",
+        "process_id",
+        "process_generation",
+        "debugger_generation",
+        "artifact_sha256",
+        "address_space_ref",
+        "verification_basis_ref"
+      ],
+      "additionalProperties": false
+    },
+    "context_VerifiedNativeIdentity": {
+      "type": "object",
+      "properties": {
+        "verification": {
+          "const": "verified"
+        },
+        "process_id": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/common_DecimalU64"
+            },
+            {
+              "not": {
+                "const": "0"
+              }
+            }
+          ]
+        },
+        "process_generation": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "debugger_generation": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "artifact_sha256": {
+          "$ref": "#/$defs/common_DigestSha256"
+        },
+        "address_space_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "verification_basis_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        }
+      },
+      "required": [
+        "verification",
+        "process_id",
+        "process_generation",
+        "debugger_generation",
+        "artifact_sha256",
+        "address_space_ref",
+        "verification_basis_ref"
+      ],
+      "additionalProperties": false
+    },
+    "context_NativeIdentity": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/context_UnverifiedNativeIdentity"
+        },
+        {
+          "$ref": "#/$defs/context_VerifiedNativeIdentity"
+        }
+      ]
+    },
+    "context_RetainedRecordContext": {
+      "type": "object",
+      "properties": {
+        "project_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "record_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "producing_operation_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "producing_attempt_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "producing_resource_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "captured_context": {
+          "$ref": "#/$defs/context_LiveContext"
+        },
+        "native_identity": {
+          "$ref": "#/$defs/context_NativeIdentity"
+        }
+      },
+      "required": [
+        "project_ref",
+        "record_ref",
+        "producing_operation_ref",
+        "producing_attempt_ref",
+        "producing_resource_ref",
+        "captured_context",
+        "native_identity"
+      ],
+      "additionalProperties": false
+    },
+    "authority_EpochSeconds": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "authority_IssuerName": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 147,
+      "pattern": "^urn:urca:authority:[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+      "not": {
+        "pattern": "[^A-Za-z0-9._:-]"
+      }
+    },
+    "authority_AudienceName": {
+      "type": "string",
+      "minLength": 26,
+      "maxLength": 154,
+      "pattern": "^urn:urca:research-domain:[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+      "not": {
+        "pattern": "[^A-Za-z0-9._:-]"
+      }
+    },
+    "authority_ControlRights": {
+      "type": "object",
+      "properties": {
+        "discover": {
+          "type": "boolean"
+        },
+        "observe_runtime_status": {
+          "type": "boolean"
+        },
+        "observe_runtime_modules": {
+          "type": "boolean"
+        },
+        "read_retained_evidence": {
+          "type": "boolean"
+        },
+        "read_operation_state": {
+          "type": "boolean"
+        },
+        "request_operation_cancellation": {
+          "type": "boolean"
+        },
+        "allow_unverified_native": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "discover",
+        "observe_runtime_status",
+        "observe_runtime_modules",
+        "read_retained_evidence",
+        "read_operation_state",
+        "request_operation_cancellation",
+        "allow_unverified_native"
+      ],
+      "additionalProperties": false
+    },
+    "authority_EffectRights": {
+      "type": "object",
+      "properties": {
+        "observe_target": {
+          "type": "boolean"
+        },
+        "mutate_provider_state_possible": {
+          "type": "boolean"
+        },
+        "write_research_records": {
+          "type": "boolean"
+        },
+        "access_provider_transport": {
+          "type": "boolean"
+        },
+        "read_retained_evidence": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "observe_target",
+        "mutate_provider_state_possible",
+        "write_research_records",
+        "access_provider_transport",
+        "read_retained_evidence"
+      ],
+      "additionalProperties": false
+    },
+    "authority_LiveAuthorityScope": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/context_LiveContext"
+        },
+        "resource_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        }
+      },
+      "required": [
+        "context",
+        "resource_ref"
+      ],
+      "additionalProperties": false
+    },
+    "authority_PermissionScope": {
+      "type": "object",
+      "properties": {
+        "project_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "live": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/authority_LiveAuthorityScope"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "record_scope": {
+          "enum": [
+            "project_records",
+            "subject_records"
+          ]
+        },
+        "record_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/common_DomainRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rights": {
+          "$ref": "#/$defs/authority_ControlRights"
+        },
+        "effects": {
+          "$ref": "#/$defs/authority_EffectRights"
+        },
+        "operator_sink_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        }
+      },
+      "required": [
+        "project_ref",
+        "live",
+        "record_scope",
+        "record_ref",
+        "rights",
+        "effects",
+        "operator_sink_ref"
+      ],
+      "additionalProperties": false
+    },
+    "authority_TokenProtectedHeader": {
+      "type": "object",
+      "properties": {
+        "alg": {
+          "const": "RS256"
+        },
+        "typ": {
+          "const": "JWT"
+        },
+        "kid": {
+          "$ref": "#/$defs/common_DomainRef"
+        }
+      },
+      "required": [
+        "alg",
+        "typ",
+        "kid"
+      ],
+      "additionalProperties": false
+    },
+    "authority_TokenClaims": {
+      "type": "object",
+      "properties": {
+        "iss": {
+          "$ref": "#/$defs/authority_IssuerName"
+        },
+        "aud": {
+          "$ref": "#/$defs/authority_AudienceName"
+        },
+        "sub": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "iat": {
+          "$ref": "#/$defs/authority_EpochSeconds"
+        },
+        "nbf": {
+          "$ref": "#/$defs/authority_EpochSeconds"
+        },
+        "exp": {
+          "$ref": "#/$defs/authority_EpochSeconds"
+        },
+        "jti": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "installation_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "principal_revision": {
+          "$ref": "#/$defs/common_Revision"
+        },
+        "grant_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "grant_revision": {
+          "$ref": "#/$defs/common_Revision"
+        },
+        "scope": {
+          "$ref": "#/$defs/authority_PermissionScope"
+        }
+      },
+      "required": [
+        "iss",
+        "aud",
+        "sub",
+        "iat",
+        "nbf",
+        "exp",
+        "jti",
+        "installation_ref",
+        "principal_revision",
+        "grant_ref",
+        "grant_revision",
+        "scope"
+      ],
+      "additionalProperties": false
+    },
+    "authority_PrincipalRecord": {
+      "type": "object",
+      "properties": {
+        "installation_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "iss": {
+          "$ref": "#/$defs/authority_IssuerName"
+        },
+        "sub": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "principal_revision": {
+          "$ref": "#/$defs/common_Revision"
+        },
+        "state": {
+          "enum": [
+            "active",
+            "disabled"
+          ]
+        }
+      },
+      "required": [
+        "installation_ref",
+        "iss",
+        "sub",
+        "principal_revision",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "authority_CurrentGrant": {
+      "type": "object",
+      "properties": {
+        "installation_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "iss": {
+          "$ref": "#/$defs/authority_IssuerName"
+        },
+        "sub": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "grant_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "grant_revision": {
+          "$ref": "#/$defs/common_Revision"
+        },
+        "state": {
+          "enum": [
+            "active",
+            "revoked"
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/authority_PermissionScope"
+        }
+      },
+      "required": [
+        "installation_ref",
+        "iss",
+        "sub",
+        "grant_ref",
+        "grant_revision",
+        "state",
+        "scope"
+      ],
+      "additionalProperties": false
+    },
+    "authority_RsaPublicJwk": {
+      "type": "object",
+      "properties": {
+        "kty": {
+          "const": "RSA"
+        },
+        "use": {
+          "const": "sig"
+        },
+        "alg": {
+          "const": "RS256"
+        },
+        "kid": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "n": {
+          "type": "string",
+          "minLength": 342,
+          "maxLength": 1366,
+          "pattern": "^[A-Za-z0-9_-]{1,1000}[A-Za-z0-9_-]{0,366}$",
+          "not": {
+            "pattern": "[^A-Za-z0-9_-]"
+          }
+        },
+        "e": {
+          "const": "AQAB"
+        }
+      },
+      "required": [
+        "kty",
+        "use",
+        "alg",
+        "kid",
+        "n",
+        "e"
+      ],
+      "additionalProperties": false
+    },
+    "authority_PublicKeyRecord": {
+      "type": "object",
+      "properties": {
+        "installation_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "iss": {
+          "$ref": "#/$defs/authority_IssuerName"
+        },
+        "kid": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "key_revision": {
+          "$ref": "#/$defs/common_Revision"
+        },
+        "state": {
+          "enum": [
+            "active",
+            "revoked"
+          ]
+        },
+        "jwk": {
+          "$ref": "#/$defs/authority_RsaPublicJwk"
+        }
+      },
+      "required": [
+        "installation_ref",
+        "iss",
+        "kid",
+        "key_revision",
+        "state",
+        "jwk"
+      ],
+      "additionalProperties": false
+    },
+    "authority_RevokedToken": {
+      "type": "object",
+      "properties": {
+        "installation_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "iss": {
+          "$ref": "#/$defs/authority_IssuerName"
+        },
+        "jti": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "exp": {
+          "$ref": "#/$defs/authority_EpochSeconds"
+        }
+      },
+      "required": [
+        "installation_ref",
+        "iss",
+        "jti",
+        "exp"
+      ],
+      "additionalProperties": false
+    },
+    "authority_OperatorSink": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "authorized_operator"
+        },
+        "operator_sink_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        }
+      },
+      "required": [
+        "kind",
+        "operator_sink_ref"
+      ],
+      "additionalProperties": false
+    },
+    "management_PutProject": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "put_project"
+        },
+        "expected_revision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/common_Revision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "record": {
+          "$ref": "#/$defs/context_ProjectRecord"
+        }
+      },
+      "required": [
+        "action",
+        "expected_revision",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    "management_PutTarget": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "put_target"
+        },
+        "expected_revision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/common_Revision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "record": {
+          "$ref": "#/$defs/context_TargetRecord"
+        }
+      },
+      "required": [
+        "action",
+        "expected_revision",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    "management_PutExecutionContext": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "put_execution_context"
+        },
+        "expected_revision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/common_Revision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "record": {
+          "$ref": "#/$defs/context_ExecutionContextRecord"
+        }
+      },
+      "required": [
+        "action",
+        "expected_revision",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    "management_PutResearchSession": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "put_research_session"
+        },
+        "expected_revision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/common_Revision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "record": {
+          "$ref": "#/$defs/context_ResearchSessionRecord"
+        }
+      },
+      "required": [
+        "action",
+        "expected_revision",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    "management_PutProviderBinding": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "put_provider_binding"
+        },
+        "expected_revision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/common_Revision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "record": {
+          "$ref": "#/$defs/context_ProviderBindingRecord"
+        }
+      },
+      "required": [
+        "action",
+        "expected_revision",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    "management_PutResource": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "put_resource"
+        },
+        "expected_revision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/common_Revision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "record": {
+          "$ref": "#/$defs/context_ResourceRecord"
+        }
+      },
+      "required": [
+        "action",
+        "expected_revision",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    "management_PutArtifact": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "put_artifact"
+        },
+        "expected_revision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/common_Revision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "record": {
+          "$ref": "#/$defs/context_ArtifactDescriptor"
+        }
+      },
+      "required": [
+        "action",
+        "expected_revision",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    "management_PutCoordinationPolicy": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "put_coordination_policy"
+        },
+        "expected_revision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/common_Revision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "record": {
+          "$ref": "#/$defs/context_CoordinationPolicy"
+        }
+      },
+      "required": [
+        "action",
+        "expected_revision",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    "management_PutPrincipal": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "put_principal"
+        },
+        "expected_revision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/common_Revision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "record": {
+          "$ref": "#/$defs/authority_PrincipalRecord"
+        }
+      },
+      "required": [
+        "action",
+        "expected_revision",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    "management_PutGrant": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "put_grant"
+        },
+        "expected_revision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/common_Revision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "record": {
+          "$ref": "#/$defs/authority_CurrentGrant"
+        }
+      },
+      "required": [
+        "action",
+        "expected_revision",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    "management_PutPublicKey": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "put_public_key"
+        },
+        "expected_revision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/common_Revision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "record": {
+          "$ref": "#/$defs/authority_PublicKeyRecord"
+        }
+      },
+      "required": [
+        "action",
+        "expected_revision",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    "management_RevokeGrant": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "revoke_grant"
+        },
+        "grant_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "expected_revision": {
+          "$ref": "#/$defs/common_Revision"
+        }
+      },
+      "required": [
+        "action",
+        "grant_ref",
+        "expected_revision"
+      ],
+      "additionalProperties": false
+    },
+    "management_RevokePublicKey": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "revoke_public_key"
+        },
+        "kid": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "expected_revision": {
+          "$ref": "#/$defs/common_Revision"
+        }
+      },
+      "required": [
+        "action",
+        "kid",
+        "expected_revision"
+      ],
+      "additionalProperties": false
+    },
+    "management_RevokeToken": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "revoke_token"
+        },
+        "record": {
+          "$ref": "#/$defs/authority_RevokedToken"
+        }
+      },
+      "required": [
+        "action",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    "management_StatusSelector": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "installation"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "project"
+            },
+            "project_ref": {
+              "$ref": "#/$defs/common_DomainRef"
+            }
+          },
+          "required": [
+            "kind",
+            "project_ref"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "principal"
+            },
+            "sub": {
+              "$ref": "#/$defs/common_DomainRef"
+            }
+          },
+          "required": [
+            "kind",
+            "sub"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "grant"
+            },
+            "grant_ref": {
+              "$ref": "#/$defs/common_DomainRef"
+            }
+          },
+          "required": [
+            "kind",
+            "grant_ref"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "public_key"
+            },
+            "kid": {
+              "$ref": "#/$defs/common_DomainRef"
+            }
+          },
+          "required": [
+            "kind",
+            "kid"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "resource"
+            },
+            "resource_ref": {
+              "$ref": "#/$defs/common_DomainRef"
+            }
+          },
+          "required": [
+            "kind",
+            "resource_ref"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "management_Status": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "status"
+        },
+        "selector": {
+          "$ref": "#/$defs/management_StatusSelector"
+        }
+      },
+      "required": [
+        "action",
+        "selector"
+      ],
+      "additionalProperties": false
+    },
+    "management_RequestReconciliationReview": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "request_reconciliation_review"
+        },
+        "resource_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "expected_revision": {
+          "$ref": "#/$defs/common_Revision"
+        },
+        "basis_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        }
+      },
+      "required": [
+        "action",
+        "resource_ref",
+        "expected_revision",
+        "basis_ref"
+      ],
+      "additionalProperties": false
+    },
+    "management_Command": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/management_PutProject"
+        },
+        {
+          "$ref": "#/$defs/management_PutTarget"
+        },
+        {
+          "$ref": "#/$defs/management_PutExecutionContext"
+        },
+        {
+          "$ref": "#/$defs/management_PutResearchSession"
+        },
+        {
+          "$ref": "#/$defs/management_PutProviderBinding"
+        },
+        {
+          "$ref": "#/$defs/management_PutResource"
+        },
+        {
+          "$ref": "#/$defs/management_PutArtifact"
+        },
+        {
+          "$ref": "#/$defs/management_PutCoordinationPolicy"
+        },
+        {
+          "$ref": "#/$defs/management_PutPrincipal"
+        },
+        {
+          "$ref": "#/$defs/management_PutGrant"
+        },
+        {
+          "$ref": "#/$defs/management_PutPublicKey"
+        },
+        {
+          "$ref": "#/$defs/management_RevokeGrant"
+        },
+        {
+          "$ref": "#/$defs/management_RevokePublicKey"
+        },
+        {
+          "$ref": "#/$defs/management_RevokeToken"
+        },
+        {
+          "$ref": "#/$defs/management_Status"
+        },
+        {
+          "$ref": "#/$defs/management_RequestReconciliationReview"
+        }
+      ]
+    },
+    "management_Request": {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "urca-management-v1"
+        },
+        "request_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "command": {
+          "$ref": "#/$defs/management_Command"
+        }
+      },
+      "required": [
+        "protocol",
+        "request_ref",
+        "command"
+      ],
+      "additionalProperties": false
+    },
+    "management_StatusResult": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "installation"
+            },
+            "installation_ref": {
+              "$ref": "#/$defs/common_DomainRef"
+            },
+            "ready": {
+              "type": "boolean"
+            },
+            "store_revision": {
+              "$ref": "#/$defs/common_Revision"
+            }
+          },
+          "required": [
+            "kind",
+            "installation_ref",
+            "ready",
+            "store_revision"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "project"
+            },
+            "record": {
+              "$ref": "#/$defs/context_ProjectRecord"
+            }
+          },
+          "required": [
+            "kind",
+            "record"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "principal"
+            },
+            "record": {
+              "$ref": "#/$defs/authority_PrincipalRecord"
+            }
+          },
+          "required": [
+            "kind",
+            "record"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "grant"
+            },
+            "record": {
+              "$ref": "#/$defs/authority_CurrentGrant"
+            }
+          },
+          "required": [
+            "kind",
+            "record"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "public_key"
+            },
+            "record": {
+              "$ref": "#/$defs/authority_PublicKeyRecord"
+            }
+          },
+          "required": [
+            "kind",
+            "record"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "resource"
+            },
+            "record": {
+              "$ref": "#/$defs/context_ResourceRecord"
+            }
+          },
+          "required": [
+            "kind",
+            "record"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "management_ManagementResult": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "acknowledgement"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "$ref": "#/$defs/management_StatusResult"
+        }
+      ]
+    },
+    "management_AcceptedReply": {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "urca-management-v1"
+        },
+        "request_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "status": {
+          "const": "accepted"
+        },
+        "audit_ref": {
+          "$ref": "#/$defs/common_DomainRef"
+        },
+        "committed_revision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/common_Revision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "result": {
+          "$ref": "#/$defs/management_ManagementResult"
+        }
+      },
+      "required": [
+        "protocol",
+        "request_ref",
+        "status",
+        "audit_ref",
+        "committed_revision",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "management_RefusedReply": {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "urca-management-v1"
+        },
+        "request_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/common_DomainRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "const": "refused"
+        },
+        "code": {
+          "enum": [
+            "not_authorized",
+            "invalid_request",
+            "revision_conflict",
+            "unsupported_transition",
+            "unavailable"
+          ]
+        }
+      },
+      "required": [
+        "protocol",
+        "request_ref",
+        "status",
+        "code"
+      ],
+      "additionalProperties": false
+    },
+    "management_Reply": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/management_AcceptedReply"
+        },
+        {
+          "$ref": "#/$defs/management_RefusedReply"
+        }
+      ]
+    },
+    "authority___root__": {
+      "not": {}
+    },
+    "management___root__": {
+      "not": {}
+    }
+  },
+  "not": {}
+}

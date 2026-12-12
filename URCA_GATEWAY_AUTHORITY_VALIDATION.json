@@ -1,0 +1,447 @@
+{
+  "recorded_at_utc": "2026-12-10T03:14:41.942970+00:00",
+  "milestone": "U0.3.3",
+  "status": "complete_with_measured_limitations",
+  "major_stage": "U0 and U0.3 remain in progress; U0.3.4 and U0.3.5 incomplete",
+  "next_unit": "U0.3.4 execution and delivery continuity",
+  "scope": "isolated signed-origin/current-context/cache/session feasibility; no production identity mechanism or native/provider qualification",
+  "gateway": {
+    "source_revision": "51882729b20d7b99d4197551457bce75c2ba89dc",
+    "binary_sha256": "b11210c085a4e7a64b7231081d32152ee320c0f1286d3b54fa36c777c2ec9e32",
+    "runtime_image": "docker.io/library/rust@sha256:1e626a07e55b67d7fe19de7a590519e0cf4b75cf3788b058fa75cf4d599d9b5a",
+    "reused_u032_binary_without_rebuild": true,
+    "sibling_head": "51882729b20d7b99d4197551457bce75c2ba89dc",
+    "sibling_status": "",
+    "u032_artifact_hashes_unchanged": true
+  },
+  "fixture_client": {
+    "source_directory": "integrations/urca/authority",
+    "binary_sha256": "2829bf5d1ccab1d0271a73125d267a049275fca31c2a66a2d3b8929d84c9331d",
+    "go_version": "go version go1.26.5 linux/amd64",
+    "build_info": "integrations/urca/.local/u033/authority-probe: go1.26.5\n\tpath\tpentagi-urca-authority-probe\n\tmod\tpentagi-urca-authority-probe\t(devel)\t\n\tdep\tgithub.com/golang-jwt/jwt/v5\tv5.3.1\th1:kYf81DTWFe7t+1VvL7eS+jKFVWaUnK9cB1qbwn63YCY=\n\tdep\tgithub.com/google/jsonschema-go\tv0.4.3\th1:/DBOLZTfDow7pe2GmaJNhltueGTtDKICi8V8p+DQPd0=\n\tdep\tgithub.com/modelcontextprotocol/go-sdk\tv1.9.0\th1:XVjBrIMg82x7ff2bqwSPgRThLp4TC1lGTX74Ofaie1g=\n\tdep\tgithub.com/segmentio/asm\tv1.1.3\th1:WM03sfUOENvvKexOLp+pCqgb/WDjsi7EK8gIsICtzhc=\n\tdep\tgithub.com/segmentio/encoding\tv0.5.4\th1:OW1VRern8Nw6ITAtwSZ7Idrl3MXCFwXHPgqESYfvNt0=\n\tdep\tgithub.com/yosida95/uritemplate/v3\tv3.0.2\th1:Ed3Oyj9yrmi9087+NczuL5BwkIc4wvTb5zIM+UJPGz4=\n\tdep\tgolang.org/x/oauth2\tv0.35.0\th1:Mv2mzuHuZuY2+bkyWXIHMfhNdJAdwW3FuWeCPYN5GVQ=\n\tdep\tgolang.org/x/sync\tv0.20.0\th1:e0PTpb7pjO8GAtTs2dQ6jYa5BWYlMuX047Dco/pItO4=\n\tdep\tgolang.org/x/sys\tv0.41.0\th1:Ivj+2Cp/ylzLiEU89QhWblYnOE9zerudt9Ftecq2C6k=\n\tdep\tgolang.org/x/time\tv0.15.0\th1:bbrp8t3bGUeFOx08pvsMYRTCVSMk89u4tKbNOZbp88U=\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\tCGO_ENABLED=0\n\tbuild\tGOARCH=amd64\n\tbuild\tGOOS=linux\n\tbuild\tGOAMD64=v1\n\tbuild\tvcs=git\n\tbuild\tvcs.revision=e8e7444c05c550fabdf44345ece2b612c4662c47\n\tbuild\tvcs.time=2026-12-08T07:31:43Z\n\tbuild\tvcs.modified=true",
+    "sdk": "github.com/modelcontextprotocol/go-sdk v1.9.0",
+    "jwt_library": "github.com/golang-jwt/jwt/v5 v5.3.1",
+    "protocol": "2025-11-25 explicitly requested; fixture supports only this baseline",
+    "original_token_identity": "token and Authorization-header SHA-256 fingerprints only; values excluded"
+  },
+  "selected_trust_profile": {
+    "synthetic_issuer": "https://urca.invalid/issuer",
+    "audience": "urn:urca:fixture",
+    "algorithm": "RS256; ephemeral per-run RSA-2048 signing key",
+    "principals": [
+      "alice",
+      "bob"
+    ],
+    "initial_scopes": {
+      "alice": {
+        "project": "project-a",
+        "research_session": "research-a",
+        "context_revision": "1",
+        "grant_revision": "1",
+        "binding_revision": "1"
+      },
+      "bob": {
+        "project": "project-b",
+        "research_session": "research-b",
+        "context_revision": "1",
+        "grant_revision": "1",
+        "binding_revision": "1"
+      }
+    },
+    "gateway": "strict JWT validation, preserveToken=true, backendAuth.passthrough to sole fixture target",
+    "fixture": "independent signature/issuer/audience/expiry/not-before validation, current principal/project/context/grant resolution and effect/record admission",
+    "session_binding_owner": "fixture Go SDK TokenInfo.UserID includes issuer/principal/project/context/grant; gateway session encryption alone is not authority",
+    "direct_fixture_access": "same signed/current domain admission; no gateway-only deployment or mirroring of extra gateway route restrictions",
+    "provisioning_controls": "trusted fixture /state and /control inside owned closed namespace; not production APIs"
+  },
+  "profiles": {
+    "scoped-cache": {
+      "status": "passed_with_measured_limitations",
+      "profile": "scoped-20s",
+      "steps": 60,
+      "verified_observations": 10,
+      "origin_token_passthrough": "exact SHA-256 matched at every counted observation",
+      "cross_scope_and_revocation_denials": "no admitted fixture work or observations",
+      "catalog_after_revocation": "stale cached scope marker returned",
+      "stolen_session_catalog": "requester's own cached catalog returned",
+      "cross_caller_delete_http_status": 202,
+      "owner_ping_after_cross_caller_delete": 200,
+      "idle_8_second_reuse": "accepted with one newly requested authorized observation",
+      "late_reuse_after_additional_48_seconds": {
+        "http_status": 404,
+        "observations": 0
+      },
+      "research_records_after_idle": "original bytes readable with current authority; no observation",
+      "route_policy_reload": "Bob denied, Alice allowed, Bob restored; stale Alice grant remains denied",
+      "scope": "synthetic fixture feasibility only; no production authority choice, provider attestation, delegation chain, generic session ownership, native-stop or safe-retry guarantee"
+    },
+    "no-fallback-cache": {
+      "status": "passed_with_measured_limitations",
+      "profile": "disabled-fallback",
+      "steps": 60,
+      "verified_observations": 10,
+      "origin_token_passthrough": "exact SHA-256 matched at every counted observation",
+      "cross_scope_and_revocation_denials": "no admitted fixture work or observations",
+      "catalog_after_revocation": "current fixture authority rejected",
+      "stolen_session_catalog": "fixture session user mismatch rejected",
+      "cross_caller_delete_http_status": 202,
+      "owner_ping_after_cross_caller_delete": 200,
+      "idle_8_second_reuse": "accepted with one newly requested authorized observation",
+      "late_reuse_after_additional_48_seconds": {
+        "http_status": 404,
+        "observations": 0
+      },
+      "research_records_after_idle": "original bytes readable with current authority; no observation",
+      "route_policy_reload": "Bob denied, Alice allowed, Bob restored; stale Alice grant remains denied",
+      "scope": "synthetic fixture feasibility only; no production authority choice, provider attestation, delegation chain, generic session ownership, native-stop or safe-retry guarantee"
+    }
+  },
+  "profile_artifacts": {
+    "scoped-cache": {
+      "run_id": "urca-u033-1652ce8116a5",
+      "initial_config_sha256": "2cdb18242a5441fc3a739e8f084cef8cfaece5b5c70c7fd2e34db36f6090f258",
+      "public_jwks_sha256": "28cd56ee9ec95770d535982e664545c7a14c06340ef218b2678c9a5994f0455f",
+      "report": "integrations/urca/evidence/u033/scoped-cache/report.json",
+      "fixture_audit": "integrations/urca/evidence/u033/scoped-cache/fixture.jsonl",
+      "configuration_changes": [
+        "config-deny-bob.json",
+        "config-restore.json"
+      ],
+      "final_state": {
+        "dispatches": {
+          "evidence.read": 3,
+          "operation.get": 2,
+          "status.observe": 10
+        },
+        "observations": 10,
+        "policies": {
+          "alice": {
+            "Project": "project-a",
+            "Session": "research-a",
+            "Context": "2",
+            "Grant": "2"
+          },
+          "bob": {
+            "Project": "project-b",
+            "Session": "research-b",
+            "Context": "1",
+            "Grant": "1"
+          }
+        },
+        "provisioned_research_contexts": 2,
+        "record_keys": 20,
+        "requests": {
+          "": 14,
+          "initialize": 12,
+          "notifications/initialized": 12,
+          "ping": 1,
+          "tools/call": 35,
+          "tools/list": 6
+        },
+        "server_instances": {
+          "alice": 7,
+          "bob": 5
+        }
+      }
+    },
+    "no-fallback-cache": {
+      "run_id": "urca-u033-480693330480",
+      "initial_config_sha256": "b570e87fa8cd32cec7027ab55947e0109d7e55c9f9f52ff9bd0eeb21ca77be94",
+      "public_jwks_sha256": "c74c2c1c507af983ee0a62feb6ed44555d11e5aaf5cd0987c5b142f2be4463cb",
+      "report": "integrations/urca/evidence/u033/no-fallback-cache/report.json",
+      "fixture_audit": "integrations/urca/evidence/u033/no-fallback-cache/fixture.jsonl",
+      "configuration_changes": [
+        "config-deny-bob.json",
+        "config-restore.json"
+      ],
+      "final_state": {
+        "dispatches": {
+          "evidence.read": 3,
+          "operation.get": 2,
+          "status.observe": 10
+        },
+        "observations": 10,
+        "policies": {
+          "alice": {
+            "Project": "project-a",
+            "Session": "research-a",
+            "Context": "2",
+            "Grant": "2"
+          },
+          "bob": {
+            "Project": "project-b",
+            "Session": "research-b",
+            "Context": "1",
+            "Grant": "1"
+          }
+        },
+        "provisioned_research_contexts": 2,
+        "record_keys": 20,
+        "requests": {
+          "": 14,
+          "initialize": 12,
+          "notifications/initialized": 12,
+          "ping": 1,
+          "tools/call": 35,
+          "tools/list": 13
+        },
+        "server_instances": {
+          "alice": 7,
+          "bob": 5
+        }
+      }
+    }
+  },
+  "continuity_handoff": {
+    "authority_baseline": "no-fallback-cache with fixture private zero-TTL replies and current fixture authority; not a production choice",
+    "scoped_cache_limitation": "verified claim partitions prevent scope mixing but warm catalog entries outlive domain grant revocation",
+    "session_management_limit": "stolen handle DELETE returns 202; owner ping still succeeds; no generic principal-bound deletion or native-stop guarantee",
+    "idle_samples": "five-second gateway TTL; eight-second reuse accepted with one explicitly requested authorized observation; after another 48 seconds old handle returns 404 with zero observations; retained records remain readable after reconnect",
+    "reload": "bounded asynchronous poll to convergence; no atomic/distributed revocation claim; no-fallback deny transition admitted three old-policy catalog requests before final 403, subsequent denied tool call reached no fixture"
+  },
+  "verification": {
+    "independent_checker": "60 scenarios per profile; literal scope/error/byte/counter and original-token identity checks",
+    "race_tests": {
+      "America/Los_Angeles": "passed; -count=1",
+      "Asia/Shanghai": "passed; -count=1",
+      "Pacific/Kiritimati": "passed; -count=1"
+    },
+    "go_vet": "passed",
+    "targeted_mutation_proof": {
+      "baseline": "passed with -race",
+      "mutants": 7,
+      "detected": 7,
+      "results": "integrations/urca/evidence/u033/mutations.json",
+      "resources": "network=none, read-only source, 2 CPUs, 2 GiB, 120-second test deadline per owned container"
+    },
+    "upstream_config_json_schema": "passed",
+    "application_wide_suite": "not run; application source unchanged by this unit"
+  },
+  "cleanup": {
+    "runtime_containers": {
+      "scoped-cache": [
+        {
+          "container": "a6cc2f64f51fbd330e7bd5ad8960ecc465dd1c884ae914d306b402d7dff2a3e7",
+          "removed": true
+        },
+        {
+          "container": "b917d5b1eddccafa138261a3340f4096cc1a019751e2fb52f40237bf860d77f9",
+          "removed": true
+        }
+      ],
+      "no-fallback-cache": [
+        {
+          "container": "2660b0c726d69afb9ad3dfeab22014c98fd47eda8dcf787c27b8d25935c83f37",
+          "removed": true
+        },
+        {
+          "container": "bcf985d1028b874d875c31efbcbe3a21773a8dc43f42f96411130aee8e8278ef",
+          "removed": true
+        }
+      ]
+    },
+    "private_keys_tokens_and_raw_session_handles": "private files removed on every completed recorded run; only fingerprints/public JWKS exported",
+    "ephemeral_aes_keys": "environment only; owned gateway containers removed; values excluded",
+    "final_owned_u033_containers_remaining": 0,
+    "retained": "fixture-only reduced reports/audits/configs/public JWKS/test logs; ordinary ignored build caches and executables",
+    "production_resources_touched": false
+  },
+  "unqualified": [
+    "current private-catalog revocation with warm gateway cache",
+    "arbitrary cache key/claim encodings and server public positive-TTL hints",
+    "uniform originating-principal binding of gateway session management",
+    "hard session expiration deadlines and exact internal reaper/resumption path",
+    "delegation chains, token exchange, signing-key rotation and gateway attestation",
+    "production control-plane, gateway-only physical access and domain persistence",
+    "native/provider identity, callback or server-initiated event forwarding",
+    "atomic/in-request/distributed authorization races",
+    "tool execution/delivery replay, reply loss, deadline and cancellation guarantees",
+    "data sinks, marker leakage, boundary limits and consolidated U0.3.5 evidence"
+  ],
+  "artifact_sha256": {
+    "integrations/urca/authority/README.md": {
+      "bytes": 5578,
+      "sha256": "fe51406d010c9d9d6df4f4a79f66bec05a703a1388761d6b9a325eb1bafd8be0"
+    },
+    "integrations/urca/authority/check_mutations.py": {
+      "bytes": 3513,
+      "sha256": "42be531c1c1a9eb7cdb39475b1b6e85efb950fe222db90369fb7c2c93297e1bf"
+    },
+    "integrations/urca/authority/client.go": {
+      "bytes": 17048,
+      "sha256": "e76691cae0a2747f596e75ae0a639ce3c3cd34916159ee63c7814204c163707f"
+    },
+    "integrations/urca/authority/fixture.go": {
+      "bytes": 9550,
+      "sha256": "6e5787ecea9ad4530dacca1e85eafb4280576d86412c2d429a5b069e7907ca1e"
+    },
+    "integrations/urca/authority/fixture_test.go": {
+      "bytes": 5501,
+      "sha256": "a015d98a4f5e3d521ed589c7b72acb00e61ed62031264213d1a332bfef8dda9f"
+    },
+    "integrations/urca/authority/gateway.json": {
+      "bytes": 2639,
+      "sha256": "2cdb18242a5441fc3a739e8f084cef8cfaece5b5c70c7fd2e34db36f6090f258"
+    },
+    "integrations/urca/authority/go.mod": {
+      "bytes": 516,
+      "sha256": "156c81f230ea353c3197dd35787aa439ef0d957140900fb842a992cbe3360021"
+    },
+    "integrations/urca/authority/go.sum": {
+      "bytes": 2028,
+      "sha256": "1e6f6d18745bd5b6b0bc9316989a607688eb60e52be72ead8449e361f6c084f5"
+    },
+    "integrations/urca/authority/identity.go": {
+      "bytes": 3525,
+      "sha256": "8dccdf60466f1964158dd24a3d5e363ce5100d975201ab59618511a84c311e69"
+    },
+    "integrations/urca/authority/main.go": {
+      "bytes": 818,
+      "sha256": "019e009a844a0e06eb259bdbd37d3f61e890bbe24134e0326da25dbb8d716e13"
+    },
+    "integrations/urca/authority/run.py": {
+      "bytes": 6431,
+      "sha256": "398e23633188de4d6fd3115be103d5dc6297c06545e5432ab56eb5f5ea33ba0d"
+    },
+    "integrations/urca/authority/validate.py": {
+      "bytes": 12749,
+      "sha256": "816e90ecd65a9bbb03c1e0205129592be61082dbb7de640e27902fb0b8ec06c2"
+    },
+    "integrations/urca/evidence/u033/go-vet.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "integrations/urca/evidence/u033/mutation-audience.log": {
+      "bytes": 2428,
+      "sha256": "2f09bed7897aec6b0d143ca93b9814a6451d3e488b0282107285c535e189e139"
+    },
+    "integrations/urca/evidence/u033/mutation-baseline.log": {
+      "bytes": 41,
+      "sha256": "678e5a3b894a7fba6ee84603f6b4c3315c0e2164bdcd97ae5de5f83e9073f9ba"
+    },
+    "integrations/urca/evidence/u033/mutation-body_authority.log": {
+      "bytes": 1344,
+      "sha256": "0087ab20ae7623cc0e8e9a11a420d3eac491b25641e5bac92c2d34676b8fd039"
+    },
+    "integrations/urca/evidence/u033/mutation-current_grant.log": {
+      "bytes": 788,
+      "sha256": "8a2e9aa13b0e80109b7e958384c47e022e65beec3d718273ec6a04991bfa0a61"
+    },
+    "integrations/urca/evidence/u033/mutation-effect_grant.log": {
+      "bytes": 920,
+      "sha256": "cc65d1bd2cc4f143634286966b149352a746635dbfc6904e5895e4be10fae4b5"
+    },
+    "integrations/urca/evidence/u033/mutation-record_scope.log": {
+      "bytes": 859,
+      "sha256": "7c930b6b275918d4786cd207fa23bb6f71f05883c84bc2a132f1141e20eaf72b"
+    },
+    "integrations/urca/evidence/u033/mutation-research_session.log": {
+      "bytes": 1770,
+      "sha256": "2af993b85d94d466063e68f8a9166efd46f78531dede82df458610ecade9e47d"
+    },
+    "integrations/urca/evidence/u033/mutation-session_binding.log": {
+      "bytes": 769,
+      "sha256": "1bf7c7781f5e79c1349a3adf091873568ff37bfd5e28c54f399847cc4ca8a4bf"
+    },
+    "integrations/urca/evidence/u033/mutations.json": {
+      "bytes": 1518,
+      "sha256": "e5a41e85b17d1bd2da42e36e1f1694a14f8967ba35bb261f9d9d189ac56e0164"
+    },
+    "integrations/urca/evidence/u033/no-fallback-cache/2660b0c726d6.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "integrations/urca/evidence/u033/no-fallback-cache/bcf985d1028b.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "integrations/urca/evidence/u033/no-fallback-cache/config-deny-bob.json": {
+      "bytes": 2536,
+      "sha256": "c4a29276f863fb0020e2773defd2a33a7e134c2eb831e34f9307eca1fdbedb72"
+    },
+    "integrations/urca/evidence/u033/no-fallback-cache/config-initial.json": {
+      "bytes": 2394,
+      "sha256": "b570e87fa8cd32cec7027ab55947e0109d7e55c9f9f52ff9bd0eeb21ca77be94"
+    },
+    "integrations/urca/evidence/u033/no-fallback-cache/config-restore.json": {
+      "bytes": 2394,
+      "sha256": "fb9d0234eb1c4b9e4dedb2863bbd52e08f6fc6a334b98ee85956ee5daa0628e2"
+    },
+    "integrations/urca/evidence/u033/no-fallback-cache/fixture.jsonl": {
+      "bytes": 20603,
+      "sha256": "679a0d37450610a2508ebe8e73f727ad069720332521d63c5e4dabfada3b5e0a"
+    },
+    "integrations/urca/evidence/u033/no-fallback-cache/public-jwks.json": {
+      "bytes": 436,
+      "sha256": "c74c2c1c507af983ee0a62feb6ed44555d11e5aaf5cd0987c5b142f2be4463cb"
+    },
+    "integrations/urca/evidence/u033/no-fallback-cache/report.json": {
+      "bytes": 76622,
+      "sha256": "9ad49d94501cc1e82cb4251597128b1e7b6dc2de151b89b98f41cb0f8e17f680"
+    },
+    "integrations/urca/evidence/u033/no-fallback-cache/run.json": {
+      "bytes": 4338,
+      "sha256": "00857b9a45b1236257e7a4d2563e5bb74cc05efe303f1a1b3eb1934d5a81353f"
+    },
+    "integrations/urca/evidence/u033/no-fallback-cache/validation.json": {
+      "bytes": 1094,
+      "sha256": "831613bbae36356b69ca7c303b599598e11366a53dfda011cfb84488d42ae44a"
+    },
+    "integrations/urca/evidence/u033/scoped-cache/a6cc2f64f51f.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "integrations/urca/evidence/u033/scoped-cache/b917d5b1eddc.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "integrations/urca/evidence/u033/scoped-cache/config-deny-bob.json": {
+      "bytes": 2781,
+      "sha256": "d5918606d823ff596682ebaf34cc80e1b086ea83e9849b14ddee31a93ddc12d9"
+    },
+    "integrations/urca/evidence/u033/scoped-cache/config-initial.json": {
+      "bytes": 2639,
+      "sha256": "2cdb18242a5441fc3a739e8f084cef8cfaece5b5c70c7fd2e34db36f6090f258"
+    },
+    "integrations/urca/evidence/u033/scoped-cache/config-restore.json": {
+      "bytes": 2639,
+      "sha256": "abd6170c6815bf40feae4bd7e6743620104cdcd2ee0fd7e2111089d40bddba9d"
+    },
+    "integrations/urca/evidence/u033/scoped-cache/fixture.jsonl": {
+      "bytes": 19159,
+      "sha256": "e27e94f2370a3daffc1ed653bebff11444c3d3e80e73830f6623c4a493fe5911"
+    },
+    "integrations/urca/evidence/u033/scoped-cache/public-jwks.json": {
+      "bytes": 436,
+      "sha256": "28cd56ee9ec95770d535982e664545c7a14c06340ef218b2678c9a5994f0455f"
+    },
+    "integrations/urca/evidence/u033/scoped-cache/report.json": {
+      "bytes": 77993,
+      "sha256": "cc37db1d2fd98bd3d06b7779fe060ac031f3ae57438e4396df466b850f2a63e2"
+    },
+    "integrations/urca/evidence/u033/scoped-cache/run.json": {
+      "bytes": 4320,
+      "sha256": "a4e0308409edd09405bb5e5809854773e0f9910a4f89a329bb775c041fa8648a"
+    },
+    "integrations/urca/evidence/u033/scoped-cache/validation.json": {
+      "bytes": 1088,
+      "sha256": "71f2a2f832a1da28300c8cd6baceb1ac2fc83c4187c337567e593006cdbf4698"
+    },
+    "integrations/urca/evidence/u033/timezone-America-Los_Angeles.log": {
+      "bytes": 41,
+      "sha256": "9ee34cd26efea20905dd328ab66c1cef5d2d2a8d1a634b960ba1e17e5c374743"
+    },
+    "integrations/urca/evidence/u033/timezone-Asia-Shanghai.log": {
+      "bytes": 41,
+      "sha256": "b3b9dd653c9346a680b81cf9637d8559aa6c6a828d7b8a7b30f424154deffd3e"
+    },
+    "integrations/urca/evidence/u033/timezone-Pacific-Kiritimati.log": {
+      "bytes": 41,
+      "sha256": "aee6bb46e19ca58af875316e252d673b35b33de3750b07f2776b622fc1beb207"
+    },
+    "URCA_GATEWAY_AUTHORITY.md": {
+      "bytes": 11180,
+      "sha256": "745fab6429c17ebe52f3aca074e6f8010f4eff357a2d994c0e7645c542c8e199"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "status": "passed_for_U1.1_vocabulary_only",
+  "literal_vectors": 103,
+  "raw_profile_rejections": 24,
+  "range_sweep_samples": 904,
+  "cross_engine_schema_decisions": 1887,
+  "python_jsonschema": "4.26.0",
+  "go_schema_engine": "github.com/google/jsonschema-go v0.4.3",
+  "sdk": "github.com/modelcontextprotocol/go-sdk v1.9.0",
+  "sdk_binary_sha256": "c22fbbecf451f9397d3e160012a5b03cadd2fc0e11b4a475a10d457125e03d0e",
+  "sdk_projection": {
+    "cases": 1887,
+    "external_schema_loader": "disabled; Resolve(nil)",
+    "raw_artifact_sha256": "de237be8fd621ad68569b4aaf154ee83c820426a02eec0bcbde65c8cff4bc17e",
+    "schema_values_preserved": true,
+    "sdk_projection_sha256": "8cc4a8cb55e4d5a49ef5ce8d499f760b7db450ae0082fba966de5a0c6d5a2e5e"
+  },
+  "manifest_sha256": "1086dcecb6f8782ec95e18bda90e003ceba06b026e9818e5b584274615004c9a",
+  "full_contract_released": false,
+  "server_or_gateway_runtime_qualified": false
+}

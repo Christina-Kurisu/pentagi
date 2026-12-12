@@ -1,0 +1,5 @@
+--- FAIL: TestComponent_ComponentFacts_ReusesNativeInterpretationWithExplicitProducer (0.00s)
+    component_test.go:25: mismatched context mapped: <nil>
+FAIL
+FAIL	urca/internal/adapters/rea	0.002s
+FAIL

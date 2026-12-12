@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-o8vit7mg/integrations/urca/submission/check.py", line 125, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/urca-u14-proof-o8vit7mg/integrations/urca/submission/check.py", line 82, in main
+    verify_package()
+    ~~~~~~~~~~~~~~^^
+  File "/tmp/urca-u14-proof-o8vit7mg/integrations/urca/submission/check.py", line 65, in verify_package
+    manifest = component('submission-manifest.json', ['submission.schema.json','intent-codec.md','fixtures/intent-registry.json','fixtures/intent-vectors.json'])
+  File "/tmp/urca-u14-proof-o8vit7mg/integrations/urca/submission/check.py", line 57, in component
+    assert sha(path) == entry['sha256'] and path.stat().st_size == entry['bytes'], 'artifact drift: ' + name
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: artifact drift: fixtures/intent-vectors.json

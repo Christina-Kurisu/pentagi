@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-zin1n9h0/integrations/urca/authorization/check.py", line 10, in <module>
+    from cases import DATA, scene
+  File "/tmp/urca-u13-proof-zin1n9h0/integrations/urca/authorization/cases.py", line 4, in <module>
+    from contracts import BASE
+  File "/tmp/urca-u13-proof-zin1n9h0/integrations/urca/authorization/contracts.py", line 14, in <module>
+    SCHEMAS = {name: wire.load((BASE / (name + '.schema.json')).read_bytes(), max_bytes=65536) for name in ('common', 'context', 'authority', 'management')}
+                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/urca-u13-proof-zin1n9h0/integrations/urca/vocabulary/wire.py", line 48, in load
+    value = json.loads(text, object_pairs_hook=_pairs, parse_int=_integer, parse_float=_fraction, parse_constant=_constant)
+  File "/usr/lib/python3.14/json/__init__.py", line 365, in loads
+    return cls(**kw).decode(s)
+           ~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+  File "/tmp/urca-u13-proof-zin1n9h0/integrations/urca/vocabulary/wire.py", line 12, in _pairs
+    raise WireError("duplicate_key")
+urca_u11_wire.WireError: duplicate_key

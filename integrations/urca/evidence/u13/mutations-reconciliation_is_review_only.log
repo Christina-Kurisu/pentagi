@@ -1,0 +1,16 @@
+..F
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R142-request_reconciliation_review]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-9ur2siku/integrations/urca/authorization/reference_test.py", line 14, in test_reference_evaluate_authority_and_management
+    self.assertEqual(evaluate(case['kind'], value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': True, 'code': 'management_eligible'} != {'eligible': True, 'code': 'review_only_no_quarantine_release'}
+- {'code': 'management_eligible', 'eligible': True}
++ {'code': 'review_only_no_quarantine_release', 'eligible': True}
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.289s
+
+FAILED (failures=1)

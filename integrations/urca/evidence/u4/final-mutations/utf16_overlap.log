@@ -1,0 +1,5 @@
+--- FAIL: TestClient_Observe_UTF16PageBoundaryPreservesExactUTF8 (0.01s)
+    client_test.go:99: split surrogate changed retained source <nil> 2
+FAIL
+FAIL	urca/internal/adapters/rea	0.140s
+FAIL

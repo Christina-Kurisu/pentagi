@@ -1,0 +1,14 @@
+..F
+======================================================================
+FAIL: test_load_vocabulary_vectors (wire_test.WireTest.test_load_vocabulary_vectors) [negative-zero]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u11-mutant-ac1i30td/wire_test.py", line 28, in test_load_vocabulary_vectors
+    with self.assertRaisesRegex(wire.WireError, "^" + c["code"] + "$"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: WireError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.061s
+
+FAILED (failures=1)

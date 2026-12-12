@@ -178,7 +178,7 @@ func (d *Deployment) StoreOperatorResult(ctx context.Context, owner WorkspaceOwn
 		IsError bool              `json:"isError"`
 		Content []json.RawMessage `json:"content"`
 	}
-	if envelope.RawName != "fixture_metadata" || envelope.Catalog != inv.CatalogRevision || envelope.Digest != hex.EncodeToString(canonical[:]) || json.Unmarshal(envelope.Result, &result) != nil || result.Content == nil || inv.Semantic != "reply" && inv.Semantic != "tool_error" || result.IsError != (inv.Semantic == "tool_error") {
+	if !qualificationTool(b.disclosure, envelope.RawName) || catalogModelName(record.Config.Name, envelope.RawName) != inv.ModelName || envelope.Catalog != inv.CatalogRevision || envelope.Digest != hex.EncodeToString(canonical[:]) || json.Unmarshal(envelope.Result, &result) != nil || result.Content == nil || inv.Semantic != "reply" && inv.Semantic != "tool_error" || result.IsError != (inv.Semantic == "tool_error") {
 		return ErrResultUnavailable
 	}
 	raw = append(json.RawMessage(nil), raw...)

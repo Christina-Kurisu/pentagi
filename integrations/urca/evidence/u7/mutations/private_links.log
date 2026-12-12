@@ -1,0 +1,15 @@
+test_private_bytes_refuses_symlinks_links_modes_and_budgets (private_test.TestPrivate.test_private_bytes_refuses_symlinks_links_modes_and_budgets) ... FAIL
+
+======================================================================
+FAIL: test_private_bytes_refuses_symlinks_links_modes_and_budgets (private_test.TestPrivate.test_private_bytes_refuses_symlinks_links_modes_and_budgets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u7-faults-v_s6_yhn/pentagi/integrations/urca/adoption/private_test.py", line 30, in test_private_bytes_refuses_symlinks_links_modes_and_budgets
+    with self.assertRaisesRegex(AssertionError, 'private file refused'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

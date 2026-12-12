@@ -1,0 +1,6 @@
+--- FAIL: TestComponent_Observe_DeniesContextAndCancellationWithoutReplay (0.11s)
+    --- FAIL: TestComponent_Observe_DeniesContextAndCancellationWithoutReplay/context (0.00s)
+        component_test.go:144: denied request dispatched
+FAIL
+FAIL	urca/internal/adapters/component	0.113s
+FAIL

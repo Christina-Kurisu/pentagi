@@ -1,0 +1,91 @@
+[
+  {
+    "name": "operation_get",
+    "arguments": {
+      "context": {
+        "artifact_ref": "r4-observe-x64",
+        "binding_revision": "1",
+        "environment_ref": "r4-windows-vm",
+        "project_ref": "r4-owned-fixture",
+        "provider_binding_ref": "r4-rea-ida"
+      },
+      "selector": {
+        "client_operation_key": "u5-ea3ddbd2caec52cb60c6eb013c2b633d"
+      }
+    },
+    "label": "operation",
+    "sdk_result_sha256": "30a040c5417be8d22466aae4a35bc4296ee37ab5e673e6910f6db8e3937d2fcd"
+  },
+  {
+    "name": "evidence_read",
+    "arguments": {
+      "context": {
+        "artifact_ref": "r4-observe-x64",
+        "binding_revision": "1",
+        "environment_ref": "r4-windows-vm",
+        "project_ref": "r4-owned-fixture",
+        "provider_binding_ref": "r4-rea-ida"
+      },
+      "evidence_ref": "fe-d0b0ad811a1ad45c5bed6845056efa9b71cce99b8ad8cb2c8b5e58b2908808c9",
+      "expected_sha256": "d0b0ad811a1ad45c5bed6845056efa9b71cce99b8ad8cb2c8b5e58b2908808c9",
+      "offset": 0,
+      "limit": 16384
+    },
+    "label": "page-0",
+    "sdk_result_sha256": "c83418bd05b837d63f1776b3dc16175ca1affb56596f4895e0c51248ff5952e6"
+  },
+  {
+    "name": "evidence_read",
+    "arguments": {
+      "context": {
+        "artifact_ref": "r4-observe-x64",
+        "binding_revision": "1",
+        "environment_ref": "r4-windows-vm",
+        "project_ref": "r4-owned-fixture",
+        "provider_binding_ref": "r4-rea-ida"
+      },
+      "evidence_ref": "fe-d0b0ad811a1ad45c5bed6845056efa9b71cce99b8ad8cb2c8b5e58b2908808c9",
+      "expected_sha256": "d0b0ad811a1ad45c5bed6845056efa9b71cce99b8ad8cb2c8b5e58b2908808c9",
+      "offset": 16384,
+      "limit": 16384
+    },
+    "label": "page-1",
+    "sdk_result_sha256": "fc8d2a92135461fe5bf6c1463fdecca954539ea1caa8ec847bf9e55e8067cfa1"
+  },
+  {
+    "name": "evidence_read",
+    "arguments": {
+      "context": {
+        "artifact_ref": "r4-observe-x64",
+        "binding_revision": "1",
+        "environment_ref": "r4-windows-vm",
+        "project_ref": "r4-owned-fixture",
+        "provider_binding_ref": "r4-rea-ida"
+      },
+      "evidence_ref": "fe-d0b0ad811a1ad45c5bed6845056efa9b71cce99b8ad8cb2c8b5e58b2908808c9",
+      "expected_sha256": "d0b0ad811a1ad45c5bed6845056efa9b71cce99b8ad8cb2c8b5e58b2908808c9",
+      "offset": 32768,
+      "limit": 16384
+    },
+    "label": "page-2",
+    "sdk_result_sha256": "5e38d9adbef7d1083ef1363843ddbaf921fcb716bb8977efdf6ca8ef028fafb5"
+  },
+  {
+    "name": "evidence_read",
+    "arguments": {
+      "context": {
+        "artifact_ref": "r4-observe-x64",
+        "binding_revision": "1",
+        "environment_ref": "r4-windows-vm",
+        "project_ref": "r4-owned-fixture",
+        "provider_binding_ref": "r4-rea-ida"
+      },
+      "evidence_ref": "fe-d0b0ad811a1ad45c5bed6845056efa9b71cce99b8ad8cb2c8b5e58b2908808c9",
+      "expected_sha256": "d0b0ad811a1ad45c5bed6845056efa9b71cce99b8ad8cb2c8b5e58b2908808c9",
+      "offset": 49152,
+      "limit": 16384
+    },
+    "label": "page-3",
+    "sdk_result_sha256": "600ae0e3df079361f4d2eb62b14c8cf6125f344210d21603febdffcab00ef5af"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "artifact": "pentagi-rea-observe-x64.exe",
+  "binding": "1a9981bc86b8baea9ae4b2daf5dc90841b26aa6a51bf75339026cdcc051d0a53",
+  "context": {
+    "artifact_ref": "r4-observe-x64",
+    "binding_revision": "1",
+    "environment_ref": "r4-windows-vm",
+    "project_ref": "r4-owned-fixture",
+    "provider_binding_ref": "r4-rea-ida"
+  },
+  "enabled": true,
+  "model": "Qwen_Qwen3.5-4B-Q8_0.gguf",
+  "procedure": "FixtureProbe",
+  "profile_id": "urca-file-analysis-v1",
+  "provider": "Windows REA / headless IDA",
+  "ready": true,
+  "role": "assistant",
+  "target": "urca"
+}

@@ -1,0 +1,256 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:urca:contracts:0.1.0:operation:1",
+  "$defs": {
+    "Selector": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "operation_ref": {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+            }
+          },
+          "required": [
+            "operation_ref"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "client_operation_key": {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/ClientOperationKey"
+            }
+          },
+          "required": [
+            "client_operation_key"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "GetRequest": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:urca:contracts:0.1.0:context:1#/$defs/HistoricalAccessContext"
+        },
+        "selector": {
+          "$ref": "#/$defs/Selector"
+        }
+      },
+      "required": [
+        "context",
+        "selector"
+      ],
+      "additionalProperties": false
+    },
+    "CancelRequest": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:urca:contracts:0.1.0:context:1#/$defs/HistoricalAccessContext"
+        },
+        "operation_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        }
+      },
+      "required": [
+        "context",
+        "operation_ref"
+      ],
+      "additionalProperties": false
+    },
+    "Outcomes": {
+      "type": "object",
+      "properties": {
+        "execution": {
+          "enum": [
+            "not_started",
+            "unknown",
+            "completed"
+          ]
+        },
+        "semantic": {
+          "enum": [
+            "unavailable",
+            "failed",
+            "available"
+          ]
+        },
+        "completeness": {
+          "enum": [
+            "unknown",
+            "partial",
+            "complete"
+          ]
+        },
+        "retention": {
+          "enum": [
+            "not_applicable",
+            "pending",
+            "retained",
+            "failed"
+          ]
+        },
+        "delivery": {
+          "const": "not_confirmed"
+        }
+      },
+      "required": [
+        "execution",
+        "semantic",
+        "completeness",
+        "retention",
+        "delivery"
+      ],
+      "additionalProperties": false
+    },
+    "OperationRecord": {
+      "type": "object",
+      "properties": {
+        "operation_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "attempt_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "project_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "origin": {
+          "$ref": "urn:urca:contracts:0.1.0:submission:1#/$defs/VerifiedOrigin"
+        },
+        "client_operation_key": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/ClientOperationKey"
+        },
+        "capability": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/CapabilityIdentity"
+        },
+        "context": {
+          "$ref": "urn:urca:contracts:0.1.0:context:1#/$defs/LiveContext"
+        },
+        "resource_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "coordination_domain_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "phase": {
+          "enum": [
+            "pending",
+            "fenced",
+            "terminal"
+          ]
+        },
+        "outcomes": {
+          "$ref": "#/$defs/Outcomes"
+        },
+        "cancel_requested": {
+          "type": "boolean"
+        },
+        "quarantined": {
+          "type": "boolean"
+        },
+        "declared_effects": {
+          "$ref": "urn:urca:contracts:0.1.0:authority:1#/$defs/EffectRights"
+        },
+        "known_effects": {
+          "enum": [
+            "none",
+            "unknown",
+            "occurred"
+          ]
+        },
+        "result": {
+          "anyOf": [
+            {
+              "$ref": "urn:urca:contracts:0.1.0:runtime-status:1#/$defs/Result"
+            },
+            {
+              "$ref": "urn:urca:contracts:0.1.0:runtime-modules:1#/$defs/Result"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "error": {
+          "anyOf": [
+            {
+              "$ref": "urn:urca:contracts:0.1.0:errors:1#/$defs/Error"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "operation_ref",
+        "attempt_ref",
+        "project_ref",
+        "origin",
+        "client_operation_key",
+        "capability",
+        "context",
+        "resource_ref",
+        "coordination_domain_ref",
+        "phase",
+        "outcomes",
+        "cancel_requested",
+        "quarantined",
+        "declared_effects",
+        "known_effects",
+        "result",
+        "evidence_ref",
+        "error"
+      ],
+      "additionalProperties": false
+    },
+    "ReconcileDisposition": {
+      "type": "object",
+      "properties": {
+        "resource_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "expected_revision": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/Revision"
+        },
+        "basis_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "known_operation_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "native_idle_verified": {
+          "const": true
+        },
+        "cleanup_obligations_satisfied": {
+          "const": true
+        }
+      },
+      "required": [
+        "resource_ref",
+        "expected_revision",
+        "basis_ref",
+        "known_operation_ref",
+        "native_idle_verified",
+        "cleanup_obligations_satisfied"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "not": {}
+}

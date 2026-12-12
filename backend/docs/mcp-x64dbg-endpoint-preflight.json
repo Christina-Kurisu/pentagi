@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "scope": "Direct downstream reachability and anonymous MCP metadata preflight only",
+  "endpoint": "http://127.0.0.1:9094/",
+  "recorded_at": "2026-12-09T03:50:16.758994+00:00",
+  "credentials_supplied": false,
+  "native_tools_dispatched": false,
+  "activation": "disabled",
+  "probes": [
+    {
+      "probe": "options_reachability",
+      "method": "OPTIONS",
+      "http_status": 204,
+      "content_type": "",
+      "response_bytes": 0,
+      "result": "no_content"
+    },
+    {
+      "probe": "initialize_without_credentials",
+      "method": "POST",
+      "http_status": 401,
+      "content_type": "",
+      "response_bytes": 24,
+      "result": "json_response",
+      "jsonrpc": null,
+      "id": null
+    },
+    {
+      "probe": "initialize_with_invalid_credential",
+      "method": "POST",
+      "http_status": 401,
+      "content_type": "",
+      "response_bytes": 24,
+      "result": "json_response",
+      "jsonrpc": null,
+      "id": null
+    }
+  ],
+  "outcome": "reachable_authentication_required",
+  "operator_report": "Latest x64dbg MCP server release, listening in VM guest through configured host port forwarding.",
+  "release_check": {
+    "checked_at": "2026-12-09T03:51:20.349762+00:00",
+    "source": "https://api.github.com/repos/duty1g/x64dbg-mcp-server/releases/latest",
+    "release_url": "https://github.com/duty1g/x64dbg-mcp-server/releases/tag/v1.9",
+    "latest_tag": "v1.9",
+    "published_at": "2026-11-22T06:47:05Z",
+    "matches_pinned_candidate": true,
+    "asset_sha256": "b7d46284190ace5bde7071b98a2aeda970c9588aee5a31ef3e6be1630d34f8ee",
+    "installed_binary_or_running_server_version_verified": false
+  },
+  "pending": [
+    "Private Linux credential-file reference for authenticated initialization",
+    "Authenticated announced protocol/server identity/catalog",
+    "Measured installed debugger/plugin digests and OS revision",
+    "Protected topology and token-file ownership for both MCP hops",
+    "Native identity and assisted fixture observations"
+  ],
+  "limits": [
+    "HTTP reachability does not authenticate the server identity or prove encrypted guest forwarding.",
+    "No native tool calls, debugger execution control or target changes were attempted.",
+    "This direct downstream probe does not complete Stage 5 / S5.2 or the PentAGI-to-host REA hop."
+  ]
+}

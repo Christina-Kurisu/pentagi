@@ -1,0 +1,307 @@
+{
+  "status": "passed_actual_gateway_domain",
+  "cases": [
+    {
+      "case": "generic_sdk_five_tools",
+      "passed": true
+    },
+    {
+      "case": "baseline_two_durable_observations",
+      "passed": true,
+      "counts": {
+        "operation": 2,
+        "intent": 2,
+        "evidence": 2
+      }
+    },
+    {
+      "case": "exact_coordinate_and_source",
+      "passed": true
+    },
+    {
+      "case": "approved_catalog_private_identity",
+      "passed": true
+    },
+    {
+      "case": "original_duplicate",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "case": "original_fraction",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "case": "original_exponent",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "case": "original_unsafe_integer",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "case": "original_surrogate",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "case": "original_trailing",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "case": "original_size_16383",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "case": "original_size_16384",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "case": "original_size_16385",
+      "passed": true,
+      "status": 413
+    },
+    {
+      "case": "chunked_size_16384",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "case": "chunked_size_16385",
+      "passed": true,
+      "status": 413
+    },
+    {
+      "case": "huge_header",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "case": "duplicate_authorization",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "case": "duplicate_length",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "case": "unsupported_client_roots",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "case": "compressed",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "case": "wrong_protocol",
+      "passed": true,
+      "status": 409
+    },
+    {
+      "case": "raw_provider_denied",
+      "passed": true,
+      "status": 403
+    },
+    {
+      "case": "unsupported_resources/list",
+      "passed": true,
+      "status": 405
+    },
+    {
+      "case": "unsupported_sampling/createMessage",
+      "passed": true,
+      "status": 405
+    },
+    {
+      "case": "unsupported_roots/list",
+      "passed": true,
+      "status": 405
+    },
+    {
+      "case": "unsupported_server/discover",
+      "passed": true,
+      "status": 405
+    },
+    {
+      "case": "route_management",
+      "passed": true,
+      "status": 405
+    },
+    {
+      "case": "route_recursive",
+      "passed": true,
+      "status": 405
+    },
+    {
+      "case": "route_config_dump",
+      "passed": true,
+      "status": 405
+    },
+    {
+      "case": "expired",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "case": "wrong_audience",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "case": "wrong_issuer",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "case": "forged_subject",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "case": "stale_grant",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "case": "forged_signature",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "case": "narrow_catalog",
+      "passed": true
+    },
+    {
+      "case": "scope_session_swap",
+      "passed": true,
+      "status": 409
+    },
+    {
+      "case": "principal_session_swap",
+      "passed": true,
+      "status": 409
+    },
+    {
+      "case": "other_subject_record_denied",
+      "passed": true
+    },
+    {
+      "case": "cross_project_record_denied",
+      "passed": true
+    },
+    {
+      "case": "changed_intent_conflicts",
+      "passed": true
+    },
+    {
+      "case": "lost_reply_same_operation",
+      "passed": true
+    },
+    {
+      "case": "actual_gateway_reload_refuses_route",
+      "passed": true,
+      "status": 503
+    },
+    {
+      "case": "reload_known_key_no_replay",
+      "passed": true
+    },
+    {
+      "case": "gateway_down_safe_failure",
+      "passed": true,
+      "status": 503
+    },
+    {
+      "case": "gateway_restart_known_key_no_replay",
+      "passed": true
+    },
+    {
+      "case": "domain_restart_invalidates_ingress_session",
+      "passed": true,
+      "status": 409
+    },
+    {
+      "case": "domain_restart_known_key_no_replay",
+      "passed": true
+    },
+    {
+      "case": "warm_target_disable_current_catalog",
+      "passed": true
+    },
+    {
+      "case": "historical_known_key_offline",
+      "passed": true
+    },
+    {
+      "case": "warm_grant_revision_denied",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "case": "warm_key_revocation_denied",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "case": "only_three_loopback_listeners",
+      "passed": true
+    },
+    {
+      "case": "disabled_admin_stats_15000",
+      "passed": true
+    },
+    {
+      "case": "disabled_admin_stats_15020",
+      "passed": true
+    },
+    {
+      "case": "disabled_admin_stats_15021",
+      "passed": true
+    },
+    {
+      "case": "disabled_admin_stats_18733",
+      "passed": true
+    },
+    {
+      "case": "disabled_admin_stats_18734",
+      "passed": true
+    },
+    {
+      "case": "disabled_admin_stats_18735",
+      "passed": true
+    },
+    {
+      "case": "no_request_log_database",
+      "passed": true,
+      "files": [
+        "management.sock",
+        "state.db",
+        "state.db-shm",
+        "state.db-wal",
+        "writer.lock"
+      ]
+    }
+  ],
+  "network_namespace": "net:[4026533469]",
+  "interfaces": [
+    "lo"
+  ],
+  "durable_counts": {
+    "operation": 3,
+    "intent": 3,
+    "evidence": 3
+  },
+  "owned_state_removed": true,
+  "listeners": "LISTEN 0      4096   127.0.0.1:18740 0.0.0.0:*\nLISTEN 0      4096   127.0.0.1:18741 0.0.0.0:*\nLISTEN 0      128    127.0.0.1:18742 0.0.0.0:*\n",
+  "private_sinks_disabled": true
+}

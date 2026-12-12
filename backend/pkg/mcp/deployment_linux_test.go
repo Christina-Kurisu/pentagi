@@ -443,3 +443,25 @@ func TestDeployment_Recover_RejectsReplacementCredentialsUnderProtectedRoots(t *
 		t.Fatal("unsafe replacement performed network I/O")
 	}
 }
+
+func TestDeployment_OpenDeployment_AdmitsExplicitRealLabWithoutConnecting(t *testing.T) {
+	state := filepath.Join(t.TempDir(), "state")
+	registry, err := CreateDurableWorkspaceRegistry(state)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = registry.Shutdown(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	document := deploymentDocumentJSON("http://127.0.0.1:19094/", "/private/lab-token")
+	deploymentScope(document)["disclosure"] = "rea_lab"
+	deployment, err := OpenDeployment(true, writeDeployment(t, document), state, "lab")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer deployment.Shutdown(context.Background())
+	result, err := deployment.OperatorState(WorkspaceOwner{TenantID: "lab", UserID: 7, FlowID: 41})
+	if err != nil || result.Disclosure != "rea_lab" || result.Readiness != "not_prepared" || result.NativeReadiness != "unverified" {
+		t.Fatalf("startup activated or rejected real lab: %+v %v", result, err)
+	}
+}

@@ -2973,6 +2973,81 @@
                 }
             }
         },
+        "/flows/{flowID}/mcp/requests": {
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "MCP"
+                ],
+                "summary": "Submit one chat-planned or direct approved MCP request",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Flow ID",
+                        "name": "flowID",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Request and expected workspace version",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/controller.MCPWebRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/SuccessResponse"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/controller.MCPWebResponse"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/ErrorResponse"
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "schema": {
+                            "$ref": "#/definitions/ErrorResponse"
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "$ref": "#/definitions/ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
         "/flows/{flowID}/mcp/results/{callID}": {
             "get": {
                 "security": [
@@ -3082,6 +3157,60 @@
                     },
                     "409": {
                         "description": "Conflict",
+                        "schema": {
+                            "$ref": "#/definitions/ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/flows/{flowID}/mcp/tools": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "MCP"
+                ],
+                "summary": "List approved tools for the owned MCP workspace",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Flow ID",
+                        "name": "flowID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/SuccessResponse"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/definitions/controller.MCPWebTool"
+                                            }
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
                         "schema": {
                             "$ref": "#/definitions/ErrorResponse"
                         }
@@ -8276,6 +8405,44 @@
                 }
             }
         },
+        "controller.MCPModelState": {
+            "type": "object",
+            "properties": {
+                "advertised_models": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "binding_revision": {
+                    "type": "string"
+                },
+                "endpoint": {
+                    "type": "string"
+                },
+                "mode": {
+                    "type": "string"
+                },
+                "preserve_reasoning": {
+                    "type": "boolean"
+                },
+                "provider": {
+                    "type": "string"
+                },
+                "requested_model": {
+                    "type": "string"
+                },
+                "result_reasoning": {
+                    "type": "boolean"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "tool_protocol": {
+                    "type": "string"
+                }
+            }
+        },
         "controller.MCPState": {
             "type": "object",
             "properties": {
@@ -8322,6 +8489,9 @@
                         "$ref": "#/definitions/controller.MCPInvocationState"
                     }
                 },
+                "model": {
+                    "$ref": "#/definitions/controller.MCPModelState"
+                },
                 "native_cancellation": {
                     "type": "string"
                 },
@@ -8351,6 +8521,93 @@
                     "type": "boolean"
                 },
                 "workspace_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "controller.MCPWebRequest": {
+            "type": "object",
+            "properties": {
+                "arguments_json": {
+                    "type": "string"
+                },
+                "catalog_revision": {
+                    "type": "string"
+                },
+                "contract_sha256": {
+                    "type": "string"
+                },
+                "generation": {
+                    "type": "string",
+                    "example": "1"
+                },
+                "instance_id": {
+                    "type": "string"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "mode": {
+                    "type": "string"
+                },
+                "model_binding": {
+                    "type": "string"
+                },
+                "policy_revision": {
+                    "type": "string",
+                    "example": "1"
+                },
+                "request_id": {
+                    "type": "string",
+                    "example": "304ca0d5-1d51-4d13-9cc9-10e2ef0baeed"
+                },
+                "tool": {
+                    "type": "string"
+                }
+            }
+        },
+        "controller.MCPWebResponse": {
+            "type": "object",
+            "properties": {
+                "call_id": {
+                    "type": "string"
+                },
+                "duplicate": {
+                    "type": "boolean"
+                },
+                "generation": {
+                    "type": "string"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "outcome": {
+                    "$ref": "#/definitions/mcp.Outcome"
+                },
+                "result_retained": {
+                    "type": "boolean"
+                },
+                "semantic": {
+                    "type": "string"
+                }
+            }
+        },
+        "controller.MCPWebTool": {
+            "type": "object",
+            "properties": {
+                "catalog_revision": {
+                    "type": "string"
+                },
+                "contract_sha256": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "input_schema": {
+                    "type": "object"
+                },
+                "name": {
                     "type": "string"
                 }
             }
@@ -8411,10 +8668,7 @@
             "type": "object",
             "properties": {
                 "data": {
-                    "type": "array",
-                    "items": {
-                        "type": "integer"
-                    }
+                    "type": "object"
                 },
                 "errors": {
                     "type": "array",

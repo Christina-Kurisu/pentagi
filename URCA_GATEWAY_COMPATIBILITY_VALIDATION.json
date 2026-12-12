@@ -1,0 +1,511 @@
+{
+  "recorded_at_utc": "2026-12-10T02:43:01.991605+00:00",
+  "milestone": "U0.3.2",
+  "status": "complete_with_measured_limitations",
+  "major_stage": "U0 remains in progress; U0.3.3-U0.3.5 incomplete",
+  "next_unit": "U0.3.3 authority and context isolation",
+  "scope": "single isolated synthetic MCP route and wire compatibility; no production/native/auth/fault qualification",
+  "source": {
+    "revision": "51882729b20d7b99d4197551457bce75c2ba89dc",
+    "archive_sha256": "b3aea0c9a4812abb437f3940cf109a71c933ccb3c3d3788912bdd9641d1a9647",
+    "all_regular_files_compared_after_build": 3233,
+    "source_and_lock_unchanged": true,
+    "builder_image": "docker.io/library/rust@sha256:1e626a07e55b67d7fe19de7a590519e0cf4b75cf3788b058fa75cf4d599d9b5a",
+    "sibling_status_at_completion": ""
+  },
+  "gateway": {
+    "binary_sha256": "b11210c085a4e7a64b7231081d32152ee320c0f1286d3b54fa36c777c2ec9e32",
+    "binary_bytes": 93544696,
+    "version": {
+      "version": "urca-probe-51882729b20d",
+      "git_revision": "51882729b20d7b99d4197551457bce75c2ba89dc",
+      "rust_version": "1.100.0",
+      "build_profile": "release",
+      "build_target": "x86_64-unknown-linux-gnu",
+      "crypto_backend": "aws-lc-rs",
+      "crypto_fips": false
+    },
+    "loader_compatible_in_selected_runtime": true,
+    "build_attempts": [
+      {
+        "memory_bytes": 4294967296,
+        "oom_killed": true,
+        "exit_code": 101,
+        "command": [
+          "sh",
+          "-c",
+          "for t in cc c++ cmake make pkg-config git; do command -v \"$t\" || true; done; timeout --signal=TERM --kill-after=10s 1800s cargo +1.100.0 build --locked --release --package agentgateway-app --bin agentgateway --target x86_64-unknown-linux-gnu --jobs 2"
+        ]
+      },
+      {
+        "memory_bytes": 12884901888,
+        "oom_killed": false,
+        "exit_code": 0,
+        "command": [
+          "timeout",
+          "--signal=TERM",
+          "--kill-after=10s",
+          "1800s",
+          "cargo",
+          "+1.100.0",
+          "build",
+          "--locked",
+          "--release",
+          "--package",
+          "agentgateway-app",
+          "--bin",
+          "agentgateway",
+          "--target",
+          "x86_64-unknown-linux-gnu",
+          "--jobs",
+          "1"
+        ]
+      }
+    ],
+    "resource_recipe_adjustment": "4 GiB/two jobs OOM; 12 GiB/one job succeeds; two CPUs and 1800-second deadline retained; source/toolchain/features/profile unchanged",
+    "build_observation": "integrations/urca/evidence/u032/build.json",
+    "build_helper_status": "repeatable recipe supplied; measured builds used the recorded Docker commands, not a fresh execution of build_gateway.py"
+  },
+  "client_fixture": {
+    "go_version": "go version go1.26.5 linux/amd64",
+    "sdk": "github.com/modelcontextprotocol/go-sdk v1.9.0",
+    "sdk_module_sum": "h1:XVjBrIMg82x7ff2bqwSPgRThLp4TC1lGTX74Ofaie1g=",
+    "sdk_go_mod_sum": "h1:dL7u98E/zjJTGzEq+j30jQ8K2k1mb6LeAH4inEcSGts=",
+    "binary_sha256": "351680ebecf0a9b3dca314a13ac4302d20dc81fb3b17db4dd9d868a1dd55694d",
+    "source_directory": "integrations/urca",
+    "literal_expected_inputs": "URCA_INITIAL_CONTRACT_EXAMPLES.json",
+    "source_identity": "SHA-256 per harness source file below; uncommitted fixture identified by bytes"
+  },
+  "configuration": {
+    "path": "integrations/urca/gateway.json",
+    "sha256": "41e9a84c61c0224dc6921edd80c4ea4935c5693b7435982a933d8baf97d427fa",
+    "transport": "Streamable HTTP; one stateful target; conditional prefix; baseline protocol 2025-11-25",
+    "target": "urca-fixture",
+    "fallback_list_cache": "not configured; fixture hints TTL 0; caching semantics unqualified",
+    "http_retry_attempts": 0,
+    "session_key": "fresh 32-byte random AES key; env-only; value excluded; destroyed with gateway container",
+    "network": "private network namespace; network=none; only loopback; no host ports",
+    "credentials": "no production credentials or caller credentials; ephemeral session key excluded",
+    "observed_startup_constraints": "integrations/urca/evidence/u032/configuration-rejections.json"
+  },
+  "measurement": {
+    "status": "passed_with_limitations",
+    "schema_decode_limitation": {
+      "owner": "Go MCP SDK v1.9.0 Tool.InputSchema decoding",
+      "wire_minimum": -9223372036854775808,
+      "wire_maximum": 18446744073709551615,
+      "sdk_reserialized_minimum": -9223372036854776000,
+      "sdk_reserialized_maximum": 18446744073709552000,
+      "disposition": "Do not use decoded schema numbers as exact integer constraints; retain raw schemas or qualify a lossless decoder before any such use"
+    },
+    "checks": [
+      {
+        "route": "direct",
+        "protocol": "2025-11-25",
+        "server_info": {
+          "name": "urca-counted-fixture",
+          "version": "u032-1"
+        },
+        "tool_pages": 5,
+        "resource_pages": 2,
+        "observations": 4,
+        "dispatch_delta": {
+          "evidence.read": 15,
+          "fixture.error": 1,
+          "modules.list": 2,
+          "status.observe": 3,
+          "wire.echo": 1
+        },
+        "unknown_tool_error": {
+          "code": -32602,
+          "message": "unknown tool \"fixture.unknown\""
+        },
+        "result": "passed",
+        "cache_metadata": [
+          {
+            "method": "tools/list",
+            "wire_hints": {
+              "ttlMs": 0,
+              "cacheScope": "public"
+            },
+            "content_type": "application/json"
+          },
+          {
+            "method": "tools/list",
+            "wire_hints": {
+              "ttlMs": 0,
+              "cacheScope": "public"
+            },
+            "content_type": "application/json"
+          },
+          {
+            "method": "tools/list",
+            "wire_hints": {
+              "ttlMs": 0,
+              "cacheScope": "public"
+            },
+            "content_type": "application/json"
+          },
+          {
+            "method": "tools/list",
+            "wire_hints": {
+              "ttlMs": 0,
+              "cacheScope": "public"
+            },
+            "content_type": "application/json"
+          },
+          {
+            "method": "tools/list",
+            "wire_hints": {
+              "ttlMs": 0,
+              "cacheScope": "public"
+            },
+            "content_type": "application/json"
+          },
+          {
+            "method": "resources/list",
+            "wire_hints": {
+              "ttlMs": 0,
+              "cacheScope": "public"
+            },
+            "content_type": "application/json"
+          },
+          {
+            "method": "resources/list",
+            "wire_hints": {
+              "ttlMs": 0,
+              "cacheScope": "public"
+            },
+            "content_type": "application/json"
+          },
+          {
+            "method": "resources/templates/list",
+            "wire_hints": {
+              "ttlMs": 0,
+              "cacheScope": "public"
+            },
+            "content_type": "application/json"
+          },
+          {
+            "method": "resources/read",
+            "wire_hints": {
+              "ttlMs": 0,
+              "cacheScope": "public"
+            },
+            "content_type": "application/json"
+          },
+          {
+            "method": "resources/read",
+            "wire_hints": {
+              "ttlMs": 0,
+              "cacheScope": "public"
+            },
+            "content_type": "application/json"
+          }
+        ]
+      },
+      {
+        "route": "gateway",
+        "protocol": "2025-11-25",
+        "server_info": {
+          "name": "urca-counted-fixture",
+          "version": "u032-1"
+        },
+        "tool_pages": 5,
+        "resource_pages": 2,
+        "observations": 4,
+        "dispatch_delta": {
+          "evidence.read": 15,
+          "fixture.error": 1,
+          "modules.list": 2,
+          "status.observe": 3,
+          "wire.echo": 1
+        },
+        "unknown_tool_error": {
+          "code": -32602,
+          "message": "unknown tool \"fixture.unknown\""
+        },
+        "result": "passed",
+        "cache_metadata": [
+          {
+            "method": "tools/list",
+            "wire_hints": {},
+            "content_type": "text/event-stream"
+          },
+          {
+            "method": "tools/list",
+            "wire_hints": {},
+            "content_type": "text/event-stream"
+          },
+          {
+            "method": "tools/list",
+            "wire_hints": {},
+            "content_type": "text/event-stream"
+          },
+          {
+            "method": "tools/list",
+            "wire_hints": {},
+            "content_type": "text/event-stream"
+          },
+          {
+            "method": "tools/list",
+            "wire_hints": {},
+            "content_type": "text/event-stream"
+          },
+          {
+            "method": "resources/list",
+            "wire_hints": {},
+            "content_type": "text/event-stream"
+          },
+          {
+            "method": "resources/list",
+            "wire_hints": {},
+            "content_type": "text/event-stream"
+          },
+          {
+            "method": "resources/templates/list",
+            "wire_hints": {},
+            "content_type": "text/event-stream"
+          },
+          {
+            "method": "resources/read",
+            "wire_hints": {},
+            "content_type": "text/event-stream"
+          },
+          {
+            "method": "resources/read",
+            "wire_hints": {},
+            "content_type": "text/event-stream"
+          }
+        ]
+      }
+    ],
+    "upstream_initializations": [
+      {
+        "offered": "2025-11-25",
+        "negotiated": "2025-11-25",
+        "server_info": {
+          "name": "urca-counted-fixture",
+          "version": "u032-1"
+        },
+        "client_info": {
+          "name": "urca-wire-probe",
+          "version": "u032-1"
+        },
+        "client_capabilities": {
+          "roots": {
+            "listChanged": true
+          }
+        }
+      },
+      {
+        "offered": "2025-11-25",
+        "negotiated": "2025-11-25",
+        "server_info": {
+          "name": "urca-counted-fixture",
+          "version": "u032-1"
+        },
+        "client_info": {
+          "name": "urca-wire-probe",
+          "version": "u032-1"
+        },
+        "client_capabilities": {}
+      }
+    ],
+    "limits": [
+      "one fixture target; synthetic unauthenticated loopback namespace",
+      "no authority/cache/revocation/fault/cancellation/sink qualification",
+      "gateway changes JSON response framing to SSE and omits ttlMs/cacheScope on legacy catalog/resource replies; upstream client capabilities differ",
+      "JSON semantics and retained fixture bytes; no transparent transport byte claim",
+      "fixture adapters only; no real provider interchangeability or domain implementation decision"
+    ]
+  },
+  "additional_observations": {
+    "pagination_cursors_direct_vs_gateway_equal": true,
+    "upstream_client_capabilities_direct": {
+      "roots": {
+        "listChanged": true
+      }
+    },
+    "upstream_client_capabilities_gateway": {},
+    "cache_reply_fields": "ttlMs=0 and cacheScope=public omitted from ten gateway legacy catalog/resource reply envelopes",
+    "framing": "direct application/json; gateway client responses text/event-stream",
+    "original_fixture_bytes": 258,
+    "original_fixture_sha256": "73b4a5c26240b44fba628e7554d5a556cd1d94f10573f0c0305971bcbee80eb6",
+    "combined_final_observations": 8,
+    "per_route_tool_dispatches": 22,
+    "per_route_observations": 4,
+    "evidence_reads_add_observations": false
+  },
+  "verification": {
+    "go_public_http_test_race": "passed in final mutation baseline; log included",
+    "go_vet": "passed",
+    "six_disposable_source_mutations": "all expected test failures observed",
+    "mutation_results": "integrations/urca/evidence/u032/mutations.json",
+    "gateway_config_upstream_json_schema": "passed; runtime rejection constraints separately recorded",
+    "raw_and_decoded_wire_checker": "passed_with_limitations",
+    "application_wide_test_suite": "not run; application source unchanged by this unit",
+    "python_syntax": "passed"
+  },
+  "cleanup": {
+    "runtime": [
+      {
+        "container": "b78697a31513f3592066d69915ad35956018197baf32ad57e10b3c93ffff44c8",
+        "removed": true
+      },
+      {
+        "container": "edccf754fe66eb99a5d83b16cc7b97bc3e76a5a839db7e4ed732b144ffd16cc0",
+        "removed": true
+      }
+    ],
+    "build_containers_removed": true,
+    "mutation_containers": "--rm and explicit owned-ID cleanup; final inventory verified separately",
+    "retained": "selected builder image, ignored source/dependency/build caches and binary; exported fixture-only evidence",
+    "existing_lab_resources_modified": false,
+    "final_docker_inventory": {
+      "owned_containers_remaining": 0,
+      "owned_labeled_networks_remaining": 0,
+      "verified": true
+    }
+  },
+  "unqualified": [
+    "two-caller originating principal/audience/delegation verification",
+    "forged/cross-scope/stale-context rejection and token forwarding",
+    "session reuse/revocation/expiry/reload and cache-scope isolation",
+    "transport/intent replay, pre-dispatch failure, lost reply after effect",
+    "deadline/cancellation/native-stop guarantees",
+    "logging/admin/tracing marker sinks and boundary-limit qualification",
+    "actual domain server/real providers/production packaging",
+    "exact large integer values in SDK-decoded tool schemas"
+  ],
+  "artifact_sha256": {
+    "URCA_INITIAL_CONTRACT_EXAMPLES.json": {
+      "bytes": 46671,
+      "sha256": "bc652c2324201d973a72a26cdde0918f8178672c9ffaf9cec08ef00e48458286"
+    },
+    "integrations/urca/.gitignore": {
+      "bytes": 8,
+      "sha256": "01c9c7cf0f94237049af1ffb52110b959311cb4afe36ae333e2436a09ff1cddf"
+    },
+    "integrations/urca/README.md": {
+      "bytes": 5039,
+      "sha256": "8b5d4af50491b22e6fed25bb49f7b254291c7da7fa03fa72172591e14d926215"
+    },
+    "integrations/urca/build_gateway.py": {
+      "bytes": 4403,
+      "sha256": "e145ce8440f42664a892c4f47066b47c1d6270a5bf9af83d83c4c70370ba9d83"
+    },
+    "integrations/urca/check_mutations.py": {
+      "bytes": 3521,
+      "sha256": "6f718b3d294b2187a98214501c4601c30a9c6d207b79166df87bbae0eb8248d6"
+    },
+    "integrations/urca/evidence/u032/build-success.log": {
+      "bytes": 325,
+      "sha256": "f2071494654c86d157b3e1d8ad91cb68bfff1c9964052a35c39f9f9da1ede100"
+    },
+    "integrations/urca/evidence/u032/build.json": {
+      "bytes": 7453,
+      "sha256": "10c066d65cbac6f142431d1f55bd6a2ff9a28ce947e51bfb3b4bae1ee759b8f7"
+    },
+    "integrations/urca/evidence/u032/configuration-rejections.json": {
+      "bytes": 2975,
+      "sha256": "eea552a0e9bf6cedf76a2d9e841d7cb95e5fa2eeee6388c0320135b583fbb111"
+    },
+    "integrations/urca/evidence/u032/direct.json": {
+      "bytes": 18628,
+      "sha256": "f19ebd71588bba33adc5010e29680afc4eea7d78a034270764ece3d933a883ad"
+    },
+    "integrations/urca/evidence/u032/direct.jsonl": {
+      "bytes": 31513,
+      "sha256": "d38694c05b4b1672f7a0a93185af78c54a7190005b39e19cc63062e26a30cfc0"
+    },
+    "integrations/urca/evidence/u032/gateway.json": {
+      "bytes": 18673,
+      "sha256": "9a74ddb55e7879079b8086077bf87c8c3ef05705df76fcf2aa62e37ba80a00ef"
+    },
+    "integrations/urca/evidence/u032/gateway.jsonl": {
+      "bytes": 32049,
+      "sha256": "79ec5fbc187b614ad8e0a9a7c04dc570bd9601be35d13a4d1078dd820de52ad8"
+    },
+    "integrations/urca/evidence/u032/mutation-baseline.log": {
+      "bytes": 31,
+      "sha256": "352f126a76e1abcc6fc622104b06b1a06f17b64ebd644030732cd0846d407628"
+    },
+    "integrations/urca/evidence/u032/mutation-coverage.log": {
+      "bytes": 752,
+      "sha256": "932977492c5d76f0078523a3cd3df540a66261f96ac7f15fc3582b6d936e5d9a"
+    },
+    "integrations/urca/evidence/u032/mutation-decimal_address.log": {
+      "bytes": 463,
+      "sha256": "c509eadddee876837498f85cc08f57502b5812cff7206011bba6c598fc282637"
+    },
+    "integrations/urca/evidence/u032/mutation-evidence_bytes.log": {
+      "bytes": 253,
+      "sha256": "b6d8584538c00a4477290f88237215a0987c507b93b0276f6208253f30a0b1e1"
+    },
+    "integrations/urca/evidence/u032/mutation-numeric_result.log": {
+      "bytes": 149,
+      "sha256": "aaaa289f45dca781f9ad620790bc62e0f6f53b80b172af5ced557cb40ec635db"
+    },
+    "integrations/urca/evidence/u032/mutation-paging_observation.log": {
+      "bytes": 169,
+      "sha256": "06514b978b9a9c3996e096b21b7935f6733ccbdf2c15d54771cbb13f9c5ed9ca"
+    },
+    "integrations/urca/evidence/u032/mutation-paused_state.log": {
+      "bytes": 464,
+      "sha256": "91db28392a87136acb822f6ae6a7b953d47a5d2b9a65d35be73ce73275b094ea"
+    },
+    "integrations/urca/evidence/u032/mutations.json": {
+      "bytes": 1588,
+      "sha256": "f077e2d74e8a64da8d18c818657472a031e919663fcc228161b0e1e3b5d567bb"
+    },
+    "integrations/urca/evidence/u032/run.json": {
+      "bytes": 4886,
+      "sha256": "583aa10499f598a2246b9bc8dd8a047fa9f4b988586f86f598ca63716336f456"
+    },
+    "integrations/urca/evidence/u032/upstream.jsonl": {
+      "bytes": 63602,
+      "sha256": "9c8ed86d10d344d632babab1f941c96b7474a2df1c41128ed998bfe0faf8ff52"
+    },
+    "integrations/urca/evidence/u032/validation.json": {
+      "bytes": 6232,
+      "sha256": "04da8c67a4466f2ef5d44317834560331efa7a6e1df212ec90580f78e244c0db"
+    },
+    "integrations/urca/fixture.go": {
+      "bytes": 9192,
+      "sha256": "ec65504e3e2ea8cc7f66779ecbaa0d131e254e32bead93b8528d9d477c5a0fcf"
+    },
+    "integrations/urca/fixture_test.go": {
+      "bytes": 2223,
+      "sha256": "f2bb0351e7fb188b5f3791cef415a4817fb149795f2d43681cca13d10e59d00b"
+    },
+    "integrations/urca/gateway.json": {
+      "bytes": 1666,
+      "sha256": "41e9a84c61c0224dc6921edd80c4ea4935c5693b7435982a933d8baf97d427fa"
+    },
+    "integrations/urca/go.mod": {
+      "bytes": 464,
+      "sha256": "c587fb72f288900a307ce795571b5cc5a0b16f4c84235abb0182671f90a2fa45"
+    },
+    "integrations/urca/go.sum": {
+      "bytes": 2028,
+      "sha256": "1e6f6d18745bd5b6b0bc9316989a607688eb60e52be72ead8449e361f6c084f5"
+    },
+    "integrations/urca/main.go": {
+      "bytes": 2889,
+      "sha256": "8fc8f4ebebb4c422f1a2e84d6c13622c69d4f588568bd4b67b5a4865e46c4eb7"
+    },
+    "integrations/urca/probe.go": {
+      "bytes": 4982,
+      "sha256": "d364e18c9c71f5899b5250104ab182e70e978cdeeec2295dd6867d8063eaec2d"
+    },
+    "integrations/urca/run_probe.py": {
+      "bytes": 6276,
+      "sha256": "c96c7825103d3ad7ba3d83fe2cf6a75520e37a1373ccf5755d21e262f7a9a20e"
+    },
+    "integrations/urca/validate_probe.py": {
+      "bytes": 12501,
+      "sha256": "f6aa169112acc3124d52f9ca9ee7091e1513cb21204dfaaf54cdfa3162a59f89"
+    }
+  }
+}

@@ -17,6 +17,7 @@ import { Form, FormControl, FormField } from '@/components/ui/form';
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Spinner } from '@/components/ui/spinner';
+import FlowMCPRequests from '@/features/flows/mcp/flow-mcp-requests';
 import { StatusType } from '@/graphql/types';
 import { useAutoScroll } from '@/hooks/use-auto-scroll';
 import { Log } from '@/lib/log';
@@ -25,6 +26,7 @@ import { formatName } from '@/lib/utils/format';
 import { groupAssistantsByState } from '@/models/assistant';
 import { isProviderValid } from '@/models/provider';
 import { useFlow } from '@/providers/flow-provider';
+import { MCPProvider } from '@/providers/mcp-provider';
 import { useProviders } from '@/providers/providers-provider';
 import { useSystemSettings } from '@/providers/system-settings-provider';
 
@@ -652,4 +654,35 @@ function FlowAssistantMessages({ className }: FlowAssistantMessagesProps) {
     );
 }
 
-export default FlowAssistantMessages;
+function FlowAssistantWithMCP(props: Parameters<typeof FlowAssistantMessages>[0]) {
+    const { flowId } = useFlow();
+    const [mode, setMode] = useState('docker');
+
+    return (
+        <div className="flex h-full min-h-0 flex-col gap-2">
+            <label className="flex items-center gap-2 text-sm">
+                Execution target
+                <select
+                    aria-label="Execution target"
+                    className="bg-background rounded border p-2"
+                    onChange={(event) => setMode(event.target.value)}
+                    value={mode}
+                >
+                    <option value="docker">Docker assistant</option>
+                    <option value="mcp">MCP server</option>
+                </select>
+            </label>
+            <div className="min-h-0 flex-1 overflow-auto">
+                {mode === 'mcp' ? (
+                    <MCPProvider flowId={flowId}>
+                        <FlowMCPRequests chatOnly />
+                    </MCPProvider>
+                ) : (
+                    <FlowAssistantMessages {...props} />
+                )}
+            </div>
+        </div>
+    );
+}
+
+export default FlowAssistantWithMCP;

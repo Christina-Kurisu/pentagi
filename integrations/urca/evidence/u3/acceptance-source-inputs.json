@@ -1,0 +1,12 @@
+{
+  "scope": "Additive command/adapter/test sources used by final race and mutation proof; independent SDK probe used by qualified-route actual wire proof",
+  "recorded_at_utc": "2026-12-10T15:36:36.092928+00:00",
+  "files": {
+    "integrations/urca/gateway/probe.go": "93c81c3644cdb87a36cd39c5774d9f09e0a11ead5a762df3a1b49351b8ec79b7",
+    "urca/cmd/urcaroute/main.go": "de5131f89337915b49929de50e19eb6958bd8b5d685f65c82c195d991faa8fc1",
+    "urca/cmd/urcaroute/main_test.go": "8bd774127464412babcb78bf32534bb6988b54b83802baa77973c204f606377f",
+    "urca/internal/adapters/gateway/fixtures_test.go": "f76e1643e3213ad97e28e8528df90557f74d1599cf3e0d10d2d1f6b76da5e3f3",
+    "urca/internal/adapters/gateway/ingress.go": "c9c307d57b8acd49b8a1eb41d56a52ec37b485e1441d07c790e03d8b7f73e803",
+    "urca/internal/adapters/gateway/ingress_test.go": "3298c2e5ee834a3e02dbfe19add7721a724b06b695d81da28012bb746b875e46"
+  }
+}

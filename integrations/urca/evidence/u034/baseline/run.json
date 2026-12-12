@@ -1,0 +1,223 @@
+{
+  "milestone": "U0.3.4",
+  "run_id": "urca-u034-707b70c22866",
+  "started_at_utc": "2026-12-10T03:34:23Z",
+  "gateway_binary_sha256": "b11210c085a4e7a64b7231081d32152ee320c0f1286d3b54fa36c777c2ec9e32",
+  "fixture_client_binary_sha256": "e54ecfb89b31ee85e44bc258d7b5d4ccc8043735e3ac63fc9f02af7565d5c2af",
+  "runtime_image": "docker.io/library/rust@sha256:1e626a07e55b67d7fe19de7a590519e0cf4b75cf3788b058fa75cf4d599d9b5a",
+  "network": "fixture network=none; gateway shares private namespace; loopback only; no host ports",
+  "config_template_sha256": "c838e1b6b1c6b83d79eeecbf37890b1414fc0a365a044d0bc0d27ea1486b429e",
+  "profile": "baseline",
+  "cache_profile": "no fallback; private zero-TTL fixture hints",
+  "containers": [
+    {
+      "id": "dc7ab2ddbb81e7b8ab1fd15757613eeba32b6b4ae2b82305066f475dd6286f9c",
+      "image_id": "sha256:1e626a07e55b67d7fe19de7a590519e0cf4b75cf3788b058fa75cf4d599d9b5a",
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/.local/u034/continuity-probe",
+          "Destination": "/probe",
+          "Mode": "",
+          "RW": false,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/.local/u034/observed-baseline",
+          "Destination": "/work",
+          "Mode": "",
+          "RW": true,
+          "Propagation": "rprivate"
+        }
+      ],
+      "user": "1000:1000",
+      "host_config": {
+        "ReadonlyRootfs": true,
+        "CapDrop": [
+          "ALL"
+        ],
+        "SecurityOpt": [
+          "no-new-privileges"
+        ],
+        "Memory": 536870912,
+        "MemorySwap": 536870912,
+        "NanoCpus": 1000000000,
+        "PidsLimit": 128,
+        "PortBindings": {},
+        "NetworkMode": "none"
+      }
+    },
+    {
+      "id": "375b128fdf3d7ed4d8158b5de18d3a9a7008cb9933e8c7e688eedb862886353e",
+      "image_id": "sha256:1e626a07e55b67d7fe19de7a590519e0cf4b75cf3788b058fa75cf4d599d9b5a",
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/.local/u034/observed-baseline/config",
+          "Destination": "/config",
+          "Mode": "",
+          "RW": false,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/.local/u032/work/target/x86_64-unknown-linux-gnu/release/agentgateway",
+          "Destination": "/gateway",
+          "Mode": "",
+          "RW": false,
+          "Propagation": "rprivate"
+        }
+      ],
+      "user": "1000:1000",
+      "host_config": {
+        "ReadonlyRootfs": true,
+        "CapDrop": [
+          "ALL"
+        ],
+        "SecurityOpt": [
+          "no-new-privileges"
+        ],
+        "Memory": 536870912,
+        "MemorySwap": 536870912,
+        "NanoCpus": 1000000000,
+        "PidsLimit": 128,
+        "PortBindings": {},
+        "NetworkMode": "container:dc7ab2ddbb81e7b8ab1fd15757613eeba32b6b4ae2b82305066f475dd6286f9c"
+      }
+    }
+  ],
+  "final_state": {
+    "attempts": {
+      "alice|project-a|cancel-unsent|operation.get": 1,
+      "alice|project-a|client-timeout|operation.cancel": 1,
+      "alice|project-a|client-timeout|operation.get": 2,
+      "alice|project-a|client-timeout|operation.observe": 2,
+      "alice|project-a|concurrent-key|operation.get": 1,
+      "alice|project-a|concurrent-key|operation.observe": 2,
+      "alice|project-a|deadline-fresh|operation.observe": 1,
+      "alice|project-a|gateway-timeout|operation.get": 2,
+      "alice|project-a|gateway-timeout|operation.observe": 2,
+      "alice|project-a|independent-binding|operation.observe": 1,
+      "alice|project-a|journal-fail|operation.get": 1,
+      "alice|project-a|journal-fail|operation.observe": 1,
+      "alice|project-a|lost-reply|evidence.read": 1,
+      "alice|project-a|lost-reply|operation.get": 1,
+      "alice|project-a|lost-reply|operation.observe": 2,
+      "alice|project-a|mcp-cancel|operation.get": 3,
+      "alice|project-a|mcp-cancel|operation.observe": 1,
+      "alice|project-a|normal|operation.observe": 5,
+      "alice|project-a|pending-cancel|operation.cancel": 2,
+      "alice|project-a|pending-cancel|operation.get": 1,
+      "alice|project-a|pending-cancel|operation.observe": 1,
+      "alice|project-a|pending-deadline|operation.get": 6,
+      "alice|project-a|pending-deadline|operation.observe": 1,
+      "alice|project-a|post-503|operation.get": 1,
+      "alice|project-a|post-503|operation.observe": 2,
+      "alice|project-a|pre-route|operation.get": 1,
+      "alice|project-a|pre-route|operation.observe": 1,
+      "alice|project-a|provider-deadline|operation.get": 83,
+      "alice|project-a|provider-deadline|operation.observe": 1,
+      "alice|project-a|provider-refused|operation.get": 1,
+      "alice|project-a|provider-refused|operation.observe": 2,
+      "alice|project-a|raw-replay|fixture.unprotected": 2,
+      "alice|project-a|retention-failed|evidence.read": 1,
+      "alice|project-a|retention-failed|operation.get": 1,
+      "alice|project-a|retention-failed|operation.observe": 2,
+      "alice|project-a|revoked-pending|operation.get": 1,
+      "alice|project-a|revoked-pending|operation.observe": 1,
+      "bob|project-b|fresh-context|operation.observe": 1,
+      "bob|project-b|fresh-key|operation.observe": 1,
+      "bob|project-b|normal|operation.observe": 1,
+      "bob|project-b|override|operation.observe": 1,
+      "bob|project-b|provider-unknown|operation.get": 1,
+      "bob|project-b|provider-unknown|operation.observe": 2,
+      "bob|project-b||operation.cancel": 1,
+      "bob|project-b||operation.get": 1
+    },
+    "operations": 16,
+    "provider": {
+      "active": 0,
+      "effects": {
+        "op-0001": 1,
+        "op-0002": 1,
+        "op-0003": 1,
+        "op-0004": 1,
+        "op-0006": 1,
+        "op-0010": 1,
+        "op-0011": 1,
+        "op-0012": 1,
+        "op-0013": 1,
+        "op-0014": 1,
+        "op-0015": 1,
+        "op-0016": 1,
+        "raw-alice-raw-replay": 2
+      },
+      "request_context_done": {
+        "op-0001": false,
+        "op-0002": false,
+        "op-0003": false,
+        "op-0004": false,
+        "op-0006": false,
+        "op-0010": false,
+        "op-0011": false,
+        "op-0012": false,
+        "op-0013": false,
+        "op-0014": false,
+        "op-0015": false,
+        "op-0016": true,
+        "raw-alice-raw-replay": false
+      },
+      "requests": {
+        "op-0001": 1,
+        "op-0002": 1,
+        "op-0003": 1,
+        "op-0004": 1,
+        "op-0005": 1,
+        "op-0006": 1,
+        "op-0010": 1,
+        "op-0011": 1,
+        "op-0012": 1,
+        "op-0013": 1,
+        "op-0014": 1,
+        "op-0015": 1,
+        "op-0016": 1,
+        "raw-alice-raw-replay": 2
+      },
+      "total_effects": 14
+    },
+    "provisioned_bindings": 2,
+    "quarantined_bindings": {
+      "project-a|research-a|binding-1": true,
+      "project-b|research-b|binding-1": true
+    },
+    "rpc_requests": {
+      "": 150,
+      "initialize": 151,
+      "notifications/cancelled": 1,
+      "notifications/initialized": 151,
+      "tools/call": 150
+    },
+    "wait_cancellations": 1,
+    "wire_faults": {
+      "alice|project-a|lost-reply": 1,
+      "alice|project-a|post-503": 1,
+      "alice|project-a|pre-route": 1
+    },
+    "workers": 0
+  },
+  "status": "measured",
+  "cleanup": [
+    {
+      "container": "375b128fdf3d7ed4d8158b5de18d3a9a7008cb9933e8c7e688eedb862886353e",
+      "removed": true
+    },
+    {
+      "container": "dc7ab2ddbb81e7b8ab1fd15757613eeba32b6b4ae2b82305066f475dd6286f9c",
+      "removed": true
+    }
+  ],
+  "private_material_removed": true,
+  "session_key": "fresh 32-byte AES key; environment only; value excluded; owned container removed",
+  "finished_at_utc": "2026-12-10T03:34:30Z"
+}

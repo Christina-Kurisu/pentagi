@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "scope": "Stage 5 / S5.1 offline candidate baseline, benign fixture and lab input verifier",
+  "recorded_at": "2026-12-09T03:38:26.491803+00:00",
+  "status": "offline_tooling_complete_actual_lab_inventory_partial",
+  "user_direction": "Continue offline work; VM guest connection will be supplied later.",
+  "stages": {
+    "S5.1": "offline implementation and selected checks complete; measured lab inventory partial",
+    "S5.2": "pending actual connection, binary inventory and protected two-hop preflight",
+    "S5.3": "not started",
+    "S5.4": "not started",
+    "S5.5": "not started",
+    "S5.6": "not started"
+  },
+  "candidate": {
+    "repository": "https://github.com/duty1g/x64dbg-mcp-server",
+    "tag": "v1.9",
+    "commit": "31c05bc0e3aca39322288bc089d6e2b9062b7141",
+    "source_tree": {
+      "files": 21,
+      "bytes": 2058707,
+      "sha256": "7b0393e61c27ae92f76e4422d92bb114b34b91d41a43e37f381159d62a623b1e"
+    },
+    "release": {
+      "url": "https://github.com/duty1g/x64dbg-mcp-server/releases/download/v1.9/x64dbg-MCP-Server-v1.9.zip",
+      "bytes": 756367,
+      "sha256": "b7d46284190ace5bde7071b98a2aeda970c9588aee5a31ef3e6be1630d34f8ee"
+    },
+    "plugin": {
+      "name": "x64/plugins/x64dbg-MCP-Server.dp64",
+      "bytes": 1061888,
+      "sha256": "562dbf08c9cf4148711e0eed359553440e53d6db07faa96a7997c2adb2e60c27"
+    },
+    "server_expectation": {
+      "name": "x64dbg-MCP Server",
+      "version": "1.9",
+      "protocol": "2024-11-05"
+    },
+    "read_tools": [
+      "GetDebugState",
+      "ListModules"
+    ],
+    "release_archive_hash_measured": true,
+    "selected_member_hash_measured": true,
+    "source_to_release_build_attestation": "unverified",
+    "plugin_rebuilt": false,
+    "plugin_installed": false
+  },
+  "operator_reported_inventory": {
+    "windows_product": "Windows 10 Pro",
+    "windows_version": "2009",
+    "windows_build": "19045",
+    "x64dbg_build": "May 27 2026",
+    "architecture": "x64 selected target, not guest-measured",
+    "installed_plugin": "not measured",
+    "windows_revision": "not supplied"
+  },
+  "runtime": "not_probed",
+  "native_identity": "unverified",
+  "activation": "disabled",
+  "validation": {
+    "go_toolchain": "go1.26.5 linux/amd64",
+    "go_archive_sha256": "5c2c3b16caefa1d968a94c1daca04a7ca301a496d9b086e17ad77bb81393f053",
+    "packages": [
+      "./internal/x64dbgqual",
+      "./cmd/x64dbgqual"
+    ],
+    "command": "go test -race -json -count=1 ./internal/x64dbgqual ./cmd/x64dbgqual",
+    "root_tests_passed": 7,
+    "subtests_passed": 50,
+    "skips": 0,
+    "race": "passed",
+    "vet": "passed",
+    "gofmt": "passed",
+    "git_diff_check": "passed",
+    "documentation_local_targets": "passed",
+    "behavioral_faults_detected": 15,
+    "behavioral_controls": [
+      "baseline passed",
+      "restored passed"
+    ],
+    "mutation_limits": {
+      "seconds": 60,
+      "family_rss_bytes": 1073741824,
+      "sequential": true
+    },
+    "mutation_source_unchanged": true,
+    "cli_pending_exit": 3,
+    "cli_complete_control_exit": 0,
+    "positive_control": "Real selected release plugin and owned fixture, synthetic 1024-byte nonfunctional debugger PE header, declared dummy tunnel/owner values; no real Windows/debugger attestation."
+  },
+  "fixture": {
+    "baseline": {
+      "artifact": "pentagi-rea-observe-x64.exe",
+      "bytes": 2560,
+      "sha256": "623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1",
+      "source_sha256": {
+        "observe.c": "5e99fdf39da16dd579d87ea13322af1345a610c6b1619628239c332da3300495",
+        "kernel32.def": "955decb3944c6cd6aca7071bc38deff9abcea100d6a6059c2a6ce92a46fa8495"
+      },
+      "toolchains": {
+        "clang": {
+          "version": "clang version 23.1.5",
+          "sha256": "ff89ab5fa1c49c203cd4eb4fd61acab7672fd34cd8d33762542c1e1218b4f298"
+        },
+        "lld_link": {
+          "version": "LLD 23.1.5",
+          "sha256": "fa81f80e617ec6a031ae4d8967915520fcce524320735bbe5a867e6f48c0164e"
+        }
+      },
+      "execution": "not_run",
+      "purpose": "owned benign Windows x64 observation fixture",
+      "behavior": "Sets an in-process marker, sleeps 30 seconds, exits its own process. No file or network operations."
+    },
+    "independent_initial_builds_identical": true,
+    "selected_pe": {
+      "id": "pentagi-rea-observe-x64-v1",
+      "name": "pentagi-rea-observe-x64.exe",
+      "bytes": 2560,
+      "sha256": "623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1",
+      "machine": "0x8664",
+      "entry_rva": 4112,
+      "preferred_base": "0x140000000",
+      "image_bytes": 16384
+    },
+    "control_and_restored_builds_match": true,
+    "source_drift_refuses_publication": true,
+    "binary_drift_refuses_publication": true,
+    "execution": "not_run",
+    "retained_ignored_output": "integrations/x64dbg/.local/fixture/pentagi-rea-observe-x64.exe",
+    "retained_ignored_cli": "integrations/x64dbg/.local/bin/x64dbgqual",
+    "retained_cli_sha256": "79cdbc0bc79f40b15c64d8e69394c17d4016a265994eadc2c6baeb3c1b770f25"
+  },
+  "implementation_hardening": {
+    "issue": "os.Root.OpenFile resolves internal symlinks despite supplied O_NOFOLLOW",
+    "fix": "Descriptor-relative syscall.Openat against an already-open rooted parent; regular-file check, O_NOFOLLOW and O_NONBLOCK",
+    "proof": "Public relative-symlink regression and removal-of-guard mutation both fail before restoration; FIFO guard mutation fails without hanging the process family."
+  },
+  "not_qualified": [
+    "real guest/debugger/plugin compatibility",
+    "actual token enforcement or protected transport",
+    "current native artifact/process-start/debugger generation identity",
+    "runtime real profile or complete live Evidence/report",
+    "Windows fixture execution",
+    "live PostgreSQL/Docker/external models",
+    "source-to-vendor-release build correspondence",
+    "IDA/WinDbg/kernel/Hyper-V/bounty workflows"
+  ],
+  "next": "S5.2 after operator supplies VM connection and measured inventory; keep unknowns and default-disabled activation explicit.",
+  "sibling_rea_unchanged": true,
+  "source_sha256": {
+    "IMPLEMENTATION_PLAN.md": "d68d53d11d28b73624bb683fd54d781a00d2e4d1c57f6e19ea81006fb39a43f8",
+    "INTEGRATION_ARCHITECTURE.md": "c031b5852004f652c2a6ff2037392780b58a374aee79f1f977b85c1fb6b8d3e6",
+    "PROJECT_GUIDE.md": "fb09837e5ce67044893cf19fd599180c26e3f623a4cf9d8d0903eca64a60053b",
+    "backend/cmd/x64dbgqual/main.go": "ca5f22e2172c0b30c85522ac86d4170e34dc31561cac8bbe4d0191a3c2054e69",
+    "backend/cmd/x64dbgqual/main_test.go": "607936814091fa6099e43e0e9e1520c81b8857a784e2bbd458224243eb2f62c1",
+    "backend/cmd/x64dbgqual/read_linux.go": "d401b2ae8c014503b9d48c5e4a4f499dfa5e275b2e6d0e38eb08e0e9f1bb470d",
+    "backend/cmd/x64dbgqual/read_other.go": "56282fa112d1a04846babb851e418d3484525a3ef033558143939108b063ec38",
+    "backend/docs/mcp-x64dbg-baseline-mutation-runner.py": "8eec6ef54a828aa5ef9593f1e68e0fe9468b74e6055eba8aa4b1e460065e9ac2",
+    "backend/docs/mcp-x64dbg-baseline.md": "beac66e1d0e6d74d201012b4f1cc2b8bfb7c5f61d925a6e1bb2ea0641d2f7ac8",
+    "backend/internal/x64dbgqual/artifacts.go": "5e112b7e542f297378676c0dd95348a2f1634252a9afd4846d453758d0df2605",
+    "backend/internal/x64dbgqual/artifacts_linux_test.go": "ca2c06a2b86311acab143248c434ff8e20d68e552bee64a2d1705eba7d7505d6",
+    "backend/internal/x64dbgqual/baseline.go": "5ad6d2b6f4e0a95ba3e930ee4bddf8017e35457e8446f2824bbe04f42553dd96",
+    "backend/internal/x64dbgqual/baseline_linux_test.go": "1904a9bd9d8f6790e746662ca833a31e2e8dd4cad84e0040a722823f5cb86a60",
+    "backend/internal/x64dbgqual/baseline_test.go": "1ea94d40d019da9b017116282f292c5d39db354660559dd7e7d2efee62e2a071",
+    "backend/internal/x64dbgqual/files_linux.go": "aaafc8e2fb3c50372a996fbace12d194ad850c542bf382960ec4b679f3c189d8",
+    "backend/internal/x64dbgqual/files_other.go": "851e2e05f2eca7fa535bf15489e052bdb39e40b15821b8d2dc28c4cc31f586d1",
+    "backend/internal/x64dbgqual/fixtures_test.go": "634a35d23d5c11fcdf3b473349fd4863368a92506fbd524a4c3e821161a63d93",
+    "backend/internal/x64dbgqual/manifest.go": "04c3671b6afd395dbe367736fee5b92824be8dc887dd3e091f97302114ab9b9a",
+    "backend/internal/x64dbgqual/manifest_test.go": "1188f118f5a072e95cc0b0d9f2bc4d297ad1238d5fc4a0eeaa8893a8d63c1cee",
+    "backend/internal/x64dbgqual/testdata/baseline.json": "b2f4e97a7fb57d715942568ae3899eecdb9184cb7123959c0afd6ff376020228",
+    "integrations/x64dbg/.gitignore": "3cc0a0c622293c9ae41d04d6b66be375dfbe82ca1a00ffda5ddcabc53b49de48",
+    "integrations/x64dbg/README.md": "a682f0f6df49eeb74e2239c25293d5900909a437ed876dacc700a602ab4dd067",
+    "integrations/x64dbg/fixture/build.json": "929c529390a6a0582b8d5cb2ec4ed5256924adbc1361b66450c8003b0c1af0b6",
+    "integrations/x64dbg/fixture/build.py": "2ea4dd6a35241b61771445c8a2183e5296638be5479f5e4442196e06f11c3b9c",
+    "integrations/x64dbg/fixture/kernel32.def": "955decb3944c6cd6aca7071bc38deff9abcea100d6a6059c2a6ce92a46fa8495",
+    "integrations/x64dbg/fixture/observe.c": "5e99fdf39da16dd579d87ea13322af1345a610c6b1619628239c332da3300495",
+    "integrations/x64dbg/lab.pending.json": "be3821b7957655b5c19fbd6f9de18c1394921dc6a3d34476c0bcd840a85fe8e5"
+  },
+  "receipt_sha256": {
+    "backend/docs/mcp-x64dbg-baseline-mutation-tests.jsonl": "ebd72315050be8cd19f7d212b52f34dd443d695d0e3023e1af100957b250b17f",
+    "backend/docs/mcp-x64dbg-baseline-mutations.json": "694a9da0468933bc924b38d4b73c34a0e1b946ff66aec4908b6fbbd13ab50c01",
+    "backend/docs/mcp-x64dbg-baseline-tests.jsonl": "4c5bc0d1ca461fb47590f1a04e83828a1f192240e78118a60cb5d889a5e944b2",
+    "backend/docs/mcp-x64dbg-baseline-vet.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/docs/mcp-x64dbg-fixture-checks.json": "7ad641e6ec35fe23bd09e119ed6799ce59f81fac09b335707dd2af7967afe388",
+    "backend/docs/mcp-x64dbg-lab-pending.json": "712c73498fc0a0938f39f79448d45d18ab16228d29499fd78823b991f0457412",
+    "backend/docs/mcp-x64dbg-offline-control.json": "ebbf1da75a25e9e19032041b3a3ac4aae609b12a8fcada01844b8c27732d1b58"
+  },
+  "lab_network_or_guest_operations_performed": false,
+  "source_acquisition_network": "GitHub source/release/toolchain acquisition only; no VM or lab probes."
+}

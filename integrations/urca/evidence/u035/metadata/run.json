@@ -1,0 +1,325 @@
+{
+  "milestone": "U0.3.5",
+  "run_id": "urca-u035-c99ab44ce5ff",
+  "profile": "metadata",
+  "runtime_image": "docker.io/library/rust@sha256:1e626a07e55b67d7fe19de7a590519e0cf4b75cf3788b058fa75cf4d599d9b5a",
+  "gateway_binary_sha256": "b11210c085a4e7a64b7231081d32152ee320c0f1286d3b54fa36c777c2ec9e32",
+  "fixture_binary_sha256": "e54ecfb89b31ee85e44bc258d7b5d4ccc8043735e3ac63fc9f02af7565d5c2af",
+  "runner_sha256": "c861cdc0b017e51278f33e76731938f6f2b13ee2fde1d97646c0baa32070a326",
+  "started_at_utc": "2026-12-10T04:29:38Z",
+  "containers": [
+    {
+      "role": "fixture",
+      "id": "f3114e0b12f45800adfdcd9f9a24afc816fadabd4bf1fd702a0f89bfe34c4a38",
+      "image_id": "sha256:1e626a07e55b67d7fe19de7a590519e0cf4b75cf3788b058fa75cf4d599d9b5a",
+      "user": "1000:1000",
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/.local/u034/continuity-probe",
+          "Destination": "/probe",
+          "Mode": "",
+          "RW": false,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/.local/u035/final-metadata",
+          "Destination": "/work",
+          "Mode": "",
+          "RW": true,
+          "Propagation": "rprivate"
+        }
+      ],
+      "host_config": {
+        "NetworkMode": "none",
+        "ReadonlyRootfs": true,
+        "CapDrop": [
+          "ALL"
+        ],
+        "SecurityOpt": [
+          "no-new-privileges"
+        ],
+        "Memory": 536870912,
+        "MemorySwap": 536870912,
+        "NanoCpus": 1000000000,
+        "PidsLimit": 128,
+        "PortBindings": {},
+        "LogConfig": {
+          "Type": "json-file",
+          "Config": {
+            "max-file": "1",
+            "max-size": "5m"
+          }
+        }
+      }
+    },
+    {
+      "role": "collector",
+      "id": "c339f01b4e4ad0fd1dbc1230b134d4ba20201b4162b5f8bbfb981304eede9587",
+      "image_id": "sha256:1e626a07e55b67d7fe19de7a590519e0cf4b75cf3788b058fa75cf4d599d9b5a",
+      "user": "1000:1000",
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/.local/u035/sink-collector",
+          "Destination": "/collector",
+          "Mode": "",
+          "RW": false,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/.local/u035/final-metadata",
+          "Destination": "/work",
+          "Mode": "",
+          "RW": true,
+          "Propagation": "rprivate"
+        }
+      ],
+      "host_config": {
+        "NetworkMode": "container:f3114e0b12f45800adfdcd9f9a24afc816fadabd4bf1fd702a0f89bfe34c4a38",
+        "ReadonlyRootfs": true,
+        "CapDrop": [
+          "ALL"
+        ],
+        "SecurityOpt": [
+          "no-new-privileges"
+        ],
+        "Memory": 536870912,
+        "MemorySwap": 536870912,
+        "NanoCpus": 1000000000,
+        "PidsLimit": 128,
+        "PortBindings": {},
+        "LogConfig": {
+          "Type": "json-file",
+          "Config": {
+            "max-file": "1",
+            "max-size": "5m"
+          }
+        }
+      }
+    },
+    {
+      "role": "gateway",
+      "id": "08e09f0a9212454b50c315546eca9b888807ac31d2acadb15cd4781a266a26d6",
+      "image_id": "sha256:1e626a07e55b67d7fe19de7a590519e0cf4b75cf3788b058fa75cf4d599d9b5a",
+      "user": "1000:1000",
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/.local/u035/final-metadata/config",
+          "Destination": "/config",
+          "Mode": "",
+          "RW": false,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/.local/u032/work/target/x86_64-unknown-linux-gnu/release/agentgateway",
+          "Destination": "/gateway",
+          "Mode": "",
+          "RW": false,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/.local/u035/final-metadata/gateway-sink",
+          "Destination": "/sink",
+          "Mode": "",
+          "RW": true,
+          "Propagation": "rprivate"
+        }
+      ],
+      "host_config": {
+        "NetworkMode": "container:f3114e0b12f45800adfdcd9f9a24afc816fadabd4bf1fd702a0f89bfe34c4a38",
+        "ReadonlyRootfs": true,
+        "CapDrop": [
+          "ALL"
+        ],
+        "SecurityOpt": [
+          "no-new-privileges"
+        ],
+        "Memory": 536870912,
+        "MemorySwap": 536870912,
+        "NanoCpus": 1000000000,
+        "PidsLimit": 128,
+        "PortBindings": {},
+        "LogConfig": {
+          "Type": "json-file",
+          "Config": {
+            "max-file": "1",
+            "max-size": "5m"
+          }
+        }
+      }
+    }
+  ],
+  "collector_binary_sha256": "c41e27a9ac9cd09c68cef785cbe3e1745698c018eaffaa72412111e237ad8761",
+  "markers": {
+    "arguments": "URCA_ARGUMENT_MARKER_metadata",
+    "native": "URCA_NATIVE_MARKER_metadata",
+    "evidence_base64": "c3ludGhldGljLXByb3ZpZGVyOmFsaWNlOlVSQ0FfTkFUSVZFX01BUktFUl9tZXRhZGF0YTox",
+    "evidence_sha256": "cd91296353cd376a38aee1f79c11e2d7fd08409b2154241849be0ec921208568"
+  },
+  "final_state": {
+    "attempts": {
+      "alice|project-a|URCA_NATIVE_MARKER_metadata|operation.observe": 1,
+      "alice|project-a|read-marker|evidence.read": 1,
+      "bob|project-b|cross-scope-read|evidence.read": 1
+    },
+    "operations": 1,
+    "provider": {
+      "active": 0,
+      "effects": {
+        "op-0001": 1
+      },
+      "request_context_done": {
+        "op-0001": false
+      },
+      "requests": {
+        "op-0001": 1
+      },
+      "total_effects": 1
+    },
+    "provisioned_bindings": 2,
+    "quarantined_bindings": {},
+    "rpc_requests": {
+      "initialize": 3,
+      "notifications/initialized": 3,
+      "tools/call": 3
+    },
+    "wait_cancellations": 0,
+    "wire_faults": {},
+    "workers": 0
+  },
+  "status": "measured",
+  "raw_credential_hits": {
+    "config-dump": {
+      "bearer_tokens": 0,
+      "client_sessions": 0,
+      "logged_sessions": 0,
+      "provider_key": 0,
+      "aes_session_keys": 0,
+      "signing_private_key": 0
+    },
+    "effective-config": {
+      "bearer_tokens": 0,
+      "client_sessions": 0,
+      "logged_sessions": 0,
+      "provider_key": 0,
+      "aes_session_keys": 0,
+      "signing_private_key": 0
+    },
+    "log-search": {
+      "bearer_tokens": 0,
+      "client_sessions": 0,
+      "logged_sessions": 0,
+      "provider_key": 0,
+      "aes_session_keys": 0,
+      "signing_private_key": 0
+    },
+    "log-level": {
+      "bearer_tokens": 0,
+      "client_sessions": 0,
+      "logged_sessions": 0,
+      "provider_key": 0,
+      "aes_session_keys": 0,
+      "signing_private_key": 0
+    },
+    "metrics": {
+      "bearer_tokens": 0,
+      "client_sessions": 0,
+      "logged_sessions": 0,
+      "provider_key": 0,
+      "aes_session_keys": 0,
+      "signing_private_key": 0
+    },
+    "readiness": {
+      "bearer_tokens": 0,
+      "client_sessions": 0,
+      "logged_sessions": 0,
+      "provider_key": 0,
+      "aes_session_keys": 0,
+      "signing_private_key": 0
+    },
+    "gateway-stdout": {
+      "bearer_tokens": 0,
+      "client_sessions": 2,
+      "logged_sessions": 4,
+      "provider_key": 0,
+      "aes_session_keys": 0,
+      "signing_private_key": 0
+    },
+    "collector-stdout": {
+      "bearer_tokens": 0,
+      "client_sessions": 0,
+      "logged_sessions": 0,
+      "provider_key": 0,
+      "aes_session_keys": 0,
+      "signing_private_key": 0
+    },
+    "fixture-stdout": {
+      "bearer_tokens": 0,
+      "client_sessions": 0,
+      "logged_sessions": 0,
+      "provider_key": 0,
+      "aes_session_keys": 0,
+      "signing_private_key": 0
+    },
+    "database": {
+      "bearer_tokens": 0,
+      "client_sessions": 0,
+      "logged_sessions": 0,
+      "provider_key": 0,
+      "aes_session_keys": 0,
+      "signing_private_key": 0
+    },
+    "otlp": {
+      "bearer_tokens": 0,
+      "client_sessions": 2,
+      "logged_sessions": 4,
+      "provider_key": 0,
+      "aes_session_keys": 0,
+      "signing_private_key": 0
+    },
+    "otlp-logs": {
+      "bearer_tokens": 0,
+      "client_sessions": 2,
+      "logged_sessions": 4,
+      "provider_key": 0,
+      "aes_session_keys": 0,
+      "signing_private_key": 0
+    },
+    "otlp-traces": {
+      "bearer_tokens": 0,
+      "client_sessions": 2,
+      "logged_sessions": 4,
+      "provider_key": 0,
+      "aes_session_keys": 0,
+      "signing_private_key": 0
+    }
+  },
+  "cleanup": [
+    {
+      "role": "gateway",
+      "container": "08e09f0a9212454b50c315546eca9b888807ac31d2acadb15cd4781a266a26d6",
+      "removed": true,
+      "verified_absent": true
+    },
+    {
+      "role": "collector",
+      "container": "c339f01b4e4ad0fd1dbc1230b134d4ba20201b4162b5f8bbfb981304eede9587",
+      "removed": true,
+      "verified_absent": true
+    },
+    {
+      "role": "fixture",
+      "container": "f3114e0b12f45800adfdcd9f9a24afc816fadabd4bf1fd702a0f89bfe34c4a38",
+      "removed": true,
+      "verified_absent": true
+    }
+  ],
+  "private_material_removed": true,
+  "finished_at_utc": "2026-12-10T04:29:41Z"
+}

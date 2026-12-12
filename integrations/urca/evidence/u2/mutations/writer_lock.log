@@ -1,0 +1,5 @@
+--- FAIL: TestStore_Update_PrivateWriterAtomicityAndReopen (0.00s)
+    store_test.go:23: second writer admitted
+FAIL
+FAIL	urca/internal/adapters/sqlite	0.003s
+FAIL

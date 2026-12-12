@@ -1,0 +1,16 @@
+test_inspect_refuses_active_unknown_and_quarantined_work_without_changing_bytes (history_test.TestHistory.test_inspect_refuses_active_unknown_and_quarantined_work_without_changing_bytes) ... 
+  test_inspect_refuses_active_unknown_and_quarantined_work_without_changing_bytes (history_test.TestHistory.test_inspect_refuses_active_unknown_and_quarantined_work_without_changing_bytes) (phase='terminal', execution='completed', quarantine=True) ... FAIL
+
+======================================================================
+FAIL: test_inspect_refuses_active_unknown_and_quarantined_work_without_changing_bytes (history_test.TestHistory.test_inspect_refuses_active_unknown_and_quarantined_work_without_changing_bytes) (phase='terminal', execution='completed', quarantine=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u7-faults-v_s6_yhn/pentagi/integrations/urca/adoption/history_test.py", line 24, in test_inspect_refuses_active_unknown_and_quarantined_work_without_changing_bytes
+    with self.assertRaises(AssertionError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.042s
+
+FAILED (failures=1)

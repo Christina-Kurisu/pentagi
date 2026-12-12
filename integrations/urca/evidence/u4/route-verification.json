@@ -1,0 +1,62 @@
+[
+  {
+    "status": "passed_u4_route_evidence",
+    "mode": "normal",
+    "cases": 14,
+    "original_records": 5,
+    "native_identity": "unverified",
+    "fixture_native_reads": 4,
+    "native_control_calls": 0,
+    "directory": "integrations/urca/evidence/u4/final-normal"
+  },
+  {
+    "status": "passed_u4_route_evidence",
+    "mode": "partial",
+    "cases": 14,
+    "original_records": 5,
+    "native_identity": "unverified",
+    "fixture_native_reads": 4,
+    "native_control_calls": 0,
+    "directory": "integrations/urca/evidence/u4/final-partial"
+  },
+  {
+    "status": "passed_u4_route_evidence",
+    "mode": "changed",
+    "cases": 14,
+    "original_records": 5,
+    "native_identity": "unverified",
+    "fixture_native_reads": 4,
+    "native_control_calls": 0,
+    "directory": "integrations/urca/evidence/u4/final-changed"
+  },
+  {
+    "status": "passed_u4_route_evidence",
+    "mode": "no-target",
+    "cases": 14,
+    "original_records": 3,
+    "native_identity": "unverified",
+    "fixture_native_reads": 2,
+    "native_control_calls": 0,
+    "directory": "integrations/urca/evidence/u4/final-no-target"
+  },
+  {
+    "status": "passed_u4_route_evidence",
+    "mode": "wrong-pid",
+    "cases": 14,
+    "original_records": 3,
+    "native_identity": "unverified",
+    "fixture_native_reads": 2,
+    "native_control_calls": 0,
+    "directory": "integrations/urca/evidence/u4/final-wrong-pid"
+  },
+  {
+    "status": "passed_u4_route_evidence",
+    "mode": "real",
+    "cases": 14,
+    "original_records": 5,
+    "native_identity": "unverified",
+    "fixture_native_reads": null,
+    "native_control_calls": 0,
+    "directory": "integrations/urca/evidence/u4/release-real"
+  }
+]

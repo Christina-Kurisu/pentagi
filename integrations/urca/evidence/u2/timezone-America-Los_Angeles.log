@@ -1,0 +1,10 @@
+?   	urca/cmd/urcactl	[no test files]
+?   	urca/cmd/urcad	[no test files]
+?   	urca/contracts	[no test files]
+ok  	urca/internal/adapters/mcp	0.178s
+ok  	urca/internal/adapters/providers	0.003s
+ok  	urca/internal/adapters/sqlite	0.004s
+ok  	urca/internal/application	2.345s
+ok  	urca/internal/domain	0.009s
+ok  	urca/internal/platform	0.018s
+?   	urca/internal/ports	[no test files]

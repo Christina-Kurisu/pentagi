@@ -1,0 +1,5 @@
+--- FAIL: TestFixture_Handle_PreservesPendingAndCancellationOutcomes (0.32s)
+    fixture_test.go:321: operation outcome: &{map[] [0xc000214b60] map[admitted_grant_revision:2 attempt_ref:op-0004-attempt-1 cancellation_requested:true client_key:running code:cancelled_before_dispatch context_revision:1 deadline_utc:2026-12-10T04:04:59.101467971Z duplicate:false effects:none execution:cancelled intent_sha256:6283ffe7acd15e4e996eb843f78c514778807e560a7049affe790dcfc8d8f9e2 native_stop:unverified operation_ref:op-0004 principal:alice project_ref:project-a research_session_ref:research-a response_delivery:prepared retention:not_applicable semantic:cancelled state:terminal] false map[]   <nil>}
+FAIL
+FAIL	pentagi-urca-continuity-probe	0.611s
+FAIL

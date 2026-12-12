@@ -1,0 +1,17 @@
+test_activate_and_rollback_preserve_history_and_require_exact_receipts (manage_test.TestManage.test_activate_and_rollback_preserve_history_and_require_exact_receipts) ... FAIL
+
+======================================================================
+FAIL: test_activate_and_rollback_preserve_history_and_require_exact_receipts (manage_test.TestManage.test_activate_and_rollback_preserve_history_and_require_exact_receipts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u7-faults-v_s6_yhn/pentagi/integrations/urca/adoption/manage_test.py", line 41, in test_activate_and_rollback_preserve_history_and_require_exact_receipts
+    refused = f.command('activate', '--generation', first, '--qualification', receipt, '--expected-qualification-sha256', '0' * 64, success=False); self.assertIn('qualification receipt changed', refused)
+  File "/tmp/urca-u7-faults-v_s6_yhn/pentagi/integrations/urca/adoption/fixtures.py", line 46, in command
+    assert (result.returncode == 0) == success, result.stderr.decode()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+----------------------------------------------------------------------
+Ran 1 test in 0.334s
+
+FAILED (failures=1)

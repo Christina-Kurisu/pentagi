@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "architecture_preserved": true,
+  "unchanged_moved_declarations": 10,
+  "detected_faults": 9,
+  "historical_acceptance": {
+    "passed": true,
+    "scope": "R4 historical acceptance with explicit archived source revisions; not a new live qualification",
+    "archived_source_overrides": [
+      "URCA_CURRENT.md",
+      "urca/internal/fileanalysis/contract.go",
+      "urca/internal/fileanalysis/contract_test.go",
+      "urca/internal/fileanalysis/service.go",
+      "urca/internal/fileanalysis/service_test.go"
+    ],
+    "r4": {
+      "status": "complete_for_selected_provider_only_deployment",
+      "milestones": 5,
+      "package_files": 811,
+      "actual_packaged_browser_model_vm_analysis": true,
+      "restart_upgrade_rollback_cases": 4,
+      "supervisor_crash_recovery": true,
+      "history_with_provider_offline": true,
+      "uncertain_execution_replayed": false,
+      "source_faults_detected": 14,
+      "preserved_predecessor_commitments": 2338,
+      "private_state_archived": false,
+      "owned_services_stopped": true,
+      "encrypted_remote_transport_qualified": false,
+      "scope": "saved package/captures and preserved predecessor identities; no live deployment or VM attestation"
+    }
+  },
+  "scope": "refactored source, regression tests and preserved R4 evidence; no new live VM/model qualification or deployment"
+}

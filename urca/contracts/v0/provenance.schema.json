@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:urca:contracts:0.1.0:provenance:1",
+  "$defs": {
+    "Source": {
+      "type": "object",
+      "properties": {
+        "realization_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "provider_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "provider_version": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/SemanticVersion"
+        },
+        "capture_kind": {
+          "enum": [
+            "supplied_fixture",
+            "provider_wire",
+            "normalized_json"
+          ]
+        },
+        "adapter_version": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/SemanticVersion"
+        }
+      },
+      "required": [
+        "realization_ref",
+        "provider_ref",
+        "provider_version",
+        "capture_kind",
+        "adapter_version"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "not": {}
+}

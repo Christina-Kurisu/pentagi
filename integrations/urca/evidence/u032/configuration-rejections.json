@@ -1,0 +1,56 @@
+[
+  {
+    "run_id": "urca-u032-7d59d812a0fa",
+    "config_sha256": "ef2cc15d87156aa35397dfcc30d4625958a6afb55d55dfaf9f644dc56a7bb8ed",
+    "status": "failed",
+    "cleanup": [
+      {
+        "container": "d4903405ab2e0b064510d4eb29ae5173e8582de026ce43f774aacbecc5bc00b3",
+        "removed": true
+      },
+      {
+        "container": "2385f13f48a74f258cdb538c2c420941fe17d7a65815fa5ab6d9c9f9622cca64",
+        "removed": true
+      }
+    ],
+    "observed_gateway_logs": [
+      "Error: invalid config.tracing: config.tracing requires otlpEndpoint or one of OTLP_ENDPOINT, OTEL_EXPORTER_OTLP_TRACES_ENDPOINT, or OTEL_EXPORTER_OTLP_ENDPOINT\n"
+    ]
+  },
+  {
+    "run_id": "urca-u032-827031ad5ab2",
+    "config_sha256": "01fdc33ef1aad640209187d7f439b2440a99f90648092c0bda9b1bf833378a59",
+    "status": "failed",
+    "cleanup": [
+      {
+        "container": "17700e54c40af1299b69e6007ca7f07a235c871c8455cebd0fb39ba220ce3d22",
+        "removed": true
+      },
+      {
+        "container": "0f91031c7bf0701d13881366bf5ad5ffaecab8f8a2d558d215402dfe63417877",
+        "removed": true
+      }
+    ],
+    "observed_gateway_logs": [
+      "2026-12-10T02:37:20.471224Z\twarn\tconfig\tfailed to write generated session key\terr=failed to write to file `/config.json`: Read-only file system (os error 30) path=/config.json\n2026-12-10T02:37:20.471245Z\twarn\tconfig\tno session key configured; MCP session IDs are not encrypted. Set SESSION_KEY or config.session.key\t\n2026-12-10T02:37:20.475640Z\twarn\ttypes::local\tconfig.logging.filter and config.logging.fields are deprecated; migrate to frontendPolicies.accessLog\t\n2026-12-10T02:37:20.475646Z\twarn\ttypes::local\tconfig.logging.filter and config.logging.fields are deprecated; migrate to frontendPolicies.accessLog\t\n2026-12-10T02:37:20.475647Z\twarn\ttypes::local\tconfig.logging.filter and config.logging.fields are deprecated; migrate to frontendPolicies.accessLog\t\n2026-12-10T02:37:20.475647Z\twarn\ttypes::local\tconfig.logging.filter and config.logging.fields are deprecated; migrate to frontendPolicies.accessLog\t\n2026-12-10T02:37:20.475647Z\twarn\ttypes::local\tconfig.logging.filter and config.logging.fields are deprecated; migrate to frontendPolicies.accessLog\t\nError: invalid MCP target name \"urca_fixture\": must match Gateway API SectionName pattern (lowercase letters, digits, '-' and '.'; '+' and '_' are reserved MCP delimiters)\n"
+    ]
+  },
+  {
+    "run_id": "urca-u032-3705f0126ede",
+    "config_sha256": "087e1dc29df55471987c4f007393e3f5c2a8f97fc768e31b01d0c4f4d5e28159",
+    "status": "failed",
+    "cleanup": [
+      {
+        "container": "270eff5b22bdb02823131a83d24123f1092d703283e8ebd395acc128c969a915",
+        "removed": true
+      },
+      {
+        "container": "20854383e4adad02eadcc58ad74d72eb617e4b09ddbaabb72a40c95f062d2cda",
+        "removed": true
+      }
+    ],
+    "observed_gateway_logs": [
+      "Error: MCP target 'urca-fixture': listCache ttl must be positive\n"
+    ]
+  }
+]

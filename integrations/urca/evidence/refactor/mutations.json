@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "faults": [
+    {
+      "fault": "request validation",
+      "assertion_failure": true
+    },
+    {
+      "fault": "schema selection",
+      "assertion_failure": true
+    },
+    {
+      "fault": "schema ownership",
+      "assertion_failure": true
+    },
+    {
+      "fault": "capability identity",
+      "assertion_failure": true
+    },
+    {
+      "fault": "intent conflict",
+      "assertion_failure": true
+    },
+    {
+      "fault": "dispatch fence",
+      "assertion_failure": true
+    },
+    {
+      "fault": "retention outcome",
+      "assertion_failure": true
+    },
+    {
+      "fault": "intent identity",
+      "assertion_failure": true
+    },
+    {
+      "fault": "moved declaration changed",
+      "assertion_failure": true
+    }
+  ],
+  "comment_only_checker_control_passed": true,
+  "disposable_copies_only": true,
+  "per_process_address_space_bytes": 4294967296,
+  "per_process_cpu_seconds": 40,
+  "per_process_wall_seconds": 50
+}

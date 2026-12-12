@@ -1,0 +1,15 @@
+test_optimized_python_refuses_before_any_installation_write (manage_test.TestManage.test_optimized_python_refuses_before_any_installation_write) ... FAIL
+
+======================================================================
+FAIL: test_optimized_python_refuses_before_any_installation_write (manage_test.TestManage.test_optimized_python_refuses_before_any_installation_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u7-faults-v_s6_yhn/pentagi/integrations/urca/adoption/manage_test.py", line 32, in test_optimized_python_refuses_before_any_installation_write
+    self.assertNotEqual(result.returncode, 0); self.assertIn(b'Optimized Python is refused', result.stderr); self.assertFalse(f.instance.exists())
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 == 0
+
+----------------------------------------------------------------------
+Ran 1 test in 0.139s
+
+FAILED (failures=1)

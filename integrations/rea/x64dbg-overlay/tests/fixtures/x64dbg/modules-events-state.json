@@ -1,0 +1,16 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "0x140000000 | 0x2000 | C:\\fixture\\synthetic.exe\n0x180000000 | 0x3000 | C:\\fixture\\synthetic.dll\n"
+    },
+    {
+      "type": "text",
+      "text": "[event:info] synthetic pause notification"
+    },
+    {
+      "type": "text",
+      "text": "[state] PAUSED at 0x140001000 (synthetic.exe) | nop"
+    }
+  ]
+}

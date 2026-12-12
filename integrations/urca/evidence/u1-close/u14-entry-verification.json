@@ -1,0 +1,13 @@
+{
+  "status": "passed_for_U1.4_contract_reference_only",
+  "definitions": 17,
+  "schema_cases": 89,
+  "grammar_vectors": 25,
+  "codec_vectors": 14,
+  "semantic_cases": 60,
+  "mutations_detected": 41,
+  "package_controls_detected": 9,
+  "protected_modified_files_unchanged": 43,
+  "full_contract_released": false,
+  "next_at_U1.4_exit": "U1.5 lifecycle, lookup, cancellation and reconciliation"
+}

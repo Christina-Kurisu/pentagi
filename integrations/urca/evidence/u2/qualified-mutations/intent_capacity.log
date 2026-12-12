@@ -1,0 +1,5 @@
+--- FAIL: TestEvidence_Read_CapacityHistoricalBytesAndRetentionFailure (0.69s)
+    evidence_ext_test.go:32: <nil>
+FAIL
+FAIL	urca/internal/application	0.697s
+FAIL

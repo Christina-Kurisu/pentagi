@@ -1,0 +1,3 @@
+# Contract conformance 0.1.0
+
+The corpus retains C01–C24, X01–X12 and all reconciled obligations with independent original expected statements. Executable schema, exact mapping, transition, evidence, intent and authority checks are bound by check_conformance.py and the frozen U1.1–U1.4 harnesses. Cases marked gateway/native/host runtime remain requirements for their owning later stage, not passed live tests. The manifest commits exact source/schema/profile/corpus bytes; catalog schemas are definitions libraries selected by explicit input_definition. SDK wrappers may be transformed projections and do not replace published raw schema identities.

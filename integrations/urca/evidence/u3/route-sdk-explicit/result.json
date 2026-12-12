@@ -1,0 +1,13 @@
+{
+  "status": "initial_route_passed",
+  "cases": [
+    {
+      "case": "generic_sdk_five_tools",
+      "passed": true
+    }
+  ],
+  "network_namespace": "net:[4026534096]",
+  "interfaces": [
+    "lo"
+  ]
+}

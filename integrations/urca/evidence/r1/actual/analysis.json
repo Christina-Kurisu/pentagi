@@ -1,0 +1,385 @@
+{
+  "_meta": {
+    "provenance": {
+      "untrusted_content": true,
+      "source": "analysis_target"
+    }
+  },
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"evidence_id\":\"ev_877dc9a3b572e5dd818dfc5bd4aa2f3de5c225ee42e48f1a409f937ec7ceab7a\",\"evidence_format\":2,\"subject\":{\"identity\":{\"kind\":\"file\",\"sha256\":\"623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1\",\"selection\":null,\"format\":\"pe\",\"architecture\":\"x86_64\"},\"name\":\"pentagi-rea-observe-x64.exe\",\"local_path\":\"C:\\\\Users\\\\test\\\\Downloads\\\\pentagi-rea-observe-x64.exe\"},\"provider\":{\"id\":\"ida\",\"name\":\"IDA MCP adapter\",\"version\":\"1\"},\"analysis_profile\":{\"provider\":{\"id\":\"ida\",\"name\":\"IDA MCP adapter\",\"version\":\"1\"},\"parameters\":{\"version_scope\":\"rea-ida-adapter\",\"engine_version\":null,\"upstream_distribution_version\":null,\"mode\":\"headless\",\"compatibility_profile\":\"hexrays-ida-mcp\",\"database_revision\":null,\"cache_policy\":\"live\",\"registration_digest\":\"48e59214b1b03202306da93d8358e00104912e5e2292904cdae8640ef0ee5796\"},\"digest\":\"aa28eef30080e3c1d92935c247fbd2c9311a5b5e299d0124522869c0273648fe\"},\"predicate_type\":\"rea.analysis\",\"operation\":\"analyze_function\",\"parameters\":{\"procedure\":\"FixtureProbe\"},\"raw_result\":{\"upstream\":{\"name\":\"ida\",\"version\":\"20261207.0.1\"},\"metadata_before\":{\"status\":\"ok\",\"input_path\":\"C:\\\\Users\\\\test\\\\AppData\\\\Local\\\\Temp\\\\rea-ida-adf36b52132bcc6973aaa4a531ed65af\\\\pentagi-rea-observe-x64.exe\",\"input_sha256\":\"623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1\",\"idb_path\":\"C:\\\\Users\\\\test\\\\AppData\\\\Local\\\\Temp\\\\rea-ida-adf36b52132bcc6973aaa4a531ed65af\\\\pentagi-rea-observe-x64.exe.i64\",\"imagebase\":\"0x140000000\",\"auto_analysis_ready\":true,\"module\":\"pentagi-rea-observe-x64.exe\"},\"metadata_after\":{\"status\":\"ok\",\"input_path\":\"C:\\\\Users\\\\test\\\\AppData\\\\Local\\\\Temp\\\\rea-ida-adf36b52132bcc6973aaa4a531ed65af\\\\pentagi-rea-observe-x64.exe\",\"input_sha256\":\"623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1\",\"idb_path\":\"C:\\\\Users\\\\test\\\\AppData\\\\Local\\\\Temp\\\\rea-ida-adf36b52132bcc6973aaa4a531ed65af\\\\pentagi-rea-observe-x64.exe.i64\",\"imagebase\":\"0x140000000\",\"auto_analysis_ready\":true,\"module\":\"pentagi-rea-observe-x64.exe\"},\"observations\":[{\"tool\":\"execute_python\",\"arguments\":{\"instance_id\":\"93fb34a3473f\",\"query\":\"lookup_funcs\",\"query_arguments\":{\"queries\":[\"FixtureProbe\"]},\"bridge_sha256\":\"a4cfbbc5f5895a80d2b13fe55b8a4b5115fa1ae2eac899b1f91923bac8b35a36\"},\"result\":[{\"query\":\"FixtureProbe\",\"fn\":{\"addr\":\"0x140001000\",\"name\":\"FixtureProbe\",\"size\":\"0x8\"},\"error\":null}]},{\"tool\":\"execute_python\",\"arguments\":{\"instance_id\":\"93fb34a3473f\",\"query\":\"disasm\",\"query_arguments\":{\"addr\":\"0x140001000\",\"offset\":0,\"max_instructions\":1000},\"bridge_sha256\":\"a4cfbbc5f5895a80d2b13fe55b8a4b5115fa1ae2eac899b1f91923bac8b35a36\"},\"result\":{\"asm\":{\"name\":\"FixtureProbe\",\"start_ea\":\"0x140001000\",\"lines\":[{\"addr\":\"0x140001000\",\"instruction\":\"mov     eax, ecx\"},{\"addr\":\"0x140001002\",\"instruction\":\"xor     eax, 51A1h\"},{\"addr\":\"0x140001007\",\"instruction\":\"retn\"}]},\"cursor\":{\"done\":true}}},{\"tool\":\"execute_python\",\"arguments\":{\"instance_id\":\"93fb34a3473f\",\"query\":\"decompile\",\"query_arguments\":{\"addr\":\"0x140001000\",\"offset\":0,\"max_lines\":1000},\"bridge_sha256\":\"a4cfbbc5f5895a80d2b13fe55b8a4b5115fa1ae2eac899b1f91923bac8b35a36\"},\"result\":{\"code\":\"__int64 __fastcall FixtureProbe(int a1)\\n{\\n  return a1 ^ 0x51A1u;\\n}\",\"cursor\":{\"done\":true},\"line_count\":4,\"total_lines\":4}},{\"tool\":\"execute_python\",\"arguments\":{\"instance_id\":\"93fb34a3473f\",\"query\":\"callees\",\"query_arguments\":{\"addrs\":[\"0x140001000\"],\"limit\":500},\"bridge_sha256\":\"a4cfbbc5f5895a80d2b13fe55b8a4b5115fa1ae2eac899b1f91923bac8b35a36\"},\"result\":[{\"callees\":[],\"more\":false}]}],\"worker_backend\":\"idat\",\"health_observations\":[{\"tool\":\"execute_python\",\"arguments\":{\"instance_id\":\"93fb34a3473f\",\"query\":\"server_health\",\"query_arguments\":{},\"bridge_sha256\":\"a4cfbbc5f5895a80d2b13fe55b8a4b5115fa1ae2eac899b1f91923bac8b35a36\"},\"result\":{\"status\":\"ok\",\"input_path\":\"C:\\\\Users\\\\test\\\\AppData\\\\Local\\\\Temp\\\\rea-ida-adf36b52132bcc6973aaa4a531ed65af\\\\pentagi-rea-observe-x64.exe\",\"input_sha256\":\"623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1\",\"idb_path\":\"C:\\\\Users\\\\test\\\\AppData\\\\Local\\\\Temp\\\\rea-ida-adf36b52132bcc6973aaa4a531ed65af\\\\pentagi-rea-observe-x64.exe.i64\",\"imagebase\":\"0x140000000\",\"auto_analysis_ready\":true,\"module\":\"pentagi-rea-observe-x64.exe\"}},{\"tool\":\"execute_python\",\"arguments\":{\"instance_id\":\"93fb34a3473f\",\"query\":\"server_health\",\"query_arguments\":{},\"bridge_sha256\":\"a4cfbbc5f5895a80d2b13fe55b8a4b5115fa1ae2eac899b1f91923bac8b35a36\"},\"result\":{\"status\":\"ok\",\"input_path\":\"C:\\\\Users\\\\test\\\\AppData\\\\Local\\\\Temp\\\\rea-ida-adf36b52132bcc6973aaa4a531ed65af\\\\pentagi-rea-observe-x64.exe\",\"input_sha256\":\"623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1\",\"idb_path\":\"C:\\\\Users\\\\test\\\\AppData\\\\Local\\\\Temp\\\\rea-ida-adf36b52132bcc6973aaa4a531ed65af\\\\pentagi-rea-observe-x64.exe.i64\",\"imagebase\":\"0x140000000\",\"auto_analysis_ready\":true,\"module\":\"pentagi-rea-observe-x64.exe\"}}]},\"normalized_result\":{\"procedure\":{\"address\":\"0x140001000\",\"name\":\"FixtureProbe\",\"symbol\":null,\"classification\":null,\"body\":{\"available\":false,\"reason\":\"IDA MCP does not report complete function body ranges.\"},\"signature\":null,\"locals\":[]},\"pseudocode\":\"__int64 __fastcall FixtureProbe(int a1)\\n{\\n  return a1 ^ 0x51A1u;\\n}\",\"assembly\":[\"0x140001000: mov     eax, ecx\",\"0x140001002: xor     eax, 51A1h\",\"0x140001007: retn\"],\"comments\":[],\"callers\":[],\"callees\":[],\"incoming_references\":[],\"outgoing_references\":[],\"referenced_strings\":[],\"referenced_names\":[],\"basic_blocks\":[],\"native_api\":null,\"native_value_flow\":null,\"facet_availability\":{\"pseudocode\":{\"available\":true},\"assembly\":{\"available\":true},\"comments\":{\"available\":false,\"reason\":\"IDA adapter does not expose typed comments.\"},\"callers\":{\"available\":false,\"reason\":\"Upstream xrefs do not establish direct caller relationships.\"},\"callees\":{\"available\":true},\"references\":{\"available\":false,\"reason\":\"IDA adapter does not expose typed reference edges.\"},\"strings_names\":{\"available\":false,\"reason\":\"IDA adapter does not expose function-referenced strings and names.\"},\"cfg\":{\"available\":false,\"reason\":\"IDA adapter does not expose basic blocks.\"}},\"limitations\":[\"Provider version identifies the REA IDA adapter. IDA engine and upstream distribution versions are unknown unless separately observed; MCP serverInfo is reported independently.\",\"Results describe the current IDA analysis database. Input identity does not prove an unmodified database; patches, annotations, analysis completeness, and database revision remain unknown.\",\"Live results are never replayed from analysis snapshots. Target checks before and after a request do not provide an atomic lock against external GUI changes.\",\"Caller cancellation drains the in-flight MCP request before cleanup; it does not prove that IDA engine work was interrupted.\",\"Headless workers are released through the upstream database lifecycle. Abrupt termination of REA, its proxy, or the supervisor cannot prove worker cleanup; inspect upstream inventory after an interrupted process.\",\"Complete function body ranges, typed references, unresolved indirect calls, referenced data, and basic blocks are unavailable in this adapter. Empty unsupported dossier facets are unknown, not observed absence.\",\"Upstream xrefs classify references as code or data, without proving call edges. Direct callers are unavailable in this profile.\",\"Stack frame records are not evidence of source locals. Rendered comments do not identify regular versus inline origin.\"]},\"confidence\":\"observed\",\"authority\":\"shipped-artifact\",\"environment\":null,\"limitations\":[\"Provider version identifies the REA IDA adapter. IDA engine and upstream distribution versions are unknown unless separately observed; MCP serverInfo is reported independently.\",\"Results describe the current IDA analysis database. Input identity does not prove an unmodified database; patches, annotations, analysis completeness, and database revision remain unknown.\",\"Live results are never replayed from analysis snapshots. Target checks before and after a request do not provide an atomic lock against external GUI changes.\",\"Caller cancellation drains the in-flight MCP request before cleanup; it does not prove that IDA engine work was interrupted.\",\"Headless workers are released through the upstream database lifecycle. Abrupt termination of REA, its proxy, or the supervisor cannot prove worker cleanup; inspect upstream inventory after an interrupted process.\",\"Complete function body ranges, typed references, unresolved indirect calls, referenced data, and basic blocks are unavailable in this adapter. Empty unsupported dossier facets are unknown, not observed absence.\",\"Upstream xrefs classify references as code or data, without proving call edges. Direct callers are unavailable in this profile.\"],\"relationship_coverage\":{\"status\":\"unknown\",\"reason\":\"Callers: Upstream xrefs do not establish direct caller relationships.\",\"limited_directions\":[\"callers\"],\"discovery\":{\"callees\":{\"status\":\"unknown\",\"reason\":\"IDA's callee read does not identify computed or indirect call sites, so it cannot establish every target of such a call; additional callees may remain unknown.\"}}},\"locations\":[{\"kind\":\"artifact-path\",\"path\":\"C:\\\\Users\\\\test\\\\Downloads\\\\pentagi-rea-observe-x64.exe\"},{\"kind\":\"address\",\"address\":\"0x140001000\"}],\"evidence_links\":[],\"provider_selection\":{\"selection_source\":\"request\",\"candidates\":[{\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":null},\"selected\":false,\"availability\":\"unavailable\",\"target_support\":\"supported\",\"rejection_codes\":[\"not_configured\"]},{\"provider\":{\"id\":\"hopper\",\"name\":\"Hopper Disassembler\",\"version\":null},\"selected\":false,\"availability\":\"unavailable\",\"target_support\":\"supported\",\"rejection_codes\":[\"unsupported_host\"]},{\"provider\":{\"id\":\"ida\",\"name\":\"IDA MCP adapter\",\"version\":\"1\"},\"selected\":true,\"availability\":\"available\",\"target_support\":\"supported\",\"rejection_codes\":[]},{\"provider\":{\"id\":\"kuna\",\"name\":\"Kuna\",\"version\":null},\"selected\":false,\"availability\":\"unavailable\",\"target_support\":\"supported\",\"rejection_codes\":[\"unsupported_host\"]}]}}"
+    }
+  ],
+  "structuredContent": {
+    "evidence_id": "ev_877dc9a3b572e5dd818dfc5bd4aa2f3de5c225ee42e48f1a409f937ec7ceab7a",
+    "evidence_format": 2,
+    "subject": {
+      "identity": {
+        "kind": "file",
+        "sha256": "623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1",
+        "selection": null,
+        "format": "pe",
+        "architecture": "x86_64"
+      },
+      "name": "pentagi-rea-observe-x64.exe",
+      "local_path": "C:\\Users\\test\\Downloads\\pentagi-rea-observe-x64.exe"
+    },
+    "provider": {
+      "id": "ida",
+      "name": "IDA MCP adapter",
+      "version": "1"
+    },
+    "analysis_profile": {
+      "provider": {
+        "id": "ida",
+        "name": "IDA MCP adapter",
+        "version": "1"
+      },
+      "parameters": {
+        "version_scope": "rea-ida-adapter",
+        "engine_version": null,
+        "upstream_distribution_version": null,
+        "mode": "headless",
+        "compatibility_profile": "hexrays-ida-mcp",
+        "database_revision": null,
+        "cache_policy": "live",
+        "registration_digest": "48e59214b1b03202306da93d8358e00104912e5e2292904cdae8640ef0ee5796"
+      },
+      "digest": "aa28eef30080e3c1d92935c247fbd2c9311a5b5e299d0124522869c0273648fe"
+    },
+    "predicate_type": "rea.analysis",
+    "operation": "analyze_function",
+    "parameters": {
+      "procedure": "FixtureProbe"
+    },
+    "raw_result": {
+      "upstream": {
+        "name": "ida",
+        "version": "20261207.0.1"
+      },
+      "metadata_before": {
+        "status": "ok",
+        "input_path": "C:\\Users\\test\\AppData\\Local\\Temp\\rea-ida-adf36b52132bcc6973aaa4a531ed65af\\pentagi-rea-observe-x64.exe",
+        "input_sha256": "623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1",
+        "idb_path": "C:\\Users\\test\\AppData\\Local\\Temp\\rea-ida-adf36b52132bcc6973aaa4a531ed65af\\pentagi-rea-observe-x64.exe.i64",
+        "imagebase": "0x140000000",
+        "auto_analysis_ready": true,
+        "module": "pentagi-rea-observe-x64.exe"
+      },
+      "metadata_after": {
+        "status": "ok",
+        "input_path": "C:\\Users\\test\\AppData\\Local\\Temp\\rea-ida-adf36b52132bcc6973aaa4a531ed65af\\pentagi-rea-observe-x64.exe",
+        "input_sha256": "623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1",
+        "idb_path": "C:\\Users\\test\\AppData\\Local\\Temp\\rea-ida-adf36b52132bcc6973aaa4a531ed65af\\pentagi-rea-observe-x64.exe.i64",
+        "imagebase": "0x140000000",
+        "auto_analysis_ready": true,
+        "module": "pentagi-rea-observe-x64.exe"
+      },
+      "observations": [
+        {
+          "tool": "execute_python",
+          "arguments": {
+            "instance_id": "93fb34a3473f",
+            "query": "lookup_funcs",
+            "query_arguments": {
+              "queries": [
+                "FixtureProbe"
+              ]
+            },
+            "bridge_sha256": "a4cfbbc5f5895a80d2b13fe55b8a4b5115fa1ae2eac899b1f91923bac8b35a36"
+          },
+          "result": [
+            {
+              "query": "FixtureProbe",
+              "fn": {
+                "addr": "0x140001000",
+                "name": "FixtureProbe",
+                "size": "0x8"
+              },
+              "error": null
+            }
+          ]
+        },
+        {
+          "tool": "execute_python",
+          "arguments": {
+            "instance_id": "93fb34a3473f",
+            "query": "disasm",
+            "query_arguments": {
+              "addr": "0x140001000",
+              "offset": 0,
+              "max_instructions": 1000
+            },
+            "bridge_sha256": "a4cfbbc5f5895a80d2b13fe55b8a4b5115fa1ae2eac899b1f91923bac8b35a36"
+          },
+          "result": {
+            "asm": {
+              "name": "FixtureProbe",
+              "start_ea": "0x140001000",
+              "lines": [
+                {
+                  "addr": "0x140001000",
+                  "instruction": "mov     eax, ecx"
+                },
+                {
+                  "addr": "0x140001002",
+                  "instruction": "xor     eax, 51A1h"
+                },
+                {
+                  "addr": "0x140001007",
+                  "instruction": "retn"
+                }
+              ]
+            },
+            "cursor": {
+              "done": true
+            }
+          }
+        },
+        {
+          "tool": "execute_python",
+          "arguments": {
+            "instance_id": "93fb34a3473f",
+            "query": "decompile",
+            "query_arguments": {
+              "addr": "0x140001000",
+              "offset": 0,
+              "max_lines": 1000
+            },
+            "bridge_sha256": "a4cfbbc5f5895a80d2b13fe55b8a4b5115fa1ae2eac899b1f91923bac8b35a36"
+          },
+          "result": {
+            "code": "__int64 __fastcall FixtureProbe(int a1)\n{\n  return a1 ^ 0x51A1u;\n}",
+            "cursor": {
+              "done": true
+            },
+            "line_count": 4,
+            "total_lines": 4
+          }
+        },
+        {
+          "tool": "execute_python",
+          "arguments": {
+            "instance_id": "93fb34a3473f",
+            "query": "callees",
+            "query_arguments": {
+              "addrs": [
+                "0x140001000"
+              ],
+              "limit": 500
+            },
+            "bridge_sha256": "a4cfbbc5f5895a80d2b13fe55b8a4b5115fa1ae2eac899b1f91923bac8b35a36"
+          },
+          "result": [
+            {
+              "callees": [],
+              "more": false
+            }
+          ]
+        }
+      ],
+      "worker_backend": "idat",
+      "health_observations": [
+        {
+          "tool": "execute_python",
+          "arguments": {
+            "instance_id": "93fb34a3473f",
+            "query": "server_health",
+            "query_arguments": {},
+            "bridge_sha256": "a4cfbbc5f5895a80d2b13fe55b8a4b5115fa1ae2eac899b1f91923bac8b35a36"
+          },
+          "result": {
+            "status": "ok",
+            "input_path": "C:\\Users\\test\\AppData\\Local\\Temp\\rea-ida-adf36b52132bcc6973aaa4a531ed65af\\pentagi-rea-observe-x64.exe",
+            "input_sha256": "623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1",
+            "idb_path": "C:\\Users\\test\\AppData\\Local\\Temp\\rea-ida-adf36b52132bcc6973aaa4a531ed65af\\pentagi-rea-observe-x64.exe.i64",
+            "imagebase": "0x140000000",
+            "auto_analysis_ready": true,
+            "module": "pentagi-rea-observe-x64.exe"
+          }
+        },
+        {
+          "tool": "execute_python",
+          "arguments": {
+            "instance_id": "93fb34a3473f",
+            "query": "server_health",
+            "query_arguments": {},
+            "bridge_sha256": "a4cfbbc5f5895a80d2b13fe55b8a4b5115fa1ae2eac899b1f91923bac8b35a36"
+          },
+          "result": {
+            "status": "ok",
+            "input_path": "C:\\Users\\test\\AppData\\Local\\Temp\\rea-ida-adf36b52132bcc6973aaa4a531ed65af\\pentagi-rea-observe-x64.exe",
+            "input_sha256": "623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1",
+            "idb_path": "C:\\Users\\test\\AppData\\Local\\Temp\\rea-ida-adf36b52132bcc6973aaa4a531ed65af\\pentagi-rea-observe-x64.exe.i64",
+            "imagebase": "0x140000000",
+            "auto_analysis_ready": true,
+            "module": "pentagi-rea-observe-x64.exe"
+          }
+        }
+      ]
+    },
+    "normalized_result": {
+      "procedure": {
+        "address": "0x140001000",
+        "name": "FixtureProbe",
+        "symbol": null,
+        "classification": null,
+        "body": {
+          "available": false,
+          "reason": "IDA MCP does not report complete function body ranges."
+        },
+        "signature": null,
+        "locals": []
+      },
+      "pseudocode": "__int64 __fastcall FixtureProbe(int a1)\n{\n  return a1 ^ 0x51A1u;\n}",
+      "assembly": [
+        "0x140001000: mov     eax, ecx",
+        "0x140001002: xor     eax, 51A1h",
+        "0x140001007: retn"
+      ],
+      "comments": [],
+      "callers": [],
+      "callees": [],
+      "incoming_references": [],
+      "outgoing_references": [],
+      "referenced_strings": [],
+      "referenced_names": [],
+      "basic_blocks": [],
+      "native_api": null,
+      "native_value_flow": null,
+      "facet_availability": {
+        "pseudocode": {
+          "available": true
+        },
+        "assembly": {
+          "available": true
+        },
+        "comments": {
+          "available": false,
+          "reason": "IDA adapter does not expose typed comments."
+        },
+        "callers": {
+          "available": false,
+          "reason": "Upstream xrefs do not establish direct caller relationships."
+        },
+        "callees": {
+          "available": true
+        },
+        "references": {
+          "available": false,
+          "reason": "IDA adapter does not expose typed reference edges."
+        },
+        "strings_names": {
+          "available": false,
+          "reason": "IDA adapter does not expose function-referenced strings and names."
+        },
+        "cfg": {
+          "available": false,
+          "reason": "IDA adapter does not expose basic blocks."
+        }
+      },
+      "limitations": [
+        "Provider version identifies the REA IDA adapter. IDA engine and upstream distribution versions are unknown unless separately observed; MCP serverInfo is reported independently.",
+        "Results describe the current IDA analysis database. Input identity does not prove an unmodified database; patches, annotations, analysis completeness, and database revision remain unknown.",
+        "Live results are never replayed from analysis snapshots. Target checks before and after a request do not provide an atomic lock against external GUI changes.",
+        "Caller cancellation drains the in-flight MCP request before cleanup; it does not prove that IDA engine work was interrupted.",
+        "Headless workers are released through the upstream database lifecycle. Abrupt termination of REA, its proxy, or the supervisor cannot prove worker cleanup; inspect upstream inventory after an interrupted process.",
+        "Complete function body ranges, typed references, unresolved indirect calls, referenced data, and basic blocks are unavailable in this adapter. Empty unsupported dossier facets are unknown, not observed absence.",
+        "Upstream xrefs classify references as code or data, without proving call edges. Direct callers are unavailable in this profile.",
+        "Stack frame records are not evidence of source locals. Rendered comments do not identify regular versus inline origin."
+      ]
+    },
+    "confidence": "observed",
+    "authority": "shipped-artifact",
+    "environment": null,
+    "limitations": [
+      "Provider version identifies the REA IDA adapter. IDA engine and upstream distribution versions are unknown unless separately observed; MCP serverInfo is reported independently.",
+      "Results describe the current IDA analysis database. Input identity does not prove an unmodified database; patches, annotations, analysis completeness, and database revision remain unknown.",
+      "Live results are never replayed from analysis snapshots. Target checks before and after a request do not provide an atomic lock against external GUI changes.",
+      "Caller cancellation drains the in-flight MCP request before cleanup; it does not prove that IDA engine work was interrupted.",
+      "Headless workers are released through the upstream database lifecycle. Abrupt termination of REA, its proxy, or the supervisor cannot prove worker cleanup; inspect upstream inventory after an interrupted process.",
+      "Complete function body ranges, typed references, unresolved indirect calls, referenced data, and basic blocks are unavailable in this adapter. Empty unsupported dossier facets are unknown, not observed absence.",
+      "Upstream xrefs classify references as code or data, without proving call edges. Direct callers are unavailable in this profile."
+    ],
+    "relationship_coverage": {
+      "status": "unknown",
+      "reason": "Callers: Upstream xrefs do not establish direct caller relationships.",
+      "limited_directions": [
+        "callers"
+      ],
+      "discovery": {
+        "callees": {
+          "status": "unknown",
+          "reason": "IDA's callee read does not identify computed or indirect call sites, so it cannot establish every target of such a call; additional callees may remain unknown."
+        }
+      }
+    },
+    "locations": [
+      {
+        "kind": "artifact-path",
+        "path": "C:\\Users\\test\\Downloads\\pentagi-rea-observe-x64.exe"
+      },
+      {
+        "kind": "address",
+        "address": "0x140001000"
+      }
+    ],
+    "evidence_links": [],
+    "provider_selection": {
+      "selection_source": "request",
+      "candidates": [
+        {
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": null
+          },
+          "selected": false,
+          "availability": "unavailable",
+          "target_support": "supported",
+          "rejection_codes": [
+            "not_configured"
+          ]
+        },
+        {
+          "provider": {
+            "id": "hopper",
+            "name": "Hopper Disassembler",
+            "version": null
+          },
+          "selected": false,
+          "availability": "unavailable",
+          "target_support": "supported",
+          "rejection_codes": [
+            "unsupported_host"
+          ]
+        },
+        {
+          "provider": {
+            "id": "ida",
+            "name": "IDA MCP adapter",
+            "version": "1"
+          },
+          "selected": true,
+          "availability": "available",
+          "target_support": "supported",
+          "rejection_codes": []
+        },
+        {
+          "provider": {
+            "id": "kuna",
+            "name": "Kuna",
+            "version": null
+          },
+          "selected": false,
+          "availability": "unavailable",
+          "target_support": "supported",
+          "rejection_codes": [
+            "unsupported_host"
+          ]
+        }
+      ]
+    }
+  }
+}

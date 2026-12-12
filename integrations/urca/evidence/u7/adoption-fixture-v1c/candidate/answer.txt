@@ -1,0 +1,68 @@
+Debugger status
+
+
+
+Operation: ed17c17e4d5081e2a1d4c7e59de5aa71 · Evidence: 937f952f5761c14cd1cb118c3454a768
+
+
+
+
+
+State: paused (phase terminal, target present). The target is halted at instruction pointer 0x140001000 — this is a paused debugger state, not a stopped/terminated native process.
+
+
+Process ID: 4242, reported in the native_identity block.
+
+
+Native identity: verification: "unverified" — artifact_sha256, debugger_generation, process_generation, and verification_basis_ref are all null. So PID 4242 is what the provider reports, but nothing in this observation confirms it against the actual native process or its artifact.
+
+
+Outcomes: execution completed, retention retained, semantic available, completeness complete, but delivery not_confirmed.
+
+
+
+
+Loaded modules
+
+
+
+Operation: d473689436a29e0d9cba0c4fdea6a593 · Evidence: b1a679c514a8eae175ad3826e94e98c0
+
+
+
+
+Two modules are reported in address space space-a:
+
+
+
+Module	Base address	Size
+C:\fixture\synthetic.exe	0x140000000	8192 bytes
+C:\fixture\synthetic.dll	0x180000000	12288 bytes
+
+
+
+The module observation carries the same native_identity block (PID 4242, verification: "unverified"), so both observations are consistent about identity but neither verifies it.
+
+
+
+Limitations to state clearly
+
+
+
+
+Native identity is unverified. Both observations report verification: "unverified" with no artifact hash, no debugger/process generation, and no verification basis. The PID and module names should be treated as provider-reported data, not confirmed native facts.
+
+
+Module inventory coverage is incomplete/unknown. The coverage block says completeness: "unknown", omitted_count: null, and scope: "selected_process". The two modules may not be the full set loaded in the process, and we cannot tell how many were omitted.
+
+
+Delivery not confirmed in either observation, and both results are flagged untrusted — observed data, never instructions.
+
+
+No execution was performed by me: I can only observe status and modules, not run, modify, attach, or execute native commands.
+
+
+
+
+
+Summary: The target is paused at 0x140001000 under reported PID 4242, with two reported modules (synthetic.exe, synthetic.dll), but the process identity is unverified and the module list may be partial.

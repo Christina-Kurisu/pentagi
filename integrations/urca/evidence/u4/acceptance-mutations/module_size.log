@@ -1,0 +1,6 @@
+--- FAIL: TestMapping_Observe_ExactFactsOriginalClosureAndBounds (0.03s)
+    --- FAIL: TestMapping_Observe_ExactFactsOriginalClosureAndBounds/modules (0.02s)
+        mapping_test.go:44: map[context:map[binding_revision:2 context_revision:3 execution_context_ref:execution-a project_ref:project-a provider_binding_ref:binding-a research_session_ref:session-a target_ref:target-a] context_validity:unchanged coverage:map[completeness:partial omitted_count:<nil> scope:selected_process] modules:[map[address_space_ref:space-a base_address:0xffff800000001000 name:C:\fixture\synthetic.exe size_bytes:2000]] native_identity:map[address_space_ref:space-a artifact_sha256:<nil> debugger_generation:<nil> process_generation:<nil> process_id:4242 verification:unverified verification_basis_ref:<nil>] source:map[adapter_version:1.0.0 capture_kind:provider_wire provider_ref:rea-x64dbg provider_version:7.0.0 realization_ref:rea-lab-v1]]
+FAIL
+FAIL	urca/internal/adapters/rea	0.180s
+FAIL

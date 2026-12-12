@@ -1,0 +1,17 @@
+{
+  "scope": "Final additive U4 production/test/profile sources; frozen predecessor files remain separate commitments",
+  "files": {
+    "urca/cmd/urcaread/main.go": "c2d4393469446565416eae17a623a058af76e65e720efa9d14d56cda1c3826b5",
+    "urca/cmd/urcaread/main_test.go": "9d186da31fa92cee8c9e05b83267d2eef93a0d944701558185f3f893a365cd50",
+    "urca/internal/adapters/rea/REA_LICENSE.txt": "798f9e4d18e49b30bf2f12696c8ced73dc4e1413da375a333d01281543a1ea8b",
+    "urca/internal/adapters/rea/client.go": "b7ef5a3ce9e43687b79ee50a498b1aadd0c51b9e07c948e2523a656f0f3b8894",
+    "urca/internal/adapters/rea/client_test.go": "482c873ead18f87a8c5f955422a2c0c089b4f7a1c0daddb0c9dad16b096096d4",
+    "urca/internal/adapters/rea/diagnostics.go": "1aa995d71ce68766f2abaeb6e6e0fadee99fa7da105e54b9d08480d9e40034ad",
+    "urca/internal/adapters/rea/diagnostics_test.go": "f226082f9c50a8dedef1a5cc0a8195d5e0294ef625cb0607ceeb66ef08b766cc",
+    "urca/internal/adapters/rea/fixtures_test.go": "5623411d56a4d682ff5f9401e4c3d41dc798b538a42fe61057e8fccc40282fd3",
+    "urca/internal/adapters/rea/mapping.go": "142f19fa0a3721fec309191453cc3dd4c3a9bd91d77b5518e5de127d60cb4de5",
+    "urca/internal/adapters/rea/mapping_test.go": "1a3b925ba1b8b721d09b0a90aa027db795f3d1ac408511a724a83a60c9d6b141",
+    "urca/internal/adapters/rea/profile.json": "fac692da6145086285299710a44a42dbb7cadd0b61cb511f4f9bbccd2baf9c9e",
+    "urca/internal/adapters/rea/testdata/rea-catalog.json": "28bf6b92a69c50944b778f247d47f94eed05d44db1c2624a6fc8737950b39a6c"
+  }
+}

@@ -1,0 +1,866 @@
+{
+  "status": "passed_for_U1.2_contract_reference_only",
+  "schema_cases": 41,
+  "semantic_cases": 71,
+  "cross_engine_schema_decisions": 41,
+  "common_schema_sha256": "de237be8fd621ad68569b4aaf154ee83c820426a02eec0bcbde65c8cff4bc17e",
+  "context_schema_sha256": "7148c1760d7418051a72fb4276134f51fb2295664cbe9356ed273d03926c0aca",
+  "context_manifest_sha256": "e984637296d24bd27a122eef73b27998be75a737913047107673bb3141a4ec12",
+  "sdk_binary_sha256": "c22fbbecf451f9397d3e160012a5b03cadd2fc0e11b4a475a10d457125e03d0e",
+  "sdk_bundle_sha256": "2f0020f2ad2bf3a34dbd2a80e32ae417b7ab7c70fc4041b98cac36942ba91e69",
+  "sdk_projection": {
+    "cases": 41,
+    "external_schema_loader": "disabled; Resolve(nil)",
+    "raw_artifact_sha256": "2f0020f2ad2bf3a34dbd2a80e32ae417b7ab7c70fc4041b98cac36942ba91e69",
+    "schema_values_preserved": true,
+    "sdk_projection_sha256": "fe86012a932697828dedc738f4f61224a3c577bc0f56853abfa2cac2cb915268"
+  },
+  "semantic_results": [
+    {
+      "id": "L01-live-allowed",
+      "eligible": true,
+      "code": "context_eligible",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a",
+        "resources:resource-a",
+        "resources:resource-a"
+      ]
+    },
+    {
+      "id": "L02-stale-context",
+      "eligible": false,
+      "code": "stale_context",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a"
+      ]
+    },
+    {
+      "id": "L03-stale-binding",
+      "eligible": false,
+      "code": "stale_binding",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a"
+      ]
+    },
+    {
+      "id": "L04-session-scope",
+      "eligible": false,
+      "code": "context_not_accessible",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a"
+      ]
+    },
+    {
+      "id": "L05-closed-session",
+      "eligible": false,
+      "code": "session_unavailable",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a"
+      ]
+    },
+    {
+      "id": "L06-closed-project",
+      "eligible": false,
+      "code": "project_unavailable",
+      "lookups": [
+        "projects:project-a"
+      ]
+    },
+    {
+      "id": "L07-disabled-target",
+      "eligible": false,
+      "code": "target_disabled",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a"
+      ]
+    },
+    {
+      "id": "L08-execution-scope",
+      "eligible": false,
+      "code": "context_not_accessible",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a"
+      ]
+    },
+    {
+      "id": "L09-target-change-unreconciled",
+      "eligible": false,
+      "code": "context_dependencies_changed",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a"
+      ]
+    },
+    {
+      "id": "L10-execution-change-unreconciled",
+      "eligible": false,
+      "code": "context_dependencies_changed",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a"
+      ]
+    },
+    {
+      "id": "L11-forged-native-control",
+      "eligible": false,
+      "code": "request_shape_invalid",
+      "lookups": []
+    },
+    {
+      "id": "L12-cross-project",
+      "eligible": false,
+      "code": "access_denied",
+      "lookups": []
+    },
+    {
+      "id": "L13-observe-denied",
+      "eligible": false,
+      "code": "access_denied",
+      "lookups": []
+    },
+    {
+      "id": "L14-read-is-not-observe",
+      "eligible": false,
+      "code": "access_denied",
+      "lookups": []
+    },
+    {
+      "id": "L15-missing-binding",
+      "eligible": false,
+      "code": "context_not_accessible",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a"
+      ]
+    },
+    {
+      "id": "L16-retired-binding",
+      "eligible": false,
+      "code": "binding_unavailable",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a"
+      ]
+    },
+    {
+      "id": "L17-wrong-installation",
+      "eligible": false,
+      "code": "resource_not_accessible",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a",
+        "resources:resource-a"
+      ]
+    },
+    {
+      "id": "L18-invalid-revision",
+      "eligible": false,
+      "code": "request_shape_invalid",
+      "lookups": []
+    },
+    {
+      "id": "L19-artifact-scope",
+      "eligible": false,
+      "code": "context_not_accessible",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a"
+      ]
+    },
+    {
+      "id": "L20-known-wrong-artifact",
+      "eligible": false,
+      "code": "native_identity_mismatch",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a",
+        "resources:resource-a",
+        "resources:resource-a"
+      ]
+    },
+    {
+      "id": "L21-known-wrong-address-space",
+      "eligible": false,
+      "code": "native_identity_mismatch",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a",
+        "resources:resource-a",
+        "resources:resource-a"
+      ]
+    },
+    {
+      "id": "L22-nonboolean-access",
+      "eligible": false,
+      "code": "access_denied",
+      "lookups": []
+    },
+    {
+      "id": "N01-require-verified",
+      "eligible": false,
+      "code": "native_identity_unverified",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a",
+        "resources:resource-a",
+        "resources:resource-a"
+      ]
+    },
+    {
+      "id": "N02-no-lab-permission",
+      "eligible": false,
+      "code": "native_identity_unverified",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a",
+        "resources:resource-a",
+        "resources:resource-a"
+      ]
+    },
+    {
+      "id": "N03-verified-null-fact",
+      "eligible": false,
+      "code": "native_identity_shape_invalid",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a",
+        "resources:resource-a",
+        "resources:resource-a"
+      ]
+    },
+    {
+      "id": "N04-missing-attestation",
+      "eligible": false,
+      "code": "context_not_accessible",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a",
+        "resources:resource-a",
+        "resources:resource-a",
+        "native_attestations:native-basis-a"
+      ]
+    },
+    {
+      "id": "N05-qualified-snapshot",
+      "eligible": true,
+      "code": "context_eligible",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a",
+        "resources:resource-a",
+        "resources:resource-a",
+        "native_attestations:native-basis-a"
+      ]
+    },
+    {
+      "id": "N06-basis-context",
+      "eligible": false,
+      "code": "native_attestation_invalid",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a",
+        "resources:resource-a",
+        "resources:resource-a",
+        "native_attestations:native-basis-a"
+      ]
+    },
+    {
+      "id": "N07-basis-resource",
+      "eligible": false,
+      "code": "native_attestation_invalid",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a",
+        "resources:resource-a",
+        "resources:resource-a",
+        "native_attestations:native-basis-a"
+      ]
+    },
+    {
+      "id": "N08-basis-facts",
+      "eligible": false,
+      "code": "native_attestation_invalid",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a",
+        "resources:resource-a",
+        "resources:resource-a",
+        "native_attestations:native-basis-a"
+      ]
+    },
+    {
+      "id": "N09-past-is-not-current",
+      "eligible": false,
+      "code": "native_identity_not_current",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a",
+        "resources:resource-a",
+        "resources:resource-a",
+        "native_attestations:native-basis-a"
+      ]
+    },
+    {
+      "id": "N10-stale-without-lab-permission",
+      "eligible": false,
+      "code": "native_identity_not_current",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a",
+        "resources:resource-a",
+        "resources:resource-a",
+        "native_attestations:native-basis-a"
+      ]
+    },
+    {
+      "id": "N12-no-native-exclusivity",
+      "eligible": false,
+      "code": "native_exclusivity_unsupported",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a",
+        "resources:resource-a",
+        "resources:resource-a"
+      ]
+    },
+    {
+      "id": "N11-stale-with-explicit-lab-permission",
+      "eligible": true,
+      "code": "context_eligible",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a",
+        "resources:resource-a",
+        "resources:resource-a",
+        "native_attestations:native-basis-a"
+      ]
+    },
+    {
+      "id": "R01-alias-quarantine",
+      "eligible": false,
+      "code": "resource_reconciliation_required",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-alias",
+        "resources:resource-a",
+        "resources:resource-a"
+      ]
+    },
+    {
+      "id": "R02-alias-busy",
+      "eligible": false,
+      "code": "resource_busy",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-alias",
+        "resources:resource-a",
+        "resources:resource-a"
+      ]
+    },
+    {
+      "id": "R03-new-resource-unknown-alias-quarantine",
+      "eligible": false,
+      "code": "resource_reconciliation_required",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a",
+        "resources:resource-b",
+        "resources:resource-a"
+      ]
+    },
+    {
+      "id": "R04-new-resource-unknown-alias-busy",
+      "eligible": false,
+      "code": "resource_busy",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a",
+        "resources:resource-b",
+        "resources:resource-a"
+      ]
+    },
+    {
+      "id": "R05-unverified-new-partition",
+      "eligible": false,
+      "code": "unverified_partition",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a",
+        "resources:resource-b"
+      ]
+    },
+    {
+      "id": "R06-verified-correspondence-without-basis",
+      "eligible": false,
+      "code": "registry_shape_invalid",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a",
+        "resources:resource-a"
+      ]
+    },
+    {
+      "id": "R07-missing-correspondence-proof",
+      "eligible": false,
+      "code": "context_not_accessible",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a",
+        "resources:resource-a",
+        "correspondence_attestations:correspondence-a"
+      ]
+    },
+    {
+      "id": "R08-correspondence-scope",
+      "eligible": false,
+      "code": "resource_correspondence_invalid",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a",
+        "resources:resource-a",
+        "correspondence_attestations:correspondence-a"
+      ]
+    },
+    {
+      "id": "R09-stale-correspondence",
+      "eligible": false,
+      "code": "resource_correspondence_stale",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a",
+        "resources:resource-a",
+        "correspondence_attestations:correspondence-a"
+      ]
+    },
+    {
+      "id": "R10-no-partition-proof",
+      "eligible": false,
+      "code": "resource_partition_unverified",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a",
+        "resources:resource-b",
+        "correspondence_attestations:correspondence-b"
+      ]
+    },
+    {
+      "id": "R11-stale-partition-proof",
+      "eligible": false,
+      "code": "resource_partition_unverified",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a",
+        "resources:resource-b",
+        "correspondence_attestations:correspondence-b",
+        "partition_attestations:partition-b"
+      ]
+    },
+    {
+      "id": "R12-qualified-disjoint-partition",
+      "eligible": true,
+      "code": "context_eligible",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a",
+        "resources:resource-b",
+        "correspondence_attestations:correspondence-b",
+        "partition_attestations:partition-b",
+        "resources:resource-b"
+      ]
+    },
+    {
+      "id": "R13-wrong-partition-scope",
+      "eligible": false,
+      "code": "resource_partition_unverified",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a",
+        "resources:resource-b",
+        "correspondence_attestations:correspondence-b",
+        "partition_attestations:partition-b"
+      ]
+    },
+    {
+      "id": "R14-other-resource-quarantine",
+      "eligible": false,
+      "code": "resource_reconciliation_required",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a",
+        "resources:resource-a",
+        "resources:resource-a",
+        "resources:resource-b"
+      ]
+    },
+    {
+      "id": "R15-descriptive-owner-does-not-grant-exclusive",
+      "eligible": false,
+      "code": "native_exclusivity_unsupported",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a",
+        "resources:resource-a",
+        "resources:resource-a"
+      ]
+    },
+    {
+      "id": "H01-offline-history",
+      "eligible": true,
+      "code": "historical_eligible",
+      "lookups": [
+        "projects:project-a",
+        "retained_records:record-a"
+      ]
+    },
+    {
+      "id": "H02-closed-project-history",
+      "eligible": true,
+      "code": "historical_eligible",
+      "lookups": [
+        "projects:project-a",
+        "retained_records:record-a"
+      ]
+    },
+    {
+      "id": "H03-assert-original-context",
+      "eligible": true,
+      "code": "historical_eligible",
+      "lookups": [
+        "projects:project-a",
+        "retained_records:record-a"
+      ]
+    },
+    {
+      "id": "H04-assert-current-instead-of-original",
+      "eligible": false,
+      "code": "historical_assertion_mismatch",
+      "lookups": [
+        "projects:project-a",
+        "retained_records:record-a"
+      ]
+    },
+    {
+      "id": "H05-record-cross-project",
+      "eligible": false,
+      "code": "record_not_accessible",
+      "lookups": [
+        "projects:project-a",
+        "retained_records:record-a"
+      ]
+    },
+    {
+      "id": "H06-captured-cross-project",
+      "eligible": false,
+      "code": "record_not_accessible",
+      "lookups": [
+        "projects:project-a",
+        "retained_records:record-a"
+      ]
+    },
+    {
+      "id": "H07-revoked-read",
+      "eligible": false,
+      "code": "access_denied",
+      "lookups": []
+    },
+    {
+      "id": "H08-old-verification-basis-unavailable",
+      "eligible": true,
+      "code": "historical_eligible",
+      "lookups": [
+        "projects:project-a",
+        "retained_records:record-a"
+      ]
+    },
+    {
+      "id": "H09-missing-record",
+      "eligible": false,
+      "code": "record_not_accessible",
+      "lookups": [
+        "projects:project-a",
+        "retained_records:record-a"
+      ]
+    },
+    {
+      "id": "H10-live-field-on-history",
+      "eligible": false,
+      "code": "request_shape_invalid",
+      "lookups": []
+    },
+    {
+      "id": "H11-malformed-retained-context",
+      "eligible": false,
+      "code": "registry_shape_invalid",
+      "lookups": [
+        "projects:project-a",
+        "retained_records:record-a"
+      ]
+    },
+    {
+      "id": "H12-duplicate-decoded-key",
+      "eligible": false,
+      "code": "duplicate_key",
+      "lookups": []
+    },
+    {
+      "id": "H13-invalid-utf8",
+      "eligible": false,
+      "code": "utf8",
+      "lookups": []
+    },
+    {
+      "id": "H14-no-cleanup-action",
+      "eligible": false,
+      "code": "unsupported_mode",
+      "lookups": []
+    },
+    {
+      "id": "L23-binding-project-mismatch",
+      "eligible": false,
+      "code": "context_not_accessible",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a"
+      ]
+    },
+    {
+      "id": "R16-unverified-cannot-use-claimed-partition",
+      "eligible": false,
+      "code": "unverified_partition",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a",
+        "executions:execution-a",
+        "artifacts:artifact-a",
+        "bindings:binding-a",
+        "resources:resource-b"
+      ]
+    },
+    {
+      "id": "L24-malformed-registry-record",
+      "eligible": false,
+      "code": "registry_shape_invalid",
+      "lookups": [
+        "projects:project-a",
+        "sessions:session-a",
+        "targets:target-a"
+      ]
+    },
+    {
+      "id": "H15-foreign-malformation-nondisclosing",
+      "eligible": false,
+      "code": "record_not_accessible",
+      "lookups": [
+        "projects:project-a",
+        "retained_records:record-a"
+      ]
+    },
+    {
+      "id": "H16-coherent-foreign-record",
+      "eligible": false,
+      "code": "record_not_accessible",
+      "lookups": [
+        "projects:project-a",
+        "retained_records:record-a"
+      ]
+    },
+    {
+      "id": "R17-cross-project-shared-resource-busy",
+      "eligible": false,
+      "code": "resource_busy",
+      "lookups": [
+        "projects:project-b",
+        "sessions:session-b",
+        "targets:target-b",
+        "executions:execution-b",
+        "bindings:binding-b",
+        "resources:resource-a",
+        "resources:resource-a"
+      ]
+    },
+    {
+      "id": "R18-authorized-second-project-clear",
+      "eligible": true,
+      "code": "context_eligible",
+      "lookups": [
+        "projects:project-b",
+        "sessions:session-b",
+        "targets:target-b",
+        "executions:execution-b",
+        "bindings:binding-b",
+        "resources:resource-a",
+        "resources:resource-a"
+      ]
+    },
+    {
+      "id": "H17-authorized-project-is-not-foreign-record-access",
+      "eligible": false,
+      "code": "record_not_accessible",
+      "lookups": [
+        "projects:project-b",
+        "retained_records:record-a"
+      ]
+    }
+  ],
+  "real_native_attestation_or_exclusive_ownership_proven": false,
+  "runtime_server_or_locking_qualified": false
+}

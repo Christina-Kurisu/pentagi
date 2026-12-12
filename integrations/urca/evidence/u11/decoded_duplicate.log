@@ -1,0 +1,32 @@
+..FFF
+======================================================================
+FAIL: test_load_vocabulary_vectors (wire_test.WireTest.test_load_vocabulary_vectors) [duplicate-key]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u11-mutant-bh3zm1es/wire_test.py", line 28, in test_load_vocabulary_vectors
+    with self.assertRaisesRegex(wire.WireError, "^" + c["code"] + "$"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: WireError not raised
+
+======================================================================
+FAIL: test_load_vocabulary_vectors (wire_test.WireTest.test_load_vocabulary_vectors) [escaped-duplicate]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u11-mutant-bh3zm1es/wire_test.py", line 28, in test_load_vocabulary_vectors
+    with self.assertRaisesRegex(wire.WireError, "^" + c["code"] + "$"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: WireError not raised
+
+======================================================================
+FAIL: test_load_vocabulary_vectors (wire_test.WireTest.test_load_vocabulary_vectors) [nested-duplicate]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u11-mutant-bh3zm1es/wire_test.py", line 28, in test_load_vocabulary_vectors
+    with self.assertRaisesRegex(wire.WireError, "^" + c["code"] + "$"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: WireError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.058s
+
+FAILED (failures=3)

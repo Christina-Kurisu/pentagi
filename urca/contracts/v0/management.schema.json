@@ -1,0 +1,781 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:urca:contracts:0.1.0:management:1",
+  "$defs": {
+    "PutProject": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "put_project"
+        },
+        "expected_revision": {
+          "anyOf": [
+            {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/Revision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "record": {
+          "$ref": "urn:urca:contracts:0.1.0:context:1#/$defs/ProjectRecord"
+        }
+      },
+      "required": [
+        "action",
+        "expected_revision",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    "PutTarget": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "put_target"
+        },
+        "expected_revision": {
+          "anyOf": [
+            {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/Revision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "record": {
+          "$ref": "urn:urca:contracts:0.1.0:context:1#/$defs/TargetRecord"
+        }
+      },
+      "required": [
+        "action",
+        "expected_revision",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    "PutExecutionContext": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "put_execution_context"
+        },
+        "expected_revision": {
+          "anyOf": [
+            {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/Revision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "record": {
+          "$ref": "urn:urca:contracts:0.1.0:context:1#/$defs/ExecutionContextRecord"
+        }
+      },
+      "required": [
+        "action",
+        "expected_revision",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    "PutResearchSession": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "put_research_session"
+        },
+        "expected_revision": {
+          "anyOf": [
+            {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/Revision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "record": {
+          "$ref": "urn:urca:contracts:0.1.0:context:1#/$defs/ResearchSessionRecord"
+        }
+      },
+      "required": [
+        "action",
+        "expected_revision",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    "PutProviderBinding": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "put_provider_binding"
+        },
+        "expected_revision": {
+          "anyOf": [
+            {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/Revision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "record": {
+          "$ref": "urn:urca:contracts:0.1.0:context:1#/$defs/ProviderBindingRecord"
+        }
+      },
+      "required": [
+        "action",
+        "expected_revision",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    "PutResource": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "put_resource"
+        },
+        "expected_revision": {
+          "anyOf": [
+            {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/Revision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "record": {
+          "$ref": "urn:urca:contracts:0.1.0:context:1#/$defs/ResourceRecord"
+        }
+      },
+      "required": [
+        "action",
+        "expected_revision",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    "PutArtifact": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "put_artifact"
+        },
+        "expected_revision": {
+          "anyOf": [
+            {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/Revision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "record": {
+          "$ref": "urn:urca:contracts:0.1.0:context:1#/$defs/ArtifactDescriptor"
+        }
+      },
+      "required": [
+        "action",
+        "expected_revision",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    "PutCoordinationPolicy": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "put_coordination_policy"
+        },
+        "expected_revision": {
+          "anyOf": [
+            {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/Revision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "record": {
+          "$ref": "urn:urca:contracts:0.1.0:context:1#/$defs/CoordinationPolicy"
+        }
+      },
+      "required": [
+        "action",
+        "expected_revision",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    "PutPrincipal": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "put_principal"
+        },
+        "expected_revision": {
+          "anyOf": [
+            {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/Revision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "record": {
+          "$ref": "urn:urca:contracts:0.1.0:authority:1#/$defs/PrincipalRecord"
+        }
+      },
+      "required": [
+        "action",
+        "expected_revision",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    "PutGrant": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "put_grant"
+        },
+        "expected_revision": {
+          "anyOf": [
+            {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/Revision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "record": {
+          "$ref": "urn:urca:contracts:0.1.0:authority:1#/$defs/CurrentGrant"
+        }
+      },
+      "required": [
+        "action",
+        "expected_revision",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    "PutPublicKey": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "put_public_key"
+        },
+        "expected_revision": {
+          "anyOf": [
+            {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/Revision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "record": {
+          "$ref": "urn:urca:contracts:0.1.0:authority:1#/$defs/PublicKeyRecord"
+        }
+      },
+      "required": [
+        "action",
+        "expected_revision",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    "RevokeGrant": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "revoke_grant"
+        },
+        "grant_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "expected_revision": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/Revision"
+        }
+      },
+      "required": [
+        "action",
+        "grant_ref",
+        "expected_revision"
+      ],
+      "additionalProperties": false
+    },
+    "RevokePublicKey": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "revoke_public_key"
+        },
+        "kid": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "expected_revision": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/Revision"
+        }
+      },
+      "required": [
+        "action",
+        "kid",
+        "expected_revision"
+      ],
+      "additionalProperties": false
+    },
+    "RevokeToken": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "revoke_token"
+        },
+        "record": {
+          "$ref": "urn:urca:contracts:0.1.0:authority:1#/$defs/RevokedToken"
+        }
+      },
+      "required": [
+        "action",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    "StatusSelector": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "installation"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "project"
+            },
+            "project_ref": {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+            }
+          },
+          "required": [
+            "kind",
+            "project_ref"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "principal"
+            },
+            "sub": {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+            }
+          },
+          "required": [
+            "kind",
+            "sub"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "grant"
+            },
+            "grant_ref": {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+            }
+          },
+          "required": [
+            "kind",
+            "grant_ref"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "public_key"
+            },
+            "kid": {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+            }
+          },
+          "required": [
+            "kind",
+            "kid"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "resource"
+            },
+            "resource_ref": {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+            }
+          },
+          "required": [
+            "kind",
+            "resource_ref"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Status": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "status"
+        },
+        "selector": {
+          "$ref": "#/$defs/StatusSelector"
+        }
+      },
+      "required": [
+        "action",
+        "selector"
+      ],
+      "additionalProperties": false
+    },
+    "RequestReconciliationReview": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "request_reconciliation_review"
+        },
+        "resource_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "expected_revision": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/Revision"
+        },
+        "basis_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        }
+      },
+      "required": [
+        "action",
+        "resource_ref",
+        "expected_revision",
+        "basis_ref"
+      ],
+      "additionalProperties": false
+    },
+    "Command": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/PutProject"
+        },
+        {
+          "$ref": "#/$defs/PutTarget"
+        },
+        {
+          "$ref": "#/$defs/PutExecutionContext"
+        },
+        {
+          "$ref": "#/$defs/PutResearchSession"
+        },
+        {
+          "$ref": "#/$defs/PutProviderBinding"
+        },
+        {
+          "$ref": "#/$defs/PutResource"
+        },
+        {
+          "$ref": "#/$defs/PutArtifact"
+        },
+        {
+          "$ref": "#/$defs/PutCoordinationPolicy"
+        },
+        {
+          "$ref": "#/$defs/PutPrincipal"
+        },
+        {
+          "$ref": "#/$defs/PutGrant"
+        },
+        {
+          "$ref": "#/$defs/PutPublicKey"
+        },
+        {
+          "$ref": "#/$defs/RevokeGrant"
+        },
+        {
+          "$ref": "#/$defs/RevokePublicKey"
+        },
+        {
+          "$ref": "#/$defs/RevokeToken"
+        },
+        {
+          "$ref": "#/$defs/Status"
+        },
+        {
+          "$ref": "#/$defs/RequestReconciliationReview"
+        }
+      ]
+    },
+    "Request": {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "urca-management-v1"
+        },
+        "request_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "command": {
+          "$ref": "#/$defs/Command"
+        }
+      },
+      "required": [
+        "protocol",
+        "request_ref",
+        "command"
+      ],
+      "additionalProperties": false
+    },
+    "StatusResult": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "installation"
+            },
+            "installation_ref": {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+            },
+            "ready": {
+              "type": "boolean"
+            },
+            "store_revision": {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/Revision"
+            }
+          },
+          "required": [
+            "kind",
+            "installation_ref",
+            "ready",
+            "store_revision"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "project"
+            },
+            "record": {
+              "$ref": "urn:urca:contracts:0.1.0:context:1#/$defs/ProjectRecord"
+            }
+          },
+          "required": [
+            "kind",
+            "record"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "principal"
+            },
+            "record": {
+              "$ref": "urn:urca:contracts:0.1.0:authority:1#/$defs/PrincipalRecord"
+            }
+          },
+          "required": [
+            "kind",
+            "record"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "grant"
+            },
+            "record": {
+              "$ref": "urn:urca:contracts:0.1.0:authority:1#/$defs/CurrentGrant"
+            }
+          },
+          "required": [
+            "kind",
+            "record"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "public_key"
+            },
+            "record": {
+              "$ref": "urn:urca:contracts:0.1.0:authority:1#/$defs/PublicKeyRecord"
+            }
+          },
+          "required": [
+            "kind",
+            "record"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "resource"
+            },
+            "record": {
+              "$ref": "urn:urca:contracts:0.1.0:context:1#/$defs/ResourceRecord"
+            }
+          },
+          "required": [
+            "kind",
+            "record"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "ManagementResult": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "acknowledgement"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "$ref": "#/$defs/StatusResult"
+        }
+      ]
+    },
+    "AcceptedReply": {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "urca-management-v1"
+        },
+        "request_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "status": {
+          "const": "accepted"
+        },
+        "audit_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "committed_revision": {
+          "anyOf": [
+            {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/Revision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "result": {
+          "$ref": "#/$defs/ManagementResult"
+        }
+      },
+      "required": [
+        "protocol",
+        "request_ref",
+        "status",
+        "audit_ref",
+        "committed_revision",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "RefusedReply": {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "urca-management-v1"
+        },
+        "request_ref": {
+          "anyOf": [
+            {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "const": "refused"
+        },
+        "code": {
+          "enum": [
+            "not_authorized",
+            "invalid_request",
+            "revision_conflict",
+            "unsupported_transition",
+            "unavailable"
+          ]
+        }
+      },
+      "required": [
+        "protocol",
+        "request_ref",
+        "status",
+        "code"
+      ],
+      "additionalProperties": false
+    },
+    "Reply": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/AcceptedReply"
+        },
+        {
+          "$ref": "#/$defs/RefusedReply"
+        }
+      ]
+    }
+  },
+  "not": {}
+}

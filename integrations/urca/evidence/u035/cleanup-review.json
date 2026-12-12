@@ -1,0 +1,139 @@
+{
+  "recorded_at_utc": "2026-12-10T04:35:10.798775+00:00",
+  "runtime_runs": [
+    {
+      "run_id": "urca-u035-a96b4f43eb3d",
+      "directory": "integrations/urca/.local/u035/final-capture",
+      "final_evidence": true,
+      "run_record_sha256": "e8fc8e03a43475192243aa49b950e3186cd09b1fd3ae1adfcd055f3ff734acd4",
+      "owned_containers": [
+        {
+          "id": "ea5f9eaaaf074e3aea73f2fa351d913063c82b17ed0499681683d690764271ce",
+          "verified_absent": true
+        },
+        {
+          "id": "44857b4dc9eab347ebee6f288bf1c155127d547246ebe444abcc06c853f8296c",
+          "verified_absent": true
+        },
+        {
+          "id": "f7273a7c0d52226aeabf695f7ff4f856d5a70c20244db934475e13f1061233b2",
+          "verified_absent": true
+        }
+      ],
+      "private_material_removed": true
+    },
+    {
+      "run_id": "urca-u035-c99ab44ce5ff",
+      "directory": "integrations/urca/.local/u035/final-metadata",
+      "final_evidence": true,
+      "run_record_sha256": "d84fd0b50fa686de8248124b70500eb48de5d1b017f5993ad8a47a0c8c761f55",
+      "owned_containers": [
+        {
+          "id": "08e09f0a9212454b50c315546eca9b888807ac31d2acadb15cd4781a266a26d6",
+          "verified_absent": true
+        },
+        {
+          "id": "c339f01b4e4ad0fd1dbc1230b134d4ba20201b4162b5f8bbfb981304eede9587",
+          "verified_absent": true
+        },
+        {
+          "id": "f3114e0b12f45800adfdcd9f9a24afc816fadabd4bf1fd702a0f89bfe34c4a38",
+          "verified_absent": true
+        }
+      ],
+      "private_material_removed": true
+    },
+    {
+      "run_id": "urca-u035-e4e30c2c9b11",
+      "directory": "integrations/urca/.local/u035/final-minimal",
+      "final_evidence": true,
+      "run_record_sha256": "9f00aa2b13ccab14f32f1df086b20a5d817500da9f54147a94e6b93a4182c2a0",
+      "owned_containers": [
+        {
+          "id": "7267163ab6769ea9d6f61b908d8af82410e71b5c717a26a7d9b971eb171f8cff",
+          "verified_absent": true
+        },
+        {
+          "id": "eb1c6b4239614a72d51bb340c80721b66e63c48e5be7ff9844ea32cad5c1ec88",
+          "verified_absent": true
+        },
+        {
+          "id": "73dd37d668aa6582dd175175845b44d95e8672f25eaa2fc7249665c583d76f86",
+          "verified_absent": true
+        }
+      ],
+      "private_material_removed": true
+    },
+    {
+      "run_id": "urca-u035-aed7efe51c0c",
+      "directory": "integrations/urca/.local/u035/first-capture",
+      "final_evidence": false,
+      "run_record_sha256": "c08f21ff849f0938eea329d2bb14480b77357808941d8fc4b64e439f24474a4c",
+      "owned_containers": [
+        {
+          "id": "9a58f00855adbf6ecd191e6391caf3ff843bef66c4b4262ab63e938317631685",
+          "verified_absent": true
+        },
+        {
+          "id": "29570fc8778a2c90d7b993ac808d0981070613cf673c4d83d1ebfd5c7786990c",
+          "verified_absent": true
+        }
+      ],
+      "private_material_removed": true
+    },
+    {
+      "run_id": "urca-u035-443b351c78ed",
+      "directory": "integrations/urca/.local/u035/observed-capture",
+      "final_evidence": false,
+      "run_record_sha256": "a544ac8ad30138ef3fddc2aca905105a06ca69547cc35a8807d592ba74151f9f",
+      "owned_containers": [
+        {
+          "id": "5d158fa7dd60abcbf3a5b9fc0103a37bdc43e044e5f5beaaa76a2d7e3f13ed81",
+          "verified_absent": true
+        },
+        {
+          "id": "5c36f66edbedd0b0a4337b913f98e9b2612ab928ee541f930bb8b707c4feb2cd",
+          "verified_absent": true
+        },
+        {
+          "id": "2916e740d6b8acb9124567aaa8c194cdfaf902bdfc3b6ffa766f13630ec0d466",
+          "verified_absent": true
+        }
+      ],
+      "private_material_removed": true
+    },
+    {
+      "run_id": "urca-u035-d149a05b2df1",
+      "directory": "integrations/urca/.local/u035/observed-minimal",
+      "final_evidence": false,
+      "run_record_sha256": "60921b908fe40cb8cfd02409598a1bb8dbe10399bdb0b6006f61df64ac1af92f",
+      "owned_containers": [
+        {
+          "id": "d079b41efdd4d5cf8eca94dd55c47abd760fc11859fa5fcd74771112b487f27f",
+          "verified_absent": true
+        },
+        {
+          "id": "e0ec490b485c2ce0fa894004819e51079ab87be26659b043ded4d6e7eba4baf7",
+          "verified_absent": true
+        }
+      ],
+      "private_material_removed": true
+    }
+  ],
+  "removed_exploratory_directories": [
+    "integrations/urca/.local/u035/first-capture",
+    "integrations/urca/.local/u035/observed-capture",
+    "integrations/urca/.local/u035/observed-minimal"
+  ],
+  "production_resources_modified": false,
+  "retained": [
+    "final U0.3.5 credential-free evidence and ignored final run artifacts",
+    "identified gateway/fixture/collector executables",
+    "selected runtime image",
+    "ordinary ignored source/dependency/build caches"
+  ],
+  "final_owned_u03_containers_remaining": 0,
+  "owned_labeled_networks_remaining": 0,
+  "mutation_containers": "seven isolated baseline/mutant containers removed by --rm and explicit cleanup; final prefix inventory empty",
+  "private_otlp_and_database_files_remaining": 0
+}

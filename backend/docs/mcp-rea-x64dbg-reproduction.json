@@ -1,0 +1,51 @@
+[
+  {
+    "profile": "admission",
+    "fresh_apply": "passed",
+    "repeat_refusal_without_writes": "passed",
+    "full_tree_verified": {
+      "roots": [
+        "bridge",
+        "native",
+        "scripts",
+        "src"
+      ],
+      "files": 6487,
+      "bytes": 61292197,
+      "sha256": "58424e089108f05a7e844febf2063603ba50ddeb4e7df74519970f77a43a3ff0"
+    },
+    "command": [
+      "python3",
+      "/home/awkwardly/Projects/modified_source/pentagi/integrations/rea/apply.py",
+      "/home/awkwardly/Projects/modified_source/pentagi/.s43-work/reproduction-admission",
+      "--profile",
+      "admission"
+    ],
+    "stdout": "Applied and verified admission source; build before using it. Application activation remains disabled.\n"
+  },
+  {
+    "profile": "x64dbg-observation",
+    "fresh_apply": "passed",
+    "repeat_refusal_without_writes": "passed",
+    "full_tree_verified": {
+      "roots": [
+        "bridge",
+        "native",
+        "scripts",
+        "src",
+        "tests/fixtures/x64dbg"
+      ],
+      "files": 6504,
+      "bytes": 61344683,
+      "sha256": "81fa0951b4764527839332d12fa6605d78c3b7ce56c2174c4fe36695c9a18b4a"
+    },
+    "command": [
+      "python3",
+      "/home/awkwardly/Projects/modified_source/pentagi/integrations/rea/apply.py",
+      "/home/awkwardly/Projects/modified_source/pentagi/.s43-work/reproduction-x64dbg-observation",
+      "--profile",
+      "x64dbg-observation"
+    ],
+    "stdout": "Applied and verified x64dbg-observation source; build before using it. Application activation remains disabled.\n"
+  }
+]

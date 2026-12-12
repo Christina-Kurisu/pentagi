@@ -1,0 +1,107 @@
+[
+  {
+    "case": "configured_native_scope",
+    "assertion_failure": true,
+    "exit_code": 1
+  },
+  {
+    "case": "registered_identity",
+    "assertion_failure": true,
+    "exit_code": 1
+  },
+  {
+    "case": "original_producer",
+    "assertion_failure": true,
+    "exit_code": 1
+  },
+  {
+    "case": "component_context",
+    "assertion_failure": true,
+    "exit_code": 1
+  },
+  {
+    "case": "component_completion",
+    "assertion_failure": true,
+    "exit_code": 1
+  },
+  {
+    "case": "component_seal",
+    "assertion_failure": true,
+    "exit_code": 1
+  },
+  {
+    "case": "component_parent",
+    "assertion_failure": true,
+    "exit_code": 1
+  },
+  {
+    "case": "component_sources",
+    "assertion_failure": true,
+    "exit_code": 1
+  },
+  {
+    "case": "component_source_guard",
+    "assertion_failure": true,
+    "exit_code": 1
+  },
+  {
+    "case": "credential_snapshot",
+    "assertion_failure": true,
+    "exit_code": 1
+  },
+  {
+    "case": "mapping_context",
+    "assertion_failure": true,
+    "exit_code": 1
+  },
+  {
+    "case": "producer_provenance",
+    "assertion_failure": true,
+    "exit_code": 1
+  },
+  {
+    "case": "aggregate_effects",
+    "assertion_failure": true,
+    "exit_code": 1
+  },
+  {
+    "case": "shared_effect_admission",
+    "assertion_failure": true,
+    "exit_code": 1
+  },
+  {
+    "case": "contributor_retention",
+    "assertion_failure": true,
+    "exit_code": 1
+  },
+  {
+    "case": "partial_validity",
+    "assertion_failure": true,
+    "exit_code": 1
+  },
+  {
+    "case": "partial_coverage",
+    "assertion_failure": true,
+    "exit_code": 1
+  },
+  {
+    "case": "changed_snapshot",
+    "assertion_failure": true,
+    "exit_code": 1
+  },
+  {
+    "case": "unknown_execution",
+    "assertion_failure": true,
+    "exit_code": 1
+  },
+  {
+    "case": "unknown_effects",
+    "assertion_failure": true,
+    "exit_code": 1
+  },
+  {
+    "case": "native_scope",
+    "assertion_failure": true,
+    "exit_code": 1
+  }
+]

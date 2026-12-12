@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: run preserves the prescribed observation workflow and releases its own session
+ok 1 - run preserves the prescribed observation workflow and releases its own session
+  ---
+  duration_ms: 181.552805
+  type: 'test'
+  ...
+# Subtest: run refuses an existing user target without opening or closing it
+ok 2 - run refuses an existing user target without opening or closing it
+  ---
+  duration_ms: 10.216109
+  type: 'test'
+  ...
+# Subtest: run rejects incorrect fixture bytes and releases the session it opened
+ok 3 - run rejects incorrect fixture bytes and releases the session it opened
+  ---
+  duration_ms: 11.695064
+  type: 'test'
+  ...
+# Subtest: run retains a changed target without closing another owner state
+ok 4 - run retains a changed target without closing another owner state
+  ---
+  duration_ms: 14.246134
+  type: 'test'
+  ...
+# Subtest: run does not repeat a failed analysis and joins supported owned cleanup
+ok 5 - run does not repeat a failed analysis and joins supported owned cleanup
+  ---
+  duration_ms: 13.232043
+  type: 'test'
+  ...
+# Subtest: resultValue preserves canonical null and rejects reported errors
+ok 6 - resultValue preserves canonical null and rejects reported errors
+  ---
+  duration_ms: 0.360706
+  type: 'test'
+  ...
+# Subtest: selectedEndpoint confines the client to explicit canonical loopback routes
+ok 7 - selectedEndpoint confines the client to explicit canonical loopback routes
+  ---
+  duration_ms: 3.555911
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 302.348592

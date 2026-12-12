@@ -1,0 +1,15 @@
+test_verify_refuses_unapproved_identity_and_extra_files (release_test.TestRelease.test_verify_refuses_unapproved_identity_and_extra_files) ... FAIL
+
+======================================================================
+FAIL: test_verify_refuses_unapproved_identity_and_extra_files (release_test.TestRelease.test_verify_refuses_unapproved_identity_and_extra_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u7-faults-v_s6_yhn/pentagi/integrations/urca/adoption/release_test.py", line 28, in test_verify_refuses_unapproved_identity_and_extra_files
+    with self.assertRaisesRegex(AssertionError, 'release identity mismatch'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.036s
+
+FAILED (failures=1)

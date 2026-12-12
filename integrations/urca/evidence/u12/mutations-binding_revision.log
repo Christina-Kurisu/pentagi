@@ -1,0 +1,16 @@
+..F
+======================================================================
+FAIL: test_evaluate_context_eligibility (reference_test.ReferenceTest.test_evaluate_context_eligibility) [L03-stale-binding]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u12-mutant-6xx8iqj0/integrations/urca/context/reference_test.py", line 16, in test_evaluate_context_eligibility
+    self.assertEqual({k: result[k] for k in ("eligible", "code")}, vector["expected"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': True, 'code': 'context_eligible'} != {'eligible': False, 'code': 'stale_binding'}
+- {'code': 'context_eligible', 'eligible': True}
++ {'code': 'stale_binding', 'eligible': False}
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.109s
+
+FAILED (failures=1)

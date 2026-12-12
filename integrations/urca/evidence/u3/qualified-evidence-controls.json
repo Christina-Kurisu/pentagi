@@ -1,0 +1,57 @@
+[
+  {
+    "case": "baseline",
+    "expected_assertion_failure": false,
+    "expected_result_observed": true
+  },
+  {
+    "case": "false_original_bound",
+    "expected_assertion_failure": true,
+    "expected_result_observed": true
+  },
+  {
+    "case": "false_cleanup",
+    "expected_assertion_failure": true,
+    "expected_result_observed": true
+  },
+  {
+    "case": "extra_effect",
+    "expected_assertion_failure": true,
+    "expected_result_observed": true
+  },
+  {
+    "case": "schema_drift",
+    "expected_assertion_failure": true,
+    "expected_result_observed": true
+  },
+  {
+    "case": "public_catalog",
+    "expected_assertion_failure": true,
+    "expected_result_observed": true
+  },
+  {
+    "case": "log_body_leak",
+    "expected_assertion_failure": true,
+    "expected_result_observed": true
+  },
+  {
+    "case": "log_bearer_leak",
+    "expected_assertion_failure": true,
+    "expected_result_observed": true
+  },
+  {
+    "case": "concealed_marker_hit",
+    "expected_assertion_failure": true,
+    "expected_result_observed": true
+  },
+  {
+    "case": "changed_actual_bytes",
+    "expected_assertion_failure": true,
+    "expected_result_observed": true
+  },
+  {
+    "case": "changed_public_jwks",
+    "expected_assertion_failure": true,
+    "expected_result_observed": true
+  }
+]

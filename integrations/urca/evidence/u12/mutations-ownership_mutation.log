@@ -1,0 +1,55 @@
+..FFFFF
+======================================================================
+FAIL: test_evaluate_context_eligibility (reference_test.ReferenceTest.test_evaluate_context_eligibility) [L01-live-allowed]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u12-mutant-_630i5zx/integrations/urca/context/reference_test.py", line 15, in test_evaluate_context_eligibility
+    self.assertEqual(value, original)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: {'ins[2449 chars]d': 'domain', 'cleanup_authority': 'explicit_o[976 chars]}}}}} != {'ins[2449 chars]d': 'operator', 'cleanup_authority': 'explicit[978 chars]}}}}}
+Diff is 7228 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_evaluate_context_eligibility (reference_test.ReferenceTest.test_evaluate_context_eligibility) [N05-qualified-snapshot]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u12-mutant-_630i5zx/integrations/urca/context/reference_test.py", line 15, in test_evaluate_context_eligibility
+    self.assertEqual(value, original)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: {'ins[2561 chars]d': 'domain', 'cleanup_authority': 'explicit_o[1576 chars]}}}}} != {'ins[2561 chars]d': 'operator', 'cleanup_authority': 'explicit[1578 chars]}}}}}
+Diff is 8902 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_evaluate_context_eligibility (reference_test.ReferenceTest.test_evaluate_context_eligibility) [N11-stale-with-explicit-lab-permission]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u12-mutant-_630i5zx/integrations/urca/context/reference_test.py", line 15, in test_evaluate_context_eligibility
+    self.assertEqual(value, original)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: {'ins[2563 chars]d': 'domain', 'cleanup_authority': 'explicit_o[1576 chars]}}}}} != {'ins[2563 chars]d': 'operator', 'cleanup_authority': 'explicit[1578 chars]}}}}}
+Diff is 8918 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_evaluate_context_eligibility (reference_test.ReferenceTest.test_evaluate_context_eligibility) [R12-qualified-disjoint-partition]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u12-mutant-_630i5zx/integrations/urca/context/reference_test.py", line 15, in test_evaluate_context_eligibility
+    self.assertEqual(value, original)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: {'ins[2915 chars]d': 'domain', 'cleanup_authority': 'explicit_o[1317 chars]}}}}} != {'ins[2915 chars]d': 'operator', 'cleanup_authority': 'explicit[1319 chars]}}}}}
+Diff is 8979 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_evaluate_context_eligibility (reference_test.ReferenceTest.test_evaluate_context_eligibility) [R18-authorized-second-project-clear]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u12-mutant-_630i5zx/integrations/urca/context/reference_test.py", line 15, in test_evaluate_context_eligibility
+    self.assertEqual(value, original)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: {'ins[3499 chars]d': 'domain', 'cleanup_authority': 'explicit_o[976 chars]}}}}} != {'ins[3499 chars]d': 'operator', 'cleanup_authority': 'explicit[978 chars]}}}}}
+Diff is 9640 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.124s
+
+FAILED (failures=5)

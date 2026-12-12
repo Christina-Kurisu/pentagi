@@ -1,0 +1,224 @@
+{
+  "date": "2026-12-08",
+  "milestone": "S4.3",
+  "status": "qualified_source_pinned_provider_port_and_authored_plugin_shaped_mock",
+  "stage4_status": "in_progress",
+  "next": "S4.4 named semantic contracts, original REA Evidence mapping and approved tool routing",
+  "toolchains": {
+    "rea_base_revision": "e77c419922491173d9566151d8a949d2f3a12a97",
+    "rea": "7.0.0",
+    "node": "24.22.1",
+    "npm": "11.21.3",
+    "rea_mcp_client_sdk": "2.4.0",
+    "rea_mcp_server_sdk": "2.4.0",
+    "go": "1.26.5",
+    "go_mcp_sdk": "v1.9.0"
+  },
+  "source_profile": {
+    "file": "../internal/reaqual/testdata/x64dbg-profile.json",
+    "revision": "e77c419922491173d9566151d8a949d2f3a12a97 + fixed-owner-v1 + x64dbg-observation-v1",
+    "tree": {
+      "roots": [
+        "bridge",
+        "native",
+        "scripts",
+        "src",
+        "tests/fixtures/x64dbg"
+      ],
+      "files": 6504,
+      "bytes": 61344683,
+      "sha256": "81fa0951b4764527839332d12fa6605d78c3b7ce56c2174c4fe36695c9a18b4a"
+    }
+  },
+  "downstream": {
+    "scope": "source-format mock only; not a plugin commit/release/binary qualification",
+    "source_record": "mcp-rea-x64dbg-source-format.json",
+    "server_name": "x64dbg-MCP Server",
+    "server_version": "1.9",
+    "protocol": "2024-11-05",
+    "credential": "synthetic dedicated downstream credential",
+    "read_allowlist": [
+      "GetDebugState",
+      "ListModules"
+    ],
+    "args": {},
+    "real_windows_contacted": false
+  },
+  "tests": {
+    "go_race": {
+      "command": "go test -p 1 -race -json ./internal/reaqual ./pkg/mcp/... -count=1 -timeout=120s",
+      "result": "passed",
+      "counts": {
+        "pass_subtests": 420,
+        "pass_tests": 103,
+        "pass_packages": 3
+      },
+      "events": "mcp-rea-x64dbg-go-tests.jsonl"
+    },
+    "rea_source_and_compiled": {
+      "result": "passed",
+      "files": 9,
+      "tests": 183,
+      "new_source_tests": 51,
+      "compiled_port_tests": 1,
+      "existing_admission_http_stdio_tests": 131,
+      "events": "mcp-rea-x64dbg-rea-tests.log",
+      "scope": "compiled port through actual SDK to loopback HTTP mock; existing compiled standalone HTTP/CLI/stdio controls"
+    }
+  },
+  "checks": {
+    "rea_build": {
+      "command": "HUSKY=0 TURBO_TELEMETRY_DISABLED=1 npm run build:cached",
+      "result": "passed"
+    },
+    "rea_static": {
+      "command": "npm run check:fast",
+      "result": "passed",
+      "includes": [
+        "typecheck",
+        "lint",
+        "module boundaries",
+        "numeric/fixed limits",
+        "architecture guards"
+      ]
+    },
+    "go_vet": {
+      "command": "go vet -race ./internal/reaqual ./pkg/mcp/...",
+      "result": "passed"
+    },
+    "patch_reproduction": {
+      "result": "passed",
+      "profiles": [
+        "admission",
+        "x64dbg-observation"
+      ],
+      "fresh_full_tree_verified": true,
+      "repeat_refused_without_writes": true,
+      "evidence": "mcp-rea-x64dbg-reproduction.json"
+    },
+    "formatting": "gofmt and selected oxfmt clean; git diff --check passed",
+    "sibling_rea": {
+      "revision": "e77c419922491173d9566151d8a949d2f3a12a97",
+      "status": ""
+    },
+    "documentation_links": {
+      "result": "passed",
+      "missing": []
+    }
+  },
+  "fault_proofs": {
+    "selected_faults": 28,
+    "all_detected_by_failing_test_assertions": true,
+    "source_compiled_go_baseline_and_restored_passed": true,
+    "source_and_original_corpus_unchanged": true,
+    "limits": {
+      "seconds": 60,
+      "family_rss_bytes": 1073741824,
+      "sequential": true,
+      "copy_ownership": "throwaway hardlinks with atomic replacement of every edited file",
+      "tree": "/home/awkwardly/Projects/modified_source/pentagi/.s43-work/mutants-_7b15gll"
+    },
+    "maximum_family_rss_bytes": 466669568,
+    "not_an_exhaustive_mutation_score": true
+  },
+  "qualified_properties": [
+    "Two native reads only; empty arguments; no request chosen from initialization hints or unrelated advertised tools",
+    "Exact selected protocol/server format identity and explicit complete catalog-page admission",
+    "Running, locked, no target, unknown selection and wrong PID block ListModules without repair",
+    "Status brackets detect independent PID/address/state changes and conflicting appended state",
+    "Exact 64-bit hexadecimal strings; valid partial rows retained; no assertion of inventory completeness",
+    "Typed returned tool failure versus unknown protocol/transport outcomes; ambiguous owners seal without replay",
+    "Caller cancellation and operator deadlines; no debugger-process ownership or stop operation",
+    "Failed local cleanup retains its lease until explicit successful retry",
+    "Returned inventory retained on failed final status",
+    "No native target/process-generation/artifact identity attestation"
+  ],
+  "unqualified_and_unexecuted": [
+    "Real plugin binary/debugger/Windows/target compatibility and identity",
+    "Public semantic MCP tools, native REA Evidence creation and PentAGI primary-agent routing (S4.4)",
+    "Full checkpoint/restart/reference retention and unresolved native cleanup lifecycle (S4.5)",
+    "Complete PentAGI-to-REA-to-downstream workflow (S4.6)",
+    "Remote plaintext, HTTPS or tunnel deployment",
+    "Normal real-provider activation, PostgreSQL/Docker/browser/deployed stack and full repository-wide tests",
+    "IDA/WinDbg/kernel/Hyper-V/bug-bounty feature stages"
+  ],
+  "initial_corrections": [
+    "Base runtime copying initially omitted nested folders named dist; recreated the full source tree and passed source verification.",
+    "Test phase waits were corrected to assert arrival; cleanup assertions use the existing cleanupIncomplete API.",
+    "Static guard required an explicit owner cancellation reason.",
+    "SDK convenience listTools aggregates and suppresses repeated pages; explicit request pages preserve the catalog completeness boundary.",
+    "Added returned-inventory retention after final status failure and separate changed PID/address/state tests before final qualification."
+  ],
+  "evidence_notes": [
+    "The compiled report is synthetic. Activation/native/Evidence fields are scope annotations, not application control-plane qualification.",
+    "Retained data is SDK-decoded producer JSON with the known transport credential masked, not original HTTP bytes or native Evidence IDs.",
+    "Source blobs identify a format only, not a selected deployable plugin version.",
+    "Scratch paths in logs/reports refer to completed isolated tests; they are removed after recording.",
+    "Recorded runner uses local workspace/toolchain paths; recreate builds and adjust paths elsewhere.",
+    "This manifest supersedes earlier source snapshots for the changed profile/apply artifacts; prior observation records remain historical."
+  ],
+  "source_sha256": {
+    "backend/internal/reaqual/qualifier_linux.go": "0895efb7d1d52d08debe5e5bb0aaf01660aeca60d454520b4daeae6afbf652e6",
+    "backend/internal/reaqual/qualifier_linux_test.go": "d31d64485e79862d8584c77be90307243c9a23ae1ac91f5a9ba369213293fa98",
+    "backend/internal/reaqual/integrated_linux_test.go": "7819b36411bf3de4a07f9db1d0e9fb16129b31954985e1216da27bce6025095c",
+    "backend/internal/reaqual/integrated_linux.go": "c6302d12e941cc2ba2f9842f30eb586d587395e83cac167dd183cbdbac201baf",
+    "backend/internal/reaqual/host_linux.go": "887bc9501eab127a592907e4f4ac8e6523b4467200ededf9e7968edf3025ce67",
+    "backend/internal/reaqual/profile_linux_test.go": "5068f5ce550ef9c49d27a96a95f5b69f9a1de229fbb3fa2a186eb66a69839b1c",
+    "backend/internal/reaqual/profile.go": "00a56a151487f7f226d681d8d2e3884e461490884584120fa3da2f6804e8fe9a",
+    "backend/internal/reaqual/qualifier_live_test.go": "317d5ab697f4f6ae7b58aa7841a27ded81274008e9b5319218596a6570770de9",
+    "backend/internal/reaqual/host_linux_test.go": "3b3156468bfc3fe2b057e75ff19c9ba917d15235287fbbbed756604af01225bd",
+    "backend/internal/reaqual/integrated_live_test.go": "5eb514bdb295f710843d9a43f6e10078cfdabc7c5422b1a510cf36a77fb25b0b",
+    "backend/internal/reaqual/testdata/integrated-profile.json": "f5349f5d6feadf439ba41b0f9872537f1099766f2b7743017c04af19508a6a35",
+    "backend/internal/reaqual/testdata/profile.json": "dd179ffd0d43f6bdc6d4ae19c8812b9e702b31e4e8e17b6f98e8a3ddb257c0ec",
+    "backend/internal/reaqual/testdata/x64dbg-profile.json": "9dc1a6edeb4dcbac17ffa263f26480ceaf18366209954f1812a6b35094b7ee46",
+    "backend/internal/reaqual/testdata/artifact.txt": "7d26a531a66b8af9dd1e3b30caa2612608410c0e0c0b6c6b158b281ac739f2a6",
+    "integrations/rea/fixed-owner-v1.patch": "fe1d7944b88e98c477fc01fbb7de8e52868001ac220116e757fb8dfa189a83d7",
+    "integrations/rea/README.md": "98d605b167e1a839aa2c045c31198052046096fe275b15dab6b1b1ab894641c6",
+    "integrations/rea/apply.py": "014c8ddadcc96c7f8d4cbd7edb90e5b97ff029742cd14acfc5a317a8566529dd",
+    "integrations/rea/overlay/src/server/http/integratedAdmission.ts": "0256d8f1e89351315a17a20eff4f7d576273479d5d02ddedd9a1244327350e08",
+    "integrations/rea/overlay/src/server/http/integratedAdmission.test.ts": "176708e81248d0b5db8787b2e7fa1bfe687845eb4e600ba96a7c1f9c7f34e38f",
+    "integrations/rea/x64dbg-overlay/src/domain/debuggerObservation.ts": "f0bdfa9e54a2ebc75c6be14342fc2fff1c90976ff53b36bced00150339cb49cb",
+    "integrations/rea/x64dbg-overlay/src/ports/DebuggerObservationPort.ts": "8398c7a5403a117c1ca2fcccc19abf64b281b5bd5f203ae883934a8fd4921f5d",
+    "integrations/rea/x64dbg-overlay/src/providers/x64dbg/X64dbgMcpConnection.test.ts": "8f597bce7f9203f202fd6ac6ee312119ec47777e2f02612c8dc84e5463a8deb8",
+    "integrations/rea/x64dbg-overlay/src/providers/x64dbg/parseX64dbgObservation.ts": "ac2654fd4d17d29714dee574b5769a86be854c1806776f7114feb24ff6f27817",
+    "integrations/rea/x64dbg-overlay/src/providers/x64dbg/X64dbgObservationAdapter.test.ts": "cca13edc749daeba38a7ad367d0b7cd28701762aa686504c7b4be06d8a46dc0e",
+    "integrations/rea/x64dbg-overlay/src/providers/x64dbg/X64dbgMcpConnection.ts": "0a0e178e97e981b29c8245db92366d0a77586ad5ac774daff5b12c720a61c5f7",
+    "integrations/rea/x64dbg-overlay/src/providers/x64dbg/parseX64dbgObservation.test.ts": "80ebb39877587f78e92cdd1d38c68aafd4a155e0a56d7e0a09f4331cd0510963",
+    "integrations/rea/x64dbg-overlay/src/providers/x64dbg/X64dbgObservationAdapter.ts": "8015aaa27ab50097f464d3a430fc4b45c70d3d21a49d14ffb69239f1067c8b1f",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbgMcp.ts": "9fb99b3db4146589627c01f67863007057368aaef0c8e356481a79ed026038ec",
+    "integrations/rea/x64dbg-overlay/tests/boundary/mcp/x64dbgObservationAdapter.test.ts": "da71a236bbe66b4ac0f94ef3d7f359acdf39ab10ec62002e2f2c3d6f210bbcaa",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/modules-partial.json": "4c09bb0771160b82451abf497436bfd18de1b9b3ef0dde649ffb65c0f92204eb",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/modules-events-state.json": "76778bf0c9c31098a4de4b8a2c044adb5ba3649352481071c1101b80595b2f5a",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/status-paused.json": "3831e48007530e1c895e0c467f3f204a2b0e8c83426bf7de6caf603fb4550d18",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/status-locked.json": "15f508045be4d7d23d82e1ca943073871b18cbf1624e71a79dbeaa4314e6eb5a",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/status-no-target.json": "dd5170a41627f57b717304337f4dd1076c7d216d24a3a18d4914a4b5a10d859f",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/malformed-json.json": "6ef6b9252675b41929b24f4f39620026583c05530858c784aa2d2093daa13e57",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/modules-no-target.json": "7fb0c8233f01c1df7529542b7c4527efd43840949c444fe0899902e599ac7515",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/malformed-content.json": "cc20ccba70af3f58391e984244185989a57304532e80514eea9246f800c69642",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/status-running.json": "c34eb82fed86385222b40b954e1a44112919fc209a460f165f0f069dd83ef2df",
+    "backend/go.mod": "2444891be199e234a13f530f6498cc4b929fd5e65ae72293c27b29623e7ce220",
+    "backend/go.sum": "bf16630f0e99cd173f38518ae707c8804b18ab60423471784155520b709ca02b",
+    "backend/pkg/mcp/http.go": "53cb57cf6636ae382afdbf26cc794d1c0f832e64d20bb158058afe09abcd0342",
+    "backend/pkg/mcp/http_test.go": "b776bfa4996463e427eb90b5b8453659e0f4451180778d00cb5b3ed4b3414a0f"
+  },
+  "artifact_sha256": {
+    "mcp-rea-x64dbg-go-tests.jsonl": "47a1b062701d3fcd3c2d42ac85336023825127beed04091c9938fe08a959454d",
+    "mcp-rea-x64dbg-observation.json": "9dd7e77d6b2dfc43b17a306234727e125446c8a3f0a0274feb16ba8e380489a9",
+    "mcp-rea-x64dbg-check-fast.log": "37f204aa8cc5ea11081d772f4b0d2188d6b0ce95eb214871999af9ebe2695ea2",
+    "mcp-rea-x64dbg-reproduction.json": "ca4f3de8b6c1354224e53898dcdb3f3db6d9b193b3057703bcbb5d858b604a62",
+    "mcp-rea-x64dbg-mutations.json": "b2feddce31ef08c479ec03717204952aab818ff7fff124991dfebc1869c442cf",
+    "mcp-rea-x64dbg-mutation-runner.py": "69b47b1f42675c3836420084d682fb05aa66331bd9a2531abc1cdb4612c11b21",
+    "mcp-rea-x64dbg-source-format.json": "d885f666c1029cec933a36ad81dcd342136b4dc12091cf2601800aad8c8fa7cb",
+    "mcp-rea-x64dbg-rea-tests.log": "8c037af452f415878408997956efc251e339dc30cc2b8d103be39e64b821f649",
+    "mcp-rea-x64dbg-build.log": "ee821767a37af32c6316006a61ded6e19723046c0e0516aa25bca82436f387c3",
+    "mcp-rea-x64dbg.md": "ee9b508ac8a58a0c6298c1a61f2ef448f7e92edcc86c8e63885ff36e5cc4f8a6",
+    "mcp-rea-x64dbg-mutation-tests.jsonl": "add3dfcf1e2c4bed85313fdab84c8345002905afb449ff0dcdfb72a6d7757c8c"
+  },
+  "documentation_sha256": {
+    "IMPLEMENTATION_PLAN.md": "84a43c3054ee47d658ba4efb8bb3eca1164aea2e9d8d424ae8fe68506e740a00",
+    "INTEGRATION_ARCHITECTURE.md": "2bcb6cd71a2a098e80621a4d7efa785caee395c20c34ba3d7c19ea7172be6e63",
+    "PROJECT_GUIDE.md": "42d55379a59a2513b2d47cba2e95452d4316d56bf5d56db3bf5ac4522f962d77",
+    "backend/docs/mcp-rea-x64dbg.md": "ee9b508ac8a58a0c6298c1a61f2ef448f7e92edcc86c8e63885ff36e5cc4f8a6",
+    "integrations/rea/README.md": "98d605b167e1a839aa2c045c31198052046096fe275b15dab6b1b1ab894641c6"
+  }
+}

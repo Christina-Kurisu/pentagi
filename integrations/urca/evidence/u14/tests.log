@@ -1,0 +1,12 @@
+test_codec_commitment_literal_normalization_bytes_and_digest (codec_test.CodecTest.test_codec_commitment_literal_normalization_bytes_and_digest) ... ok
+test_codec_commitment_requires_strict_original_json (codec_test.CodecTest.test_codec_commitment_requires_strict_original_json) ... ok
+test_codec_encode_value_literal_grammar (codec_test.CodecTest.test_codec_encode_value_literal_grammar) ... ok
+test_contracts_valid_closed_submissions (contracts_test.ContractsTest.test_contracts_valid_closed_submissions) ... ok
+test_registry_refuses_remote_resolution (contracts_test.ContractsTest.test_registry_refuses_remote_resolution) ... ok
+test_reference_evaluate_compares_bytes_when_hashes_collide (reference_test.ReferenceTest.test_reference_evaluate_compares_bytes_when_hashes_collide) ... ok
+test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.153s
+
+OK

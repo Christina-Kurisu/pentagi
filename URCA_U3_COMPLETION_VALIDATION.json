@@ -1,0 +1,1269 @@
+{
+  "milestone": "U3.8",
+  "status": "complete_for_private_gateway_domain_route",
+  "recorded_at_utc": "2026-12-10T15:40:34.975862+00:00",
+  "units_complete": [
+    "U3.1",
+    "U3.2",
+    "U3.3",
+    "U3.4",
+    "U3.5",
+    "U3.6",
+    "U3.7",
+    "U3.8"
+  ],
+  "predecessor": "URCA_U2_COMPLETION_VALIDATION.json",
+  "entry_plan": "integrations/urca/evidence/u3/plan-at-entry.md",
+  "entry_plan_sha256": "b64895f9393fe7d1cb27e4714960d9b4dec36c9c4bd2cee58ecd42e3c0009d90",
+  "report": "URCA_U3_COMPLETION.md",
+  "runbook": "integrations/urca/gateway/README.md",
+  "verifier": "integrations/urca/gateway/verify.py",
+  "gateway": {
+    "source_revision": "51882729b20d7b99d4197551457bce75c2ba89dc",
+    "source_checkout_clean_at_exit": true,
+    "binary_file": "integrations/urca/.local/u032/work/target/x86_64-unknown-linux-gnu/release/agentgateway",
+    "binary_sha256": "b11210c085a4e7a64b7231081d32152ee320c0f1286d3b54fa36c777c2ec9e32",
+    "version": {
+      "version": "urca-probe-51882729b20d",
+      "git_revision": "51882729b20d7b99d4197551457bce75c2ba89dc",
+      "rust_version": "1.100.0",
+      "build_profile": "release",
+      "build_target": "x86_64-unknown-linux-gnu",
+      "crypto_backend": "aws-lc-rs",
+      "crypto_fips": false
+    },
+    "reuse": "unchanged pinned executable, no gateway source fork"
+  },
+  "binary_identity": {
+    "urcaroute": {
+      "file": "integrations/urca/.local/u3/urcaroute",
+      "sha256": "38d1f979c5144743a127115eb7bf170166c389d7dff373fadefc3372043d9c55",
+      "bytes": 18490824
+    },
+    "gateway-probe": {
+      "file": "integrations/urca/.local/u3/gateway-probe",
+      "sha256": "b8ad3d57865019c7eb7868020e14152a6de108cd87bb7d2ae2066c40699a7b36",
+      "bytes": 12238651
+    }
+  },
+  "implementation": {
+    "module": "urca",
+    "go": "1.26.5",
+    "CGO_ENABLED": "1",
+    "native_sqlite": "3.46.1",
+    "dependency_changes": false,
+    "mcp_protocol": "2025-11-25",
+    "contract_profile": "urca-u2-first-representation-v1",
+    "new_source": [
+      "urca/internal/adapters/gateway/ingress.go",
+      "urca/cmd/urcaroute/main.go"
+    ],
+    "schema_evolution": "No frozen schema edits; explicit approved raw-schema/SDK-projection catalog restoration at the ingress adapter"
+  },
+  "acceptance": {
+    "route": {
+      "directory": "integrations/urca/evidence/u3/qualified-route",
+      "cases": 62,
+      "command": "python3 integrations/urca/gateway/run.py --output integrations/urca/evidence/u3/qualified-route",
+      "exit_code": 0,
+      "decoded_actual_evidence_bytes": 258,
+      "durable_operations_intents_evidence": 3,
+      "real_ingress_session_lifetime_seconds": 60,
+      "exact_public_jwks": "integrations/urca/evidence/u3/qualified-route/jwks-public.json"
+    },
+    "race": {
+      "file": "integrations/urca/evidence/u3/acceptance-race.jsonl",
+      "command": "URCA_U3_GATEWAY_BINARY=<pinned executable> CGO_ENABLED=1 go test -race -count=1 -timeout=90s -json ./... (urca/)",
+      "exit_code": 0,
+      "packages": 8,
+      "primary_tests": 27,
+      "actual_gateway_continuity_cases": 7,
+      "skipped_test_cases": 0
+    },
+    "mutations": {
+      "file": "integrations/urca/evidence/u3/final-mutations/results.json",
+      "command": "python3 integrations/urca/gateway/check_mutations.py --output integrations/urca/evidence/u3/final-mutations",
+      "detected": 16,
+      "bounded_disposable_source_copies": true,
+      "assertion_failure_required": true
+    },
+    "evidence_controls": "integrations/urca/evidence/u3/qualified-evidence-controls.json",
+    "evidence_controls_detected": 10,
+    "timezones": "integrations/urca/evidence/u3/timezones.json",
+    "vet": {
+      "file": "integrations/urca/evidence/u3/vet.log",
+      "command": "go vet ./... (urca/)",
+      "exit_code": 0
+    },
+    "source_witness": "integrations/urca/evidence/u3/acceptance-source-inputs.json",
+    "build_info": "integrations/urca/evidence/u3/urcaroute-build-info.txt",
+    "intermediate_run_policy": "Earlier failures and diagnostic runs are retained history; only designated acceptance-race, final-mutations and qualified-route establish this exit.",
+    "verifier_controls": "integrations/urca/evidence/u3/verifier-controls.json",
+    "saved_verification": "integrations/urca/evidence/u3/completion-verification.json"
+  },
+  "deployment": {
+    "network": "Owned Linux user/network namespace, only lo, no external interface/published host port",
+    "listeners": {
+      "ingress": "127.0.0.1:18740",
+      "gateway": "127.0.0.1:18742",
+      "domain": "127.0.0.1:18741"
+    },
+    "management": "Private 0600 Unix socket with SO_PEERCRED",
+    "trusted_boundary": "Dedicated service/operator UID and namespace co-residents",
+    "docker_used": false,
+    "docker_unavailable": true,
+    "state": "New private single-writer SQLite, removed after qualification",
+    "signing_key": "Synthetic operator-only key outside daemon state; removed",
+    "automatic_retries": 0,
+    "fallback_cache": false,
+    "gateway_timeout_ms": 10000,
+    "body_bound": 16384,
+    "header_bound": 8192,
+    "complete_response_bound": 65536,
+    "request_concurrency": 16,
+    "ingress_session_capacity": 256,
+    "sinks": "Access/body logs, request database, OTLP, admin/stat/readiness disabled; actual log/listener/file checks plus injected leak controls"
+  },
+  "continuity_scope": {
+    "counting": "Fixture observation-effect counters plus actual domain operation/intent/evidence rows; not real native debugger effects or all network requests",
+    "known": "Lost reply/client timeout/gateway interruption/reload/restart and domain restart return same stored operation under explicit reconnect",
+    "unknown": "Provider failure/deadline preserves unknown/quarantine; fresh keys refused",
+    "cancellation": "Pending zero effects; fenced cancellation request does not establish native stop",
+    "short_gateway_timeout": "Diagnostic 50ms test only; selected profile stays 10s"
+  },
+  "protected_application_files": 43,
+  "frozen_predecessor_artifacts_preserved": true,
+  "existing_labs_models_credentials_services_untouched": true,
+  "owned_processes_state_credentials_removed": true,
+  "deferred": [
+    "U4 actual external REA/native identity, temporal/effects/ownership and cleanup proofs",
+    "U5 host connectivity, delegated issuance, durable assistant turns and exact model/conversation destinations",
+    "U6 separately qualified real/native/internal extensions",
+    "U7 hardened packaging/resource limits, mounts, backups, remote TLS, adoption and broader operational qualification"
+  ],
+  "next": "U4 smaller milestone breakdown before external REA/native adapter implementation",
+  "input_sha256": {
+    "URCA_CONTRACT_BASELINE.json": "d4d131fef4865070f457fdfbb784378d71c10f695b7091bf398b409a4ccd33ee",
+    "URCA_IMPLEMENTATION_DECISIONS.md": "b9d933aa6f5307e5c7d2c3b62570e7f43b39b32fbc4f17ae424358fd9f182d7b",
+    "URCA_IMPLEMENTATION_DECISIONS_VALIDATION.json": "e6a334e73930298a3eabdd396bb34bd51bc942967b53c622852967f0c196371c",
+    "URCA_INITIAL_CONTRACT_DRAFT.md": "e6c4c520a0f9adea04c744a1f6820ad3da93ff3e89495fe8078a24dde7b92fc4",
+    "URCA_INITIAL_CONTRACT_EXAMPLES.json": "bc652c2324201d973a72a26cdde0918f8178672c9ffaf9cec08ef00e48458286",
+    "URCA_SOURCE_REUSE_INVENTORY.md": "6e3e427b52e4a66ac926a52bfcd9c416345c9812b7f8ba790d975095aad81f46",
+    "URCA_SOURCE_REUSE_INVENTORY_MANIFEST.json": "87dd647943f8c8c6ef56cb91fb103d384cb8af98bd0fd3ae3996b60476f78af5",
+    "URCA_U0_COMPLETION_VALIDATION.json": "b39aa57af9b9c9dd6d6a2f454d11e5a1336fcce981bc59bef552ef24ca128d27",
+    "URCA_U1_10_CONFORMANCE.md": "d1a26998bb54cecc4fb55967b8ee3a2a956725aa57f9877c9842c970f826fdbc",
+    "URCA_U1_1_VALIDATION.json": "5726f785c691dd842dd951f2c9d01f35d377a8da338326b6e7b104a554b56ad7",
+    "URCA_U1_1_VOCABULARY.md": "c8b9d7d583846ce9bc64b7d8050d9303bc75d39513edaf723849af14d77441e9",
+    "URCA_U1_2_CONTEXT.md": "2a0afeab66de2c04e22b4b400c355c4ef4933c231e5ebebef62101dd455ee657",
+    "URCA_U1_2_VALIDATION.json": "275e1492c9cd8d0da24b5c11c4dbe6918bb83f3212d2441ddc916491b24d2199",
+    "URCA_U1_3_AUTHORITY.md": "8c04783a7a53c8bcabffa49eaf881a0012b28772a8e1207569087b6f7e931e8a",
+    "URCA_U1_3_VALIDATION.json": "7c4f459a0681b25f4d41593ec539732927499a92d677e7fc0a8f96e195d3dbc7",
+    "URCA_U1_4_SUBMISSION.md": "53a7facc536b2ced86093e0fea91be4dfac9927dfd171e7ca8a11985f43a166a",
+    "URCA_U1_4_VALIDATION.json": "e785c325cab2df91ec6092bd0f7f8525d5998b08adf6f4a2c77d206d575650ec",
+    "URCA_U1_5_LIFECYCLE.md": "04eedeae50b884c8eadffdc80aa8002e44cccd8ddf30cf274ea42c49321ebaf2",
+    "URCA_U1_6_STATUS.md": "0ac2a88071c38770b04350ec00ebbb896bebda58ddd6fdc329b8e81037ec7764",
+    "URCA_U1_7_MODULES.md": "f7be884d6040cd8154387bc229e7039ea3d89d99cb3ab37634c256989d0cfd36",
+    "URCA_U1_8_EVIDENCE.md": "012c732eb59f54847a5c94603e23e7b5c0dcd2dd7860373d82c3bc46050a89b0",
+    "URCA_U1_9_BOUNDS.md": "ea753485062762c21b94eaf94e6d7d14c90d552da7b177ea59f4bcd9bfe5d1f5",
+    "URCA_U1_COMPLETION_VALIDATION.json": "86f9273742f79051f60e8ecf7b5a2e8475698c92440c489a3bf2519c02805f57",
+    "URCA_U2_COMPLETION.md": "569523c883d23444b9ece1615cf9ef551f87da865a48e05bb3a7ebdc280484b0",
+    "URCA_U2_COMPLETION_VALIDATION.json": "670a3709c7504a426d65ef152d2551e2445dd14b09f1c6210e8ec91643a4c2f6",
+    "integrations/urca/authorization/README.md": "364b554c6c110cdaa31f8c9636ff96b456c54e1df8c127490e7bcc8d66e9d561",
+    "integrations/urca/authorization/cases.py": "78198c3c79710586d456a56c0bef2323e33790c09c439722be9e725140d0beca",
+    "integrations/urca/authorization/check.py": "9b725fe203b94e4ee39c92e58e58deb91ad280a076dd485e5beb26ba5d66396b",
+    "integrations/urca/authorization/check_mutations.py": "fb45e46b6aaf9b3663dcc5aebefd38a73fcbdd66e9b2f9cb6285fbd1cf6bf03d",
+    "integrations/urca/authorization/contracts.py": "2a3e49e777accef21c8dc04830a3489eab43c64083de3ac3eabb3825f0e0dbb4",
+    "integrations/urca/authorization/contracts_test.py": "a116407aa44e1a181a27441ddb3c61490734bf564ae277f993454a79386def2e",
+    "integrations/urca/authorization/reference.py": "bfa6ed7c3d881aa34634b20c118d72ca33e68932853edf0048a05d9766983daa",
+    "integrations/urca/authorization/reference_test.py": "dc56ce52394f1f7ea46e4860554785e913b8261ae8c6c00103a484f3174a37b2",
+    "integrations/urca/authorization/verify.py": "997a2a6c5b34c1d5316435cc3a2625d4b4cbc9d0d2ba5f8e175c026ea52f10ef",
+    "integrations/urca/context/README.md": "efde1f4a39fb6532597a20be8f309dd32dd7de231b3c9929984c100d2197e016",
+    "integrations/urca/context/cases.py": "dd62e76279d4134cf26b59de869a81c534dc65a7c579b7236a54b67a633c1296",
+    "integrations/urca/context/check.py": "a9f086a7815f7837a1b4017eb2f98a71b3897c908893141233c2d72e8cbd484f",
+    "integrations/urca/context/check_mutations.py": "cd9e86c589b7ab418b6d539cb0779c34f1ae4826511ea67026c8fa8bcc5f9f1c",
+    "integrations/urca/context/check_packages.py": "8238fc12bd1d7ea357299905e16ec05788bc068838cfe63291aa4afb9de0e748",
+    "integrations/urca/context/contracts.py": "137f9d948e8f05db94a33567808642fd8b181d0472d7ffdf4da59b142e5b3062",
+    "integrations/urca/context/contracts_test.py": "e42882fd19f40c98725b87b76a0d80fb0fa477293fae4d000854130ad0327155",
+    "integrations/urca/context/reference.py": "b98ed6aea4052f6fff6e40989c4bd3f0e968cfe414a9208774fda40c6989da54",
+    "integrations/urca/context/reference_test.py": "2b1c692ce73ac269113e315adab9d2274674d145398afe3d3ed994495d0297c9",
+    "integrations/urca/context/verify.py": "7cef8ba093bb4b452ce562622200e2d5cd35d8bfe805dd394617bd49a662a642",
+    "integrations/urca/contracts/build.py": "6a8ce1c155853d17725d503d77cfd82a678b595fedcd5563b3a70ae36956e48a",
+    "integrations/urca/contracts/check_conformance.py": "86805f13e40c26a93201cccc8962604ef9a13273a88da3e14e14718be8c732d8",
+    "integrations/urca/contracts/check_mutations.py": "a9466e63b6b9868211210a2a72671075b64f761ecf15c740229abc8612f29ec1",
+    "integrations/urca/contracts/reference.py": "1ebf339f6daa1c92e0c32afec5c191066ffe5bf348762bf0a0e1b1461d7674b4",
+    "integrations/urca/contracts/reference_test.py": "3e7663bd35842c486f9abd6e473d86238bb8270b7160c54f5b753ec39278cab3",
+    "integrations/urca/evidence/u1-close/checks.json": "c22b0799e64ab71ed54a87d50f8dcb053809d7e0f542b37d47415f4c422801db",
+    "integrations/urca/evidence/u1-close/mutations/baseline.log": "a6707d4eff38012da33ddc34bc6dc076a3b17151cfc9aef223c8790cbe64c3da",
+    "integrations/urca/evidence/u1-close/mutations/delivery_axis.log": "b228b694f8cbc83cc932e6a3a9fe0c2b87c2fb0f45016f112d0f8e8186877b08",
+    "integrations/urca/evidence/u1-close/mutations/eof.log": "22d49756d45dbcaabded4af422dbde90e76b048b7279cb880fc257aafe83a64b",
+    "integrations/urca/evidence/u1-close/mutations/page_digest.log": "64b0d297623d29d11d148b9056306578a4fb533d0a783becdb2b14d22777c7fe",
+    "integrations/urca/evidence/u1-close/mutations/page_offset.log": "7176afadedbf76903425ef2b5381915a65418d98b778fa5b9ba78ccb06592913",
+    "integrations/urca/evidence/u1-close/mutations/pending_cancel.log": "6696446a3d460ce9b443550828d4f1a215ec47fe50f287e7f79e291dc20faab3",
+    "integrations/urca/evidence/u1-close/mutations/restart_fenced.log": "54adcb357a82b5e80b9c132d39b88ebb928dd714f046db3c840dc05f87503dbc",
+    "integrations/urca/evidence/u1-close/mutations/results.json": "d3c98cc526a31a6a00eb6c5a5b07a441acbb3f4e34f74a326f87c6b8191aeb58",
+    "integrations/urca/evidence/u1-close/mutations/retention_axis.log": "cef344917a0a0b456ab730fd5ab7657dcd48a2afd37513f098f68ec49d01c873",
+    "integrations/urca/evidence/u1-close/mutations/unsafe_fence.log": "62a472d144dd227a1599c8a0f7e79c2e3cab3cc4c53b5cc6437bbd3e3da57b84",
+    "integrations/urca/evidence/u1-close/schema-0.json": "2a94e8491e170469826df352f4a39a249b707ff3b47e110070eb16a0cf148db4",
+    "integrations/urca/evidence/u1-close/schema-1.json": "6cea7f7ae635bcf6679a176c9d84328abc2474819b8856197d2486fcc2978010",
+    "integrations/urca/evidence/u1-close/schema-10.json": "57d13134073d82f8c07f86c0c729a73c4cdce7ee168c2550531eee05b1fe5101",
+    "integrations/urca/evidence/u1-close/schema-11.json": "1de406bd4d3d7b83df4b2f75e83ab703a092e2c5850f151efacc52df4e867a43",
+    "integrations/urca/evidence/u1-close/schema-12.json": "9ebcfb23d80962455f1c7e86e0d4bd9d9abf48a9eb57f4d22d79db58597b1e19",
+    "integrations/urca/evidence/u1-close/schema-13.json": "7ecd9aaa4d2420dbf33a86d4fbe61e4b023fb401ef562e9eaac06166a8635d14",
+    "integrations/urca/evidence/u1-close/schema-14.json": "2dbd2abc31419e5b33fc0100f3766f7cc04a8ccc76d8b93c0d5d13bb685095de",
+    "integrations/urca/evidence/u1-close/schema-15.json": "d969fef79057ef0572eb2d8c03af5a411cb55ce7f7a9b607e414816be035f779",
+    "integrations/urca/evidence/u1-close/schema-16.json": "d4271206581acf59a15a2dbd3e8b317b487a40e23ab7ab2b9e31893f0a4ce94d",
+    "integrations/urca/evidence/u1-close/schema-17.json": "60b0149e91f2d8a3567be94bc3b28f718d4675c29da48deec743d2bd538d87fa",
+    "integrations/urca/evidence/u1-close/schema-18.json": "df9667e70b86393694c0b03bc8a21a7b8ae1d27fbd5384e3fd55d20ce18d0092",
+    "integrations/urca/evidence/u1-close/schema-19.json": "6d94e05e97a72314ec8a831e02f9d01e48739e78cf3b653a9ce445384da744ca",
+    "integrations/urca/evidence/u1-close/schema-2.json": "aba90392825ae408dc7a0a5a93f64fc5ea31bd2ea4d7839099ce95f01010bcb2",
+    "integrations/urca/evidence/u1-close/schema-20.json": "85fb348ea4732f14d329733f9d3f8c29d981aaa746c93f54428d272080c4f0da",
+    "integrations/urca/evidence/u1-close/schema-21.json": "94ebe7fc6176970106f567fe7704517cefe7c6308419c8493245566b134b3f22",
+    "integrations/urca/evidence/u1-close/schema-22.json": "63d5ffbfc28991e05ab3cea350873d89ff99d2becab230c6865896ac488dbcb2",
+    "integrations/urca/evidence/u1-close/schema-23.json": "fbd2dc8269a8fe3508c4c97261ebbc5087b634477d93af0979e36fe6781d986a",
+    "integrations/urca/evidence/u1-close/schema-24.json": "d0afac5c9cd6690aa39889101587ac28152a5eac78d91431ff57394281d8c83a",
+    "integrations/urca/evidence/u1-close/schema-25.json": "d20f5999af0db04bb200687c3b63235b8b9281d9f812c0af8022a239e14c1198",
+    "integrations/urca/evidence/u1-close/schema-26.json": "26db4731ce75ad4fd4d961a2accbec0d89cfe70506c85b49bdac1788671805d4",
+    "integrations/urca/evidence/u1-close/schema-27.json": "bbb858468c55e77998bf276a30a73ba05aad49ba39e017370423884bbfad2ab8",
+    "integrations/urca/evidence/u1-close/schema-28.json": "94ed93e3c5b0a829876a72382319d2ab69f3297512e46e199c9cebce8a6c66f2",
+    "integrations/urca/evidence/u1-close/schema-3.json": "efeae9732204b813a0b0fe213e535bc18f613af5afbcc887a66ca82d8a9ebdae",
+    "integrations/urca/evidence/u1-close/schema-4.json": "27355c72fcfe53854ccf84aff8be2ebf529d5b94f04113bd424c4aa16f2437e7",
+    "integrations/urca/evidence/u1-close/schema-5.json": "3ed0917ddc8309e622fdce205c59769ba37c53636bfb0dbcbfd4997d759059ff",
+    "integrations/urca/evidence/u1-close/schema-6.json": "38331a7bd451cc3d6b1b1f7c615ebb0029adc6d005800984adb03a4c7f4b00d6",
+    "integrations/urca/evidence/u1-close/schema-7.json": "d1efc8772ae3b085b14f1c21e4ae06949eeefa86ad05011c3472100c6ed920ff",
+    "integrations/urca/evidence/u1-close/schema-8.json": "aa0373cfc26ddaebad1798106e196ad31eb835a200f9535e108a332c8f8d8d78",
+    "integrations/urca/evidence/u1-close/schema-9.json": "e789edbcc58a7df6d4c4e8c5a6e9c63906fc41e8178d7384d7c52600fc9174f6",
+    "integrations/urca/evidence/u1-close/tests.log": "2c43de695b1c164975cabffcaa09d6ab4d9eb340e11faab8c3f50cdd73dd73b0",
+    "integrations/urca/evidence/u1-close/u11-entry-verification.json": "d17e1a6f9d16d6db03d5804d2f9671c69b1b960d887f3aaa480782b69dabc56e",
+    "integrations/urca/evidence/u1-close/u12-entry-verification.json": "e5ec5f5d83b1cc7873fad65357f6c0a3252fadc9b89eaeae523a133c981922c4",
+    "integrations/urca/evidence/u1-close/u13-entry-verification.json": "827d12617e82a8ee651f133ab418b4f0eb22fb38bc6857c0f0d3e78b41cf3eed",
+    "integrations/urca/evidence/u1-close/u14-entry-verification.json": "c8ef5af14d99c1f979503820a8b5504b63f63f0b9c6b31b354fea939ab81b51e",
+    "integrations/urca/evidence/u12/checks.json": "c2e63d193852586e10ebf6f10ae590e908b0f672d675205978340e7349ac30c7",
+    "integrations/urca/evidence/u12/context-sdk-bundle.json": "2f0020f2ad2bf3a34dbd2a80e32ae417b7ab7c70fc4041b98cac36942ba91e69",
+    "integrations/urca/evidence/u12/mutations-baseline.log": "04c5707cb97381638d9fd2b7b246ffbefae1e5f3bcf1b3b69947e4e60f1ec893",
+    "integrations/urca/evidence/u12/mutations-binding_revision.log": "0f6a7d16100242f0a6761099ca6baca90ae021c7546279683e652b5b166d1649",
+    "integrations/urca/evidence/u12/mutations-binding_scope.log": "c5096b0b94505851d33844dd7ebfa28a4f7bc59a2889979c71b0e7403d91332b",
+    "integrations/urca/evidence/u12/mutations-context_revision.log": "9021222c4e9426670ba102a104fc4c9a2563823d275ed6d7e7641f6f13ca1edb",
+    "integrations/urca/evidence/u12/mutations-correspondence_currentness.log": "c2cbf0a7c53e5b927361c377906b5c7c716657aba989607637cd1dcbb4957c25",
+    "integrations/urca/evidence/u12/mutations-current_access.log": "438c7d69a29d582225298a342d4026b7ad0393b489d164afd9cf0a24915c7236",
+    "integrations/urca/evidence/u12/mutations-descriptor_dependencies.log": "fd1e272b8c8e2d8e562f32ae4f14d2a0c8d6c5daddb8809948c5370f0b4399ca",
+    "integrations/urca/evidence/u12/mutations-historical_assertion.log": "e9693d0239f22a2615fcfdfc66a4805fcf69844bd62468af5dad2625e072babd",
+    "integrations/urca/evidence/u12/mutations-historical_live_lookup.log": "4f6e71bf5bf33b889846d23ec21463cbf11c1a29af27305af8cc3f1df5c262da",
+    "integrations/urca/evidence/u12/mutations-historical_required_project.log": "cc1e905b8c7479e606faa52eae480375c1dea1abcd95b5fdabc954f36c928892",
+    "integrations/urca/evidence/u12/mutations-historical_scope.log": "4abe4d08130a0dccf96e9861ade18ddca6779bd4707812879f424793b7de7774",
+    "integrations/urca/evidence/u12/mutations-known_artifact_mismatch.log": "f5156ad4db331fdc1b3b1f6d9d13efb13d826cf91778152ba37ebd9355fc45cc",
+    "integrations/urca/evidence/u12/mutations-library_root.log": "c0bcd3961d7bd843299729b2fa061c7632b95b6fdaeb3810fce767469ef8de65",
+    "integrations/urca/evidence/u12/mutations-live_unknown_control.log": "3f620e00e35c065465b8761eb99b005cdc1ca5bf7b2679b88daace6a2610a92d",
+    "integrations/urca/evidence/u12/mutations-native_attestation.log": "39d770ebfe41c7001e5a262389ed0c3b78da82938e0754e8238fdc6a01de326d",
+    "integrations/urca/evidence/u12/mutations-native_coordination_claim.log": "238254f09d556e0de353e714022fff3fa526a3be01a311e6e8dd4b6a0da419f8",
+    "integrations/urca/evidence/u12/mutations-native_currentness.log": "8ba5f5211db690a2afab5d4a581f03bddb63cefd39dc9d482dbcd5b54b8c88c1",
+    "integrations/urca/evidence/u12/mutations-native_exclusivity.log": "2f3bf17946b28f4278f245d6673db9042fa562ae3d16fc9bbe161f0f77a6bde7",
+    "integrations/urca/evidence/u12/mutations-ownership_mutation.log": "89dd93da89808ecc43ed6cac05eb66e9313c489825bd7bc808dcf2b404c64843",
+    "integrations/urca/evidence/u12/mutations-partition_basis.log": "9ab0ae0e49b0cf4a5964300963ff5b21f0747b185e7832d3dea85bc6312fb5d4",
+    "integrations/urca/evidence/u12/mutations-registry_shape.log": "b927f2c1f2e98dfaeeb6340b2094ca9ccae1de42653be9447ec5ee672a1369bd",
+    "integrations/urca/evidence/u12/mutations-resource_busy.log": "12e700871a0c48a4a71da07f2d57bded8905c4011385442ec7b4276ade3362fa",
+    "integrations/urca/evidence/u12/mutations-resource_quarantine.log": "1fcb4204e4b34a5a52d3061b678b68367fd571dfea5ededadfb98d0b188694a2",
+    "integrations/urca/evidence/u12/mutations-revision_vocabulary.log": "df3b7dc7411e3b170ca059af3b1d91fb935211347769a18cf97acc717a6bac32",
+    "integrations/urca/evidence/u12/mutations-unknown_partition.log": "db525440e7f3b268cf7095632271ed20cc14d6ce0d6f00f5534e649a006511b4",
+    "integrations/urca/evidence/u12/mutations-unverified_permission.log": "e1c4ebae0a6929a4da7d2daf4ece276cb23d0fd390e02cf951a401a51521c955",
+    "integrations/urca/evidence/u12/mutations-verified_nullable_generation.log": "50d00183553858d003453a0d52e97a58454bc47133347ee7fb232638e563c20a",
+    "integrations/urca/evidence/u12/mutations.json": "1d2a27343b1621668d041feeb8d70f2d4c736cc3d7a47bd3193e849304b4341d",
+    "integrations/urca/evidence/u12/package-controls-common_import_drift.log": "583d1d8eda55c5ce1c39dcfaef5f78873988ee05773f0791129d9e83316c401a",
+    "integrations/urca/evidence/u12/package-controls-common_profile_weakening.log": "e4a3ca03bd9143fcfff3eb0f853196c04deb89d87bd8e6a589f7f77334ae3ea8",
+    "integrations/urca/evidence/u12/package-controls-context_reference_cycle.log": "fa39890bb3beb5ca96ffafcf6883d25d4d9b7b3a71a88ed1fc86e036f3a62254",
+    "integrations/urca/evidence/u12/package-controls-context_whitespace.log": "0f68220dfaebec09d146e58208b730c87ac79cf2fa9da5d9eac0111926f38153",
+    "integrations/urca/evidence/u12/package-controls-duplicate_schema_identity.log": "6c64067a3b263919041e9d207ecf5b16eae4dd5e4b2087eb11500f5249086969",
+    "integrations/urca/evidence/u12/package-controls-remote_context_reference.log": "8491a2358714f83db95fb1a8040ffb31edcebbdb75fa0c3649026ca0ecc04c05",
+    "integrations/urca/evidence/u12/package-controls.json": "d5289abab66eb0399356a78c40c79828190019bb5422d9af122ca202f11abdcb",
+    "integrations/urca/evidence/u12/proof-inputs.json": "41c0fc6dc04db168e89d684cded91a4ef32e1ad7edf69c2d3d1cb71f0a33b884",
+    "integrations/urca/evidence/u12/protected-inputs.json": "8ab8495e43b0c24b8397c422ce031db3fd8232d901fa56f27cbcd5de0fee0862",
+    "integrations/urca/evidence/u12/tests.log": "e52eb051fde8d259b64caf4263be3fd85ca446aaeb5a928315c6e3e6904a58d5",
+    "integrations/urca/evidence/u12/u11-verification.json": "d17e1a6f9d16d6db03d5804d2f9671c69b1b960d887f3aaa480782b69dabc56e",
+    "integrations/urca/evidence/u13/authority-sdk-bundle.json": "b5443f7ecea3f043e767d31a1883190767b9ec26aeafd6ed8d97064191df0765",
+    "integrations/urca/evidence/u13/checks.json": "2346bc73f3437f7042398508e3712a093eeb6164335cb84829c96ed9d69632f8",
+    "integrations/urca/evidence/u13/mutations-actual_effects.log": "7f23966a9f8721ac7e343b3c0774a6d945b5568f597cfc8fd5c5f975f332c873",
+    "integrations/urca/evidence/u13/mutations-attenuation.log": "4814ff61e7e9d158119dda48e77886d70521c81b826826e83791bb296d2ec179",
+    "integrations/urca/evidence/u13/mutations-baseline.log": "716b4437091e9ad3fef6cf8e9a69166230a2d2b1b423180f39dc6aece75f38d8",
+    "integrations/urca/evidence/u13/mutations-cancel_right_required.log": "a12e16a500ecf72cce2348e045f0ed1aa58f430815bd3858bc7d50a935280afd",
+    "integrations/urca/evidence/u13/mutations-catalog.log": "166337982a9622789d24d3c551fd7f56f45a999caa76628c223ed5205862a395",
+    "integrations/urca/evidence/u13/mutations-clock.log": "74f0ed04b624f87aa6221070dd5fdf4cb0233ed96f0d482f429d7f3fa0cdd099",
+    "integrations/urca/evidence/u13/mutations-compact_encoding.log": "1fd7fd1f40fd7bce58e1122cfa9779ed098e844a678ad52d169a96dc593c0dbd",
+    "integrations/urca/evidence/u13/mutations-grant_currentness.log": "821c08e98776c473d85dced6094a0c2df8028d113f2a3aaa129dbfbcaa1716ec",
+    "integrations/urca/evidence/u13/mutations-issuer_audience.log": "1f9945f2222ab405ea51bfcde0fb3273be3d0636564a110c7e664b7c0185aa68",
+    "integrations/urca/evidence/u13/mutations-jti_revocation.log": "0020763cf239269810bd5065d625ddac126f59ca2b7a91ed6b0819e3a9be544e",
+    "integrations/urca/evidence/u13/mutations-key_material_validation.log": "774ea7e30d0ed1808a64b49354d641d41c6872c69f952fcdda3606e0377a8df2",
+    "integrations/urca/evidence/u13/mutations-key_revocation.log": "ca6583b48807c8967964f481c243081996b8c500069bcd71a14f3d6a20cb7d24",
+    "integrations/urca/evidence/u13/mutations-key_scope.log": "ef965cbaa0c12d1aa13760bbfa078b995bc7d6349e70e1ff4ef48c243e336845",
+    "integrations/urca/evidence/u13/mutations-key_shape.log": "3e0c40494ae12c3408421e11d020810f3ca69e266283a21d552bc4ac651b4fd9",
+    "integrations/urca/evidence/u13/mutations-library_root.log": "488313dfea76ddc048941e3f259f13f4ddc3169911fa9627ea96edd9b225815f",
+    "integrations/urca/evidence/u13/mutations-lifetime.log": "5aba8f3073a4a02b0288a11f97ad023f155aeafc8ad46d076d472a147bba5ae9",
+    "integrations/urca/evidence/u13/mutations-live_scope.log": "7141c1f75c77f34af2bc7ae9cc2280c649bcf2da6cf3db522872b56b664cfa50",
+    "integrations/urca/evidence/u13/mutations-management_bytes.log": "9a45c46435879b973a298f21d91c6c5703438f68d3a8d04620fa7da3fe597036",
+    "integrations/urca/evidence/u13/mutations-management_cas.log": "59eb36e93d474cd53e609b9dcfd47d792cc12f2dbabf5444fce2c53890fff2bb",
+    "integrations/urca/evidence/u13/mutations-management_headers.log": "102675cb3b39a5a5daaa7aa1c4201370fea11225eb7038db0dce7bbf78eee94f",
+    "integrations/urca/evidence/u13/mutations-management_route.log": "791ee8de621106a77301fa7814253c719cc5509e0d551874dfef1405dcc744f3",
+    "integrations/urca/evidence/u13/mutations-management_shape.log": "d8c55a94dd0befebcf870a1f0af140c1ea49a78b504a8e76b7e5a626f20bc49c",
+    "integrations/urca/evidence/u13/mutations-management_transition.log": "53e470fc2d82c29a60351c4f8f55ac95eb666d0a882b1d1d0e0ac44099635a2f",
+    "integrations/urca/evidence/u13/mutations-management_unknown_control.log": "19cc99a16684ba4ae51e121a891d0c9e7186fa8c0c87f3654e6e49536e05190a",
+    "integrations/urca/evidence/u13/mutations-principal_currentness.log": "d6fc43c5d159baf1057c838e472c79366c7401662770d6f7cc5c16f3ee1588f4",
+    "integrations/urca/evidence/u13/mutations-principal_scope.log": "06bfa3aae40410362a6e13e5b08cde3b961d6b4064a98391526c403f9fecc770",
+    "integrations/urca/evidence/u13/mutations-private_jwk.log": "98b2c353ccbf4d44a2df1ec35d9f18ea477a4c2c3a831d204423c2447f36704f",
+    "integrations/urca/evidence/u13/mutations-project.log": "8f5052417857dad44348f21b748ab5e915ae6534a322126d7270f0b6d5751306",
+    "integrations/urca/evidence/u13/mutations-qualification.log": "94698b7a6b32ff7cb3e8a9cdd3c7c1937cc1a18ad5a920498d04c31b9e11a6b8",
+    "integrations/urca/evidence/u13/mutations-reconciliation_is_review_only.log": "b2b5f8674423952747e89c64647b31e286f5863b13ddfe990eb054719e56c712",
+    "integrations/urca/evidence/u13/mutations-record_owner.log": "c853aca9b9f1dba1d97328752b4756b6f2ee4367466d165fcaf7d1c53dc2a282",
+    "integrations/urca/evidence/u13/mutations-record_pin.log": "f4e85a7eef7c3f1559754321c1883b78689c323a7d0f8132bda0c9a9c4e35242",
+    "integrations/urca/evidence/u13/mutations-record_pin_attenuation.log": "337e901d0879e3972487aebf2417da8460297511689c8f97f87bb1ec5d123e19",
+    "integrations/urca/evidence/u13/mutations-record_project.log": "8bdca80ebac4dda94044ef433df92f0d392eae18cd3571fc820d3f6513366d86",
+    "integrations/urca/evidence/u13/mutations-record_scope_attenuation.log": "300b7190fa24a86929a1d78e6348485015ee760bf67c975c1ad17ea54f67e52a",
+    "integrations/urca/evidence/u13/mutations-registry_shape.log": "ae4b3e67f23d3a91daf177d11e169422b75739876d2d59d0dda916d2b4712ac9",
+    "integrations/urca/evidence/u13/mutations-retained_effect.log": "5f2717e372cd608e6410482d4c59cf814b2a7baceddfe7491c7aa25ab41beb28",
+    "integrations/urca/evidence/u13/mutations-signature.log": "d249005775cde1575212db8b2ac77b8756e99c6be4efab975405f315de91a41e",
+    "integrations/urca/evidence/u13/mutations-sink_scope.log": "51a73fef9fc916f922cd1448d17576b8b02f3bf858e74e253892e3265340038b",
+    "integrations/urca/evidence/u13/mutations-sink_shape.log": "66418fd1cc782898be6683b7683729522c977ab9df773e86759fee1cdfe33ab8",
+    "integrations/urca/evidence/u13/mutations-state_preservation.log": "6d5413bae4301e926482597e23de6ce7fdb86280c5600e0d80214a3c79cc2033",
+    "integrations/urca/evidence/u13/mutations-token_currentness.log": "8efc8877af2f9da1644ea6c8fcf8c0a035bc4e3c75ee40b21d730bcfa13b4c92",
+    "integrations/urca/evidence/u13/mutations-token_shape.log": "cdce0de97a08310e3ba7261c734bd6488e787bacdd0337e958131b1a8e528906",
+    "integrations/urca/evidence/u13/mutations-tool_right.log": "8b61e59ab4fb2eedce521c36ea83625653858d5f5501a7f07642f272f6dfcf1d",
+    "integrations/urca/evidence/u13/mutations-unix_peer.log": "cb83cd6143e147ee90ea8ad64dd78f6124294188213e9e8de9dbae0c29bf5c75",
+    "integrations/urca/evidence/u13/mutations-unknown_claim.log": "eb60a9098d8b667dee15a2929af80ae416da0255b8fff907f7ad944587f5985e",
+    "integrations/urca/evidence/u13/mutations-unknown_key_url.log": "18bca1d377de7ef368dc09ff53d9480b23b45844ad29f0d31ddc9ce2640005a4",
+    "integrations/urca/evidence/u13/mutations.json": "2195bd8e5376d502b6aa780cb28778bba628ce49bf9357507889328720263b3d",
+    "integrations/urca/evidence/u13/package-controls-authority_whitespace.log": "ce07c7ff626199483576987261eebf3a2f42d2609c37c07e454fae8d07e6ec57",
+    "integrations/urca/evidence/u13/package-controls-common_import.log": "20d2df4770009dc47b744ece3d6604e932c1f2bda6c7764af35958c2c0fe863e",
+    "integrations/urca/evidence/u13/package-controls-context_import.log": "7f27cb9fdea0e3dfd0637f7a64a9973f9502d21adc11903147d2e45e616dde30",
+    "integrations/urca/evidence/u13/package-controls-context_payload.log": "eb398d470b24a65aee43732ebc14c9a6e2cb7645a3d8b9b64b4eff431d6ebb53",
+    "integrations/urca/evidence/u13/package-controls-duplicate_identity.log": "84b71428a90c2ce6d14cc918cb9dc9db4da1413fbc5dc6035d9d8dbb612ea01e",
+    "integrations/urca/evidence/u13/package-controls-management_whitespace.log": "9ce093c67fe0dbef1bbb33542fcae040e6dfe2d300fc08437e61ec19cd5fde7a",
+    "integrations/urca/evidence/u13/package-controls-reference_cycle.log": "ceb24058bf99b4af6be64e390b1d95c181bbb4db284b0359b54bf937a8ce7b63",
+    "integrations/urca/evidence/u13/package-controls-remote_reference.log": "7e9a3d2cf7168f10b372decbdf6f21a5110eb922473dd09c295cccb41c5939ef",
+    "integrations/urca/evidence/u13/package-controls.json": "91052217e23ee9c7f4f47f2d2dc5b02c13d810fccbff6e4ae081a85320e05901",
+    "integrations/urca/evidence/u13/proof-inputs.json": "a59065abd323c95cee44fa7617e6d0bfaf7ad0f4a5c8a10364fe1862aca8bf55",
+    "integrations/urca/evidence/u13/protected-inputs.json": "8ab8495e43b0c24b8397c422ce031db3fd8232d901fa56f27cbcd5de0fee0862",
+    "integrations/urca/evidence/u13/tests.log": "90de4c2de431a97398da24136f34e631a9c7eef42c997a613a1b6392e3e51fc6",
+    "integrations/urca/evidence/u13/u11-verification.json": "d17e1a6f9d16d6db03d5804d2f9671c69b1b960d887f3aaa480782b69dabc56e",
+    "integrations/urca/evidence/u13/u12-verification.json": "e5ec5f5d83b1cc7873fad65357f6c0a3252fadc9b89eaeae523a133c981922c4",
+    "integrations/urca/evidence/u14/checks.json": "d4ea943b775ba8313fa2f8cd9b7fb256b7b5e8662928dc0762a2e43801ce5abf",
+    "integrations/urca/evidence/u14/mutations-approved_capability.log": "e6079fcaabc10745892d0a81ca5384469e9ef327a56dc853dd4ffa9d7cbc4403",
+    "integrations/urca/evidence/u14/mutations-baseline.log": "523af87af7be36e8a99780f4773beddb4b4f00fbc7bb4beb67f2051a8ca61aa7",
+    "integrations/urca/evidence/u14/mutations-bool_tag.log": "e51ac456530009feac350bcb103b783ff05cb36f2ad35ef578b7fdca07cecebb",
+    "integrations/urca/evidence/u14/mutations-bounds_maximum.log": "e82da262658d9f50c6e69e11f33562236294beaf1209be210d79516aba258b77",
+    "integrations/urca/evidence/u14/mutations-capacity.log": "1e539374696801b241976e64754534e392acb9e4a226fc41d97f122472cff25b",
+    "integrations/urca/evidence/u14/mutations-current_read.log": "eaef7791cea44ae80ecc7467814f2e7516daa3cc86640dde646b39ad3993c974",
+    "integrations/urca/evidence/u14/mutations-delivery_control.log": "ac994fd94612efb8a466b2350fe62571007455cc238ae5f9060018ecb9811fdd",
+    "integrations/urca/evidence/u14/mutations-delivery_in_intent.log": "c13aa5ef4137a805c2585b9ce78c892e97b0489f845dc97d43ab8ae05a25440e",
+    "integrations/urca/evidence/u14/mutations-domain_separator.log": "57b19c29996d11a085d899d06ab2caa2d61ce6de0638611c533ecb8694fffab3",
+    "integrations/urca/evidence/u14/mutations-exact_bytes.log": "8ee9cb733eff6ff4d57dea6d6dec53692093631f68fc959351b442a63ad300a8",
+    "integrations/urca/evidence/u14/mutations-inline_default.log": "83d91c853c78a6c8bc58e04710a9aed33bee14bfb2f88730f0d50332ebcfd07f",
+    "integrations/urca/evidence/u14/mutations-integer_frame.log": "0f309da4e6407f24b034c4422de54ebec51d042d68bed0a80d47e0f7fb6c51a5",
+    "integrations/urca/evidence/u14/mutations-integer_range.log": "6f89b5e2c35f0e907dfa3823b8d8c639cf172ad10ab711ead5a3cb3dc3415aa6",
+    "integrations/urca/evidence/u14/mutations-issuer_namespace.log": "547f4e751a3d97da3adc4e38480a189a46e6b902aa7f714c1acacd2be33046d8",
+    "integrations/urca/evidence/u14/mutations-key_in_intent.log": "87f9a5aa44250c82f7898e60239268378a934d0ae2b2b29c522f8cb173012cea",
+    "integrations/urca/evidence/u14/mutations-key_namespace.log": "1ef744d78ca86df450fd19dd9151a216a685ddc2fe4c2cd3114321f705f894ba",
+    "integrations/urca/evidence/u14/mutations-library_root.log": "e584d7d9927804941539b0a335a1158d981dc96c9e0446ddd48948f395355ce1",
+    "integrations/urca/evidence/u14/mutations-lookup_before_capacity.log": "d0e3529950984a8001735573e2ed539f62f54a7a9229e471c332097d019988cb",
+    "integrations/urca/evidence/u14/mutations-lookup_before_live.log": "e0e8549fb7ba653ccfa3de4fbd3416d153289fab7cedb99f0c53c6d9f0e1f3d0",
+    "integrations/urca/evidence/u14/mutations-modules_default.log": "416fd5851421057f8379f405e0a6b115f8503433a6dc1430de9ad02861240dda",
+    "integrations/urca/evidence/u14/mutations-modules_maximum.log": "0ede8d49f3e878097aca954e7db118e66c8a6468e59820926fb39bec33b5a924",
+    "integrations/urca/evidence/u14/mutations-new_authority.log": "a22d4d16da41d5b801c68048b371056bc4f3bc2674f25cbeab8f744589b24c0c",
+    "integrations/urca/evidence/u14/mutations-null_tag.log": "149e3e01a42705eff4d2c21c96ac9d291dde68fa597a1875bd02a1505e9c16aa",
+    "integrations/urca/evidence/u14/mutations-object_count.log": "640b1da70cd3402f58f0c007c44af1e739bca891e8a39b2dc4ce40efb4a56d10",
+    "integrations/urca/evidence/u14/mutations-object_order.log": "f7814ed85372f5a65facab4083c7461e406b527018fc8507f599ce8c5e1afb09",
+    "integrations/urca/evidence/u14/mutations-origin_subject.log": "9187e14f22265b8c59f1b3d753dc3b8db310c585d8bf2311bf0777b9a70d3898",
+    "integrations/urca/evidence/u14/mutations-origin_valid.log": "0168c65a8fe27ce6bf37929a8afe554b82d8a3c658bd4bdee88d66bad31139e0",
+    "integrations/urca/evidence/u14/mutations-project_access.log": "b9d10d4e105c7dea2f64509b9f39ca08c9e5df0f48718c77d8e0abc515b84bea",
+    "integrations/urca/evidence/u14/mutations-project_namespace.log": "1b621d9fa3ed1dc3f4af9079a164520b489ee9c47c95e46c01ba5f4b151f881c",
+    "integrations/urca/evidence/u14/mutations-request_codec.log": "5bee1122f7011ebaac520205df5dc915bd50e05e8b705f9201185424767cd4ea",
+    "integrations/urca/evidence/u14/mutations-request_contract.log": "6a44a73d065f82c7b18bce028737346aaccf9fc433fe82185defb26f6a74e6f1",
+    "integrations/urca/evidence/u14/mutations-required_key.log": "28cc742ab66df07f17316620d1f7d643a0a452d2676aad180698f848336c5a21",
+    "integrations/urca/evidence/u14/mutations-state_preservation.log": "580436db297fbcbed1a95d272f7c3b6c188878fdb6619e237b2f65c026bf4719",
+    "integrations/urca/evidence/u14/mutations-stored_codec.log": "1d2db73da454cb9786169fb6ffaf68a9c6e1903a4fb35d870bb8d24c8b2d3b7f",
+    "integrations/urca/evidence/u14/mutations-stored_contract.log": "926e36fc66cc63802cacc1116de525d9cdd95db4f44b746e0b9751256f355020",
+    "integrations/urca/evidence/u14/mutations-stored_digest.log": "a45770fdeb125f6265b7882a462c17f58565d2d2198bc58285f27479c7b9952e",
+    "integrations/urca/evidence/u14/mutations-strict_codec_json.log": "e379eb6ef105fdc29b8ebb39675c2dd92c01efe3b2ce802bd6742654ea0d15dd",
+    "integrations/urca/evidence/u14/mutations-subject_namespace.log": "5c2839cd61c8fb22a3fd6f711a4384904c5a37f291d6c9a55cda0bace80d58a1",
+    "integrations/urca/evidence/u14/mutations-timeout_default.log": "41cb083ef13b2d63cc6cfa6441af896462cc9a2138335c06e375d3fe1edbc284",
+    "integrations/urca/evidence/u14/mutations-unique_index.log": "d534c7d37dec2897bbd635bf44fb70300e1ff5d4fc7055032502b130d7e933ec",
+    "integrations/urca/evidence/u14/mutations-unknown_submission_control.log": "3979c336ca556a1d2a0dbac1e8458e2bea4979999230ba4833f6bf313d31ec05",
+    "integrations/urca/evidence/u14/mutations-utf8_length.log": "0d2e91a68f5b81456ba4cf4717cdda81a368c174ea81346c5ba202c7417f50ca",
+    "integrations/urca/evidence/u14/mutations.json": "168f2af42239a7b578d61b14b6fe6ad1234dd0e20981b4d6af788a84ca068311",
+    "integrations/urca/evidence/u14/package-controls-authority_import.log": "c68b1f59ad12720444cc2054ee36eccce04e13b7940cf0b004086eec5358fd55",
+    "integrations/urca/evidence/u14/package-controls-authority_payload.log": "0e94a83a2d6ae0ef62a64a7428a55b6438dcde74e6d90cc67943019fd31765fc",
+    "integrations/urca/evidence/u14/package-controls-common_import.log": "3fddd2c702f83722559ee57a12afe942d1ed82c7ace4db0cb9bb5c4a16c8da5a",
+    "integrations/urca/evidence/u14/package-controls-context_import.log": "b341fa4b7d0c991b58dcd53c13a5873110e15c726e7e98de5c0eb8a36cab7b2b",
+    "integrations/urca/evidence/u14/package-controls-duplicate_identity.log": "2bf88ea169d71520d47e38b715f695c1df15067ab2dc60a5af9f1a3154c9072e",
+    "integrations/urca/evidence/u14/package-controls-reference_cycle.log": "87af6d4b0a65b93f2ebe10d700695c3f7bb8dd84923efd23204b897ec09295ba",
+    "integrations/urca/evidence/u14/package-controls-remote_reference.log": "375d222e8ad2bac7ebddaa290a71a1a1a43576fa18f7d8616858c84fbcf4d2d3",
+    "integrations/urca/evidence/u14/package-controls-schema_whitespace.log": "f89ff2f94dd1c78be3b796cf4d843d71bc215c924c67b06727b9bf320477de7f",
+    "integrations/urca/evidence/u14/package-controls-vector_whitespace.log": "d0f6fcd6932e98314820d4f793dfc8e6de84728091b2a72cebb892c65bbf786e",
+    "integrations/urca/evidence/u14/package-controls.json": "5318afa0492f8b5399edfefd577f9a60c84c13bd55083216ebf377abbff186c9",
+    "integrations/urca/evidence/u14/proof-inputs.json": "407e848e1daad8856ba7e2a94f241d2696e499d35b714267070924bbe1df4368",
+    "integrations/urca/evidence/u14/protected-inputs.json": "8ab8495e43b0c24b8397c422ce031db3fd8232d901fa56f27cbcd5de0fee0862",
+    "integrations/urca/evidence/u14/submission-sdk-bundle.json": "a06209b5d9ce6bb1d23f5ba7135d741b230e9cf3702cd537c7b0c3fe1b6b9487",
+    "integrations/urca/evidence/u14/tests.log": "3eba075403e7632ffd142a2c243ef4e8f078b63bfd8880832d37ff699c7f30a2",
+    "integrations/urca/evidence/u14/u13-verification.json": "827d12617e82a8ee651f133ab418b4f0eb22fb38bc6857c0f0d3e78b41cf3eed",
+    "integrations/urca/evidence/u2/acceptance-daemon-smoke/daemon.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "integrations/urca/evidence/u2/acceptance-daemon-smoke/result.json": "5607183ac8eec0bbb14b38c393a4e2abeee676fb609ba9e9f3f28c3068c1c2ef",
+    "integrations/urca/evidence/u2/acceptance-mutations/audience.log": "94644fe8e03c2f8877d5d393ba3859092c51f5a70fc257ce6ebffc137829073f",
+    "integrations/urca/evidence/u2/acceptance-mutations/baseline.log": "0d66040b2c36411897bf09623afb322749b2d157efae8cf5be66b3bbcf3a88f4",
+    "integrations/urca/evidence/u2/acceptance-mutations/catalog_identity.log": "303942122768596ecd2460c3925c99a3556cbd393ddcf1f36cdf9be26c6b02a2",
+    "integrations/urca/evidence/u2/acceptance-mutations/clock_watermark.log": "3d4430af7aea82f9a8b035c3c516d02ac9d022bce97770217e43b849cdd5223f",
+    "integrations/urca/evidence/u2/acceptance-mutations/codec_default.log": "d0e8d1983379e8d6e591b2fb7a269f6b5f41de0f08ce9e11ce86998b3d0e1a86",
+    "integrations/urca/evidence/u2/acceptance-mutations/codec_order.log": "2d325da8ea10e3fd940836591362e9f6ab4950cf9555dbbd35deb10f77a4f21d",
+    "integrations/urca/evidence/u2/acceptance-mutations/codec_prefix.log": "8428134ca0058dac2b7a44298ae2e2c62205aaa6dbb1c6fd0133432de8230942",
+    "integrations/urca/evidence/u2/acceptance-mutations/codec_utf8_bytes.log": "1369768fa10245afe1215a36127ddc41689683a53fc91c2ccbe1e029dba8377b",
+    "integrations/urca/evidence/u2/acceptance-mutations/current_right.log": "6ccf834b6f7fca18b03e35b11f00750eaca6e3d9f44c2b6c4ee715035ffed6e0",
+    "integrations/urca/evidence/u2/acceptance-mutations/durable_commit.log": "c412135aa59a8f9e838dc1745c1ae149821c393d788f82156038b9adf39f5cf9",
+    "integrations/urca/evidence/u2/acceptance-mutations/durable_fence.log": "f2e79a2aba8d411ffd6e8f4f4dee64d5e7695953addbe020ab161036c0897383",
+    "integrations/urca/evidence/u2/acceptance-mutations/fence_revalidation.log": "4b857341d134a68105c01a1cf2fc892689061a30665aedbd5f7f409645c54758",
+    "integrations/urca/evidence/u2/acceptance-mutations/fenced_effects.log": "0c800dee66803cb2243f217bdfd7c8402486545bbec95eb762441688b0d89852",
+    "integrations/urca/evidence/u2/acceptance-mutations/grant_revision.log": "04c8eae5739b5d6578d88e62ca69d3c0fc463a0ec1d968531ca3bca2093ff568",
+    "integrations/urca/evidence/u2/acceptance-mutations/historical_digest.log": "51e5ab9fc884249a0ef928d32ca5fa5723fecf34c4c0aae7623d94b62bd17c41",
+    "integrations/urca/evidence/u2/acceptance-mutations/intent_capacity.log": "176f14c5ddc12c519b681f86b7ff96892d94abd2d592f64782dfac00122093cc",
+    "integrations/urca/evidence/u2/acceptance-mutations/key_revocation.log": "6f017225347cad65045383c292936db5abae8b6a733d02f9dda1af4c2b57431b",
+    "integrations/urca/evidence/u2/acceptance-mutations/known_key_replay.log": "bf2ccfe337dabd899e8e6b51925c4c5d7b06d324184a2a9fc28d6a361e768ca2",
+    "integrations/urca/evidence/u2/acceptance-mutations/management_audit.log": "4f2c3a85903c5811e262e62477f17b234a93afa01461e71d9d56476b9ca39d70",
+    "integrations/urca/evidence/u2/acceptance-mutations/management_cas.log": "9983f32c302f1d123982f4b8c89532034d4d75dc17c5a5ecae1dc664fd0b7bc8",
+    "integrations/urca/evidence/u2/acceptance-mutations/new_key_quarantine.log": "b6c4e640e34f4d5fb3ad5cf85cb404709f906a30e47d8b6e64ffea95b80755f0",
+    "integrations/urca/evidence/u2/acceptance-mutations/original_headers.log": "c04c45d9317bb3f8227e1aa16f72572875413220282060239bef5845d768cfa3",
+    "integrations/urca/evidence/u2/acceptance-mutations/pending_cancel.log": "fe1fa6c1ea993f975012a65b858b5cee3d041a609eb207878c612fdb90ec5d08",
+    "integrations/urca/evidence/u2/acceptance-mutations/principal_namespace.log": "3289947a38333aa3bd442db9422e6c2a441849713070f9a5a1927fe0d1963483",
+    "integrations/urca/evidence/u2/acceptance-mutations/provider_normalization.log": "abae3a1e489d4f25f0d55ec7144bdf2e063a8af3276db382ab5c4265bb4015da",
+    "integrations/urca/evidence/u2/acceptance-mutations/provider_result_schema.log": "416c6d7b5a730c06fcee039faa3d6e06989304d5d79fa10d58847b1efde0ac79",
+    "integrations/urca/evidence/u2/acceptance-mutations/recovery_shape.log": "79b3547ec901a108a7e6982d1800cf9e2d7ee700d8de29b95bac104f18b3adc1",
+    "integrations/urca/evidence/u2/acceptance-mutations/restart_quarantine.log": "7c8a02785f69d4dc26b6334289f25458a6ddc8f8244d694fde9983b24d61b7cf",
+    "integrations/urca/evidence/u2/acceptance-mutations/results.json": "269cf05c92b87637b93cc4c210c348f5037c2ece20f94d84bade5f52e9647bd8",
+    "integrations/urca/evidence/u2/acceptance-mutations/retention_quota.log": "298a4e87b427019825f6887fae8840b8e75397c12f141f549ae0bd405a60ccfd",
+    "integrations/urca/evidence/u2/acceptance-mutations/schema_number_boundary.log": "482c044eae99ea401673f8a4e4152eb4365273ef8aaca2917d4c17453359bf69",
+    "integrations/urca/evidence/u2/acceptance-mutations/signature.log": "8c355f794ca49a41c1f641cfc648e8991249a880eeaccbf6eadb0fce18e1f55b",
+    "integrations/urca/evidence/u2/acceptance-mutations/strict_duplicates.log": "aca0e0acf9739697edbbbb03d756189d6985dfa05a71cee6e47ae45a821c7b15",
+    "integrations/urca/evidence/u2/acceptance-mutations/terminal_failure.log": "dbca18c1cee99fa0b3abd9a338d7565b172c9bc0e640de1d00316c077a999074",
+    "integrations/urca/evidence/u2/acceptance-mutations/writer_lock.log": "4107c1555844159052b1bfc1c4e372950b14af766a9c163db58dd1ee7d6ad811",
+    "integrations/urca/evidence/u2/acceptance-race-tests.jsonl": "5237b674f556ac9d81b64fcd62f82944227187c399be6728cb5813b7820d285c",
+    "integrations/urca/evidence/u2/acceptance-source-inputs.json": "61ab8674ce4e36ff5c95272cf1b2b7abb7000d25f079703414dd5d802bd8771e",
+    "integrations/urca/evidence/u2/acceptance-timezone-America-Los_Angeles.log": "c2418d30e3534ee05dedc7a5c061896216e4506e4e62ee2caddbf489fe37da05",
+    "integrations/urca/evidence/u2/acceptance-timezone-Asia-Shanghai.log": "037d5b013917d5d1a8456daae6d2514dea747763e26978b0e895ccae99c8cdc6",
+    "integrations/urca/evidence/u2/acceptance-timezone-Pacific-Kiritimati.log": "a27dc77e0cc72f03b95177016d6ae2118d9726249a281ff05d3d67b0729102b8",
+    "integrations/urca/evidence/u2/acceptance-timezones.json": "ebe37bc1596d2a068b5d032d902462f6f2db3169e5bebbbe06bce778d6b16990",
+    "integrations/urca/evidence/u2/acceptance-verification.json": "eb96f48b3ee388ab1cb944693f897044efde4515fad4c5942919f3f43b26653e",
+    "integrations/urca/evidence/u2/acceptance-vet.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "integrations/urca/evidence/u2/closure-race-tests.jsonl": "e51c7e98e91e7b0f0819bbdb974fd381d833eeb9de28ece9ce598e9b1212a8b3",
+    "integrations/urca/evidence/u2/closure-supplementary-mutations/baseline.log": "db39ecccda3264d19d7e233419052115cd55e7e4de4c6e8251648d7bd88690f0",
+    "integrations/urca/evidence/u2/closure-supplementary-mutations/catalog_identity.log": "9479a18f84b23a605bb87bb95a9b1ceaf7257608e61b40f60e9b9e9361a94574",
+    "integrations/urca/evidence/u2/closure-supplementary-mutations/clock_watermark.log": "23ddf9894370ab4be3c6cfa4b0f5575154baf3cbdf308a5357429de6a86e4f87",
+    "integrations/urca/evidence/u2/closure-supplementary-mutations/known_key_replay.log": "1160dd56c19adf0f99ef3e0cdb18b1bee8c3f61b6d4ea1ae6521627207ca63aa",
+    "integrations/urca/evidence/u2/closure-supplementary-mutations/results.json": "107c040990eab4779c009e0fd7a81225a370f19e99e05f6a9d59edfcb64820e0",
+    "integrations/urca/evidence/u2/compiler-version.txt": "bdf8abcd8e56cec825a021925617afad1e7e258c738cc61d6325c7250da733cd",
+    "integrations/urca/evidence/u2/daemon-smoke/daemon.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "integrations/urca/evidence/u2/daemon-smoke/result.json": "8a11251a1d413ff4f53bc270a51ca7dce7f1a75dcdcbd3daedc092c5aac42578",
+    "integrations/urca/evidence/u2/dependency-licenses.json": "c84b70193c7b6bcf63927453f10bbd84e5c98ea332a68d2a773894b00a36ec49",
+    "integrations/urca/evidence/u2/exit-mutations/audience.log": "32e703609ca8e2fdda1ec524ae18646124836e22271a64aedcfc7f3614a16e8b",
+    "integrations/urca/evidence/u2/exit-mutations/baseline.log": "0d66040b2c36411897bf09623afb322749b2d157efae8cf5be66b3bbcf3a88f4",
+    "integrations/urca/evidence/u2/exit-mutations/catalog_identity.log": "5954011d115ebb9a571a8df4ae80a33c2afad3a49e97f84c662dcd563d9e8ea3",
+    "integrations/urca/evidence/u2/exit-mutations/clock_watermark.log": "2473162739e7f80de1cf6c9ee56f27aadaa37dfd55112e9ea8829730bb406d51",
+    "integrations/urca/evidence/u2/exit-mutations/codec_default.log": "b506ab2fd5d423ffe40bf185965c128a916c6c5daae8581f5fec0888317336dd",
+    "integrations/urca/evidence/u2/exit-mutations/codec_order.log": "929b2218759cc53cd1e03b5a8577d5b884ea946c906b2cf9214b95086b6c00fc",
+    "integrations/urca/evidence/u2/exit-mutations/codec_prefix.log": "8296695304293bdcbd5c714bcec6f12f4e6e7f02b5669c5cef3f7f565d9ea9ef",
+    "integrations/urca/evidence/u2/exit-mutations/codec_utf8_bytes.log": "05eab642a445306d1d6049373fec506cc8c201a1463a47fdba3bb85873fc1938",
+    "integrations/urca/evidence/u2/exit-mutations/current_right.log": "501e050d37363d8574849f50df7fb98397899201754ca7f6a37e82dd26cde8aa",
+    "integrations/urca/evidence/u2/exit-mutations/durable_commit.log": "40cb7c3bcbd2f7d83706735a47adea6f15dc47c5b95f3080e77e2af61961d3bc",
+    "integrations/urca/evidence/u2/exit-mutations/durable_fence.log": "f4b6dfe4d2be188e16eef2579b6de182a7e0752264e07ce0ca865896b73067b6",
+    "integrations/urca/evidence/u2/exit-mutations/fence_revalidation.log": "0c60d549b392191d251ae561320f19e2c7485148f3097991c5fce28085c6fa6a",
+    "integrations/urca/evidence/u2/exit-mutations/fenced_effects.log": "f4314ffe91ca3a7f7e345bb2c6348de8403b535ec3ec52e197c6fe6975677485",
+    "integrations/urca/evidence/u2/exit-mutations/grant_revision.log": "eeff129c861db45f604409041e1f8a212ac7732175af17ca6d5ea2e3e60d2f9c",
+    "integrations/urca/evidence/u2/exit-mutations/historical_digest.log": "44cdff5a1c30d225cdb01c1db1727b6b9c0024195377ddc0ef15b6450119663d",
+    "integrations/urca/evidence/u2/exit-mutations/intent_capacity.log": "4744dd91943b527adfc19d3cfa26e89d051f4b760c3dbd3f6c0b1ae86ed6e79e",
+    "integrations/urca/evidence/u2/exit-mutations/key_revocation.log": "4515117ec9b9a92fd69f7a5cdd9b5c69a6a9a8aa3b8159bd3cbcf5882c9f5514",
+    "integrations/urca/evidence/u2/exit-mutations/known_key_replay.log": "cfb1dc69eecaf87ee3a4946e06ffa621d01a76d25f6dd20e90be5bd02b5f79f8",
+    "integrations/urca/evidence/u2/exit-mutations/management_audit.log": "7ef6a72d09c0208ca3e448a9c4fdb3b714e20c58d4dd217cab454658a7d2ec27",
+    "integrations/urca/evidence/u2/exit-mutations/management_cas.log": "40ad07afdab03fa2f379646fc0fd72f46a5ab947dd920bbe860d8d48766795c0",
+    "integrations/urca/evidence/u2/exit-mutations/new_key_quarantine.log": "47e9b89cd5d353e2bf1e340fd50fbce289d64ca3f52f80976d5aee8158db6af2",
+    "integrations/urca/evidence/u2/exit-mutations/original_headers.log": "4f47bc773c1e34ab26a7c2b83661290cd2124fed6c832292a38f952a457ab5e6",
+    "integrations/urca/evidence/u2/exit-mutations/pending_cancel.log": "229fba45dd7f157d8a94011aafbc0a3934ac41e3ce19030375cc84596b58f382",
+    "integrations/urca/evidence/u2/exit-mutations/principal_namespace.log": "050fda810c359bfd3ae9d126e899d0eff3dd41cae63dbbc8e6f04f9b06831456",
+    "integrations/urca/evidence/u2/exit-mutations/provider_normalization.log": "abae3a1e489d4f25f0d55ec7144bdf2e063a8af3276db382ab5c4265bb4015da",
+    "integrations/urca/evidence/u2/exit-mutations/provider_result_schema.log": "dfda1a64493b9bec0ff42c6290b90cfc8401b7b3f1632082370486242fdd11e1",
+    "integrations/urca/evidence/u2/exit-mutations/recovery_shape.log": "b67a9b224d0dd30dc192bde50ee7f812a63b3e18bdc63fca9f06c9a0b3a0f1b9",
+    "integrations/urca/evidence/u2/exit-mutations/restart_quarantine.log": "478d887681f0a8792a4b4f02389b1b1c4330b3002081a3cdb64a611dcddb7be4",
+    "integrations/urca/evidence/u2/exit-mutations/results.json": "269cf05c92b87637b93cc4c210c348f5037c2ece20f94d84bade5f52e9647bd8",
+    "integrations/urca/evidence/u2/exit-mutations/retention_quota.log": "46ad0c506ff95816eedb0d5191edf5c73434f07055444b9a2bce1db406c04ba4",
+    "integrations/urca/evidence/u2/exit-mutations/schema_number_boundary.log": "84415308e083dfce77a8dd768c774a4743a9a76b045367bf06e538e9960fdbd1",
+    "integrations/urca/evidence/u2/exit-mutations/signature.log": "8466bb049658c4ddfce082c6a6172df2bb4f2a5466fea1037279a2696b1dfb8d",
+    "integrations/urca/evidence/u2/exit-mutations/strict_duplicates.log": "aca0e0acf9739697edbbbb03d756189d6985dfa05a71cee6e47ae45a821c7b15",
+    "integrations/urca/evidence/u2/exit-mutations/terminal_failure.log": "fc93f5e55473f67ecff5198623fdce81c437a13e52bb4cd81db7afb54dd99fc1",
+    "integrations/urca/evidence/u2/exit-mutations/writer_lock.log": "4107c1555844159052b1bfc1c4e372950b14af766a9c163db58dd1ee7d6ad811",
+    "integrations/urca/evidence/u2/exit-race-tests.jsonl": "dd915cb307e04e2344ffe8313b3b8d19c634377ce501cdf0d077c73e678579c8",
+    "integrations/urca/evidence/u2/final-mutations/audience.log": "de3cb380d63a1088454fd20023c8ccbde8f574470035364b497b19b63420e65a",
+    "integrations/urca/evidence/u2/final-mutations/baseline.log": "e2d59eefd8301c9937781a190dc1d449fcaa56f56334129a706ca24647da516b",
+    "integrations/urca/evidence/u2/final-mutations/codec_default.log": "c48f7ce2e7a644bd7c3b832a8a7146eb49490985631a44d76fef7d93345a5bbb",
+    "integrations/urca/evidence/u2/final-mutations/codec_order.log": "2d325da8ea10e3fd940836591362e9f6ab4950cf9555dbbd35deb10f77a4f21d",
+    "integrations/urca/evidence/u2/final-mutations/codec_prefix.log": "8296695304293bdcbd5c714bcec6f12f4e6e7f02b5669c5cef3f7f565d9ea9ef",
+    "integrations/urca/evidence/u2/final-mutations/codec_utf8_bytes.log": "70d8172945bdfe1e2ae7c43977a01b1a49b35077d12cb3f50c0dbe192946b9ac",
+    "integrations/urca/evidence/u2/final-mutations/current_right.log": "8dadc6856eec542d7d88f02271873a1e6368035b45358d3347f8c62b9456c0e0",
+    "integrations/urca/evidence/u2/final-mutations/durable_commit.log": "c412135aa59a8f9e838dc1745c1ae149821c393d788f82156038b9adf39f5cf9",
+    "integrations/urca/evidence/u2/final-mutations/durable_fence.log": "fb53591ae527ca43b91bad28c90cb35e6e6294e47698907ef9fd76c1ad9382f7",
+    "integrations/urca/evidence/u2/final-mutations/fence_revalidation.log": "2c351feb930d1f152c15f388fc2d8d79cbda5e095c317c89c4e4ded9b700afef",
+    "integrations/urca/evidence/u2/final-mutations/grant_revision.log": "cb9b31733b15c85c574ab6de8782ee25dc9146e861533e431d11e09432d8aaef",
+    "integrations/urca/evidence/u2/final-mutations/historical_digest.log": "09af69371b107007a50e0a25861b5bf6cf4906bbf17791264ca6801884a0d8eb",
+    "integrations/urca/evidence/u2/final-mutations/intent_capacity.log": "fac69b5c15dd4e457bb9c7362c8693825776eec901a402b52b0caef68aaf425f",
+    "integrations/urca/evidence/u2/final-mutations/key_revocation.log": "62d68f6e505be8b17b4e01fd3ec34fcfda2b964c2368a31711c31add54ad63db",
+    "integrations/urca/evidence/u2/final-mutations/management_audit.log": "b7b633091b5b985c1445c144fe22742de23afd17c19a0d83baa515d89882d68f",
+    "integrations/urca/evidence/u2/final-mutations/management_cas.log": "16e886991f90110a8861c301c928b61db3c62cd89260feb515fc77437d5387cd",
+    "integrations/urca/evidence/u2/final-mutations/new_key_quarantine.log": "432d6a918701917671e6a37b2aeb80f3a53cae715edaf91864a8fbe85900ca86",
+    "integrations/urca/evidence/u2/final-mutations/original_headers.log": "4f47bc773c1e34ab26a7c2b83661290cd2124fed6c832292a38f952a457ab5e6",
+    "integrations/urca/evidence/u2/final-mutations/pending_cancel.log": "3b87d293ab9ef766efe6a4c2c0ac4b533f79a3e4c64059e77212c1d0b38e56d1",
+    "integrations/urca/evidence/u2/final-mutations/principal_namespace.log": "068e5a0ed9b52d8bb1e70898dadb7f842c819f54d0f0ebfaf9b65b964bc12003",
+    "integrations/urca/evidence/u2/final-mutations/provider_normalization.log": "abae3a1e489d4f25f0d55ec7144bdf2e063a8af3276db382ab5c4265bb4015da",
+    "integrations/urca/evidence/u2/final-mutations/provider_result_schema.log": "ead924e11a70a4d6f28a00b53bbb51b9bc1c51034441b56bfa8225ce52b8efd8",
+    "integrations/urca/evidence/u2/final-mutations/restart_quarantine.log": "6f349a84ce73c04bd672f8cfe390a2d14b8b5a7ae4820b696cfbd88ea639301a",
+    "integrations/urca/evidence/u2/final-mutations/results.json": "6bf2b9ddd1ea44e35557c602a52ac0c1f0700ff30ddf49cc6c3073ff1b28ebf3",
+    "integrations/urca/evidence/u2/final-mutations/retention_quota.log": "c226cc7c6973f417872b2624f3b141716b9315061c4cd8beaa30c59a0a21b079",
+    "integrations/urca/evidence/u2/final-mutations/schema_number_boundary.log": "96b2f47c49fa122bbbf0c1350aff54780e16b41ac494cdae4ace1285b4958394",
+    "integrations/urca/evidence/u2/final-mutations/signature.log": "b33f525924f82a8563cab146aae4a156f6a83816ee39a52e902175fa09ad531c",
+    "integrations/urca/evidence/u2/final-mutations/strict_duplicates.log": "aca0e0acf9739697edbbbb03d756189d6985dfa05a71cee6e47ae45a821c7b15",
+    "integrations/urca/evidence/u2/final-mutations/terminal_failure.log": "5a3314c4a0f28290dd5ad3b0f6bc23bbfe98ab7550e4c4c58ae23185e07f751a",
+    "integrations/urca/evidence/u2/final-mutations/writer_lock.log": "4107c1555844159052b1bfc1c4e372950b14af766a9c163db58dd1ee7d6ad811",
+    "integrations/urca/evidence/u2/final-race-tests.jsonl": "13ac10ca8cac5c423fedb7305ca9c314f8851432e08caace9279459fbb35ded9",
+    "integrations/urca/evidence/u2/module-verification.log": "b4537ed75f533f993f371954de47e42a793b8e5b0587577de7e27fb3e50696bd",
+    "integrations/urca/evidence/u2/modules.jsonl": "f255fff36a5896d9ee335bcf6b5cc2e7f476663e2d11307e39d03f7d91673d88",
+    "integrations/urca/evidence/u2/mutations/audience.log": "7ab066c962c0af7d5167eeca9889a2abbdec773c18662fa852369f0bab07b301",
+    "integrations/urca/evidence/u2/mutations/baseline.log": "0d66040b2c36411897bf09623afb322749b2d157efae8cf5be66b3bbcf3a88f4",
+    "integrations/urca/evidence/u2/mutations/codec_default.log": "c48f7ce2e7a644bd7c3b832a8a7146eb49490985631a44d76fef7d93345a5bbb",
+    "integrations/urca/evidence/u2/mutations/codec_order.log": "2d325da8ea10e3fd940836591362e9f6ab4950cf9555dbbd35deb10f77a4f21d",
+    "integrations/urca/evidence/u2/mutations/codec_prefix.log": "8296695304293bdcbd5c714bcec6f12f4e6e7f02b5669c5cef3f7f565d9ea9ef",
+    "integrations/urca/evidence/u2/mutations/codec_utf8_bytes.log": "05eab642a445306d1d6049373fec506cc8c201a1463a47fdba3bb85873fc1938",
+    "integrations/urca/evidence/u2/mutations/current_right.log": "8dadc6856eec542d7d88f02271873a1e6368035b45358d3347f8c62b9456c0e0",
+    "integrations/urca/evidence/u2/mutations/durable_commit.log": "c412135aa59a8f9e838dc1745c1ae149821c393d788f82156038b9adf39f5cf9",
+    "integrations/urca/evidence/u2/mutations/fence_revalidation.log": "889b6b7defb6594113894aa1fcaae289f17e9c038b7ee480d85f7e01b129bb57",
+    "integrations/urca/evidence/u2/mutations/grant_revision.log": "b84debbd56e0595233fe94c050f67912b8339627d6367c14d719a5c0b02a947d",
+    "integrations/urca/evidence/u2/mutations/historical_digest.log": "f12af38760a04cc663c0d8b79b07d7c6582a4a9af82e0a03f31d62e4fd6260b5",
+    "integrations/urca/evidence/u2/mutations/intent_capacity.log": "a3969cdbe819605ca50947a1cd2335b94eabce3e94ce067ce16fc6a30cc9eefb",
+    "integrations/urca/evidence/u2/mutations/key_revocation.log": "9d0f964187ca695cdb100ba94c6962241980d099e45f421e4bfd9d390564eb26",
+    "integrations/urca/evidence/u2/mutations/management_audit.log": "a6e6b2ef0790c8ddd1aac9bda65067d0beb0619a093e15366da5cc5465ec5745",
+    "integrations/urca/evidence/u2/mutations/management_cas.log": "d7f84069a9388b194c00a5eb3d21f0420471017cf5f965cc8903068e98c88f0b",
+    "integrations/urca/evidence/u2/mutations/new_key_quarantine.log": "92dc596108d48de47c2122064252a45f245d8664872700354851cdb119ee33a0",
+    "integrations/urca/evidence/u2/mutations/original_headers.log": "c4545428e98dae5f398725e9e04370a3894bc0594e043b167e3ed391abe1fedd",
+    "integrations/urca/evidence/u2/mutations/principal_namespace.log": "d41c0a3de2ac92646792953c2a3f0aef096aca253a01da4f464e4fb162d99fbd",
+    "integrations/urca/evidence/u2/mutations/provider_normalization.log": "e27e2d737e98cebd279af0235f9f99d5737f705608235976bb10b248f42ca36e",
+    "integrations/urca/evidence/u2/mutations/provider_result_schema.log": "cedd1d96d3f3ce0d29dcd5d9b456ac0eddb0b8ed45f8ddc4a32861ecdbb96cf6",
+    "integrations/urca/evidence/u2/mutations/restart_quarantine.log": "1747b4a05314ffc799ba37bbc3877e05a828a4cc9f68f820efd7c2573262d3f0",
+    "integrations/urca/evidence/u2/mutations/results.json": "47ec34872c55c63336d6603fb7a28997b38be49b339febccbec982ad6e231488",
+    "integrations/urca/evidence/u2/mutations/retention_quota.log": "a361a35a250a156fe8e1e01188739d02110e64be5f0f5157ae50889b5b0d52fc",
+    "integrations/urca/evidence/u2/mutations/runner-at-run.py": "48815cc351d44a2711f12775c7aafc39a34d8a09b1bab349bce0aa378697bcb7",
+    "integrations/urca/evidence/u2/mutations/schema_number_boundary.log": "c0022c74963692636ff16a1bc1a8cdc99199834d91317bfeba4db1a5af2e684f",
+    "integrations/urca/evidence/u2/mutations/signature.log": "a812682d528f634097736ccab687f849079d34dc05e98c2fa2002749dedf3748",
+    "integrations/urca/evidence/u2/mutations/source-inputs.json": "d0d5111873c9a0103564fbe74cd4cd3d1372d3602213c44078e1c2ec724891e9",
+    "integrations/urca/evidence/u2/mutations/strict_duplicates.log": "aca0e0acf9739697edbbbb03d756189d6985dfa05a71cee6e47ae45a821c7b15",
+    "integrations/urca/evidence/u2/mutations/writer_lock.log": "4107c1555844159052b1bfc1c4e372950b14af766a9c163db58dd1ee7d6ad811",
+    "integrations/urca/evidence/u2/native-source-review.json": "4883600d7356f6f51377388706790b8d8409a2d03ea9603cf8e03e4d626a6ce4",
+    "integrations/urca/evidence/u2/native-sqlite.json": "4e6de573a1d3f214c8a7f610d362091863f6bfb28c47471967a26d607a657751",
+    "integrations/urca/evidence/u2/native-version-source.txt": "40d495567fc97cc732512ff1b6c42d0d098ed87fbbbd843155644a913cdb8181",
+    "integrations/urca/evidence/u2/plan-at-entry.md": "2970d517068232a054af1c6aaaec60e2050f88d970b3856e02a5ea2a636b9f29",
+    "integrations/urca/evidence/u2/qualified-daemon-smoke/daemon.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "integrations/urca/evidence/u2/qualified-daemon-smoke/result.json": "f7540116b92e3280e5b008a3b0147b510e659db358b4f5f37db006608f113ee0",
+    "integrations/urca/evidence/u2/qualified-mutations/audience.log": "44015ff43929b4ea75fd7221d87e7068e29bf4c26c98cf1019bc2693428efa69",
+    "integrations/urca/evidence/u2/qualified-mutations/authority-test-at-run.txt": "9d0a44c16aa7a4ecd4987ef0655e0602541ced4bda69ff5ae2e2f1379cf7d8e1",
+    "integrations/urca/evidence/u2/qualified-mutations/baseline.log": "0d66040b2c36411897bf09623afb322749b2d157efae8cf5be66b3bbcf3a88f4",
+    "integrations/urca/evidence/u2/qualified-mutations/codec_default.log": "b66db7d92d6db70b7355524e0f1a72616291290c605ca19fc9e1d3663188cc4d",
+    "integrations/urca/evidence/u2/qualified-mutations/codec_order.log": "929b2218759cc53cd1e03b5a8577d5b884ea946c906b2cf9214b95086b6c00fc",
+    "integrations/urca/evidence/u2/qualified-mutations/codec_prefix.log": "02f877da8343b3a62e20158a0b1d18eb968a3104c040f64ecc12ea42fac6eb38",
+    "integrations/urca/evidence/u2/qualified-mutations/codec_utf8_bytes.log": "1369768fa10245afe1215a36127ddc41689683a53fc91c2ccbe1e029dba8377b",
+    "integrations/urca/evidence/u2/qualified-mutations/current_right.log": "4002f4418fdebb606665eee7d43d69e9c9e9ae151c8cec8e317c7ba8a79f42c2",
+    "integrations/urca/evidence/u2/qualified-mutations/durable_commit.log": "40cb7c3bcbd2f7d83706735a47adea6f15dc47c5b95f3080e77e2af61961d3bc",
+    "integrations/urca/evidence/u2/qualified-mutations/durable_fence.log": "ced806ba12113b48868acddf011135b3a385745115655de70a4d16ff4b8ba20c",
+    "integrations/urca/evidence/u2/qualified-mutations/fence_revalidation.log": "5468e2c6862f1eab6e9528ea061b38cf808b5c57c944ded850a5286ccc8529e0",
+    "integrations/urca/evidence/u2/qualified-mutations/grant_revision.log": "d62f6e3175fabda45357e4d835b0e5d5c910d956fcd1232ba14061b221da7afa",
+    "integrations/urca/evidence/u2/qualified-mutations/historical_digest.log": "481bea823f334880271ace3f61d2df67e4022069b47465fb1ae791ea4639b84e",
+    "integrations/urca/evidence/u2/qualified-mutations/intent_capacity.log": "1e3f1c89dddf2b56f2f47bb36c1c4201734ffa070e8bd218cd1994a729f01300",
+    "integrations/urca/evidence/u2/qualified-mutations/key_revocation.log": "baa0919cef7cf72d2dba2a088122dfcc47c2b98bcb72dd06c5e231700ef3da01",
+    "integrations/urca/evidence/u2/qualified-mutations/management_audit.log": "f112bb28ba73a1064e4646dbc30032bc64187a5196e1fe06b1ffe0195c770d85",
+    "integrations/urca/evidence/u2/qualified-mutations/management_cas.log": "18117740e39ec4c96f8ddd6a15ae62f006a49f803c9453130ac93f90f1355bb3",
+    "integrations/urca/evidence/u2/qualified-mutations/new_key_quarantine.log": "afbfb34cbfe811b1a896af15f1f077604dadb2b01dce17e175022626e2dcc15e",
+    "integrations/urca/evidence/u2/qualified-mutations/original_headers.log": "449170a56ce0c2a1f1eacca3075a7331451ada872fee7cf7f101a7d96b0a4d24",
+    "integrations/urca/evidence/u2/qualified-mutations/pending_cancel.log": "e165f8832400456b9bb2bf16f17c3fbb0810ffd7aca0eadca997563de0c8a4e9",
+    "integrations/urca/evidence/u2/qualified-mutations/principal_namespace.log": "aae606a53c37ff7284caf4ca3404ed7cbb0461a11539dcc057c1b6964e14d71a",
+    "integrations/urca/evidence/u2/qualified-mutations/provider_normalization.log": "abae3a1e489d4f25f0d55ec7144bdf2e063a8af3276db382ab5c4265bb4015da",
+    "integrations/urca/evidence/u2/qualified-mutations/provider_result_schema.log": "d47c53636fc367e571dc2a584190d3d51c06ac512246d28c728a7fa779ad5bb5",
+    "integrations/urca/evidence/u2/qualified-mutations/restart_quarantine.log": "5d2402ae995d0b75e630529500f90771bdc663209c9374c6b77c5fc85951a07a",
+    "integrations/urca/evidence/u2/qualified-mutations/results.json": "6bf2b9ddd1ea44e35557c602a52ac0c1f0700ff30ddf49cc6c3073ff1b28ebf3",
+    "integrations/urca/evidence/u2/qualified-mutations/retention_quota.log": "79395cc2d1afa2ad1afda11623beef1e21487cb942f812b1895f7aea23602083",
+    "integrations/urca/evidence/u2/qualified-mutations/runner-at-run.py": "19854fe4bd176572835c45db363c0063e7cf29a71729e6b0aad50743031be018",
+    "integrations/urca/evidence/u2/qualified-mutations/schema_number_boundary.log": "c0022c74963692636ff16a1bc1a8cdc99199834d91317bfeba4db1a5af2e684f",
+    "integrations/urca/evidence/u2/qualified-mutations/signature.log": "371005491cfaa47e0f4c336d717d12e0ab9b1f071c541d46843392fb1763574f",
+    "integrations/urca/evidence/u2/qualified-mutations/source-inputs.json": "af294162a7fdc57049684e86ff48ef4003b9ce9abf18babb02dcecb123d7be3d",
+    "integrations/urca/evidence/u2/qualified-mutations/strict_duplicates.log": "aca0e0acf9739697edbbbb03d756189d6985dfa05a71cee6e47ae45a821c7b15",
+    "integrations/urca/evidence/u2/qualified-mutations/terminal_failure.log": "ea713ec4bcd0dba35ed7403743ce2f13a01dfdfb2d336c9cd77766ea90c78d15",
+    "integrations/urca/evidence/u2/qualified-mutations/writer_lock.log": "4107c1555844159052b1bfc1c4e372950b14af766a9c163db58dd1ee7d6ad811",
+    "integrations/urca/evidence/u2/qualified-race-tests.jsonl": "91fbc909eb96694dc895b08028435372b827d59b3dfd1721a8d50b44052d081e",
+    "integrations/urca/evidence/u2/race-tests.jsonl": "958cce4a71385d5118c5565fec4e0174d7e066b54ae6bdbf661f91ed9ce30968",
+    "integrations/urca/evidence/u2/release-race-tests.jsonl": "30cf87391740c393cac533d6ec449c7e796621e3304a3f1a2267269fb5382e30",
+    "integrations/urca/evidence/u2/supplementary-mutations/baseline.log": "0d66040b2c36411897bf09623afb322749b2d157efae8cf5be66b3bbcf3a88f4",
+    "integrations/urca/evidence/u2/supplementary-mutations/catalog_identity.log": "687ff8fd070b264b9502229c163612b0b8917639370fdeb3bb76622d05b47c24",
+    "integrations/urca/evidence/u2/supplementary-mutations/clock_watermark.log": "3ef431719ab6e5334c2344e93fee8929961007650f31f84069d371d25878d804",
+    "integrations/urca/evidence/u2/supplementary-mutations/known_key_replay.log": "a2237eef173269c8872d9e4a81c552cb9575f0ae5249c065e1519cba8ffbd967",
+    "integrations/urca/evidence/u2/supplementary-mutations/results.json": "107c040990eab4779c009e0fd7a81225a370f19e99e05f6a9d59edfcb64820e0",
+    "integrations/urca/evidence/u2/timezone-America-Los_Angeles.log": "99f9a38bb729a18382f8d6fea65d73e19dfb19f71e8ec176151c1bff0362572c",
+    "integrations/urca/evidence/u2/timezone-Asia-Shanghai.log": "703a17bf2449b336767d30c8cae4d23d46e0050aef5a6fb207fae273812d95df",
+    "integrations/urca/evidence/u2/timezone-Pacific-Kiritimati.log": "3225ace1f9101706d53ab5585f73c61ba369a0f52e42101bc91e4680e3669599",
+    "integrations/urca/evidence/u2/urcad-build-info.txt": "10fb026a13d6b8132ee295367b14ce0f1008627b8e34807f20eff11e21437a63",
+    "integrations/urca/evidence/u2/verifier-controls.json": "065ab7ae8a75913849476243b0e7bcb7cac067dd0fe29147a0b356baeafe9e53",
+    "integrations/urca/evidence/u2/vet.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "integrations/urca/evidence/u3/entry-inputs.json": "343a537d4ded1350d76c4671ee7a5c9f2eb6eaa9fe5e0cba562d7f883c822af7",
+    "integrations/urca/runtime/check_mutations.py": "9c8d1f88df5be0e531895b3341a35106dfb67e065799545265710e6a8500fefd",
+    "integrations/urca/runtime/probe.go": "51075e70b0510bcd3d5ac97223ff106b46ab1a5bc31f1753f5b0ddf3bf365516",
+    "integrations/urca/runtime/run.py": "0bd751e1f0056075434911408239226209e9f233fb702424f2394b196458b8a3",
+    "integrations/urca/runtime/verify.py": "97400ec48387372028362bc011782507634e98c5ac008f3852ef01d43855a86f",
+    "integrations/urca/submission/README.md": "70bf00def81d6b062b00e448c709e63ecd1d29b7a874b499e9b5ff6829e5b5eb",
+    "integrations/urca/submission/cases.py": "ac42eeac34b15dce5f357b9c11add813b19b7476f694e94627708e79d0ea08d3",
+    "integrations/urca/submission/check.py": "7f5221c945658f7338ab6928d5f63414550ec07af95f3c9ef2a6ecd0a6befbff",
+    "integrations/urca/submission/check_mutations.py": "ed0ad5bd4847606cc5c696a87b53b2ca0aa286c5f9fad594627b834fb1896a1b",
+    "integrations/urca/submission/codec.py": "4a5c41613a4928959953a4607a24d73ab8af5a1fff687e7222088b537486677d",
+    "integrations/urca/submission/codec_test.py": "37230a32df0f4e77df5a50cc6d0e6793b022e80e8b9bcdbcd50737264c51ee67",
+    "integrations/urca/submission/contracts.py": "988aebe52503bc9564517540ab84529d5871d2712eba5c1f6a835ab8a55d1602",
+    "integrations/urca/submission/contracts_test.py": "0ece4308aec1666ef718d641ce3fa0c0a1e401bc356435b3adbc7fe32e44118b",
+    "integrations/urca/submission/reference.py": "7181fe9f21b512781acd552d0b260b702c864ed161879a2e7d9a8f8c98d3634b",
+    "integrations/urca/submission/reference_test.py": "1c9bccc1dd8c4eb2f28adb362166374a212386b95a96e4c7638d9db12d8efa93",
+    "integrations/urca/submission/verify.py": "577b969802f46517fcaf4d1e24dec033208569da596e258400e87da9a7f7e1d5",
+    "integrations/urca/vocabulary/check.py": "3e31186755d687fcb23b88b2c49060c2a8eacc715bccc26778d006210bcb315e",
+    "integrations/urca/vocabulary/wire.py": "2db12b423d3649a3995cde6fde5d4f1202f703b00095afe6b9e2e3c12353c4f6",
+    "urca/NOTICE.md": "b4b1704202a57f56c56c16bbfa0809b88537c77a2f9dbadfa37f745f0975ae54",
+    "urca/README.md": "58db17593e57678de54b8f3fc53905e495feff6767078d6097bb4475549497a2",
+    "urca/cmd/urcactl/main.go": "7ad4ee93170e0dd7f419256d4982ef2c7102db65e4bc9578a3785cd9eccd39d3",
+    "urca/cmd/urcad/main.go": "c4fed155f96867e9b205cfebdf5bb68b4ad7f46ae9ab6ae2498da1e08555a8b6",
+    "urca/contracts/embed.go": "69c5b4eb4850da6a54afc1bffa914e4f485ab9fb5216a9216f2cd33eb8f3b5a9",
+    "urca/contracts/v0/RELEASE.md": "ebe20ca6b13fd16f9a8def679fb15d0cbda7c12a2c079f396bd912b67dea2e29",
+    "urca/contracts/v0/U2_PROFILE.md": "b290f092cdb08a552cc5c6a6ca94d3a171e11f7ec260263420b03266f4ff2840",
+    "urca/contracts/v0/authority-and-management.md": "c0d3cf3e2d84a44341bfd7fb7b38975ad5b1fcbe035b35f8880c68c7fd3cd02d",
+    "urca/contracts/v0/authority-manifest.json": "2dff92389ba81b8f4ee240c94ca0c775414d4a4f73faad76d4ccc27d60eb3f99",
+    "urca/contracts/v0/authority.schema.json": "8b900743da40123d1eed73b961ef7a497e15d64a13f4a6f34ec2af8ba89c422f",
+    "urca/contracts/v0/catalog-u2.json": "74a0dd139e00e4e011b6a450416c64b89545a7372cfd3616a40dacf4dabfe873",
+    "urca/contracts/v0/catalog.json": "af22f748337df70ae944a7c4a597ac1e8e94644992b626709b550f3e7afdb701",
+    "urca/contracts/v0/common.schema.json": "de237be8fd621ad68569b4aaf154ee83c820426a02eec0bcbde65c8cff4bc17e",
+    "urca/contracts/v0/compatibility.md": "9ae0cfa13126ede8346027699150cbde81ac625dfc5164eb103c0e33a2cff5f8",
+    "urca/contracts/v0/compiled/evidence_read-u2.json": "67f908571335a38a6d94716922ecc4c8846529c8bb3f0e5c8e3e4d7e11dbcaa9",
+    "urca/contracts/v0/compiled/evidence_read.json": "c1a16efe5cd671207c363d8a3b40cc37de6b030b0a28be7016cca8a27976f53a",
+    "urca/contracts/v0/compiled/operation_cancel.json": "a177f514b734c71dcb24c94c3c73765929e05c55b62d7f2b40d60b88ed167986",
+    "urca/contracts/v0/compiled/operation_get.json": "dd4027f1a6e922fff712dc2ba0841465ef08ae52b564e7c2ad06e4e9a5cff290",
+    "urca/contracts/v0/compiled/runtime_modules_observe.json": "b46794c4e6fd39ec720b7f8d4553dbd6e9ec439f466b905e730cd9e222b49ca1",
+    "urca/contracts/v0/compiled/runtime_status_observe.json": "c174f80cd23fba23ee240303801ef612fa2ecf913b24c1d91a562e45c3078b21",
+    "urca/contracts/v0/conformance/README.md": "e03810723463efa9e7cd52a30048d3da597063a7a70d0d6d634e4d4c658650d5",
+    "urca/contracts/v0/conformance/cases.json": "efb6298ba4a504e974fdfeb74db04fa22d90f639aed94952ec658463f260d458",
+    "urca/contracts/v0/conformance/manifest.json": "c1f58ebf4a1a105301e044cc0cd6b3d3a198ab754e4631d28aa94c26cbe69b8b",
+    "urca/contracts/v0/conformance/schema-cases.json": "ecffe66b07fdacc178062461d19be341a4a55c5b12f87fd75b9c04d52d7df65c",
+    "urca/contracts/v0/context-and-ownership.md": "9b9ec54f8d7b868902baac711a298e687caa81a1be183591d9bbbf790a9e1f08",
+    "urca/contracts/v0/context-manifest.json": "e984637296d24bd27a122eef73b27998be75a737913047107673bb3141a4ec12",
+    "urca/contracts/v0/context.schema.json": "7148c1760d7418051a72fb4276134f51fb2295664cbe9356ed273d03926c0aca",
+    "urca/contracts/v0/errors.schema.json": "91c93825aa1dbdd30ecf8b9670af0a8391490d172bf482723521ffd25dc1c0fc",
+    "urca/contracts/v0/evidence-policy.md": "b91489369c3bfb58dc580ae75cdf9f0ae59888022d61333b55cc9f27f7dbfcf4",
+    "urca/contracts/v0/evidence-read-v2.schema.json": "7b18094a59167f5854b9e2470a2ef7da1147264243936be1bb39a7dd5b43cf7b",
+    "urca/contracts/v0/evidence-read.schema.json": "9185dd8a8d23acd17d9b1bc23a01eadc8ccd56b27719b8bfd0d1204f74450192",
+    "urca/contracts/v0/evidence.schema.json": "d9870c1b3985ef623eb28edfe296dc5b008916d55ca361151b3d841663298102",
+    "urca/contracts/v0/fixtures/authority-registry.json": "2d0afb26b4b93f7c1d6bc6782e5a85f37ff16f1ce7a2536d6c8db84f4dcd2a3a",
+    "urca/contracts/v0/fixtures/authority-vectors.json": "ca88e94070775974a9004c59d98136b1a479f6f0b36db50b2465aed767bac351",
+    "urca/contracts/v0/fixtures/boundary-cases.json": "132af141d8b05bd1ebb86986e0d0e21332341a5c090b8ae58ef8b1d6dec5aa8a",
+    "urca/contracts/v0/fixtures/context-registry.json": "fc178c5ad8c063c7988f9af055de9386728652cafc8721c8ea590eb32d0cc7bc",
+    "urca/contracts/v0/fixtures/context-vectors.json": "4952eed57b8bec2c074674f8ea393a19038ac5cc85fda6fa5a4dc253effdb144",
+    "urca/contracts/v0/fixtures/evidence-vectors.json": "b8de352e9c6dc6923fe7f8407024e8c6f1a151229b977342eacd01f20a552237",
+    "urca/contracts/v0/fixtures/intent-registry.json": "16ec9dfe7356e7fb050e6c17cccc543511d90639f7bc674f8da824424148e2db",
+    "urca/contracts/v0/fixtures/intent-vectors.json": "62e5c7f9039932e99be56ce1a6af1ce1fa4fce1a2119f8bfe77795a8764d9e23",
+    "urca/contracts/v0/fixtures/module-vectors.json": "df29ac7232bda9914647dce0a2b6171f3ecec4aa6c15619f3eced77fd420ef85",
+    "urca/contracts/v0/fixtures/status-vectors.json": "42fd704cb18fe18c13b3f8416c1fe5c1196d0f9c7382584757d0df21d48b94d0",
+    "urca/contracts/v0/fixtures/vocabulary-vectors.json": "02d4f4e2b92a74236c5a3d60a7f9e7a7485d5747c61c3bba3c32c4389ea21af0",
+    "urca/contracts/v0/gateway-profile.json": "14a6731821c5afe10e367d0874d9b55fd735d669dd1118d4c668dff550c93e12",
+    "urca/contracts/v0/intent-codec.md": "2d28e62883407f4961e5dea9fe647656d850b974020bbd8dbc92beb34bc14e70",
+    "urca/contracts/v0/json-profile.json": "40dd8c2a24d6e1cfa20e87a4a348712291d8480cc02606c18ab7b5474f778f52",
+    "urca/contracts/v0/limits-and-sinks.md": "1da63c30069f6a75f8c392812b52adf542a9c166a1646217be6fc1cf7b5338a9",
+    "urca/contracts/v0/management.schema.json": "e40f1906bc1cb9897919e4f232b00485f8972ef4e9f498436625b50108798e0a",
+    "urca/contracts/v0/manifest.json": "1086dcecb6f8782ec95e18bda90e003ceba06b026e9818e5b584274615004c9a",
+    "urca/contracts/v0/operation-state-machine.md": "6dbdb12f8afb540c44d139693771cf9b3a5aa1ecd5f0f476bdd0b332f79e67f5",
+    "urca/contracts/v0/operation.schema.json": "9128ccaeef41271dedacae48c2d2a3e1b4857da30da7acc5ced251ec62a12765",
+    "urca/contracts/v0/provenance.schema.json": "ebae4108363c55ec527b9a5f551b1b3e9764aa1e2d8e6a8d2e6bf141e2f33d6a",
+    "urca/contracts/v0/provider-modules.md": "856075e9b6468ceb40b6469aa62308660d5890e9d9dc34e3e0c6dd63a55e154e",
+    "urca/contracts/v0/provider-status.md": "3d299c2c7a2e7bf21e8d33e8974b9f3e4e9b367a846c475e9d2c0a3f7ea7e4cc",
+    "urca/contracts/v0/runtime-modules.schema.json": "fe19972ac074d53d974ec2c2455887ee93c2c3b32c834bde3f8e742dec687267",
+    "urca/contracts/v0/runtime-status.schema.json": "e770a149f05441a89b2229a019dc85f94513c4fe25081a35c7ca27139b53bdeb",
+    "urca/contracts/v0/schema-profile-arrays.json": "f5b5e7a4e7b96491226b722490dfeac6f691dde81e684ae7aabac20f2c3e9a7c",
+    "urca/contracts/v0/submission-manifest.json": "783800af04c5b44fec1f7f39cb0a19dbcfe8ddaf41978eee10dabb2feb16d419",
+    "urca/contracts/v0/submission.schema.json": "889d15b693ea464cc35d53de637daa34927c6632e10318b4fbaad4869d8ea80a",
+    "urca/contracts/v0/u2-profile-manifest.json": "c847997e2da0896040051f4ca0755c22970da5cd1cecfb5c7bda4a9c283b3ba9",
+    "urca/go.mod": "877e71af6e24b4f091b33f8793658d3feeef7ce9d825a9f0f8f4db177705c18d",
+    "urca/go.sum": "d759b62b181064d16a4a55d63f97981b68db2c8059634afcae7f0e5ac7ec1526",
+    "urca/internal/adapters/mcp/fixtures_test.go": "2f993dacccd21477d69b5a82a30066bf853991b481b6f082a6fe026f5eb000b5",
+    "urca/internal/adapters/mcp/server.go": "ab17c11cc82114b8306363cb7b9ab34f7b44b48f30c077ff616daaca884e355f",
+    "urca/internal/adapters/mcp/server_test.go": "4db09555f6a6aa43f8fb05860d61eb8830822b544f366b8ab833ffa75f53b09d",
+    "urca/internal/adapters/providers/fixture.go": "c376eda766aeb2162fb6d0335f4b2eb8b335a8485c50c532ba08b9f6bd2b4732",
+    "urca/internal/adapters/providers/fixture_test.go": "cf2bd5e058d4da64c36638fbe23867e0090b1fbf7aa668431cae6d8544746b34",
+    "urca/internal/adapters/sqlite/store.go": "1c23f947042183510cf0695efc07dce88eec433965552ccc6f8fc04ed089b609",
+    "urca/internal/adapters/sqlite/store_test.go": "519bf2c4b26a5d97707ffe2d5f1cebafd5ab6e2d84dba09db0907f429e53cf27",
+    "urca/internal/application/app.go": "5453e09eebceccf9825b499102d6e8a6e091f275a3332ab2642f776b28b4d309",
+    "urca/internal/application/app_ext_test.go": "dd76ca81e19b6f46501e4e55270e88501011988b1f14386c7b535d19f340a052",
+    "urca/internal/application/authority.go": "8fc6568dd3378ae8a8506789fdf9092b2ea3a02a510b1f034e044e8df97fa273",
+    "urca/internal/application/authority_ext_test.go": "cbcbeb89d85f76f7a849a468232c89d5d5759a45b74d3b58d482cf38378d0466",
+    "urca/internal/application/catalog.go": "8268a24945f11ba8777cedb1e3fa5a6872cf39c258102a34fb432568c1deb4f7",
+    "urca/internal/application/evidence.go": "221e5c786a7b35bd1e17e8d72e0f323eb613849b46c0d3180bd4f9a834c9f470",
+    "urca/internal/application/evidence_ext_test.go": "db72dfaaaa381c96cfa60201957a8ec167467b268db2358eed1897f2f77209ec",
+    "urca/internal/application/fixtures_test.go": "1e26ebd9efc32673649aad2845ff5958ab4c8eb41cd8b93e5399a9145c966fd1",
+    "urca/internal/application/main_test.go": "f3742cd3618c8ca1d032a526698602b619751f61ed7ece71fd571968bb413dbf",
+    "urca/internal/application/management.go": "9defe7a9bdecabce075b6646e1e9fe951ba1d6c34e250a1fc4726d143b8a7155",
+    "urca/internal/application/management_ext_test.go": "6ba721a955bb869ee720fcdbc26bcb31b5d2be9ec4930d8100169dd165573968",
+    "urca/internal/application/operations.go": "6e7d3fc800ffda24438a8ce0e420f989e5bfca94688f8622eb24e00046ab780e",
+    "urca/internal/application/operations_ext_test.go": "9f3c23f8591a26867e9ca15c9f0537314c8f785c7c5f8bed23d4507301ce842e",
+    "urca/internal/application/references.go": "c1d3a2c21da0eb856d0c33e6c0c3e9dd0249d32a16ecbda619294b96365c73d8",
+    "urca/internal/domain/intent.go": "579523622a7ad5af3dfc9faeabd1ad68caeed8d3db82ceb50418e84983f02526",
+    "urca/internal/domain/intent_test.go": "68db88ceccffffcff6c140c7558b365a95d4c6e2e32442e2072b44f676622314",
+    "urca/internal/domain/json.go": "4ef87f58657b4a2c51c4bad39b6f26f99b191a004a827293f283f76e92e44810",
+    "urca/internal/domain/json_test.go": "22e161a3350f90b53166fc89604fe80a0959ec9aed288d0e434168fe7010b9cb",
+    "urca/internal/platform/listener.go": "359d573f660fe023c81318887b1e4d86e82734fdc715f22245c4153c3667d4e4",
+    "urca/internal/platform/management.go": "faeb05bd79b241603cc0fb201f552bd46076c4b6857e2a0779ff03171ea246b6",
+    "urca/internal/platform/management_test.go": "7162ada783901adcf15d763facab280c5408c9c784e5e9933441cf601a504e4d",
+    "urca/internal/platform/schema.go": "7ebed8d320951f2fee3b44027e03b90702c0848d158fc745a74273aa1a1834c9",
+    "urca/internal/platform/signature.go": "a055e5ca11565b8c6590aa52f3eae38ec5b5001d80bf4e40af88619b2344668e",
+    "urca/internal/ports/ports.go": "396edbf157fd1356be21fbbe4fc213f8d0e18205eecc69143cfec883bff9d349",
+    "urca/licenses/github.com_golang-jwt_jwt_v5-v5.3.1.txt": "fe26ca41577b9b2b4448050a24b25e5753af66b5d5945d5d36094e7790bfcb2f",
+    "urca/licenses/github.com_google_go-cmp-v0.7.0.txt": "17b5d209ba8f9684257ecfcff87df6ceda6194143a8fbd074f29727cff6f0c40",
+    "urca/licenses/github.com_google_jsonschema-go-v0.4.3.txt": "2d56c53449691d85d9aea245eb8dac12713e9075d70d5557b82ae1e94805b357",
+    "urca/licenses/github.com_mattn_go-sqlite3-v1.14.24.txt": "afa48e5e64dc610298d80b010ae7a3450f61a79500a9f1d1697ff6dcbbfa1f72",
+    "urca/licenses/github.com_modelcontextprotocol_go-sdk-v1.9.0.txt": "af679003d933f045393a6a029f43da113f9ae364eac651d9ae268392985580f5",
+    "urca/licenses/github.com_segmentio_asm-v1.1.3.txt": "e2a78de21d6d8ded2dff0f3189cd32e011630d785da127ebfbc8949012c0947b",
+    "urca/licenses/github.com_segmentio_encoding-v0.5.4.txt": "d6d71a1f7dc6539e371120cc7af6e3257e55ca79634d473211f217b8965b0f16",
+    "urca/licenses/github.com_yosida95_uritemplate_v3-v3.0.2.txt": "0761aadfb1921103752869ee942d4a71bdd54494697684d4b13dc17ad9781191",
+    "urca/licenses/golang.org_x_oauth2-v0.35.0.txt": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+    "urca/licenses/golang.org_x_sync-v0.20.0.txt": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+    "urca/licenses/golang.org_x_sys-v0.41.0.txt": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+    "urca/licenses/golang.org_x_time-v0.15.0.txt": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+    "urca/licenses/golang.org_x_tools-v0.42.0.txt": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+  },
+  "artifact_sha256": {
+    "URCA_U3_COMPLETION.md": {
+      "sha256": "f9af0a17ef69ea59f58945854ffbbe2ce76890c4e91ddd9da88ff84ba905fd21",
+      "bytes": 7467
+    },
+    "integrations/urca/evidence/u3/acceptance-mutations/approved_metadata.log": {
+      "sha256": "77f9ffb8f2b84e55253b4d12540b986299de53b0b40b151ed8af1db503e5ff3c",
+      "bytes": 3964
+    },
+    "integrations/urca/evidence/u3/acceptance-mutations/baseline.log": {
+      "sha256": "e4a5155dcab8e31797129a54293991295b5ed55eee26be0b236d303e305b34aa",
+      "bytes": 43
+    },
+    "integrations/urca/evidence/u3/acceptance-mutations/compression.log": {
+      "sha256": "21d56b1e3ca9c9137ae481d08e03948cf4981a06f0c4e062246aefcb881076a1",
+      "bytes": 174
+    },
+    "integrations/urca/evidence/u3/acceptance-mutations/current_delivery.log": {
+      "sha256": "886a5eeeb313cfdff6c4cfbf2ef55350ac9fbf576f2d9ba394e14c617bf24a5b",
+      "bytes": 187
+    },
+    "integrations/urca/evidence/u3/acceptance-mutations/current_visibility.log": {
+      "sha256": "90f0092a015ac64d0718215a305616df177e343fb4b9a36f8c3801cc8d52dd5d",
+      "bytes": 17621
+    },
+    "integrations/urca/evidence/u3/acceptance-mutations/empty_reply.log": {
+      "sha256": "ece2226f315d71d8fa8c28720bf8a3d55affcc4b2bbe9a84fa935029b66e67d5",
+      "bytes": 170
+    },
+    "integrations/urca/evidence/u3/acceptance-mutations/original_body_bound.log": {
+      "sha256": "2c2b54d236848a453dafcf2a9e750e21fc1348cd62480ab29762bce2a5d968b9",
+      "bytes": 169
+    },
+    "integrations/urca/evidence/u3/acceptance-mutations/original_json.log": {
+      "sha256": "2c6e788a1d9ef4f9a73759c9838eba5424dc049d84c212d0b12f30a760976577",
+      "bytes": 642
+    },
+    "integrations/urca/evidence/u3/acceptance-mutations/private_catalog.log": {
+      "sha256": "a51cb01c540d7fcf51ded5fecfd44ecd56c859a99075e7fd17efdeff416c6d25",
+      "bytes": 16537
+    },
+    "integrations/urca/evidence/u3/acceptance-mutations/response_bound.log": {
+      "sha256": "de65f25045653bae0d70c97fd134ce96461e35bdcec09c90ce3444f3cf774efc",
+      "bytes": 65754
+    },
+    "integrations/urca/evidence/u3/acceptance-mutations/results.json": {
+      "sha256": "4890692f8fda3e0c33fac7538dcb8e8804b2a719c8cf00cfd664846a4a54c62a",
+      "bytes": 1572
+    },
+    "integrations/urca/evidence/u3/acceptance-mutations/schema_commitment.log": {
+      "sha256": "ac1afbc8e04cdefd6ef72e241d33e129ebf6f91c2e42abf3cd5b591973b001b9",
+      "bytes": 8619
+    },
+    "integrations/urca/evidence/u3/acceptance-mutations/session_capacity.log": {
+      "sha256": "e9206be5385169dc243ce56c8f5003f4e138209c55db1f1b58e384e73a86f109",
+      "bytes": 189
+    },
+    "integrations/urca/evidence/u3/acceptance-mutations/session_expiry.log": {
+      "sha256": "a82152c0889f084aaca4c1fd6da46a3dbdccace422165b274e2885c9bf5bc183",
+      "bytes": 179
+    },
+    "integrations/urca/evidence/u3/acceptance-mutations/session_owner.log": {
+      "sha256": "1851db15ac00220f003dd3fdb94e6bd7c539443fee1c9f53e7f09079612bd41b",
+      "bytes": 362
+    },
+    "integrations/urca/evidence/u3/acceptance-mutations/unique_catalog.log": {
+      "sha256": "1fc631df258f46b4c1e1da7f94f13d250d545770c806c951d354f4884a540e18",
+      "bytes": 8622
+    },
+    "integrations/urca/evidence/u3/acceptance-mutations/zero_ttl.log": {
+      "sha256": "2590e8d56c632ea72726251deb36924ddca68a135ba41a1910f9efad3d2f6cd9",
+      "bytes": 16541
+    },
+    "integrations/urca/evidence/u3/acceptance-race.jsonl": {
+      "sha256": "693abc994ed2a6fa1b4c756c97e6652d2fc445ba1572ef4e41244070dfee162f",
+      "bytes": 164907
+    },
+    "integrations/urca/evidence/u3/acceptance-route/cleanup-and-sinks.json": {
+      "sha256": "2ddec7e35e095d5c4daad50bae7ad9c7d5e40fecb6f35e667b14811ea71bca0e",
+      "bytes": 361
+    },
+    "integrations/urca/evidence/u3/acceptance-route/first-catalog.json": {
+      "sha256": "03d6f915d5d9c0876635ac6318309e70feaf3d7442f9959176c14103cefb3c4e",
+      "bytes": 17438
+    },
+    "integrations/urca/evidence/u3/acceptance-route/gateway-config.json": {
+      "sha256": "5aec6818710712fdcaf4829f9206fcf43921242c0c4c896a82fd4c7d0984e89d",
+      "bytes": 1969
+    },
+    "integrations/urca/evidence/u3/acceptance-route/gateway-restarted.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "integrations/urca/evidence/u3/acceptance-route/gateway.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "integrations/urca/evidence/u3/acceptance-route/result.json": {
+      "sha256": "2376a9eb2634f3e61116963b8751e026aa46b2fe0defa71ac8b84f041f685053",
+      "bytes": 6137
+    },
+    "integrations/urca/evidence/u3/acceptance-route/route-restarted.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "integrations/urca/evidence/u3/acceptance-route/route.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "integrations/urca/evidence/u3/acceptance-route/sdk-result.json": {
+      "sha256": "99d4473643b1ef16e7a2f33ebe1d6caa6d5047d02b85eb9032828d9a130233e9",
+      "bytes": 5820
+    },
+    "integrations/urca/evidence/u3/acceptance-source-inputs.json": {
+      "sha256": "612d8496cf4d7f1eeeb271ece523f045fdccce56e65df30e73c111a8a0cac0fd",
+      "bytes": 913
+    },
+    "integrations/urca/evidence/u3/binaries-at-acceptance.json": {
+      "sha256": "b6f99b8d1469ce740dbe828a408ab96440b24626053aabe6d0d2c4b9b1425963",
+      "bytes": 173
+    },
+    "integrations/urca/evidence/u3/evidence-controls.json": {
+      "sha256": "a3f0ecea0b123a6f2b7ea1552ce61ad82d69bf460e74741ae0131f603012b15c",
+      "bytes": 868
+    },
+    "integrations/urca/evidence/u3/final-mutations/approved_metadata.log": {
+      "sha256": "987b2eeb54f033963e7f36d12aecd06c51ad1f3cc70f0446545a1420a887282d",
+      "bytes": 3964
+    },
+    "integrations/urca/evidence/u3/final-mutations/baseline.log": {
+      "sha256": "e2b476bb7696a3703aae38e10ac0bfb7561b864e7d9f9c075121a55e5b0d5785",
+      "bytes": 43
+    },
+    "integrations/urca/evidence/u3/final-mutations/composition_topology.log": {
+      "sha256": "bd922271fd75c1d1b674604df8248e10d74b9c2b702b9303cf08c2d1f4706c67",
+      "bytes": 275
+    },
+    "integrations/urca/evidence/u3/final-mutations/compression.log": {
+      "sha256": "f090345546d62c27de86284ef2d458dba32eb86adcb782f74d282de5054673f0",
+      "bytes": 174
+    },
+    "integrations/urca/evidence/u3/final-mutations/current_delivery.log": {
+      "sha256": "1c4d1ee90ab44196afeb72f77931612a45c4950882c78762114328357ed66906",
+      "bytes": 187
+    },
+    "integrations/urca/evidence/u3/final-mutations/current_visibility.log": {
+      "sha256": "5ac818036c62385646bbaa6861244818bd66ba2b6ae516fa2042d6ab56b48ebd",
+      "bytes": 17621
+    },
+    "integrations/urca/evidence/u3/final-mutations/empty_reply.log": {
+      "sha256": "537a23856e7278bfa26542b3fc6e0da6399bd8075746259c5ac45f2a6a4b69f8",
+      "bytes": 170
+    },
+    "integrations/urca/evidence/u3/final-mutations/original_body_bound.log": {
+      "sha256": "429cc5dfe10d78ff905987d6be130009025ad1ff6638d02ce940fea02e8c1965",
+      "bytes": 169
+    },
+    "integrations/urca/evidence/u3/final-mutations/original_json.log": {
+      "sha256": "c200090fb9e80d42b7262fe9a1aba13747ed0fa6ca320fcf71d6e7cff6d2e8a7",
+      "bytes": 642
+    },
+    "integrations/urca/evidence/u3/final-mutations/private_catalog.log": {
+      "sha256": "9a5b29e2fc6965cac91daf8d9742283cfc428b4ebea4a377a6b04946882c47bb",
+      "bytes": 16537
+    },
+    "integrations/urca/evidence/u3/final-mutations/response_bound.log": {
+      "sha256": "3606ad671c42fef0718ee793de499ea9602565b893b6e5b9bd75a7ec468bc1da",
+      "bytes": 65754
+    },
+    "integrations/urca/evidence/u3/final-mutations/results.json": {
+      "sha256": "ff802b0f24646db8ec36cd5121cd64fe41a2b408701694b81a13675d50758ec8",
+      "bytes": 1676
+    },
+    "integrations/urca/evidence/u3/final-mutations/schema_commitment.log": {
+      "sha256": "830585aa033afa0a677a48bd8da557de273fdca8519919dc33e68dd17cce46df",
+      "bytes": 8619
+    },
+    "integrations/urca/evidence/u3/final-mutations/session_capacity.log": {
+      "sha256": "69a0757d297dc1ecf8cad46b4933f3885c394a956c573e62fb3f38691b7a1532",
+      "bytes": 189
+    },
+    "integrations/urca/evidence/u3/final-mutations/session_expiry.log": {
+      "sha256": "d90a4c3d0fca63b9b0c6a0de4bb91181f7def780ed8eeb199ee4eaf591464851",
+      "bytes": 179
+    },
+    "integrations/urca/evidence/u3/final-mutations/session_owner.log": {
+      "sha256": "916a86b772d59a4a1648919b83a0269d1f48e06d563f1195483202c110802ae7",
+      "bytes": 362
+    },
+    "integrations/urca/evidence/u3/final-mutations/unique_catalog.log": {
+      "sha256": "c68c0881e00852a6592eb84c6e9dd2aa0e4ecf5532f13a82a9699e9e9f13cacc",
+      "bytes": 8622
+    },
+    "integrations/urca/evidence/u3/final-mutations/zero_ttl.log": {
+      "sha256": "4ff45595b9d743537f063e74cc5ae1e2cf07da0fe24fd976da8f0868edfbd74d",
+      "bytes": 16541
+    },
+    "integrations/urca/evidence/u3/mutations/baseline.log": {
+      "sha256": "5fda3fbb114597fa3cabc563718127c90ea6a6b3ba50cec86286adcb02f68008",
+      "bytes": 43
+    },
+    "integrations/urca/evidence/u3/mutations/original_body_bound.log": {
+      "sha256": "64dfac08bc1f702062c6881698292b98a110fd188a231cbef3f8242ab0abf1d4",
+      "bytes": 169
+    },
+    "integrations/urca/evidence/u3/mutations/original_json.log": {
+      "sha256": "af3d302aea5610c89ee72e012fa684f9d3715d6791ce991ebe7c8060c3ac461c",
+      "bytes": 642
+    },
+    "integrations/urca/evidence/u3/mutations/results.json": {
+      "sha256": "7f729c8b227573476008365c0581c4e37ca013be805fdb0ebc36b1bfe846138d",
+      "bytes": 296
+    },
+    "integrations/urca/evidence/u3/plan-at-entry.md": {
+      "sha256": "b64895f9393fe7d1cb27e4714960d9b4dec36c9c4bd2cee58ecd42e3c0009d90",
+      "bytes": 4444
+    },
+    "integrations/urca/evidence/u3/qualified-evidence-controls.json": {
+      "sha256": "5db41c91f68bee83a9b96b1d83e35837abd35dfc2c9fb88bff20a99a905fa355",
+      "bytes": 1292
+    },
+    "integrations/urca/evidence/u3/qualified-route/cleanup-and-sinks.json": {
+      "sha256": "2ddec7e35e095d5c4daad50bae7ad9c7d5e40fecb6f35e667b14811ea71bca0e",
+      "bytes": 361
+    },
+    "integrations/urca/evidence/u3/qualified-route/first-catalog.json": {
+      "sha256": "03d6f915d5d9c0876635ac6318309e70feaf3d7442f9959176c14103cefb3c4e",
+      "bytes": 17438
+    },
+    "integrations/urca/evidence/u3/qualified-route/gateway-config.json": {
+      "sha256": "26362babef09882e23654dd00646cf047accc5bf7a9cde54938a4d395d29c998",
+      "bytes": 1969
+    },
+    "integrations/urca/evidence/u3/qualified-route/gateway-restarted.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "integrations/urca/evidence/u3/qualified-route/gateway.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "integrations/urca/evidence/u3/qualified-route/jwks-public.json": {
+      "sha256": "542d6e5db4c866882f0e81888008ee58e9df65dd4f4ad08e9914a6cfa94800a2",
+      "bytes": 436
+    },
+    "integrations/urca/evidence/u3/qualified-route/result.json": {
+      "sha256": "2376a9eb2634f3e61116963b8751e026aa46b2fe0defa71ac8b84f041f685053",
+      "bytes": 6137
+    },
+    "integrations/urca/evidence/u3/qualified-route/route-restarted.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "integrations/urca/evidence/u3/qualified-route/route.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "integrations/urca/evidence/u3/qualified-route/runtime-identities.json": {
+      "sha256": "23c3114b0ca3030ae58e71be40bb3028d06e893b290781ada69aa0de12defa10",
+      "bytes": 718
+    },
+    "integrations/urca/evidence/u3/qualified-route/sdk-result.json": {
+      "sha256": "56054c5e54c9f1093d3aeb27739ba92c6aee0a16076f248f4e1720e70608a190",
+      "bytes": 5950
+    },
+    "integrations/urca/evidence/u3/race-tests.jsonl": {
+      "sha256": "fbd4a7cef33373ee8570462a4dfb59f7875a474c86e17d9130c3b8304c74a959",
+      "bytes": 159144
+    },
+    "integrations/urca/evidence/u3/route-initial-2/gateway-config.json": {
+      "sha256": "f284eac3a0c84cb84fe071dc4a4849ce8ab32435641662249fb0b8216b806357",
+      "bytes": 2011
+    },
+    "integrations/urca/evidence/u3/route-initial-2/gateway.log": {
+      "sha256": "941ef005ee43b325755a86465dca76e66116f7ca51117fcca25bc4602b8dd53c",
+      "bytes": 272
+    },
+    "integrations/urca/evidence/u3/route-initial-2/route.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "integrations/urca/evidence/u3/route-initial-3/first-catalog.json": {
+      "sha256": "03d6f915d5d9c0876635ac6318309e70feaf3d7442f9959176c14103cefb3c4e",
+      "bytes": 17438
+    },
+    "integrations/urca/evidence/u3/route-initial-3/gateway-config.json": {
+      "sha256": "a8ed7255874c3de6df8096fb246f16b2af8ef547150a130d7d6b840dee66ba43",
+      "bytes": 2011
+    },
+    "integrations/urca/evidence/u3/route-initial-3/gateway.log": {
+      "sha256": "117003d436dbd5870eb0b5e7a9c694b75e34bfbdd243d3c0af01e28622d8cda7",
+      "bytes": 272
+    },
+    "integrations/urca/evidence/u3/route-initial-3/route.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "integrations/urca/evidence/u3/route-initial-4/first-catalog.json": {
+      "sha256": "03d6f915d5d9c0876635ac6318309e70feaf3d7442f9959176c14103cefb3c4e",
+      "bytes": 17438
+    },
+    "integrations/urca/evidence/u3/route-initial-4/gateway-config.json": {
+      "sha256": "952760753d4d334b254a395af59fc845cac224e37490e6c4b2259c118898230b",
+      "bytes": 1969
+    },
+    "integrations/urca/evidence/u3/route-initial-4/gateway.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "integrations/urca/evidence/u3/route-initial-4/route.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "integrations/urca/evidence/u3/route-qualification-1/first-catalog.json": {
+      "sha256": "03d6f915d5d9c0876635ac6318309e70feaf3d7442f9959176c14103cefb3c4e",
+      "bytes": 17438
+    },
+    "integrations/urca/evidence/u3/route-qualification-1/gateway-config.json": {
+      "sha256": "889d82ed4c039c690c1cfc9bf293ea7318c2872be3c00e2da750c10d807a0b58",
+      "bytes": 1969
+    },
+    "integrations/urca/evidence/u3/route-qualification-1/gateway.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "integrations/urca/evidence/u3/route-qualification-1/route.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "integrations/urca/evidence/u3/route-qualification-1/sdk-result.json": {
+      "sha256": "dcc9cd489ce79a82f54740cfc0f068bb6c77ecaee70b7bdce824a5e521e31e14",
+      "bytes": 5820
+    },
+    "integrations/urca/evidence/u3/route-qualification-2/first-catalog.json": {
+      "sha256": "03d6f915d5d9c0876635ac6318309e70feaf3d7442f9959176c14103cefb3c4e",
+      "bytes": 17438
+    },
+    "integrations/urca/evidence/u3/route-qualification-2/gateway-config.json": {
+      "sha256": "2817cdac7ae9550d85446d373ba28b53bf455e62cecaa3423c47658cf3353b30",
+      "bytes": 1969
+    },
+    "integrations/urca/evidence/u3/route-qualification-2/gateway.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "integrations/urca/evidence/u3/route-qualification-2/route.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "integrations/urca/evidence/u3/route-qualification-2/sdk-result.json": {
+      "sha256": "8cf8e245cdd4ef246c594e84d4205bfc8457eea273dc8a1476bcc967635d289d",
+      "bytes": 5820
+    },
+    "integrations/urca/evidence/u3/route-qualification-3/first-catalog.json": {
+      "sha256": "03d6f915d5d9c0876635ac6318309e70feaf3d7442f9959176c14103cefb3c4e",
+      "bytes": 17438
+    },
+    "integrations/urca/evidence/u3/route-qualification-3/gateway-config.json": {
+      "sha256": "7e8221a3406e1e187a2dfe6a5d0b97c7bcf5147d43fbff2625cd9b2aef1c5d9f",
+      "bytes": 1969
+    },
+    "integrations/urca/evidence/u3/route-qualification-3/gateway-restarted.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "integrations/urca/evidence/u3/route-qualification-3/gateway.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "integrations/urca/evidence/u3/route-qualification-3/result.json": {
+      "sha256": "120705d6ccd66d846c113e5a165d4272a7cece23c8c124e73ae809a5bc4eb7bd",
+      "bytes": 5399
+    },
+    "integrations/urca/evidence/u3/route-qualification-3/route-restarted.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "integrations/urca/evidence/u3/route-qualification-3/route.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "integrations/urca/evidence/u3/route-qualification-3/sdk-result.json": {
+      "sha256": "bbfd02051b8ae5d52e27b1e38f7eb22949b72805c1211222d401b9c89c3f3769",
+      "bytes": 5820
+    },
+    "integrations/urca/evidence/u3/route-qualification-4/cleanup-and-sinks.json": {
+      "sha256": "900f47ee057cbe2370837ff3da51d09e1ddf3f1943c8753352e1967b18176268",
+      "bytes": 360
+    },
+    "integrations/urca/evidence/u3/route-qualification-4/first-catalog.json": {
+      "sha256": "03d6f915d5d9c0876635ac6318309e70feaf3d7442f9959176c14103cefb3c4e",
+      "bytes": 17438
+    },
+    "integrations/urca/evidence/u3/route-qualification-4/gateway-config.json": {
+      "sha256": "40a745d547d623cb472d4e9f1c33587801cfeb136fdddcb9a67530d331f99a1c",
+      "bytes": 1969
+    },
+    "integrations/urca/evidence/u3/route-qualification-4/gateway-restarted.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "integrations/urca/evidence/u3/route-qualification-4/gateway.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "integrations/urca/evidence/u3/route-qualification-4/result.json": {
+      "sha256": "1b59f814ec311b34dbebbbf970c3183f8e37fb5abfe414c86ffe56db3d3e2f2d",
+      "bytes": 5947
+    },
+    "integrations/urca/evidence/u3/route-qualification-4/route-restarted.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "integrations/urca/evidence/u3/route-qualification-4/route.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "integrations/urca/evidence/u3/route-qualification-4/sdk-result.json": {
+      "sha256": "bc49e3e59f968220d17b30c8893dff8dda343b907b624580a47ac5e4884ab545",
+      "bytes": 5820
+    },
+    "integrations/urca/evidence/u3/route-sdk-explicit/first-catalog.json": {
+      "sha256": "03d6f915d5d9c0876635ac6318309e70feaf3d7442f9959176c14103cefb3c4e",
+      "bytes": 17438
+    },
+    "integrations/urca/evidence/u3/route-sdk-explicit/gateway-config.json": {
+      "sha256": "91ea3d0cd4bf31f4c381d818e69554684c99708070602983333618bfaef78a9a",
+      "bytes": 1969
+    },
+    "integrations/urca/evidence/u3/route-sdk-explicit/gateway.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "integrations/urca/evidence/u3/route-sdk-explicit/result.json": {
+      "sha256": "20ef9e9520045af5d7b0e44516fb45ee9f98140f34de824492af298bcdc32e70",
+      "bytes": 205
+    },
+    "integrations/urca/evidence/u3/route-sdk-explicit/route.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "integrations/urca/evidence/u3/route-sdk-explicit/sdk-result.json": {
+      "sha256": "f38e1d4732dbb0c35b8b9bd73bd7df0c9df556d4900d8c39685fe2addaf6771e",
+      "bytes": 5820
+    },
+    "integrations/urca/evidence/u3/route-verification.json": {
+      "sha256": "2eb05b17a5430f8c1cfdabddd57cf01c188f5ba71f713852da2fe654f4fad183",
+      "bytes": 186
+    },
+    "integrations/urca/evidence/u3/timezone-America-Los_Angeles.log": {
+      "sha256": "693956582c9ca1d536f6cc001f65ae311cd3b100dd4a2b5ea7bdb3ffe7d06809",
+      "bytes": 74
+    },
+    "integrations/urca/evidence/u3/timezone-Asia-Shanghai.log": {
+      "sha256": "82107af24cc5d87dd89003796bf426a180e6be16c9d2ce88f09c18b6cdfbda5d",
+      "bytes": 74
+    },
+    "integrations/urca/evidence/u3/timezone-Pacific-Kiritimati.log": {
+      "sha256": "df432a708855117a393ed4136e8f61c1cdcccd4b648f1ed3ea452528e4f34525",
+      "bytes": 74
+    },
+    "integrations/urca/evidence/u3/timezones.json": {
+      "sha256": "5306346bde9259d85b876e0be513381e2503e8766352ff8ff6b50f6e4552c36a",
+      "bytes": 406
+    },
+    "integrations/urca/evidence/u3/urcaroute-build-info.txt": {
+      "sha256": "844e365237da236f0aa16039c9fff52e3e93f9ac589cf89150ba7e03f4e4d53e",
+      "bytes": 1328
+    },
+    "integrations/urca/evidence/u3/vet.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "integrations/urca/gateway/README.md": {
+      "sha256": "09d58cd485254687923f6d5bb3f42ccccdb85bdbd827611d1192dfa811fc1701",
+      "bytes": 9266
+    },
+    "integrations/urca/gateway/check_controls.py": {
+      "sha256": "b2776b4f03530dc9962877316f0d0c272ba8430c398a4a05bd2f6166db649e62",
+      "bytes": 2721
+    },
+    "integrations/urca/gateway/check_evidence.py": {
+      "sha256": "106b9f4bad3ee8d0caa6282d06eb6aaad5d4fe1be2254ce611c61d9cd21a1ce5",
+      "bytes": 7234
+    },
+    "integrations/urca/gateway/check_mutations.py": {
+      "sha256": "06e7c73d4870975eff5d0f0490be5f94d18b687cba6b7f7f6532902ca335e168",
+      "bytes": 4081
+    },
+    "integrations/urca/gateway/gateway.json": {
+      "sha256": "90ece16aebe13d47f4e0a77f3767f199645790d9867303a752a7357df0a029db",
+      "bytes": 1938
+    },
+    "integrations/urca/gateway/probe.go": {
+      "sha256": "93c81c3644cdb87a36cd39c5774d9f09e0a11ead5a762df3a1b49351b8ec79b7",
+      "bytes": 4040
+    },
+    "integrations/urca/gateway/run.py": {
+      "sha256": "a4985f95efef7d83df7a653101e52fd1b0884b7df5bc28daa2814719645cd367",
+      "bytes": 24448
+    },
+    "integrations/urca/gateway/verify.py": {
+      "sha256": "5d187b7ecbb5e68732e8c5048fc19e314ba6a30935994f9623a58cf7ac994d86",
+      "bytes": 5312
+    },
+    "urca/cmd/urcaroute/main.go": {
+      "sha256": "de5131f89337915b49929de50e19eb6958bd8b5d685f65c82c195d991faa8fc1",
+      "bytes": 3211
+    },
+    "urca/cmd/urcaroute/main_test.go": {
+      "sha256": "8bd774127464412babcb78bf32534bb6988b54b83802baa77973c204f606377f",
+      "bytes": 1474
+    },
+    "urca/internal/adapters/gateway/fixtures_test.go": {
+      "sha256": "f76e1643e3213ad97e28e8528df90557f74d1599cf3e0d10d2d1f6b76da5e3f3",
+      "bytes": 11072
+    },
+    "urca/internal/adapters/gateway/ingress.go": {
+      "sha256": "c9c307d57b8acd49b8a1eb41d56a52ec37b485e1441d07c790e03d8b7f73e803",
+      "bytes": 10280
+    },
+    "urca/internal/adapters/gateway/ingress_test.go": {
+      "sha256": "3298c2e5ee834a3e02dbfe19add7721a724b06b695d81da28012bb746b875e46",
+      "bytes": 13342
+    },
+    "integrations/urca/evidence/u3/verifier-controls.json": {
+      "sha256": "c7850a61dc72fbc00a9f9752d68ba4afe564bb2b60ae59936d2fdcd60a1f2760",
+      "bytes": 483
+    },
+    "integrations/urca/evidence/u3/completion-verification.json": {
+      "sha256": "126b97172fa81e767ff1c9f977f29a6d1446cd2c8dc49f12358148ad0e3c01a4",
+      "bytes": 449
+    }
+  }
+}

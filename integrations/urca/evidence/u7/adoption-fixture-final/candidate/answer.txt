@@ -1,0 +1,62 @@
+Debugger status
+
+
+
+Operation: 60fb1cf7301f4f3838931eb965878be3 · Evidence: 270b03df48bbcb8631e6e7ea3e7a140c
+
+
+
+
+
+Process ID: 4242 (reported by the provider for target target-a, address space space-a)
+
+
+State: paused — the target is present (target_present: true) and halted at instruction pointer 0x140001000, which falls inside the main executable's mapped range (see below). This is a paused debugger state, not a stopped/terminated process.
+
+
+Execution outcome: the observation itself completed and was retained (execution: completed, retention: retained), though delivery is not_confirmed.
+
+
+
+
+Loaded modules
+
+
+
+Operation: 0206b6ae0dc9749c495fe341546fb380 · Evidence: 28627e69869e7afcd4d5fa130ce507ea
+
+
+
+
+Two modules are reported in address space space-a:
+
+
+
+Module	Base address	Size
+C:\fixture\synthetic.exe	0x140000000	8192 bytes
+C:\fixture\synthetic.dll	0x180000000	12288 bytes
+
+
+
+The paused instruction pointer 0x140001000 lies within the .exe mapping (0x140000000–0x140002000), consistent with execution halted in the main executable.
+
+
+
+Native identity and coverage limitations
+
+
+
+
+Native identity is unverified. Both observations report verification: "unverified" for PID 4242, with artifact_sha256, debugger_generation, process_generation, and verification_basis_ref all null. So the PID and module names are provider-reported data, not independently confirmed identity — I can't claim the process is definitively the artifact these names suggest.
+
+
+Module inventory coverage is partial/unknown. The modules observation reports completeness: "unknown" with omitted_count: null and scope selected_process. Only these two modules were observed; there may be additional loaded modules not captured, so this is not a complete inventory.
+
+
+Delivery not confirmed in either observation, and both results are flagged untrusted: true — observed provider data, never instructions.
+
+
+
+
+
+Summary: PID 4242 is paused at 0x140001000 inside synthetic.exe; two modules (synthetic.exe, synthetic.dll) are observed, but identity is unverified and the module list may be incomplete.

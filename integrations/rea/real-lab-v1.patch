@@ -1,0 +1,484 @@
+--- a/src/providers/x64dbg/parseX64dbgObservation.ts
++++ b/src/providers/x64dbg/parseX64dbgObservation.ts
+@@ -13,7 +13,11 @@
+ 
+ const envelope = z
+   .object({
+-    content: z.array(z.object({ type: z.literal("text"), text: z.string() }).passthrough()).min(1),
++    content: z
++      .array(
++        z.object({ type: z.literal("text"), text: z.string() }).passthrough(),
++      )
++      .min(1),
+     isError: z.boolean().optional(),
+   })
+   .passthrough();
+@@ -29,7 +33,10 @@
+ 
+ const read = (
+   input: unknown,
+-): Result<{ raw: JsonValue; primary: string; suffix: readonly string[] }, AnalysisError> => {
++): Result<
++  { raw: JsonValue; primary: string; suffix: readonly string[] },
++  AnalysisError
++> => {
+   const json = jsonValueSchema.safeParse(input);
+   if (!json.success) return err(invalid("non_json_result", null));
+   const parsed = envelope.safeParse(input);
+@@ -39,7 +46,11 @@
+       new ProviderAdapterError("x64dbg", "observe", {
+         userMessage:
+           "The debugger endpoint reported a tool error. Ask the operator to review the prepared target.",
+-        diagnostics: { reason: "tool_error", outcome: "returned", raw_result: json.data },
++        diagnostics: {
++          reason: "tool_error",
++          outcome: "returned",
++          raw_result: json.data,
++        },
+       }),
+     );
+   if (Object.hasOwn(parsed.data, "structuredContent"))
+@@ -61,7 +72,9 @@
+   const limitations: string[] = [];
+   for (const text of suffix) {
+     if (text.startsWith("[event:")) {
+-      limitations.push("appended_events_are_untrusted_and_may_be_consumed_by_this_read");
++      limitations.push(
++        "appended_events_are_untrusted_and_may_be_consumed_by_this_read",
++      );
+       continue;
+     }
+     const observed = text.startsWith("[state] NO_TARGET")
+@@ -94,17 +107,30 @@
+     values.set(key, line.slice(separator + 2));
+   }
+   const extra = appended(suffix);
+-  const limitations = [...extra.limitations, "pid_and_labels_do_not_verify_native_target_identity"];
++  const limitations = [
++    ...extra.limitations,
++    "pid_and_labels_do_not_verify_native_target_identity",
++  ];
+   const status = values.get("status");
+   if (
+     status === "NO_TARGET" &&
+     values.get("isDebugging") === "false" &&
+-    !["pid", "isRunning", "currentAddress", "currentModule", "stackPointer"].some((key) =>
+-      values.has(key),
+-    )
++    ![
++      "pid",
++      "isRunning",
++      "currentAddress",
++      "currentModule",
++      "stackPointer",
++    ].some((key) => values.has(key))
+   ) {
+     return ok({
+-      data: { state: "no_target", pid: null, address: null, module: null, stackPointer: null },
++      data: {
++        state: "no_target",
++        pid: null,
++        address: null,
++        module: null,
++        stackPointer: null,
++      },
+       rawResult: raw,
+       limitations,
+     });
+@@ -144,12 +170,19 @@
+   ]);
+   if ([...values.keys()].some((key) => !known.has(key)))
+     limitations.push("unrecognized_status_fields");
+-  let state: DebuggerReadiness = running ? "running" : status === "LOCKED" ? "locked" : "paused";
++  // The native run lock is held while the debuggee waits at a paused event.
++  if (status === "LOCKED")
++    limitations.push("producer_run_lock_normalized_to_paused");
++  let state: DebuggerReadiness = running ? "running" : "paused";
+   if (extra.state !== null && extra.state !== state) {
+     state = "unknown";
+     limitations.push("appended_state_conflicts");
+   }
+-  return ok({ data: { state, pid, address, module, stackPointer }, rawResult: raw, limitations });
++  return ok({
++    data: { state, pid, address, module, stackPointer },
++    rawResult: raw,
++    limitations,
++  });
+ };
+ 
+ export const parseX64dbgModules = (
+@@ -184,7 +217,11 @@
+     }
+   }
+   return ok({
+-    data: { modules, coverage: partial ? "partial" : "unknown", appendedState: extra.state },
++    data: {
++      modules,
++      coverage: partial ? "partial" : "unknown",
++      appendedState: extra.state,
++    },
+     rawResult: raw,
+     limitations: [
+       ...extra.limitations,
+--- a/src/providers/x64dbg/parseX64dbgObservation.test.ts
++++ b/src/providers/x64dbg/parseX64dbgObservation.test.ts
+@@ -1,16 +1,20 @@
+ import { expect, it } from "vitest";
+-import { parseX64dbgStatus, parseX64dbgModules } from "./parseX64dbgObservation.js";
++import {
++  parseX64dbgStatus,
++  parseX64dbgModules,
++} from "./parseX64dbgObservation.js";
+ import { x64dbgFixture } from "../../../tests/fixtures/x64dbgMcp.js";
+ 
+ it.each([
+   ["status-paused", "paused", "4242", "0x140001000"],
+   ["status-running", "running", "4242", null],
+-  ["status-locked", "locked", "4242", "0x140001000"],
++  ["status-locked", "paused", "4242", "0x140001000"],
+   ["status-no-target", "no_target", null, null],
+ ])(
+   "normalizes %s without treating hints or PID labels as identity",
+   async (name, state, pid, address) => {
+     const raw = await x64dbgFixture(name as string);
++    const original = JSON.stringify(raw);
+     const result = parseX64dbgStatus(raw);
+     expect(result.ok).toBe(true);
+     if (!result.ok) throw result.error;
+@@ -18,6 +22,11 @@
+     expect(result.value.data.pid).toBe(pid);
+     expect(result.value.data.address).toBe(address);
+     expect(result.value.rawResult).toEqual(raw);
++    expect(JSON.stringify(raw)).toBe(original);
++    if (name === "status-locked")
++      expect(result.value.limitations).toContain(
++        "producer_run_lock_normalized_to_paused",
++      );
+     expect(result.value.limitations).toContain(
+       "pid_and_labels_do_not_verify_native_target_identity",
+     );
+@@ -32,7 +41,9 @@
+     expect(result.ok).toBe(false);
+     if (result.ok) throw new Error("invalid response accepted");
+     expect(result.error._tag).toBe(
+-      name === "modules-no-target" ? "ProviderAdapterError" : "AnalysisProtocolError",
++      name === "modules-no-target"
++        ? "ProviderAdapterError"
++        : "AnalysisProtocolError",
+     );
+     expect(result.error.diagnostics?.raw_result).toEqual(raw);
+   },
+@@ -40,14 +51,19 @@
+ 
+ it.each([
+   "isDebugging: true\nisRunning: false\npid: 4242\nstatus: RUNNING",
++  "isDebugging: true\nisRunning: true\npid: 4242\nstatus: LOCKED",
++  "isDebugging: true\nisRunning: false\npid: 4242\nstatus: LOCKED",
+   "isDebugging: true\nisRunning: true\npid: 4294967296\nstatus: RUNNING",
+   "isDebugging: true\nisRunning: true\npid: 4242\npid: 4243\nstatus: RUNNING",
+   "isDebugging: true\nisRunning: false\npid: 4242\nstatus: PAUSED\ncurrentAddress: 0x10000000000000000\ncurrentModule: fixture.exe\nstackPointer: 0x100",
+-])("refuses contradictory, duplicate or out-of-range state fields: %s", (text) => {
+-  const result = parseX64dbgStatus({ content: [{ type: "text", text }] });
+-  expect(result.ok).toBe(false);
+-  if (!result.ok) expect(result.error._tag).toBe("AnalysisProtocolError");
+-});
++])(
++  "refuses contradictory, duplicate or out-of-range state fields: %s",
++  (text) => {
++    const result = parseX64dbgStatus({ content: [{ type: "text", text }] });
++    expect(result.ok).toBe(false);
++    if (!result.ok) expect(result.error._tag).toBe("AnalysisProtocolError");
++  },
++);
+ 
+ it.each(["modules-events-state", "modules-partial"])(
+   "keeps %s module data and unknown completeness",
+@@ -62,10 +78,16 @@
+       size: "0x2000",
+       path: "C:\\fixture\\synthetic.exe",
+     });
+-    expect(result.value.data.modules).toHaveLength(name === "modules-events-state" ? 2 : 1);
+-    expect(result.value.data.appendedState).toBe(name === "modules-events-state" ? "paused" : null);
++    expect(result.value.data.modules).toHaveLength(
++      name === "modules-events-state" ? 2 : 1,
++    );
++    expect(result.value.data.appendedState).toBe(
++      name === "modules-events-state" ? "paused" : null,
++    );
+     expect(result.value.rawResult).toEqual(raw);
+-    expect(result.value.limitations).toContain("producer_does_not_attest_inventory_completeness");
++    expect(result.value.limitations).toContain(
++      "producer_does_not_attest_inventory_completeness",
++    );
+   },
+ );
+ 
+@@ -81,8 +103,31 @@
+   expect(result.ok).toBe(true);
+   if (!result.ok) throw result.error;
+   expect(result.value.data).toEqual({
+-    modules: [{ base: "0xFFFFFFFFFFFFF000", size: "0x1000", path: "C:\\wide | name.dll" }],
++    modules: [
++      {
++        base: "0xFFFFFFFFFFFFF000",
++        size: "0x1000",
++        path: "C:\\wide | name.dll",
++      },
++    ],
+     coverage: "partial",
+     appendedState: null,
+   });
+ });
++
++it.each(["PAUSED at 0x140001000 in fixture.exe", "RUNNING"])(
++  "reconciles the native run lock with appended %s without changing producer data",
++  async (suffix) => {
++    const raw = (await x64dbgFixture("status-locked")) as {
++      content: { type: string; text: string }[];
++    };
++    raw.content.push({ type: "text", text: "[state] " + suffix });
++    const result = parseX64dbgStatus(raw);
++    expect(result.ok).toBe(true);
++    if (!result.ok) throw result.error;
++    expect(result.value.data.state).toBe(
++      suffix.startsWith("PAUSED") ? "paused" : "unknown",
++    );
++    expect(result.value.rawResult).toEqual(raw);
++  },
++);
+--- a/src/providers/x64dbg/X64dbgObservationAdapter.test.ts
++++ b/src/providers/x64dbg/X64dbgObservationAdapter.test.ts
+@@ -7,17 +7,23 @@
+   awaitX64dbgPhase,
+ } from "../../../tests/fixtures/x64dbgMcp.js";
+ 
+-it.each(["status-running", "status-locked", "status-no-target", "wrong PID", "unselected PID"])(
++it.each(["status-running", "status-no-target", "wrong PID", "unselected PID"])(
+   "blocks module reads for %s without executing readiness repair",
+   async (mode) => {
+     const peer = await startX64dbgMock({
+-      status: () => x64dbgFixture(mode.startsWith("status-") ? mode : "status-paused"),
+-    });
+-    const adapter = new X64dbgObservationAdapter({
+-      endpoint: peer.endpoint,
+-      token: X64DBG_TEST_TOKEN,
+-      timeoutMs: 5000,
+-      expectedPid: mode === "unselected PID" ? null : mode === "wrong PID" ? "4243" : "4242",
++      status: () =>
++        x64dbgFixture(mode.startsWith("status-") ? mode : "status-paused"),
++    });
++    const adapter = new X64dbgObservationAdapter({
++      endpoint: peer.endpoint,
++      token: X64DBG_TEST_TOKEN,
++      timeoutMs: 5000,
++      expectedPid:
++        mode === "unselected PID"
++          ? null
++          : mode === "wrong PID"
++            ? "4243"
++            : "4242",
+     });
+     onTestFinished(() => adapter.close());
+     expect((await adapter.connect()).ok).toBe(true);
+@@ -31,16 +37,23 @@
+       processGeneration: null,
+       debuggerGeneration: null,
+     });
+-    expect(peer.requests.filter((x) => x.rpc === "tools/call").map((x) => x.tool)).toEqual([
+-      "GetDebugState",
+-    ]);
+-  },
+-);
+-
+-it.each(["modules-events-state", "modules-partial"])(
++    expect(
++      peer.requests.filter((x) => x.rpc === "tools/call").map((x) => x.tool),
++    ).toEqual(["GetDebugState"]);
++  },
++);
++
++it.each(["modules-events-state", "modules-partial", "status-locked"])(
+   "preserves %s as an unverified observation between status reads",
+   async (mode) => {
+-    const peer = await startX64dbgMock({ modules: () => x64dbgFixture(mode) });
++    const moduleFixture =
++      mode === "status-locked" ? "modules-events-state" : mode;
++    const peer = await startX64dbgMock({
++      modules: () => x64dbgFixture(moduleFixture),
++      ...(mode === "status-locked"
++        ? { status: () => x64dbgFixture("status-locked") }
++        : {}),
++    });
+     const adapter = new X64dbgObservationAdapter({
+       endpoint: peer.endpoint,
+       token: X64DBG_TEST_TOKEN,
+@@ -52,19 +65,23 @@
+     const result = await adapter.modules();
+     expect(result.ok).toBe(true);
+     if (!result.ok) throw result.error;
+-    expect(result.value.observation.data.disposition).toBe("observed_unverified");
+-    expect(result.value.observation.data.inventory?.data.coverage).toBe("unknown");
+-    expect(result.value.observation.data.inventory?.rawResult).toEqual(await x64dbgFixture(mode));
++    expect(result.value.observation.data.disposition).toBe(
++      "observed_unverified",
++    );
++    expect(result.value.observation.data.inventory?.data.coverage).toBe(
++      "unknown",
++    );
++    expect(result.value.observation.data.inventory?.rawResult).toEqual(
++      await x64dbgFixture(moduleFixture),
++    );
+     expect(result.value).toMatchObject({
+       identity: "unverified",
+       processGeneration: null,
+       debuggerGeneration: null,
+     });
+-    expect(peer.requests.filter((x) => x.rpc === "tools/call").map((x) => x.tool)).toEqual([
+-      "GetDebugState",
+-      "ListModules",
+-      "GetDebugState",
+-    ]);
++    expect(
++      peer.requests.filter((x) => x.rpc === "tools/call").map((x) => x.tool),
++    ).toEqual(["GetDebugState", "ListModules", "GetDebugState"]);
+   },
+ );
+ 
+@@ -81,7 +98,10 @@
+         if (mode === "no target") return x64dbgFixture("status-no-target");
+         if (mode === "state") return x64dbgFixture("status-running");
+         if (mode === "pid")
+-          value.content[0]!.text = value.content[0]!.text.replace("pid: 4242", "pid: 4243");
++          value.content[0]!.text = value.content[0]!.text.replace(
++            "pid: 4242",
++            "pid: 4243",
++          );
+         if (mode === "address")
+           value.content[0]!.text = value.content[0]!.text.replace(
+             "currentAddress: 0x140001000",
+@@ -94,7 +114,8 @@
+           content: { type: string; text: string }[];
+         };
+         if (mode === "appended state")
+-          value.content[2]!.text = "[state] RUNNING — call WaitForPause before inspecting";
++          value.content[2]!.text =
++            "[state] RUNNING — call WaitForPause before inspecting";
+         return value;
+       },
+     });
+@@ -110,7 +131,9 @@
+     expect(result.ok).toBe(true);
+     if (result.ok) {
+       expect(result.value.observation.data.disposition).toBe("changed");
+-      expect(result.value.observation.data.inventory?.data.modules).toHaveLength(2);
++      expect(
++        result.value.observation.data.inventory?.data.modules,
++      ).toHaveLength(2);
+       expect(result.value.identity).toBe("unverified");
+     }
+   },
+@@ -171,7 +194,9 @@
+   try {
+     const controller = new AbortController();
+     const pending = adapter.status(controller.signal);
+-    await awaitX64dbgPhase(() => peer.requests.some((x) => x.rpc === "tools/call"));
++    await awaitX64dbgPhase(() =>
++      peer.requests.some((x) => x.rpc === "tools/call"),
++    );
+     expect((await adapter.modules()).ok).toBe(false);
+     controller.abort();
+     const cancelledAt = performance.now();
+@@ -179,9 +204,9 @@
+     expect(performance.now() - cancelledAt).toBeLessThan(3000);
+     release();
+     await adapter.close();
+-    expect(peer.requests.filter((x) => x.rpc === "tools/call").map((x) => x.tool)).toEqual([
+-      "GetDebugState",
+-    ]);
++    expect(
++      peer.requests.filter((x) => x.rpc === "tools/call").map((x) => x.tool),
++    ).toEqual(["GetDebugState"]);
+   } finally {
+     release();
+   }
+@@ -190,7 +215,14 @@
+ it.each(["modules-no-target", "malformed-content"])(
+   "stops after a failed module read: %s",
+   async (mode) => {
+-    const peer = await startX64dbgMock({ modules: () => x64dbgFixture(mode) });
++    const moduleFixture =
++      mode === "status-locked" ? "modules-events-state" : mode;
++    const peer = await startX64dbgMock({
++      modules: () => x64dbgFixture(moduleFixture),
++      ...(mode === "status-locked"
++        ? { status: () => x64dbgFixture("status-locked") }
++        : {}),
++    });
+     const adapter = new X64dbgObservationAdapter({
+       endpoint: peer.endpoint,
+       token: X64DBG_TEST_TOKEN,
+@@ -202,17 +234,17 @@
+     const result = await adapter.modules();
+     expect(result.ok).toBe(false);
+     if (!result.ok) expect(result.error._tag).toBe("ProviderAdapterError");
+-    expect(peer.requests.filter((x) => x.rpc === "tools/call").map((x) => x.tool)).toEqual([
+-      "GetDebugState",
+-      "ListModules",
+-    ]);
++    expect(
++      peer.requests.filter((x) => x.rpc === "tools/call").map((x) => x.tool),
++    ).toEqual(["GetDebugState", "ListModules"]);
+   },
+ );
+ 
+ it("retains a returned inventory when the final status read fails", async () => {
+   let statuses = 0;
+   const peer = await startX64dbgMock({
+-    status: () => x64dbgFixture(++statuses === 1 ? "status-paused" : "malformed-content"),
++    status: () =>
++      x64dbgFixture(++statuses === 1 ? "status-paused" : "malformed-content"),
+   });
+   const adapter = new X64dbgObservationAdapter({
+     endpoint: peer.endpoint,
+@@ -225,15 +257,17 @@
+   const result = await adapter.modules();
+   expect(result.ok).toBe(false);
+   if (!result.ok) {
+-    expect(result.error.diagnostics?.reason).toBe("post_observation_status_failed");
+-    expect(result.error.diagnostics?.retained_before).toEqual(await x64dbgFixture("status-paused"));
++    expect(result.error.diagnostics?.reason).toBe(
++      "post_observation_status_failed",
++    );
++    expect(result.error.diagnostics?.retained_before).toEqual(
++      await x64dbgFixture("status-paused"),
++    );
+     expect(result.error.diagnostics?.retained_modules).toEqual(
+       await x64dbgFixture("modules-events-state"),
+     );
+   }
+-  expect(peer.requests.filter((x) => x.rpc === "tools/call").map((x) => x.tool)).toEqual([
+-    "GetDebugState",
+-    "ListModules",
+-    "GetDebugState",
+-  ]);
++  expect(
++    peer.requests.filter((x) => x.rpc === "tools/call").map((x) => x.tool),
++  ).toEqual(["GetDebugState", "ListModules", "GetDebugState"]);
+ });
+--- a/tests/boundary/mcp/x64dbgObservationAdapter.test.ts
++++ b/tests/boundary/mcp/x64dbgObservationAdapter.test.ts
+@@ -4,10 +4,13 @@
+ import {
+   startX64dbgMock,
+   X64DBG_TEST_TOKEN,
++  x64dbgFixture,
+ } from "../../fixtures/x64dbgMcp.js";
+ 
+ it("runs the compiled observation port through the actual SDK and plugin-shaped HTTP mock", async () => {
+-  const peer = await startX64dbgMock();
++  const peer = await startX64dbgMock({
++    status: () => x64dbgFixture("status-locked"),
++  });
+   const adapter = new X64dbgObservationAdapter({
+     endpoint: peer.endpoint,
+     token: X64DBG_TEST_TOKEN,

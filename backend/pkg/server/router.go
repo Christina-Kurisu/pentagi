@@ -308,6 +308,7 @@ func NewRouter(
 
 	privateGroup := api.Group("/")
 	privateGroup.Use(authMiddleware.AuthTokenRequired)
+	services.RegisterURCARoutes(privateGroup, services.NewURCAService(db, cfg))
 
 	privateUserGroup := api.Group("/")
 	privateUserGroup.Use(authMiddleware.AuthUserRequired)

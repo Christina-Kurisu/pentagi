@@ -1,0 +1,19 @@
+test_owner_refuses_another_installation_and_changed_command (supervisor_test.TestSupervisor.test_owner_refuses_another_installation_and_changed_command) ... FAIL
+
+======================================================================
+FAIL: test_owner_refuses_another_installation_and_changed_command (supervisor_test.TestSupervisor.test_owner_refuses_another_installation_and_changed_command)
+----------------------------------------------------------------------
+AssertionError: supervisor command identity changed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/urca-u7-faults-v_s6_yhn/pentagi/integrations/urca/adoption/supervisor_test.py", line 41, in test_owner_refuses_another_installation_and_changed_command
+    with self.assertRaisesRegex(AssertionError, 'supervisor belongs to another installation'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "supervisor belongs to another installation" does not match "supervisor command identity changed"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=1)

@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "retained_reads_only": true,
+  "operation_ref": "fo-0f53e6e60a54376fd34102f8406901b3",
+  "evidence_ref": "fe-fbfbab46b5ca1c75b48f949a30a6c895f89d918bd6124c8c18064a71b4687f34",
+  "source_evidence_id": "ev_7a345b0a211cc61dce897531439e683e05f2f8e62c44c4e426ed1bd7745f3534",
+  "representation_bytes": 60532,
+  "source_bytes": 42347,
+  "analysis_submissions": 0
+}

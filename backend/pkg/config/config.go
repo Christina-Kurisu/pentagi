@@ -24,9 +24,10 @@ type Config struct {
 	DataDir string `env:"DATA_DIR" envDefault:"./data"`
 	AskUser bool   `env:"ASK_USER" envDefault:"false"`
 
-	MCPEnabled    bool   `env:"MCP_ENABLED" envDefault:"false"`
-	MCPConfigPath string `env:"MCP_CONFIG_PATH" envDefault:"/opt/pentagi/mcp/deployment.json"`
-	MCPStateDir   string `env:"MCP_STATE_DIR" envDefault:"/opt/pentagi/mcp-state"`
+	MCPEnabled              bool   `env:"MCP_ENABLED" envDefault:"false"`
+	MCPConfigPath           string `env:"MCP_CONFIG_PATH" envDefault:"/opt/pentagi/mcp/deployment.json"`
+	MCPLocalModelConfigPath string `env:"MCP_LOCAL_MODEL_CONFIG_PATH"`
+	MCPStateDir             string `env:"MCP_STATE_DIR" envDefault:"/opt/pentagi/mcp-state"`
 
 	// TenantID namespaces every externally-visible artifact this instance creates
 	// (PostgreSQL schema, docker object names, Graphiti group ids, telemetry identity)

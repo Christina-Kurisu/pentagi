@@ -1,0 +1,168 @@
+{
+  "attempts": [
+    {
+      "name": "urca-u032-build-attempt-1",
+      "state": {
+        "Status": "exited",
+        "Running": false,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": true,
+        "Dead": false,
+        "Pid": 0,
+        "ExitCode": 101,
+        "Error": "",
+        "StartedAt": "2026-12-10T02:15:48.528650784Z",
+        "FinishedAt": "2026-12-10T02:22:05.909166626Z"
+      },
+      "memory_bytes": 4294967296,
+      "memory_swap_bytes": 4294967296,
+      "nano_cpus": 2000000000,
+      "pids_limit": 256,
+      "image_id": "sha256:1e626a07e55b67d7fe19de7a590519e0cf4b75cf3788b058fa75cf4d599d9b5a",
+      "command": [
+        "sh",
+        "-c",
+        "for t in cc c++ cmake make pkg-config git; do command -v \"$t\" || true; done; timeout --signal=TERM --kill-after=10s 1800s cargo +1.100.0 build --locked --release --package agentgateway-app --bin agentgateway --target x86_64-unknown-linux-gnu --jobs 2"
+      ]
+    },
+    {
+      "name": "urca-u032-build",
+      "state": {
+        "Status": "exited",
+        "Running": false,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 0,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-12-10T02:22:34.310639257Z",
+        "FinishedAt": "2026-12-10T02:35:51.709990539Z"
+      },
+      "memory_bytes": 12884901888,
+      "memory_swap_bytes": 12884901888,
+      "nano_cpus": 2000000000,
+      "pids_limit": 256,
+      "image_id": "sha256:1e626a07e55b67d7fe19de7a590519e0cf4b75cf3788b058fa75cf4d599d9b5a",
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=10s",
+        "1800s",
+        "cargo",
+        "+1.100.0",
+        "build",
+        "--locked",
+        "--release",
+        "--package",
+        "agentgateway-app",
+        "--bin",
+        "agentgateway",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "--jobs",
+        "1"
+      ]
+    }
+  ],
+  "builder_preflight": {
+    "compiler": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5",
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+    "native_tools": "/usr/bin/cc\n/usr/bin/c++\n/usr/bin/make\n/usr/bin/pkg-config\n/usr/bin/git",
+    "image": "sha256:1e626a07e55b67d7fe19de7a590519e0cf4b75cf3788b058fa75cf4d599d9b5a",
+    "platform": "amd64",
+    "user": "1000:1000",
+    "environment": [
+      "VERSION=urca-probe-51882729b20d",
+      "GIT_REVISION=51882729b20d7b99d4197551457bce75c2ba89dc",
+      "CARGO_HOME=/work/cargo",
+      "CARGO_TARGET_DIR=/work/target",
+      "TMPDIR=/work/tmp",
+      "PATH=/usr/local/cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "RUSTUP_HOME=/usr/local/rustup",
+      "RUST_VERSION=1.100.0"
+    ],
+    "host_config": {
+      "ReadonlyRootfs": true,
+      "CapDrop": [
+        "ALL"
+      ],
+      "SecurityOpt": [
+        "no-new-privileges"
+      ],
+      "Memory": 12884901888,
+      "MemorySwap": 12884901888,
+      "NanoCpus": 2000000000,
+      "PidsLimit": 256,
+      "NetworkMode": "bridge"
+    },
+    "mounts": [
+      {
+        "Type": "bind",
+        "Source": "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/.local/u032/source",
+        "Destination": "/source",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/.local/u032/work",
+        "Destination": "/work",
+        "Mode": "",
+        "RW": true,
+        "Propagation": "rprivate"
+      }
+    ],
+    "command": [
+      "timeout",
+      "--signal=TERM",
+      "--kill-after=10s",
+      "1800s",
+      "cargo",
+      "+1.100.0",
+      "build",
+      "--locked",
+      "--release",
+      "--package",
+      "agentgateway-app",
+      "--bin",
+      "agentgateway",
+      "--target",
+      "x86_64-unknown-linux-gnu",
+      "--jobs",
+      "1"
+    ]
+  },
+  "source_verification": {
+    "revision": "51882729b20d7b99d4197551457bce75c2ba89dc",
+    "archive_sha256": "b3aea0c9a4812abb437f3940cf109a71c933ccb3c3d3788912bdd9641d1a9647",
+    "regular_files_compared": 3233,
+    "all_regular_files_match_archive": true,
+    "file_hash_manifest_sha256": "9a795ca6886ba3c1a4f2239faf3566b69d227338f067f0053b02aeee8f9ece58",
+    "selected_inputs": {
+      "Cargo.toml": "99452195578083edea2fc62b388f9cee3ae5334e784bc9632237e10017621e23",
+      "Cargo.lock": "7097d7aa5e4b2a41c6353be9bcc39de59fa996611beb2b6c5a61fa00dc3e8886",
+      "rust-toolchain.toml": "edbf40cb5c5a1fe7b376214833bc3225d939d795498acc989d3f3165073d1dc1",
+      ".cargo/config.toml": "d4ba59edaed7da6ab499c0c285ebcb33a8a9f001d2b07f29c75dad39dab35212",
+      "crates/agentgateway-app/Cargo.toml": "5f0b4f5dd42d249fcbb2e39ee2794fc669d55f2f562e174f7f36534392cdc578",
+      "crates/agentgateway-app/build.rs": "06c09850677bbfae8c1942325b7ee61d8a6762717310376c3948576e4fd855d4",
+      "crates/core/build.rs": "cee6768d278dec14f30f5cf49cc1ca8a9a35b92dd266c0b5b18d5c14eb7c6a3d",
+      "crates/core/src/version.rs": "7a5dbf8f71ef1dc3100d61a6e5498cedd55cc18e1bc2bea7147f0f44c0c67552",
+      "tools/report_build_info.sh": "52607bab79dbabd362f9cb95f1a9c5127684b7cb58b2fe6ea7ec051915460fbc"
+    },
+    "sibling_head": "51882729b20d7b99d4197551457bce75c2ba89dc",
+    "sibling_status": ""
+  },
+  "post_build_regular_files_compared": 3233,
+  "all_regular_files_match_archive_after_build": true,
+  "gateway_binary_bytes": 93544696,
+  "gateway_binary_sha256": "b11210c085a4e7a64b7231081d32152ee320c0f1286d3b54fa36c777c2ec9e32",
+  "runtime_loader_output": "linux-vdso.so.1 (0x00007f1de2b39000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f1ddddd3000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f1dddce3000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f1dddaef000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f1de2b3b000)",
+  "runtime_loader_missing_libraries": false,
+  "go_version": "go version go1.26.5 linux/amd64",
+  "go_binary_build_info": "integrations/urca/.local/u032/urca-probe: go1.26.5\n\tpath\tpentagi-urca-probe\n\tmod\tpentagi-urca-probe\t(devel)\t\n\tdep\tgithub.com/google/jsonschema-go\tv0.4.3\th1:/DBOLZTfDow7pe2GmaJNhltueGTtDKICi8V8p+DQPd0=\n\tdep\tgithub.com/modelcontextprotocol/go-sdk\tv1.9.0\th1:XVjBrIMg82x7ff2bqwSPgRThLp4TC1lGTX74Ofaie1g=\n\tdep\tgithub.com/segmentio/asm\tv1.1.3\th1:WM03sfUOENvvKexOLp+pCqgb/WDjsi7EK8gIsICtzhc=\n\tdep\tgithub.com/segmentio/encoding\tv0.5.4\th1:OW1VRern8Nw6ITAtwSZ7Idrl3MXCFwXHPgqESYfvNt0=\n\tdep\tgithub.com/yosida95/uritemplate/v3\tv3.0.2\th1:Ed3Oyj9yrmi9087+NczuL5BwkIc4wvTb5zIM+UJPGz4=\n\tdep\tgolang.org/x/oauth2\tv0.35.0\th1:Mv2mzuHuZuY2+bkyWXIHMfhNdJAdwW3FuWeCPYN5GVQ=\n\tdep\tgolang.org/x/sync\tv0.20.0\th1:e0PTpb7pjO8GAtTs2dQ6jYa5BWYlMuX047Dco/pItO4=\n\tdep\tgolang.org/x/sys\tv0.41.0\th1:Ivj+2Cp/ylzLiEU89QhWblYnOE9zerudt9Ftecq2C6k=\n\tdep\tgolang.org/x/time\tv0.15.0\th1:bbrp8t3bGUeFOx08pvsMYRTCVSMk89u4tKbNOZbp88U=\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\tCGO_ENABLED=0\n\tbuild\tGOARCH=amd64\n\tbuild\tGOOS=linux\n\tbuild\tGOAMD64=v1\n\tbuild\tvcs=git\n\tbuild\tvcs.revision=e8e7444c05c550fabdf44345ece2b612c4662c47\n\tbuild\tvcs.time=2026-12-08T07:31:43Z\n\tbuild\tvcs.modified=true",
+  "owned_build_containers_removed": true
+}

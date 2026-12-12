@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "owned_app_and_route_stopped": true,
+  "owned_listeners_closed": [
+    18443,
+    18740,
+    18741,
+    18742
+  ],
+  "owned_docker_flows_stopped": [
+    "1",
+    "2",
+    "3"
+  ],
+  "owned_sandboxes_stopped": [
+    "cdf02a54fbdd8ab3ea530b8fd9df3b4b277d1b5efc248415aa0b90916a743c57",
+    "fbfe9035c948fc44720c54523769f6c857e46b88a6e9627537f4b63264cda1eb",
+    "2e1993adabd30dcf66cc47c85b9e3f14c99dc925f23ee3d0684940d0e62e8ef2"
+  ],
+  "ordinary_container_ids_preserved": [
+    "0e805313a1eb",
+    "1f09eccd929e",
+    "662eae8fcb7e",
+    "8e6643a74aae",
+    "915d30d7df3d",
+    "d6834a11233c",
+    "f7a46a63b227"
+  ],
+  "ordinary_container_count": 7,
+  "operator_native_target_stopped": false,
+  "native_control_attempted": false,
+  "private_state_preserved_in_original_directory": true,
+  "private_directory": "/tmp/pentagi-u5-final",
+  "secret_archive_created": false,
+  "isolated_database_tenant_retained": "u5lab"
+}

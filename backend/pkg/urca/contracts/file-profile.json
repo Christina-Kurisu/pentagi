@@ -1,0 +1,270 @@
+{
+  "profile_id": "urca-file-analysis-v1",
+  "version": "1.0.0",
+  "tool_schemas": {
+    "artifact_inspect": {
+      "type": "object",
+      "properties": {
+        "profile_id": {
+          "const": "urca-file-analysis-v1"
+        },
+        "intent_codec": {
+          "const": "urca-file-intent-v1"
+        },
+        "client_operation_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "capability": {
+          "type": "object",
+          "properties": {
+            "capability_id": {
+              "const": "urca.artifact.inspect"
+            },
+            "alias": {
+              "const": "artifact_inspect"
+            },
+            "contract_version": {
+              "const": "1.0.0"
+            },
+            "schema_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "capability_id",
+            "alias",
+            "contract_version",
+            "schema_sha256"
+          ],
+          "additionalProperties": false
+        },
+        "context": {
+          "type": "object",
+          "properties": {
+            "project_ref": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            "artifact_ref": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            "environment_ref": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            "provider_binding_ref": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            "binding_revision": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            }
+          },
+          "required": [
+            "project_ref",
+            "artifact_ref",
+            "environment_ref",
+            "provider_binding_ref",
+            "binding_revision"
+          ],
+          "additionalProperties": false
+        },
+        "arguments": {
+          "type": "object",
+          "properties": {
+            "procedure": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z_?@$][A-Za-z0-9_?@$:.<>-]*$"
+            }
+          },
+          "required": [
+            "procedure"
+          ],
+          "additionalProperties": false
+        },
+        "bounds": {
+          "type": "object",
+          "properties": {
+            "operation_timeout_ms": {
+              "type": "integer",
+              "minimum": 1000,
+              "maximum": 180000
+            },
+            "max_inline_bytes": {
+              "type": "integer",
+              "minimum": 1024,
+              "maximum": 16384
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "delivery": {
+          "type": "object",
+          "properties": {
+            "wait_ms": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 20000
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "profile_id",
+        "intent_codec",
+        "client_operation_key",
+        "capability",
+        "context",
+        "arguments"
+      ],
+      "additionalProperties": false
+    },
+    "operation_get": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "type": "object",
+          "properties": {
+            "project_ref": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            "artifact_ref": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            "environment_ref": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            "provider_binding_ref": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            "binding_revision": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            }
+          },
+          "required": [
+            "project_ref",
+            "artifact_ref",
+            "environment_ref",
+            "provider_binding_ref",
+            "binding_revision"
+          ],
+          "additionalProperties": false
+        },
+        "selector": {
+          "type": "object",
+          "properties": {
+            "operation_ref": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            "client_operation_key": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "context",
+        "selector"
+      ],
+      "additionalProperties": false
+    },
+    "evidence_read": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "type": "object",
+          "properties": {
+            "project_ref": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            "artifact_ref": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            "environment_ref": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            "provider_binding_ref": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            "binding_revision": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            }
+          },
+          "required": [
+            "project_ref",
+            "artifact_ref",
+            "environment_ref",
+            "provider_binding_ref",
+            "binding_revision"
+          ],
+          "additionalProperties": false
+        },
+        "evidence_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2097152
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+        },
+        "expected_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "context",
+        "evidence_ref",
+        "offset",
+        "limit",
+        "expected_sha256"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "declared_effects": {
+    "reads_selected_artifact": true,
+    "mutates_provider_session": true,
+    "may_launch_analysis_process": true,
+    "may_write_analysis_workspace": true,
+    "executes_target": false,
+    "controls_debugger": false
+  },
+  "limits": {
+    "operation_timeout_ms": 180000,
+    "cleanup_timeout_ms": 15000,
+    "provider_response_bytes": 1048576,
+    "evidence_bytes": 2097152,
+    "store_blob_bytes": 33554432,
+    "retained_operations": 64
+  }
+}

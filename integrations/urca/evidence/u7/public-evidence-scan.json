@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "credential_marker_hits": 0,
+  "compact_jwt_hits": 0,
+  "files_scanned": 370,
+  "decoded_source_chunks": 176,
+  "encoded_marker_control_detected": true,
+  "benign_control_accepted": true,
+  "marker_sources": "owned U7 credentials, private key fragments, application secrets, native credential and selected U5 login/model references; no values published",
+  "private_state_archived": false
+}

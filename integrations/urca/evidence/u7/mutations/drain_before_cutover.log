@@ -1,0 +1,15 @@
+test_activate_refuses_undrained_work_and_fixture_receipt_for_real_promotion (manage_test.TestManage.test_activate_refuses_undrained_work_and_fixture_receipt_for_real_promotion) ... FAIL
+
+======================================================================
+FAIL: test_activate_refuses_undrained_work_and_fixture_receipt_for_real_promotion (manage_test.TestManage.test_activate_refuses_undrained_work_and_fixture_receipt_for_real_promotion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u7-faults-v_s6_yhn/pentagi/integrations/urca/adoption/manage_test.py", line 49, in test_activate_refuses_undrained_work_and_fixture_receipt_for_real_promotion
+    refused = f.command('activate', '--generation', first, '--qualification', receipt, '--expected-qualification-sha256', expected, success=False); self.assertIn('active domain work', refused); self.assertFalse((f.instance / 'active.json').exists())
+                                                                                                                                                                                                  ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.287s
+
+FAILED (failures=1)

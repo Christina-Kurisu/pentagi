@@ -1,0 +1,12 @@
+goos: linux
+goarch: amd64
+pkg: urca/internal/fileanalysis
+cpu: 12th Gen Intel(R) Core(TM) i5-12400
+BenchmarkContract_Validate_OperationGet-12    	   85458	     16472 ns/op	    5853 B/op	     160 allocs/op
+BenchmarkContract_Validate_OperationGet-12    	   88147	     17324 ns/op	    5853 B/op	     160 allocs/op
+BenchmarkContract_Validate_OperationGet-12    	   59653	     19373 ns/op	    5853 B/op	     160 allocs/op
+BenchmarkIntent_Normalize-12                  	   12004	     95170 ns/op	   34273 B/op	     910 allocs/op
+BenchmarkIntent_Normalize-12                  	   12482	     98950 ns/op	   34278 B/op	     910 allocs/op
+BenchmarkIntent_Normalize-12                  	   12390	     96405 ns/op	   34282 B/op	     910 allocs/op
+PASS
+ok  	urca/internal/fileanalysis	7.673s

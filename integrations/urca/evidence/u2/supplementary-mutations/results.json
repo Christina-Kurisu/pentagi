@@ -1,0 +1,26 @@
+[
+  {
+    "case": "baseline",
+    "exit_code": 0,
+    "expected_assertion_failure": false,
+    "baseline_passed": true
+  },
+  {
+    "case": "known_key_replay",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "catalog_identity",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  },
+  {
+    "case": "clock_watermark",
+    "exit_code": 1,
+    "expected_assertion_failure": true,
+    "baseline_passed": false
+  }
+]

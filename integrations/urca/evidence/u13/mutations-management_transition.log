@@ -1,0 +1,16 @@
+..F
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R122-transition_valid]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-yspyjabp/integrations/urca/authorization/reference_test.py", line 14, in test_reference_evaluate_authority_and_management
+    self.assertEqual(evaluate(case['kind'], value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': True, 'code': 'management_eligible'} != {'eligible': False, 'code': 'transition_unsupported'}
+- {'code': 'management_eligible', 'eligible': True}
++ {'code': 'transition_unsupported', 'eligible': False}
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.291s
+
+FAILED (failures=1)

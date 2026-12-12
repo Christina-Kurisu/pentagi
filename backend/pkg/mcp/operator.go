@@ -102,6 +102,7 @@ func (d *Deployment) operatorState(owner WorkspaceOwner, limit int) (OperatorSta
 	state.HaltRequested, state.LocalCloseDone, state.CleanupRequired, state.UnknownWork, state.LiveOperation = b.closed, b.record.LocalCloseDone, b.record.CleanupRequired, b.record.UnknownWork || b.record.Pending, len(b.operation) > 0
 	blocked := b.blocked
 	client, journal := b.client, b.registry.journal
+	resultLimit := b.config.MaxResultBytes
 	currentRecordID := b.record.ID
 	b.mu.Unlock()
 	state.Readiness = "not_prepared"
@@ -109,17 +110,22 @@ func (d *Deployment) operatorState(owner WorkspaceOwner, limit int) (OperatorSta
 		state.Readiness = "halted"
 	} else if blocked {
 		state.Readiness = "recovery_required"
-	} else if catalog, current := client.Catalog(); current && catalog != nil && catalog.Info.Name == "pentagi-mcp-mock" && catalog.Info.Version == "1.0.0" {
+	} else if catalog, current := client.Catalog(); current && qualificationCatalog(state.Disclosure, catalog) && qualificationLimits(state.Disclosure, resultLimit) {
+		state.Readiness = "approval_required"
 		inventory, err := d.ApprovedTools(server, caller)
-		if err == nil && inventory.DisclosureProfile == "local_mock" {
+		if err == nil {
+			approved := map[string]bool{}
 			for _, tool := range inventory.Tools {
-				if tool.RawName == "fixture_metadata" {
-					state.Readiness = "mock_ready"
+				approved[tool.RawName] = true
+			}
+			if state.Disclosure == "local_mock" && approved["fixture_metadata"] {
+				state.Readiness = "mock_ready"
+			} else if IsREAQualificationProfile(state.Disclosure) && approved["observe_debugger_status"] && approved["observe_debugger_modules"] && approved["read_debugger_evidence"] {
+				state.Readiness = "rea_mock_ready"
+				if state.Disclosure == REALabProfile {
+					state.Readiness = "rea_lab_ready"
 				}
 			}
-		}
-		if state.Readiness != "mock_ready" {
-			state.Readiness = "approval_required"
 		}
 	}
 	if journal == nil {
@@ -164,7 +170,7 @@ func (d *Deployment) operatorState(owner WorkspaceOwner, limit int) (OperatorSta
 	return state, nil
 }
 
-func (d *Deployment) PrepareMock(ctx context.Context, owner WorkspaceOwner, generation, revision uint64) error {
+func (d *Deployment) PrepareQualification(ctx context.Context, owner WorkspaceOwner, generation, revision uint64) error {
 	server, caller, err := d.OwnerRoute(owner)
 	if err != nil {
 		return err
@@ -177,14 +183,14 @@ func (d *Deployment) PrepareMock(ctx context.Context, owner WorkspaceOwner, gene
 		return err
 	}
 	b.mu.Lock()
-	address, profile := b.config.URL, b.disclosure
+	address, profile, resultLimit := b.config.URL, b.disclosure, b.config.MaxResultBytes
 	b.mu.Unlock()
 	u, err := url.Parse(address)
 	if err != nil {
 		return ErrNotApproved
 	}
 	ip, err := netip.ParseAddr(u.Hostname())
-	if err != nil || !ip.IsLoopback() || profile != "local_mock" {
+	if err != nil || !ip.IsLoopback() || (profile != "local_mock" && !IsREAQualificationProfile(profile)) || !qualificationLimits(profile, resultLimit) {
 		return ErrNotApproved
 	}
 	if _, current := b.client.Info(); !current {
@@ -196,7 +202,7 @@ func (d *Deployment) PrepareMock(ctx context.Context, owner WorkspaceOwner, gene
 	if err != nil {
 		return err
 	}
-	if catalog.Info.Name != "pentagi-mcp-mock" || catalog.Info.Version != "1.0.0" {
+	if !qualificationCatalog(profile, catalog) {
 		_ = d.Close(ctx, server, caller)
 		return ErrNotApproved
 	}
@@ -212,4 +218,13 @@ func (d *Deployment) HaltOwner(ctx context.Context, owner WorkspaceOwner, genera
 		return ErrWorkspaceDenied
 	}
 	return d.Close(ctx, server, caller)
+}
+
+// PrepareMock preserves the fixture-only entry for callers that explicitly select it.
+func (d *Deployment) PrepareMock(ctx context.Context, owner WorkspaceOwner, generation, revision uint64) error {
+	state, err := d.OperatorState(owner)
+	if err != nil || state.Disclosure != "local_mock" {
+		return ErrNotApproved
+	}
+	return d.PrepareQualification(ctx, owner, generation, revision)
 }

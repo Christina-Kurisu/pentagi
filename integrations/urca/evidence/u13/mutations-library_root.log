@@ -1,0 +1,14 @@
+F..
+======================================================================
+FAIL: test_contracts_validate_closed_shapes (contracts_test.ContractsTest.test_contracts_validate_closed_shapes) [S061-authority-library-root]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-3izvns3c/integrations/urca/authorization/contracts_test.py", line 12, in test_contracts_validate_closed_shapes
+    self.assertEqual(valid(case['component'], case['definition'], case['value']), case['valid'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.306s
+
+FAILED (failures=1)

@@ -1,0 +1,18 @@
+test_stage_and_check_refuse_generated_metadata_and_source_drift (configuration_test.TestConfiguration.test_stage_and_check_refuse_generated_metadata_and_source_drift) ... FAIL
+
+======================================================================
+FAIL: test_stage_and_check_refuse_generated_metadata_and_source_drift (configuration_test.TestConfiguration.test_stage_and_check_refuse_generated_metadata_and_source_drift)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u7-faults-v_s6_yhn/pentagi/integrations/urca/adoption/configuration_test.py", line 48, in test_stage_and_check_refuse_generated_metadata_and_source_drift
+    app = strict(f.instance / 'generations' / generation / 'app-env.json'); self.assertEqual(app['SERVER_HOST'], '127.0.0.1'); self.assertEqual(app['SERVER_USE_SSL'], 'true')
+                                                                            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '0.0.0.0' != '127.0.0.1'
+- 0.0.0.0
++ 127.0.0.1
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.195s
+
+FAILED (failures=1)

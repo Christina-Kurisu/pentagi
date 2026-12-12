@@ -1,0 +1,6 @@
+--- FAIL: TestMain_Run_RefusesUnqualifiedTopology (0.01s)
+    --- FAIL: TestMain_Run_RefusesUnqualifiedTopology/same_endpoints (0.00s)
+        main_test.go:34: topology refusal gateway_endpoint_invalid expected configuration_required
+FAIL
+FAIL	urca/cmd/urcaroute	0.015s
+FAIL

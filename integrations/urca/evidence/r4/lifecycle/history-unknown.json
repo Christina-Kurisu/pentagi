@@ -1,0 +1,45 @@
+{
+  "operation": {
+    "capability": {
+      "alias": "artifact_inspect",
+      "capability_id": "urca.artifact.inspect",
+      "contract_version": "1.0.0",
+      "schema_sha256": "c79a6b8297e1e8ad04c248f158ad8ddb86333bcdb0b0e86b8367d6db88ce706e"
+    },
+    "cleanup": "confirmed",
+    "client_operation_key": "r4-lost-response",
+    "context": {
+      "artifact_ref": "r4-fixture",
+      "binding_revision": "1",
+      "environment_ref": "r4-windows",
+      "project_ref": "r4-lifecycle",
+      "provider_binding_ref": "r4-selected-rea"
+    },
+    "declared_effects": {
+      "controls_debugger": false,
+      "executes_target": false,
+      "may_launch_analysis_process": true,
+      "may_write_analysis_workspace": true,
+      "mutates_provider_session": true,
+      "reads_selected_artifact": true
+    },
+    "error": "provider_dispatch_unknown",
+    "evidence_ref": "fe-3b153161bb8b14465776bae584aab24cb45c1c255b2496e02c5c77282f88b492",
+    "intent_sha256": "601961d9859ac9c1c4831ce653f7d169f27e8a0ad244f81728e1d92fa596a31f",
+    "operation_ref": "fo-a962bbc236fd128e53e1d0efce2bac78",
+    "outcomes": {
+      "completeness": "unknown",
+      "delivery": "not_confirmed",
+      "execution": "unknown",
+      "retention": "saved",
+      "semantic": "failed"
+    },
+    "owner_ref": "r4-lifecycle-operator",
+    "phase": "terminal",
+    "profile_id": "urca-file-analysis-v1",
+    "quarantined": true,
+    "result": null
+  },
+  "requested_key": "r4-lost-response",
+  "lookup_only": true
+}

@@ -1,0 +1,19 @@
+--- FAIL: TestFixture_Handle_RejectsAuthorityAndContext (0.16s)
+    --- FAIL: TestFixture_Handle_RejectsAuthorityAndContext/cross_research_session (0.00s)
+        fixture_test.go:96: denial: &{map[] [0xc0002d4060] map[context_revision:1 evidence_ref:evidence-bob-2 execution:completed native_identity:synthetic_unverified operation_ref:op-bob-2 principal:bob project_ref:project-b research_session_ref:research-b retention:retained] false map[]   <nil>}
+    --- FAIL: TestFixture_Handle_RejectsAuthorityAndContext/stale_binding (0.00s)
+        fixture_test.go:99: denied request observed target
+    --- FAIL: TestFixture_Handle_RejectsAuthorityAndContext/stale_context (0.00s)
+        fixture_test.go:99: denied request observed target
+    --- FAIL: TestFixture_Handle_RejectsAuthorityAndContext/forged_body (0.00s)
+        fixture_test.go:99: denied request observed target
+    --- FAIL: TestFixture_Handle_RejectsAuthorityAndContext/cross_evidence (0.00s)
+        fixture_test.go:99: denied request observed target
+    --- FAIL: TestFixture_Handle_RejectsAuthorityAndContext/cross_operation (0.00s)
+        fixture_test.go:99: denied request observed target
+    --- FAIL: TestFixture_Handle_RejectsAuthorityAndContext/narrow_effect (0.00s)
+        fixture_test.go:99: denied request observed target
+    fixture_test.go:140: final state: map[dispatches:map[evidence.read:1 operation.get:1 status.observe:2] observations:2 policies:map[alice:map[Context:2 Grant:2 Project:project-a Session:research-a] bob:map[Context:1 Grant:1 Project:project-b Session:research-b]] provisioned_research_contexts:2 record_keys:4 requests:map[initialize:5 notifications/initialized:5 tools/call:23] server_instances:map[alice:4 bob:1]]
+FAIL
+FAIL	pentagi-urca-authority-probe	0.170s
+FAIL

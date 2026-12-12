@@ -25,6 +25,7 @@ import (
 	obs "pentagi/pkg/observability"
 	"pentagi/pkg/observability/profiling"
 	"pentagi/pkg/providers"
+	"pentagi/pkg/providers/localmodel"
 	router "pentagi/pkg/server"
 	"pentagi/pkg/server/update"
 	"pentagi/pkg/version"
@@ -66,10 +67,19 @@ func main() {
 		logrus.WithError(err).Fatal("Unable to load config")
 	}
 
+	var mcpLocalModel *localmodel.Binding
+	if cfg.MCPEnabled && cfg.MCPLocalModelConfigPath != "" {
+		mcpLocalModel, err = localmodel.LoadBinding(ctx, cfg.MCPLocalModelConfigPath, cfg.DataDir, cfg.StaticDir)
+		if err != nil || mcpLocalModel.Scope().TenantID != cfg.TenantID {
+			logrus.Fatal("Local MCP model binding refused; verify the private configuration and qualification snapshot")
+		}
+		defer mcpLocalModel.Close()
+	}
 	mcpDeployment, err := startMCP(cfg)
 	if err != nil {
 		logrus.Fatal("MCP admission startup refused; verify operator configuration and existing state")
 	}
+
 	defer func() {
 		drainCtx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 		defer cancel()
@@ -246,7 +256,7 @@ func main() {
 		logrus.WithError(err).Fatal("LLM provider controller initialization failed")
 	}
 	subscriptions := subscriptions.NewSubscriptionsController()
-	controller := controller.NewFlowController(queries, cfg, client, providers, subscriptions, controller.WithMCPDeployment(mcpDeployment))
+	controller := controller.NewFlowController(queries, cfg, client, providers, subscriptions, controller.WithMCPDeployment(mcpDeployment, mcpLocalModel))
 
 	if err := controller.LoadFlows(ctx); err != nil {
 		logrus.WithError(err).Fatal("Active flows restoration failed")

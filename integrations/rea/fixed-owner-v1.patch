@@ -1,0 +1,121 @@
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -46,6 +46,9 @@
+   endpoint: McpHttpEndpoint,
+   latch: SignalLatch,
+   exit: ExitStatus,
++  integratedAdmission:
++    | import("./server/http/integratedAdmission.js").IntegratedAdmission
++    | undefined,
+ ): RuntimeDependencies => {
+   const base = runtimeDependencies();
+   return {
+@@ -61,6 +64,7 @@
+       // The transport's factory owner closes every instance it created; the listener must not race it.
+       return serveStreamableHttp({
+         ...endpoint,
++        ...(integratedAdmission === undefined ? {} : { integratedAdmission }),
+         createMcpServer: async (context) => {
+           const server = await factory(context);
+           if (!(server instanceof RequestTrackingMcpServer))
+@@ -210,6 +214,17 @@
+     io.setExitCode(1);
+     return;
+   }
++  const { IntegratedAdmission } =
++    await import("./server/http/integratedAdmission.js");
++  const integrated = await IntegratedAdmission.load(
++    snapshotEnvironment(process.env, HOST_PLATFORM.platform),
++    HOST_PLATFORM.platform,
++  );
++  if (!integrated.ok) {
++    io.writeStderr(`${projectAnalysisError(integrated.error).message}\n`);
++    io.setExitCode(1);
++    return;
++  }
+   // Latched before any asynchronous startup so a signal cannot end the process without cleanup.
+   const latch = latchSignalShutdown();
+   const exit = createExitStatus(io.setExitCode);
+@@ -217,7 +232,12 @@
+     await runEntrypoint(
+       () =>
+         runWithUserConfiguration(
+-          httpRuntimeDependencies(endpoint.value, latch, exit),
++          httpRuntimeDependencies(
++            endpoint.value,
++            latch,
++            exit,
++            integrated.value,
++          ),
+         ),
+       io.writeStderr,
+       exit.set,
+--- a/src/server/http/serveStreamableHttp.ts
++++ b/src/server/http/serveStreamableHttp.ts
+@@ -45,6 +45,7 @@
+   OwnerCancellation,
+ } from "../../domain/analysisErrorCore.js";
+ import { errorMessage } from "../../kernel/errorMessage.js";
++import type { IntegratedAdmission } from "./integratedAdmission.js";
+ 
+ /** MCP endpoint path shared by `rea mcp --http` and agent environment servers. */
+ export const MCP_HTTP_PATH = "/mcp";
+@@ -59,6 +60,7 @@
+ export interface ServeStreamableHttpOptions {
+   readonly host: string;
+   readonly port: number;
++  readonly integratedAdmission?: IntegratedAdmission;
+   /** Operator-declared Host/Origin names; a non-loopback bind refuses to serve without them. */
+   readonly allowedHosts?: readonly HttpHostname[];
+   /** Cancellation during listener startup; later shutdown remains owned by close(). */
+@@ -536,6 +538,14 @@
+   options: ServeStreamableHttpOptions,
+ ): Promise<StreamableHttpServer> => {
+   const { host, port, logger, routes = [], closeInstance = true } = options;
++  const admission = options.integratedAdmission;
++  if (
++    admission !== undefined &&
++    !isLoopbackAddress(normalizeHttpHostname(host) ?? "")
++  )
++    throw new StreamableHttpListenError(
++      new Error("Integrated MCP requires a literal loopback bind"),
++    );
+   // Scoped IPv6 literals bind but cannot be named in a URL; refuse them before anything exists.
+   if (host.includes("%"))
+     throw new StreamableHttpListenError(
+@@ -552,6 +562,8 @@
+       response,
+       admissionLifetime: "response" as const,
+     });
++    const denied = admission?.refuse(request);
++    if (denied !== undefined) return local(denied);
+     if (stopped) return local(jsonError(503, -32000, "Server shutting down"));
+     // One resolved allowlist gates Host (DNS rebinding) and Origin (browser pages); a missing Origin passes.
+     const refused =
+@@ -578,8 +590,24 @@
+         : await match.handle(request),
+     );
+   };
+-  const httpServer = createHttpServer();
+-  const target: NodeRequestTarget = { route, origin: () => origin, logger };
++  const admittedRoute: NodeRequestTarget["route"] = async (request) => {
++    const routed = await route(request);
++    if (
++      admission === undefined ||
++      routed.response.status === 401 ||
++      routed.response.status === 403
++    )
++      return routed;
++    return { ...routed, response: admission.stamp(routed.response) };
++  };
++  const httpServer = createHttpServer({
++    joinDuplicateHeaders: admission !== undefined,
++  });
++  const target: NodeRequestTarget = {
++    route: admittedRoute,
++    origin: () => origin,
++    logger,
++  };
+   const requests = new NodeHttpRequestOwner(
+     options.maxConcurrentDispatches ?? DEFAULT_MAX_CONCURRENT_DISPATCHES,
+     {

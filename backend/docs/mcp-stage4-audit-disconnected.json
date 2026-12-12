@@ -1,0 +1,427 @@
+{
+  "scope": "controller-performer-executor-through-compiled-REA-and-authored-mock",
+  "go": {
+    "artifact": {
+      "call_id": "call_mcp_3b70b94b306834376c1155bb72f0614d4f96663e9b3a5d26d5e039b8ced43789",
+      "canonical_result_sha256": "9cd5b77b16995f213d2352edd8807a7dc73b06a6e332e90f511c0e1155d14234",
+      "catalog_revision": "81cda9f141dd9e42a79dd5050f4976d4c4629efcc472e6bacfb777f17b751bff",
+      "contract_sha256": "0ed0c44579b2620a32654e903975e34a2fe9c183a53e760dfe5fefeb1a8695d5",
+      "instance_generation": 1,
+      "model_name": "mcp_rea_observe_debu_67b12054f15f0bce3c18c97a2a26ebb5",
+      "omissions": [
+        "wire_only_fields_not_projected",
+        "native_identity_unverified"
+      ],
+      "raw_name": "observe_debugger_modules",
+      "result": {
+        "_meta": {
+          "provenance": {
+            "source": "analysis_target",
+            "untrusted_content": true
+          }
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"error\":{\"code\":\"execution_failure\",\"category\":\"execution_failure\",\"message\":\"The x64dbg observation connection is unavailable. Ask the operator to review it; no repair or automatic replay was attempted.\",\"retryable\":false,\"retry_class\":\"never\",\"remediation\":{\"action\":\"The x64dbg observation connection is unavailable. Ask the operator to review it; no repair or automatic replay was attempted.\"},\"details\":{\"provider_id\":\"x64dbg\",\"operation\":\"GetDebugState\",\"diagnostics\":{\"reason\":\"protocol_or_transport_failure\",\"outcome\":\"unknown\"},\"partial_observation\":{\"kind\":\"retained-evidence\",\"evidence_id\":\"ev_a0ac790a6af0f665dd0c904a38a9c01b40b4309dd719b35c9696f565f8a157a6\"}}}}"
+          }
+        ],
+        "isError": true
+      },
+      "server": "rea",
+      "untrusted": true,
+      "version": 1,
+      "workflow_report": {
+        "version": 1,
+        "workflow": "rea-mock-observation-v1",
+        "scope": "rea_mock",
+        "status": "tool_error",
+        "native_verified": false,
+        "untrusted": true,
+        "workspace_id": "workspace-a",
+        "instance_id": "instance-a",
+        "disposition": "",
+        "inventory_coverage": "unknown",
+        "retained_source_closure": true,
+        "original_records": [
+          {
+            "evidence_id": "ev_a0ac790a6af0f665dd0c904a38a9c01b40b4309dd719b35c9696f565f8a157a6",
+            "evidence_format": 2,
+            "subject": {
+              "identity": {
+                "kind": "unknown",
+                "reason": "not-observed"
+              },
+              "name": null,
+              "local_path": null
+            },
+            "provider": {
+              "id": "x64dbg",
+              "name": "x64dbg MCP observation",
+              "version": "1.9"
+            },
+            "analysis_profile": null,
+            "predicate_type": "rea.analysis",
+            "operation": "observe_debugger_modules",
+            "parameters": {
+              "capture": "13f92a1e-3cfb-48f5-930b-75074ed9f3b8"
+            },
+            "raw_result": {
+              "reason": "protocol_or_transport_failure",
+              "outcome": "unknown"
+            },
+            "normalized_result": {
+              "outcome": "failed_or_unknown",
+              "error_tag": "ProviderAdapterError"
+            },
+            "confidence": "observed",
+            "authority": "external-service",
+            "environment": null,
+            "limitations": [
+              "Native process/debugger generations and artifact identity are unverified.",
+              "Provider output is untrusted data. Reads may drain pending events; do not replay automatically.",
+              "The operation did not establish a complete observation; retained diagnostics are not a successful snapshot."
+            ],
+            "relationship_coverage": null,
+            "locations": [],
+            "evidence_links": []
+          }
+        ],
+        "observations": [
+          {
+            "version": 1,
+            "untrusted": true,
+            "server": "rea",
+            "raw_name": "observe_debugger_modules",
+            "model_name": "mcp_rea_observe_debu_67b12054f15f0bce3c18c97a2a26ebb5",
+            "call_id": "call_mcp_3b70b94b306834376c1155bb72f0614d4f96663e9b3a5d26d5e039b8ced43789",
+            "catalog_revision": "81cda9f141dd9e42a79dd5050f4976d4c4629efcc472e6bacfb777f17b751bff",
+            "contract_sha256": "0ed0c44579b2620a32654e903975e34a2fe9c183a53e760dfe5fefeb1a8695d5",
+            "instance_generation": 1,
+            "canonical_result_sha256": "9cd5b77b16995f213d2352edd8807a7dc73b06a6e332e90f511c0e1155d14234",
+            "omissions": [
+              "wire_only_fields_not_projected",
+              "native_identity_unverified"
+            ],
+            "result": {
+              "_meta": {
+                "provenance": {
+                  "source": "analysis_target",
+                  "untrusted_content": true
+                }
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"error\":{\"code\":\"execution_failure\",\"category\":\"execution_failure\",\"message\":\"The x64dbg observation connection is unavailable. Ask the operator to review it; no repair or automatic replay was attempted.\",\"retryable\":false,\"retry_class\":\"never\",\"remediation\":{\"action\":\"The x64dbg observation connection is unavailable. Ask the operator to review it; no repair or automatic replay was attempted.\"},\"details\":{\"provider_id\":\"x64dbg\",\"operation\":\"GetDebugState\",\"diagnostics\":{\"reason\":\"protocol_or_transport_failure\",\"outcome\":\"unknown\"},\"partial_observation\":{\"kind\":\"retained-evidence\",\"evidence_id\":\"ev_a0ac790a6af0f665dd0c904a38a9c01b40b4309dd719b35c9696f565f8a157a6\"}}}}"
+                }
+              ],
+              "isError": true
+            }
+          },
+          {
+            "version": 1,
+            "untrusted": true,
+            "server": "rea",
+            "raw_name": "read_debugger_evidence",
+            "model_name": "mcp_rea_read_debugge_3386f3323af900751f5615ef9e97c521",
+            "call_id": "call_mcp_c8243bf4cbb08af9cb3121ec48e7418962af8ca9469816178431421726c6552e",
+            "catalog_revision": "81cda9f141dd9e42a79dd5050f4976d4c4629efcc472e6bacfb777f17b751bff",
+            "contract_sha256": "b8e33f62c09510eb7a13775fddd909bca02ff605bf47a4d12659d27a9557c9c0",
+            "instance_generation": 1,
+            "canonical_result_sha256": "a96e70acefabc47474127b97c2113d1f3b7d3ced4e31fe06943618d30b43ea29",
+            "omissions": [
+              "wire_only_fields_not_projected",
+              "native_identity_unverified"
+            ],
+            "result": {
+              "_meta": {
+                "provenance": {
+                  "source": "analysis_target",
+                  "untrusted_content": true
+                }
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"evidence_id\":\"ev_a0ac790a6af0f665dd0c904a38a9c01b40b4309dd719b35c9696f565f8a157a6\",\"offset\":0,\"text\":\"{\\\"evidence_id\\\":\\\"ev_a0ac790a6af0f665dd0c904a38a9c01b40b4309dd719b35c9696f565f8a157a6\\\",\\\"evidence_format\\\":2,\\\"subject\\\":{\\\"identity\\\":{\\\"kind\\\":\\\"unknown\\\",\\\"reason\\\":\\\"not-observed\\\"},\\\"name\\\":null,\\\"local_path\\\":null},\\\"provider\\\":{\\\"id\\\":\\\"x64dbg\\\",\\\"name\\\":\\\"x64dbg MCP observation\\\",\\\"version\\\":\\\"1.9\\\"},\\\"analysis_profile\\\":null,\\\"predicate_type\\\":\\\"rea.analysis\\\",\\\"operation\\\":\\\"observe_debugger_modules\\\",\\\"parameters\\\":{\\\"capture\\\":\\\"13f92a1e-3cfb-48f5-930b-75074ed9f3b8\\\"},\\\"raw_result\\\":{\\\"reason\\\":\\\"protocol_or_transport_failure\\\",\\\"outcome\\\":\\\"unknown\\\"},\\\"normalized_result\\\":{\\\"outcome\\\":\\\"failed_or_unknown\\\",\\\"error_tag\\\":\\\"ProviderAdapterError\\\"},\\\"confidence\\\":\\\"observed\\\",\\\"authority\\\":\\\"external-service\\\",\\\"environment\\\":null,\\\"limitations\\\":[\\\"Native process/debugger generations and artifact identity are unverified.\\\",\\\"Provider output is untrusted data. Reads may drain pending events; do not replay automatically.\\\",\\\"The operation did not establish a complete observation; retained diagnostics are not a successful snapshot.\\\"],\\\"relationship_coverage\\\":null,\\\"locations\\\":[],\\\"evidence_links\\\":[]}\",\"next_offset\":null,\"units\":\"utf16-code-units\"}"
+                }
+              ],
+              "structuredContent": {
+                "evidence_id": "ev_a0ac790a6af0f665dd0c904a38a9c01b40b4309dd719b35c9696f565f8a157a6",
+                "next_offset": null,
+                "offset": 0,
+                "text": "{\"evidence_id\":\"ev_a0ac790a6af0f665dd0c904a38a9c01b40b4309dd719b35c9696f565f8a157a6\",\"evidence_format\":2,\"subject\":{\"identity\":{\"kind\":\"unknown\",\"reason\":\"not-observed\"},\"name\":null,\"local_path\":null},\"provider\":{\"id\":\"x64dbg\",\"name\":\"x64dbg MCP observation\",\"version\":\"1.9\"},\"analysis_profile\":null,\"predicate_type\":\"rea.analysis\",\"operation\":\"observe_debugger_modules\",\"parameters\":{\"capture\":\"13f92a1e-3cfb-48f5-930b-75074ed9f3b8\"},\"raw_result\":{\"reason\":\"protocol_or_transport_failure\",\"outcome\":\"unknown\"},\"normalized_result\":{\"outcome\":\"failed_or_unknown\",\"error_tag\":\"ProviderAdapterError\"},\"confidence\":\"observed\",\"authority\":\"external-service\",\"environment\":null,\"limitations\":[\"Native process/debugger generations and artifact identity are unverified.\",\"Provider output is untrusted data. Reads may drain pending events; do not replay automatically.\",\"The operation did not establish a complete observation; retained diagnostics are not a successful snapshot.\"],\"relationship_coverage\":null,\"locations\":[],\"evidence_links\":[]}",
+                "units": "utf16-code-units"
+              }
+            }
+          }
+        ],
+        "limitations": [
+          "Operator-selected REA lab with mock downstream; no Windows debugger was qualified.",
+          "Native process/debugger generations and artifact identity are unverified.",
+          "Retained record closure does not prove inventory completeness or an atomic snapshot.",
+          "Native Evidence IDs are preserved; Go checks structure and transport attribution, not the native Evidence hashing algorithm."
+        ]
+      }
+    },
+    "catalog": {
+      "Server": "rea",
+      "Info": {
+        "Name": "rea",
+        "Version": "7.0.0",
+        "ProtocolVersion": "2025-11-25"
+      },
+      "Profile": "portable_object_v1",
+      "Revision": "81cda9f141dd9e42a79dd5050f4976d4c4629efcc472e6bacfb777f17b751bff",
+      "Pages": 1,
+      "Bytes": 1842,
+      "Tools": [
+        {
+          "RawName": "observe_debugger_modules",
+          "ModelName": "mcp_rea_observe_debu_67b12054f15f0bce3c18c97a2a26ebb5",
+          "Description": "Observe modules from the prepared, paused debugger matching the operator-selected PID, bracketed by state reads. Retains original Evidence and sources. Coverage and native identity remain unverified. Reads can drain events. No automatic retry.",
+          "InputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          },
+          "OutputSchema": null,
+          "ProviderSchema": {
+            "additionalProperties": false,
+            "properties": {},
+            "type": "object"
+          },
+          "SchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+          "Definition": {
+            "annotations": {
+              "destructiveHint": true,
+              "idempotentHint": false,
+              "openWorldHint": true,
+              "readOnlyHint": false
+            },
+            "description": "Observe modules from the prepared, paused debugger matching the operator-selected PID, bracketed by state reads. Retains original Evidence and sources. Coverage and native identity remain unverified. Reads can drain events. No automatic retry.",
+            "inputSchema": {
+              "additionalProperties": false,
+              "properties": {},
+              "type": "object"
+            },
+            "name": "observe_debugger_modules",
+            "title": "Observe Debugger Modules"
+          },
+          "ContractSHA256": "0ed0c44579b2620a32654e903975e34a2fe9c183a53e760dfe5fefeb1a8695d5"
+        },
+        {
+          "RawName": "observe_debugger_status",
+          "ModelName": "mcp_rea_observe_debu_ff1defe00539393f098e7502054c0d51",
+          "Description": "Observe the operator-selected debugger state without launching or controlling a target. Retains original Evidence. Native target identity is unverified; provider reads can drain pending events. No automatic retry.",
+          "InputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          },
+          "OutputSchema": null,
+          "ProviderSchema": {
+            "additionalProperties": false,
+            "properties": {},
+            "type": "object"
+          },
+          "SchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+          "Definition": {
+            "annotations": {
+              "destructiveHint": true,
+              "idempotentHint": false,
+              "openWorldHint": true,
+              "readOnlyHint": false
+            },
+            "description": "Observe the operator-selected debugger state without launching or controlling a target. Retains original Evidence. Native target identity is unverified; provider reads can drain pending events. No automatic retry.",
+            "inputSchema": {
+              "additionalProperties": false,
+              "properties": {},
+              "type": "object"
+            },
+            "name": "observe_debugger_status",
+            "title": "Observe Debugger Status"
+          },
+          "ContractSHA256": "495c1bd61e816bd7b2ebae5ee2c585abaa4c8dcdd7e2ac6b9e78040058286f51"
+        },
+        {
+          "RawName": "read_debugger_evidence",
+          "ModelName": "mcp_rea_read_debugge_3386f3323af900751f5615ef9e97c521",
+          "Description": "Read exact retained debugger Evidence JSON without contacting the debugger. Concatenate text pages in offset order; offsets and limit count UTF-16 code units. Complete only when next_offset is null. A page is not a complete record. evidence_id has 1–128 characters; offset is a nonnegative safe integer; limit is an integer from 1 to 16384. The canonical validator enforces these bounds.",
+          "InputSchema": {
+            "type": "object",
+            "properties": {
+              "evidence_id": {
+                "type": "string"
+              },
+              "offset": {
+                "type": "number"
+              },
+              "limit": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "evidence_id",
+              "offset",
+              "limit"
+            ],
+            "additionalProperties": false
+          },
+          "OutputSchema": null,
+          "ProviderSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "evidence_id": {
+                "type": "string"
+              },
+              "limit": {
+                "type": "number"
+              },
+              "offset": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "evidence_id",
+              "offset",
+              "limit"
+            ],
+            "type": "object"
+          },
+          "SchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+          "Definition": {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Read exact retained debugger Evidence JSON without contacting the debugger. Concatenate text pages in offset order; offsets and limit count UTF-16 code units. Complete only when next_offset is null. A page is not a complete record. evidence_id has 1–128 characters; offset is a nonnegative safe integer; limit is an integer from 1 to 16384. The canonical validator enforces these bounds.",
+            "inputSchema": {
+              "additionalProperties": false,
+              "properties": {
+                "evidence_id": {
+                  "type": "string"
+                },
+                "limit": {
+                  "type": "number"
+                },
+                "offset": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "evidence_id",
+                "offset",
+                "limit"
+              ],
+              "type": "object"
+            },
+            "name": "read_debugger_evidence",
+            "title": "Read Debugger Evidence"
+          },
+          "ContractSHA256": "b8e33f62c09510eb7a13775fddd909bca02ff605bf47a4d12659d27a9557c9c0"
+        }
+      ]
+    },
+    "database": "context-aware-double",
+    "native_readiness": "unverified",
+    "scenario": "disconnected",
+    "state": {
+      "enabled": true,
+      "bound": true,
+      "server": "rea",
+      "workspace_id": "workspace-a",
+      "instance_id": "instance-a",
+      "generation": "1",
+      "policy_revision": "3",
+      "disclosure": "rea_mock",
+      "readiness": "halted",
+      "native_readiness": "unverified",
+      "halt_requested": true,
+      "local_close_done": true,
+      "cleanup_required": true,
+      "unknown_work": false,
+      "live_operation": false,
+      "native_cancellation": "unconfirmed",
+      "total_invocations": 2,
+      "storage_available": true,
+      "history_truncated": false,
+      "invocations": [
+        {
+          "call_id": "call_mcp_c8243bf4cbb08af9cb3121ec48e7418962af8ca9469816178431421726c6552e",
+          "model_name": "mcp_rea_read_debugge_3386f3323af900751f5615ef9e97c521",
+          "generation": "1",
+          "toolcall_id": "2",
+          "complete": true,
+          "outcome": "reply_received",
+          "semantic": "reply",
+          "result_retained": true
+        },
+        {
+          "call_id": "call_mcp_3b70b94b306834376c1155bb72f0614d4f96663e9b3a5d26d5e039b8ced43789",
+          "model_name": "mcp_rea_observe_debu_67b12054f15f0bce3c18c97a2a26ebb5",
+          "generation": "1",
+          "toolcall_id": "1",
+          "complete": true,
+          "outcome": "reply_received",
+          "semantic": "tool_error",
+          "result_retained": true
+        }
+      ],
+      "running": false,
+      "log_states": [
+        {
+          "call_id": "call_mcp_c8243bf4cbb08af9cb3121ec48e7418962af8ca9469816178431421726c6552e",
+          "model_name": "mcp_rea_read_debugge_3386f3323af900751f5615ef9e97c521",
+          "generation": "1",
+          "toolcall_id": "2",
+          "complete": true,
+          "outcome": "reply_received",
+          "semantic": "reply",
+          "result_retained": true,
+          "native_log": "consistent"
+        },
+        {
+          "call_id": "call_mcp_3b70b94b306834376c1155bb72f0614d4f96663e9b3a5d26d5e039b8ced43789",
+          "model_name": "mcp_rea_observe_debu_67b12054f15f0bce3c18c97a2a26ebb5",
+          "generation": "1",
+          "toolcall_id": "1",
+          "complete": true,
+          "outcome": "reply_received",
+          "semantic": "tool_error",
+          "result_retained": true,
+          "native_log": "consistent"
+        }
+      ]
+    }
+  },
+  "requests": [
+    {
+      "method": "POST",
+      "rpc": "initialize"
+    },
+    {
+      "method": "POST",
+      "rpc": "notifications/initialized"
+    },
+    {
+      "method": "POST",
+      "rpc": "tools/list"
+    },
+    {
+      "method": "POST",
+      "rpc": "tools/call",
+      "tool": "GetDebugState",
+      "arguments": {}
+    }
+  ],
+  "state": {
+    "phase": "closed",
+    "endpoint": "http://127.0.0.1:40635/mcp",
+    "checkpoint": null,
+    "pending": []
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "credential_marker_hits": 0,
+  "compact_jwt_hits": 0,
+  "native_log_body_hits": 0,
+  "logs": {
+    "host-docker.log": {
+      "bytes": 95410,
+      "sha256": "592e1e649e408dfc435f2e23db3a4120c1b499d5b3d7f56c896ff6acb2c86dd9",
+      "credential_marker_hits": 0,
+      "compact_jwt_hits": 0,
+      "native_body_marker_hits": 0
+    },
+    "host.log": {
+      "bytes": 228541,
+      "sha256": "e422d3768425675b9cc48b6ba78aaefcbe0e79dd80288537e8765d97586a04c8",
+      "credential_marker_hits": 0,
+      "compact_jwt_hits": 0,
+      "native_body_marker_hits": 0
+    },
+    "gateway.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "credential_marker_hits": 0,
+      "compact_jwt_hits": 0,
+      "native_body_marker_hits": 0
+    },
+    "domain.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "credential_marker_hits": 0,
+      "compact_jwt_hits": 0,
+      "native_body_marker_hits": 0
+    },
+    "rea-rea-a.log": {
+      "bytes": 600,
+      "sha256": "79ff6c4cd1e12a695d3413a5b1bbedfe55114dad78e1028be9173dcbe630c694",
+      "credential_marker_hits": 0,
+      "compact_jwt_hits": 0,
+      "native_body_marker_hits": 0
+    },
+    "supervisor.log": {
+      "bytes": 111,
+      "sha256": "8c3aa01b7c3a78a59a181dd80be2a27f163210f093f51f03cd4560459a79eb3b",
+      "credential_marker_hits": 0,
+      "compact_jwt_hits": 0,
+      "native_body_marker_hits": 0
+    }
+  },
+  "image_files_verified": 812,
+  "image_environment_keys": [
+    "PATH"
+  ],
+  "image_audit_container_removed_without_starting": true,
+  "sandbox_cleanup": [
+    {
+      "flow": "14",
+      "removed_by_finish_flow": true
+    },
+    {
+      "flow": "15",
+      "removed_by_finish_flow": true
+    }
+  ],
+  "user_processes_and_configuration_preserved": true,
+  "listeners": {
+    "18443": true,
+    "18740": true,
+    "18741": true,
+    "18742": true,
+    "20443": false,
+    "20740": false,
+    "20741": false,
+    "20742": false,
+    "20994": false
+  },
+  "owned_stack_stopped": true,
+  "private_state_preserved_in_original_directory": "/tmp/urca7-real-v1b",
+  "private_state_archived": false,
+  "native_control_attempted": false
+}

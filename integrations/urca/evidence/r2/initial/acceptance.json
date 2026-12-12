@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "retained_after_restart": false,
+  "profile_id": "urca-file-analysis-v1",
+  "operation_ref": "fo-938a5c9f114cf977782e43984526d008",
+  "evidence_ref": "fe-a0b1d8a5a8148ebf3b4f29e6ee34c855fa1e758286b314b04bb80dc9fb40a529",
+  "source_evidence_id": "ev_74e21c0410c7c9968e54f34ce670105714689671817a747ffa6a4f8ce7c311f5",
+  "artifact_sha256": "623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1",
+  "verified_fact": "32-bit argument XOR 0x51a1",
+  "cleanup": "confirmed",
+  "provider_instance": "2026-12-11T04:11:26.586Z",
+  "canonical_evidence_bytes": 60532,
+  "source_bytes": 42347,
+  "duplicate_same_operation": true,
+  "conflict_refused": true,
+  "wrong_context_refused": true,
+  "wrong_digest_refused": true
+}

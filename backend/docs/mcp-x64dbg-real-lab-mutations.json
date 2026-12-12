@@ -1,0 +1,469 @@
+{
+  "faults": 18,
+  "results": [
+    {
+      "name": "baseline_go_mcp",
+      "kind": "go_mcp",
+      "returncode": 0,
+      "seconds": 5.709,
+      "peak_family_rss_bytes": 278962176,
+      "limit_exceeded": null,
+      "failing_tests": [],
+      "passing_tests": 21,
+      "output_sha256": "4ebb9d1f49a05ee1c53ac5ba2f97daac34bea43df1724ea975d15f9530a20053"
+    },
+    {
+      "name": "baseline_go_tools",
+      "kind": "go_tools",
+      "returncode": 0,
+      "seconds": 31.316,
+      "peak_family_rss_bytes": 966238208,
+      "limit_exceeded": null,
+      "failing_tests": [],
+      "passing_tests": 1,
+      "output_sha256": "b7197c022afe9ec9f19958bb5ce68abc25fb72115f974c7aa89bfa08c85e2eb2"
+    },
+    {
+      "name": "baseline_go_providers",
+      "kind": "go_providers",
+      "returncode": 0,
+      "seconds": 11.381,
+      "peak_family_rss_bytes": 913506304,
+      "limit_exceeded": null,
+      "failing_tests": [],
+      "passing_tests": 3,
+      "output_sha256": "c313dae2ede76dbb81be31b08f417e135f1e91b2f030c751d449708eafd5c9ed"
+    },
+    {
+      "name": "baseline_go_state",
+      "kind": "go_state",
+      "returncode": 0,
+      "seconds": 1.571,
+      "peak_family_rss_bytes": 209321984,
+      "limit_exceeded": null,
+      "failing_tests": [],
+      "passing_tests": 1,
+      "output_sha256": "94f483dbe6f435c7400e261d5afaa867c2c30f9ee0004c2f8047e68164195a0a"
+    },
+    {
+      "name": "baseline_go_profile",
+      "kind": "go_profile",
+      "returncode": 0,
+      "seconds": 1.793,
+      "peak_family_rss_bytes": 220127232,
+      "limit_exceeded": null,
+      "failing_tests": [],
+      "passing_tests": 1,
+      "output_sha256": "0126da3cf47b8cf9338bac62ab1f937543d4312c745b0795bf38af95fbf7fb71"
+    },
+    {
+      "name": "baseline_go_manifest",
+      "kind": "go_manifest",
+      "returncode": 0,
+      "seconds": 1.487,
+      "peak_family_rss_bytes": 125935616,
+      "limit_exceeded": null,
+      "failing_tests": [],
+      "passing_tests": 34,
+      "output_sha256": "93a10404f938e1214964a5d2526cc0434e4eaa0d8eead73a7122383162dfd48c"
+    },
+    {
+      "name": "baseline_rea",
+      "kind": "rea",
+      "returncode": 0,
+      "seconds": 10.539,
+      "peak_family_rss_bytes": 992628736,
+      "limit_exceeded": null,
+      "failing_tests": [],
+      "passing_tests": 41,
+      "output_sha256": "553204dfd541d6c5d3fe25c8a77a585f288181b9ed0aadb95a3cbf9f4f839118"
+    },
+    {
+      "name": "baseline_frontend",
+      "kind": "frontend",
+      "returncode": 0,
+      "seconds": 2.932,
+      "peak_family_rss_bytes": 547950592,
+      "limit_exceeded": null,
+      "failing_tests": [],
+      "passing_tests": 13,
+      "output_sha256": "2a999891a96defda3c420a2d3872cc91b6ec2a22ea808b04efe046d97eb404d6"
+    },
+    {
+      "name": "baseline_prepare",
+      "kind": "prepare",
+      "returncode": 0,
+      "seconds": 0.57,
+      "peak_family_rss_bytes": 45850624,
+      "limit_exceeded": null,
+      "failing_tests": [],
+      "passing_tests": 1,
+      "output_sha256": "cc0aa053797eb1753201c729a81691e8161c07a45d10143ee894382976e0aeb1"
+    },
+    {
+      "name": "run_lock_blocked",
+      "kind": "rea",
+      "returncode": 1,
+      "seconds": 3.471,
+      "peak_family_rss_bytes": 824344576,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "starts the fixed-owner lab only with valid normal configuration",
+        "preserves status-locked as an unverified observation between status reads",
+        "normalizes status-locked without treating hints or PID labels as identity",
+        "reconciles the native run lock with appended PAUSED at 0x140001000 in fixture.exe without changing producer data"
+      ],
+      "passing_tests": 37,
+      "output_sha256": "17af006399241b6ca64f354f28f1b67dd09ce33425850ae968b77fc21aab9b04"
+    },
+    {
+      "name": "contradictory_running_flag_allowed",
+      "kind": "rea",
+      "returncode": 1,
+      "seconds": 3.613,
+      "peak_family_rss_bytes": 819900416,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "refuses contradictory, duplicate or out-of-range state fields: isDebugging: true\nisRunning: false\npid: 4242\nstatus: RUNNING"
+      ],
+      "passing_tests": 40,
+      "output_sha256": "3c195643bb308e114c1225a735397822ebbb041920ab4332b1dea971fbf4d93e"
+    },
+    {
+      "name": "appended_state_conflict_ignored",
+      "kind": "rea",
+      "returncode": 1,
+      "seconds": 3.724,
+      "peak_family_rss_bytes": 823132160,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "reconciles the native run lock with appended RUNNING without changing producer data"
+      ],
+      "passing_tests": 40,
+      "output_sha256": "4c6f1ad0101d18d807c108f8f7342fa5eb17b3d345b69f17496e8dde13c87b44"
+    },
+    {
+      "name": "plaintext_ack_optional",
+      "kind": "rea",
+      "returncode": 1,
+      "seconds": 3.826,
+      "peak_family_rss_bytes": 812498944,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "starts the fixed-owner lab only with valid no acknowledgement configuration"
+      ],
+      "passing_tests": 40,
+      "output_sha256": "d4532120c109191ca9bddf88b90a6a708207bcf7c8f9f46c82e69ba9d75b9b35"
+    },
+    {
+      "name": "shared_hop_credential_allowed",
+      "kind": "rea",
+      "returncode": 1,
+      "seconds": 3.433,
+      "peak_family_rss_bytes": 817991680,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "starts the fixed-owner lab only with valid shared credential configuration"
+      ],
+      "passing_tests": 40,
+      "output_sha256": "e94fb2d1627b85927999a17f5ebd8db6ea1ec5c1db779cc7d34391e7462e16fc"
+    },
+    {
+      "name": "readable_private_credential_allowed",
+      "kind": "rea",
+      "returncode": 1,
+      "seconds": 3.369,
+      "peak_family_rss_bytes": 813993984,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "starts the fixed-owner lab only with valid readable credential configuration"
+      ],
+      "passing_tests": 40,
+      "output_sha256": "db0a21953dc44ce56972ebdb173069890a03b33118ab11b3e8078a05b831443a"
+    },
+    {
+      "name": "lab_profile_not_recognized",
+      "kind": "go_mcp",
+      "returncode": 1,
+      "seconds": 3.983,
+      "peak_family_rss_bytes": 259272704,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "TestDeployment_OpenDeployment_AdmitsExplicitRealLabWithoutConnecting",
+        "TestOperator_PrepareQualification_AdmitsOnlyExplicitRealLabSchemas/normal",
+        "TestOperator_PrepareQualification_AdmitsOnlyExplicitRealLabSchemas"
+      ],
+      "passing_tests": 18,
+      "output_sha256": "28f6ae5df171f8ded58a9cff318296a947d38a7d9b6b09484cbf0e0e2bcbb267"
+    },
+    {
+      "name": "lab_disclosure_denied",
+      "kind": "go_mcp",
+      "returncode": 1,
+      "seconds": 2.451,
+      "peak_family_rss_bytes": 283226112,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "TestPolicy_Restrict_EnforcesMountedDestinationsAndCannotWidenInheritedScope/real_lab_metadata",
+        "TestPolicy_Restrict_EnforcesMountedDestinationsAndCannotWidenInheritedScope/real_lab_results",
+        "TestPolicy_Restrict_EnforcesMountedDestinationsAndCannotWidenInheritedScope"
+      ],
+      "passing_tests": 18,
+      "output_sha256": "13a2a94f4c0efd418e011b67e970d840503e07674cf1b21243006e0d85cbf8ff"
+    },
+    {
+      "name": "foreign_profile_accepted_by_lab_runner",
+      "kind": "go_providers",
+      "returncode": 1,
+      "seconds": 8.595,
+      "peak_family_rss_bytes": 909819904,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "TestMCPREA_RunREALab_RequiresMountedLabProfileAndRetainsUnverifiedSources/rea_mock",
+        "TestMCPREA_RunREALab_RequiresMountedLabProfileAndRetainsUnverifiedSources"
+      ],
+      "passing_tests": 1,
+      "output_sha256": "4cc71c83352f1ac6f92aed1c83556d30d64d0acdcf5f0bdc7fc3f815b2fa8f70"
+    },
+    {
+      "name": "lab_report_labeled_mock",
+      "kind": "go_providers",
+      "returncode": 1,
+      "seconds": 8.559,
+      "peak_family_rss_bytes": 899653632,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "TestMCPREA_RunREALab_RequiresMountedLabProfileAndRetainsUnverifiedSources/rea_lab",
+        "TestMCPREA_RunREALab_RequiresMountedLabProfileAndRetainsUnverifiedSources"
+      ],
+      "passing_tests": 1,
+      "output_sha256": "3851e59245fc6e4eb4c89591e09f80edb5b0fe48675b211dfebca26a5c7c62f1"
+    },
+    {
+      "name": "lab_execution_uses_mock_flag",
+      "kind": "go_tools",
+      "returncode": 1,
+      "seconds": 9.764,
+      "peak_family_rss_bytes": 980373504,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "TestMCP_GetCustomExecutor_RejectsConstructorDisclosureWidening"
+      ],
+      "passing_tests": 0,
+      "output_sha256": "743a1fc047e64bde418152c1105cc97e49fcacca081ec4c6b70a34f59f428711"
+    },
+    {
+      "name": "mock_entry_dispatches_lab",
+      "kind": "go_mcp",
+      "returncode": 1,
+      "seconds": 4.133,
+      "peak_family_rss_bytes": 261009408,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "TestInvocation_InvokeMockTool_DeniesRealLabBeforeIntentOrLink"
+      ],
+      "passing_tests": 20,
+      "output_sha256": "38197d5f9881d6c24b4180585ee4db22ee0846eb98765e0dcaaa13f108fbbb19"
+    },
+    {
+      "name": "wrong_lab_source_profile_selected",
+      "kind": "go_profile",
+      "returncode": 1,
+      "seconds": 0.797,
+      "peak_family_rss_bytes": 220946432,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "TestProfile_PinnedProfile_PreservesIndependentInputsAndCopies"
+      ],
+      "passing_tests": 0,
+      "output_sha256": "54feb22f21a0350839efb751f17bf78736e801760370b7e0c627a425f22d04b5"
+    },
+    {
+      "name": "wrong_northbound_path_accepted",
+      "kind": "go_manifest",
+      "returncode": 1,
+      "seconds": 0.509,
+      "peak_family_rss_bytes": 122884096,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "TestManifest_Inspect_RequiresLiteralProtectedEndpointsAndSeparateWindowsPaths/northboundhttp://127.0.0.1:19094/mcp",
+        "TestManifest_Inspect_RequiresLiteralProtectedEndpointsAndSeparateWindowsPaths/northboundhttp://127.0.0.1:19094/",
+        "TestManifest_Inspect_RequiresLiteralProtectedEndpointsAndSeparateWindowsPaths"
+      ],
+      "passing_tests": 31,
+      "output_sha256": "ab6b09d749bf14b81a1cabd3aa173420af484964d08ebdb9816163e506fcd81f"
+    },
+    {
+      "name": "invalid_state_initializer_exits_zero",
+      "kind": "go_state",
+      "returncode": 1,
+      "seconds": 0.57,
+      "peak_family_rss_bytes": 216666112,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "TestMain_Run_InitializesOnlyFreshPrivateStateWithoutNetwork"
+      ],
+      "passing_tests": 0,
+      "output_sha256": "d301b2f603567c25e2b2d4682cad3aa5d9511e68a374a919e444bc1cea3e507f"
+    },
+    {
+      "name": "mock_readiness_accepted_for_real_ui",
+      "kind": "frontend",
+      "returncode": 1,
+      "seconds": 1.761,
+      "peak_family_rss_bytes": 555507712,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "FlowMCP routes the real lab controls only under matching rea_mock_ready readiness",
+        "FlowMCP routes the real lab controls only under matching rea_lab_ready readiness"
+      ],
+      "passing_tests": 11,
+      "output_sha256": "e17966428e5574f84c52f1dfd4f2ea4b3ed737e629767ef6dba3d40966cd90c9"
+    },
+    {
+      "name": "preparation_uses_wrong_route",
+      "kind": "prepare",
+      "returncode": 1,
+      "seconds": 0.336,
+      "peak_family_rss_bytes": 45535232,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "test_main_prepares_only_explicit_fresh_fixed_owner_lab"
+      ],
+      "passing_tests": 0,
+      "output_sha256": "2d89a068f5b6840cfe99c7fba5b7d4a48ee25279096670a80b50af93b8e0f21e"
+    },
+    {
+      "name": "preparation_widens_roles",
+      "kind": "prepare",
+      "returncode": 1,
+      "seconds": 0.342,
+      "peak_family_rss_bytes": 45686784,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "test_main_prepares_only_explicit_fresh_fixed_owner_lab"
+      ],
+      "passing_tests": 0,
+      "output_sha256": "6a5dd7abb8142b55ff23d45f939f78389bdc1d0303c81d6ab2442f64d5eca3cb"
+    },
+    {
+      "name": "restored_go_mcp",
+      "kind": "go_mcp",
+      "returncode": 0,
+      "seconds": 3.394,
+      "peak_family_rss_bytes": 284442624,
+      "limit_exceeded": null,
+      "failing_tests": [],
+      "passing_tests": 21,
+      "output_sha256": "61e3878dde82e115b75723f2fd2314b87df9920508b921ff27ecec155cb6f9c7"
+    },
+    {
+      "name": "restored_go_tools",
+      "kind": "go_tools",
+      "returncode": 0,
+      "seconds": 3.298,
+      "peak_family_rss_bytes": 997236736,
+      "limit_exceeded": null,
+      "failing_tests": [],
+      "passing_tests": 1,
+      "output_sha256": "7d8b9289de53624103db2c6148e61a38b77fa64ca3209bad44ae7c7b69434816"
+    },
+    {
+      "name": "restored_go_providers",
+      "kind": "go_providers",
+      "returncode": 0,
+      "seconds": 2.823,
+      "peak_family_rss_bytes": 865173504,
+      "limit_exceeded": null,
+      "failing_tests": [],
+      "passing_tests": 3,
+      "output_sha256": "96acbc1d76e005ca8ff9c825843de14108540ccdd0f9b4a1b957399aac193b9a"
+    },
+    {
+      "name": "restored_go_state",
+      "kind": "go_state",
+      "returncode": 0,
+      "seconds": 1.411,
+      "peak_family_rss_bytes": 232976384,
+      "limit_exceeded": null,
+      "failing_tests": [],
+      "passing_tests": 1,
+      "output_sha256": "84f4c4cbe49d7778557acf263235778f32f39895d15bb1671f70a281c33b6246"
+    },
+    {
+      "name": "restored_go_profile",
+      "kind": "go_profile",
+      "returncode": 0,
+      "seconds": 1.408,
+      "peak_family_rss_bytes": 237826048,
+      "limit_exceeded": null,
+      "failing_tests": [],
+      "passing_tests": 1,
+      "output_sha256": "b414cd61fec8bda5803c0409c1d1b58c70eec15da5e109b8d5637e75f17de76a"
+    },
+    {
+      "name": "restored_go_manifest",
+      "kind": "go_manifest",
+      "returncode": 0,
+      "seconds": 1.289,
+      "peak_family_rss_bytes": 107454464,
+      "limit_exceeded": null,
+      "failing_tests": [],
+      "passing_tests": 34,
+      "output_sha256": "d51514874246b7abd67118ed804a7948647c384040fda8b824dbdde16020f64f"
+    },
+    {
+      "name": "restored_rea",
+      "kind": "rea",
+      "returncode": 0,
+      "seconds": 3.3,
+      "peak_family_rss_bytes": 816521216,
+      "limit_exceeded": null,
+      "failing_tests": [],
+      "passing_tests": 41,
+      "output_sha256": "e1ecb5f10b44e3583c7628db9b34a7834b44ac60f62697866bf46dfe1ef725bc"
+    },
+    {
+      "name": "restored_frontend",
+      "kind": "frontend",
+      "returncode": 0,
+      "seconds": 1.704,
+      "peak_family_rss_bytes": 541020160,
+      "limit_exceeded": null,
+      "failing_tests": [],
+      "passing_tests": 13,
+      "output_sha256": "d5f209745e94aa9b19b1879dc91928634e6b5a3ddb503a145ccdcf1415fd768f"
+    },
+    {
+      "name": "restored_prepare",
+      "kind": "prepare",
+      "returncode": 0,
+      "seconds": 0.507,
+      "peak_family_rss_bytes": 59006976,
+      "limit_exceeded": null,
+      "failing_tests": [],
+      "passing_tests": 1,
+      "output_sha256": "9898dbd6699249e34a9e8c9fca962ada0a26a70266f7938ac437fd6457421e70"
+    }
+  ],
+  "source_unchanged": true,
+  "source_sha256": {
+    "backend/cmd/mcpstate/main.go": "fe138242a32ac92be4fee369504bce21b2f9190c52034983d1f9fb6e2dbea7b2",
+    "backend/internal/reaqual/profile.go": "d98231049826725bf1dd490d1bd2517eacdd9aefcf2dc5eb913d2205f8c1fcb2",
+    "backend/internal/x64dbgqual/manifest.go": "b15b893b0fc56728c5d17f393efe1d9afa142739301964397ebeea9b0dd72135",
+    "backend/pkg/mcp/disclosure/policy.go": "12d1fcc619f4d0fe00ceb9afe497c1bab2d015765e359e584e6501286fa383f6",
+    "backend/pkg/mcp/invocation.go": "d467842d5f2dee412ea96681550e4f31acef362713913e4d0cfca08c8b49e6e4",
+    "backend/pkg/mcp/qualification.go": "31f574cdc1af38dfebe7cef07c646a7a3086655011b5c7ffeb4f621b27bf6054",
+    "backend/pkg/providers/mcp_rea.go": "22bdd6d81531c1339af116f30a9f20177edf2c3288c773706e35f055a9501d88",
+    "backend/pkg/tools/mcp.go": "2a49a961995c43a9e18a3c68b0181a4fdcbf0785c384f20356769af8b0780149",
+    "frontend/src/features/flows/mcp/flow-mcp.tsx": "6cf66cbc723a0a59b774831b062250ad990f81b91a66e476e275cfe19cd8df32",
+    "integrations/x64dbg/.local/rea-lab/src/main/X64dbgLabRuntime.ts": "755eac188b539a96b20f33a50128cf07fda0bc1a817514eb4a40196446d3852d",
+    "integrations/x64dbg/.local/rea-lab/src/providers/x64dbg/parseX64dbgObservation.ts": "cdd58e321067b835fe4648104165d4027294f39c564675ac67dc8947932b95f3",
+    "integrations/x64dbg/prepare_lab.py": "1ec83ce01613783701d95844066515587916c05258d44320fe356671625e5821"
+  },
+  "limits": {
+    "sequential": true,
+    "seconds": 60,
+    "family_rss_bytes": 1073741824
+  }
+}

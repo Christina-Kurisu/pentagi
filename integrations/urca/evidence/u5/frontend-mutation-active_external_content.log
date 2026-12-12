@@ -1,0 +1,32 @@
+
+ RUN  v4.1.9 /tmp/pentagi-u5-ui-faults-mj7jjp22/frontend
+
+ ❯ src/features/flows/urca/flow-urca-assistant.test.tsx (4 tests | 1 failed) 204ms
+     × restores retained answers without submitting work 33ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/flows/urca/flow-urca-assistant.test.tsx > FlowURCAAssistant > restores retained answers without submitting work
+Error: expect(element).not.toBeInTheDocument()
+
+expected document not to contain element, found <a
+  href="https://untrusted.invalid"
+>
+  untrusted link
+</a> instead
+ ❯ src/features/flows/urca/flow-urca-assistant.test.tsx:64:48
+     62|         expect(await screen.findByLabelText('Research assistant answer…
+     63|         expect(screen.getByText('Evidence: evidence-42')).toBeInTheDoc…
+     64|         expect(screen.queryByRole('link')).not.toBeInTheDocument();
+       |                                                ^
+     65|         expect(screen.queryByRole('img')).not.toBeInTheDocument();
+     66|         expect(mocks.post).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  00:17:09
+   Duration  1.01s (transform 55ms, setup 97ms, import 133ms, tests 204ms, environment 429ms)
+

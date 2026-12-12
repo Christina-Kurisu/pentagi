@@ -1,0 +1,5 @@
+--- FAIL: TestFixture_Handle_PreservesOperationContinuity (0.16s)
+    fixture_test.go:214: committed intents: 0
+FAIL
+FAIL	pentagi-urca-continuity-probe	1.524s
+FAIL

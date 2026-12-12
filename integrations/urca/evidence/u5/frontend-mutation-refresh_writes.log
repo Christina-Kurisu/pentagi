@@ -1,0 +1,314 @@
+
+ RUN  v4.1.9 /tmp/pentagi-u5-ui-faults-mj7jjp22/frontend
+
+ ❯ src/features/flows/urca/flow-urca-assistant.test.tsx (4 tests | 2 failed) 5203ms
+     × restores retained answers without submitting work 26ms
+     × retains an uncertain send key and uses it on explicit recovery 5032ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/flows/urca/flow-urca-assistant.test.tsx > FlowURCAAssistant > restores retained answers without submitting work
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array [
+      "/flows/41/urca/conversations",
+      Object {},
+    ]
+
+
+Number of calls: 1
+
+ ❯ src/features/flows/urca/flow-urca-assistant.test.tsx:66:32
+     64|         expect(screen.queryByRole('link')).not.toBeInTheDocument();
+     65|         expect(screen.queryByRole('img')).not.toBeInTheDocument();
+     66|         expect(mocks.post).not.toHaveBeenCalled();
+       |                                ^
+     67|     });
+     68|     it('retains an uncertain send key and uses it on explicit recovery…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/features/flows/urca/flow-urca-assistant.test.tsx > FlowURCAAssistant > retains an uncertain send key and uses it on explicit recovery
+TestingLibraryElementError: Unable to find role="alert"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"URCA research conversation"[39m
+      [33mclass[39m=[32m"flex flex-col gap-3 rounded border p-4"[39m
+    [36m>[39m
+      [36m<h3[39m
+        [33mclass[39m=[32m"font-semibold"[39m
+      [36m>[39m
+        [0mResearch assistant[0m
+      [36m</h3>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-muted-foreground text-sm"[39m
+      [36m>[39m
+        [0mModel: [0m
+        [0mlocal-model[0m
+        [0m. Research observations stay in this conversation. Native identity and module coverage may be unverified.[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap gap-3"[39m
+      [36m>[39m
+        [36m<label>[39m
+          [0mConversation[0m
+          [0m [0m
+          [36m<select[39m
+            [33maria-label[39m=[32m"Research conversation"[39m
+            [33mclass[39m=[32m"bg-background rounded border p-2"[39m
+          [36m>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m""[39m
+            [36m>[39m
+              [0mSelect a conversation[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"conversation-1"[39m
+            [36m>[39m
+              [0mconversa[0m
+              [0m · [0m
+              [0mlocal-model[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 h-9 px-4 py-2 bg-primary text-primary-foreground shadow-sm hover:bg-primary/90"[39m
+          [33mdata-slot[39m=[32m"button"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mNew research conversation[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 h-9 px-4 py-2 border border-input bg-background shadow-xs hover:bg-accent hover:text-accent-foreground"[39m
+          [33mdata-slot[39m=[32m"button"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mRefresh research history[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<article[39m
+        [33maria-label[39m=[32m"Research turn"[39m
+        [33mclass[39m=[32m"space-y-2 rounded border p-3"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"font-medium whitespace-pre-wrap"[39m
+        [36m>[39m
+          [0mObserve status[0m
+        [36m</p>[39m
+        [36m<p[39m
+          [33mrole[39m=[32m"status"[39m
+        [36m>[39m
+          [0mTurn: [0m
+          [0mcompleted[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"text-muted-foreground text-sm"[39m
+        [36m>[39m
+          [36m<p>[39m
+            [0mruntime_status_observe[0m
+            [0m: [0m
+            [0mknown[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0mOperation: [0m
+            [0moperation-42[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0mEvidence: [0m
+            [0mevidence-42[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"Research assistant answer"[39m
+          [33mclass[39m=[32m"whitespace-pre-wrap"[39m
+        [36m>[39m
+          [36m<p>[39m
+            [0mPaused, identity unverified. Evidence evidence-42. [0m
+            [0muntrusted link[0m
+            [0m [0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</article>[39m
+      [36m<label>[39m
+        [0mMessage[0m
+        [36m<textarea[39m
+          [33maria-label[39m=[32m"Research message"[39m
+          [33mclass[39m=[32m"bg-background mt-1 block w-full rounded border p-2"[39m
+          [33mmaxlength[39m=[32m"4096"[39m
+        [36m/>[39m
+      [36m</label>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap gap-3"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 h-9 px-4 py-2 bg-primary text-primary-foreground shadow-sm hover:bg-primary/90"[39m
+          [33mdata-slot[39m=[32m"button"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mSend research message[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-muted-foreground text-sm"[39m
+      [36m>[39m
+        [0mCancelling ends this assistant turn. It does not stop the native process. Recovery reads retained operation state without repeating an observation.[0m
+      [36m</p>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"URCA research conversation"[39m
+      [33mclass[39m=[32m"flex flex-col gap-3 rounded border p-4"[39m
+    [36m>[39m
+      [36m<h3[39m
+        [33mclass[39m=[32m"font-semibold"[39m
+      [36m>[39m
+        [0mResearch assistant[0m
+      [36m</h3>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-muted-foreground text-sm"[39m
+      [36m>[39m
+        [0mModel: [0m
+        [0mlocal-model[0m
+        [0m. Research observations stay in this conversation. Native identity and module coverage may be unverified.[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap gap-3"[39m
+      [36m>[39m
+        [36m<label>[39m
+          [0mConversation[0m
+          [0m [0m
+          [36m<select[39m
+            [33maria-label[39m=[32m"Research conversation"[39m
+            [33mclass[39m=[32m"bg-background rounded border p-2"[39m
+          [36m>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m""[39m
+            [36m>[39m
+              [0mSelect a conversation[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"conversation-1"[39m
+            [36m>[39m
+              [0mconversa[0m
+              [0m · [0m
+              [0mlocal-model[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 h-9 px-4 py-2 bg-primary text-primary-foreground shadow-sm hover:bg-primary/90"[39m
+          [33mdata-slot[39m=[32m"button"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mNew research conversation[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 h-9 px-4 py-2 border border-input bg-background shadow-xs hover:bg-accent hover:text-accent-foreground"[39m
+          [33mdata-slot[39m=[32m"button"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mRefresh research history[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<article[39m
+        [33maria-label[39m=[32m"Research turn"[39m
+        [33mclass[39m=[32m"space-y-2 rounded border p-3"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"font-medium whitespace-pre-wrap"[39m
+        [36m>[39m
+          [0mObserve status[0m
+        [36m</p>[39m
+        [36m<p[39m
+          [33mrole[39m=[32m"status"[39m
+        [36m>[39m
+          [0mTurn: [0m
+          [0mcompleted[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"text-muted-foreground text-sm"[39m
+        [36m>[39m
+          [36m<p>[39m
+            [0mruntime_status_observe[0m
+            [0m: [0m
+            [0mknown[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0mOperation: [0m
+            [0moperation-42[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0mEvidence: [0m
+            [0mevidence-42[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"Research assistant answer"[39m
+          [33mclass[39m=[32m"whitespace-pre-wrap"[39m
+        [36m>[39m
+          [36m<p>[39m
+            [0mPaused, identity unverified. Evidence evidence-42. [0m
+            [0muntrusted link[0m
+            [0m [0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</article>[39m
+      [36m<label>[39m
+        [0mMessage[0m
+        [36m<textarea[39m
+          [33maria-label[39m=[32m"Research message"[39m
+          [33mclass[39m=[32m"bg-background mt-1 block w-full rounded border p-2"[39m
+          [33mmaxlength[39m=[32m"4096"[39m
+        [36m/>[39m
+      [36m</label>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap gap-3"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 h-9 px-4 py-2 bg-primary text-primary-foreground shadow-sm hover:bg-primary/90"[39m
+          [33mdata-slot[39m=[32m"button"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mSend research message[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-muted-foreground text-sm"[39m
+      [36m>[39m
+        [0mCancelling ends this assistant turn. It does not stop the native process. Recovery reads retained operation state without repeating an observation.[0m
+      [36m</p>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../../home/awkwardly/Projects/modified_source/pentagi/frontend/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../../home/awkwardly/Projects/modified_source/pentagi/frontend/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/features/flows/urca/flow-urca-assistant.test.tsx:80:22
+     78|         fireEvent.change(screen.getByLabelText('Research message'), { …
+     79|         fireEvent.click(screen.getByRole('button', { name: 'Send resea…
+     80|         await screen.findByRole('alert');
+       |                      ^
+     81|         const first = mocks.post.mock.calls[0]![1];
+     82|         expect(first).toMatchObject({ expected_revision: '3', message:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  00:17:12
+   Duration  5.99s (transform 56ms, setup 92ms, import 130ms, tests 5.20s, environment 424ms)
+

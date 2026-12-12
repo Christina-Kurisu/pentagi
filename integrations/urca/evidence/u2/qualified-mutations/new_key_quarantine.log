@@ -1,0 +1,5 @@
+--- FAIL: TestOperations_Submit_UnknownQuarantinesFreshKeys (0.09s)
+    operations_ext_test.go:96: <nil>
+FAIL
+FAIL	urca/internal/application	0.092s
+FAIL

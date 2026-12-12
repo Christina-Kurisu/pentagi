@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/home/awkwardly/Projects/modified_source/pentagi/integrations/x64dbg/.local/toolchains/go/bin/go",
+    "-C",
+    "integrations/urca/vocabulary",
+    "vet",
+    "./..."
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}

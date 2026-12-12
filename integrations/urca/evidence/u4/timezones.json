@@ -1,0 +1,17 @@
+[
+  {
+    "TZ": "America/Los_Angeles",
+    "file": "integrations/urca/evidence/u4/timezone-America-Los_Angeles.log",
+    "exit_code": 0
+  },
+  {
+    "TZ": "Asia/Shanghai",
+    "file": "integrations/urca/evidence/u4/timezone-Asia-Shanghai.log",
+    "exit_code": 0
+  },
+  {
+    "TZ": "Pacific/Kiritimati",
+    "file": "integrations/urca/evidence/u4/timezone-Pacific-Kiritimati.log",
+    "exit_code": 0
+  }
+]

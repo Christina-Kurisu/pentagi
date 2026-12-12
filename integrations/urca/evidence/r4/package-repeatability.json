@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "release_id": "787b3ec0dc27fca666f942fef0baff10a66a0e31acbeea2c1afef8657610a4f9",
+  "identical_manifest_and_payload": true,
+  "package_files": 811,
+  "runtime_libraries": 5,
+  "scope": "identical package from the same measured runtime inputs; no independent compiler reproducibility claim"
+}

@@ -1,0 +1,6 @@
+--- FAIL: TestComposition_Observe_KeepsPartialInventoryAndUnknownExecutionSeparate (0.05s)
+    --- FAIL: TestComposition_Observe_KeepsPartialInventoryAndUnknownExecutionSeparate/after_denied (0.01s)
+        composition_test.go:101: failed check reported unchanged context
+FAIL
+FAIL	urca/internal/adapters/composition	0.048s
+FAIL

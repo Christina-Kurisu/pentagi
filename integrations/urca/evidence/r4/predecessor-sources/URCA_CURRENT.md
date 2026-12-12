@@ -1,0 +1,20 @@
+# Current URCA architecture and implementation direction
+
+Updated: 2026-12-11. The current direction is the user-confirmed simplified remote-provider design: reuse existing research MCP servers and native tools where their files and targets reside, with explicit provider bindings and small capability mappings. Deliver one usable file-analysis workflow before developing automatic capability discovery, semantic understanding or generalized provider management.
+
+| Document | Purpose |
+| --- | --- |
+| [Remote-provider architecture](URCA_REMOTE_PROVIDER_ARCHITECTURE.md) | Current architecture, ownership, deployment placement and minimum first workflow |
+| [Remote-provider implementation plan](URCA_REMOTE_PROVIDER_IMPLEMENTATION_PLAN.md) | Ordered R0–R5 stages within the first U8 capability-expansion slice; first usable release at R3 |
+| [Remote-provider design audit](URCA_REMOTE_PROVIDER_AUDIT.md) | Current-code findings, reuse decisions, remaining gaps and planning validation |
+| [Planning validation](URCA_REMOTE_PROVIDER_PLANNING_VALIDATION.json) | Historical R0 identities; original public documents retained in [the R0 snapshot](integrations/urca/evidence/r1/r0-snapshot) |
+| [R1 completion](URCA_R1_COMPLETION.md) | Actual Windows VM REA/headless IDA analysis, selected mapping, cleanup and validation |
+| [R2 completion](URCA_R2_COMPLETION.md) | Canonical file-analysis profile, immutable intent, retained evidence and real VM/restart acceptance |
+| [R3 completion](URCA_R3_COMPLETION.md) | Usable authenticated PentAGI/model/gateway/VM analysis with citations and retained follow-up |
+| [U7 completion](URCA_U7_COMPLETION.md) | Qualified local debugger-observation implementation and actual acceptance scope |
+
+The current architecture and plan supersede the future implementation direction in [the v0.4 architecture](URCA_v0.4_Architecture_and_Workflows.md) and [the U0–U8 plan](URCA_IMPLEMENTATION_PLAN.md). Those files remain historical inputs to recorded U0–U7 qualification. Their source/evidence hashes and completion records are preserved rather than rewritten to describe a different design.
+
+R0 planning, R1 direct-provider qualification, R2 canonical file analysis and R3 PentAGI usability are complete. R1 used the user-prepared Windows REA/IDA installation through a host-loopback QEMU forward and analyzed the selected VM-local benign fixture. Its acceptance is restricted to that local VM lab; encrypted/authenticated remote transport is not qualified. The additional `urca-file-analysis-v1` profile now exposes canonical file analysis and retained reads through the `urcafile` domain executable. The version-2 Assistant host now binds an authenticated owner/flow to that explicit file profile, produces a real cited model answer and uses retained facts for follow-ups. R4 selected deployment repeatability is next; R4/R5 remain future work. R2 preserves the R1 document revisions under [predecessor documents](integrations/urca/evidence/r2/predecessor-documents); use the R2 saved verifier for successor-aware preservation checks. No universal worker was introduced, and the computer shutdown request remains canceled.
+
+R3 changes the host/UI under a new qualification and preserves predecessor bytes in [the source snapshot](integrations/urca/evidence/r3/predecessor-sources). Use the [R3 saved verifier](integrations/urca/fileassistant/verify.py) for current successor-aware acceptance; historical U7/R1/R2 manifests still identify their original source versions.

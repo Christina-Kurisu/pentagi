@@ -1,0 +1,193 @@
+{
+  "_meta": {
+    "provenance": {
+      "untrusted_content": true,
+      "source": "analysis_target"
+    }
+  },
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"evidence_id\":\"ev_63171e25c2d7aa6df66f8167564b0632e77dafecfcc2c02afd171898454b5c9b\",\"evidence_format\":2,\"subject\":{\"identity\":{\"kind\":\"file\",\"sha256\":\"623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1\",\"selection\":null,\"format\":\"pe\",\"architecture\":\"x86_64\"},\"name\":\"pentagi-rea-observe-x64.exe\",\"local_path\":\"C:\\\\Users\\\\test\\\\Downloads\\\\pentagi-rea-observe-x64.exe\"},\"provider\":{\"id\":\"rea-analysis-view\",\"name\":\"REA analysis view projection\",\"version\":\"1\"},\"analysis_profile\":null,\"predicate_type\":\"rea.analysis-view\",\"operation\":\"inspect_analysis_view\",\"parameters\":{\"parent_evidence_id\":\"ev_877dc9a3b572e5dd818dfc5bd4aa2f3de5c225ee42e48f1a409f937ec7ceab7a\",\"view\":{\"kind\":\"summary\"}},\"raw_result\":null,\"normalized_result\":{\"kind\":\"summary\",\"view\":{\"kind\":\"summary\"},\"parent_evidence_id\":\"ev_877dc9a3b572e5dd818dfc5bd4aa2f3de5c225ee42e48f1a409f937ec7ceab7a\",\"parent_digest\":\"877dc9a3b572e5dd818dfc5bd4aa2f3de5c225ee42e48f1a409f937ec7ceab7a\",\"view_digest\":\"fa57333052a4f9e04a335d3f4e91d5fac0e53aa3ba952ce2dccc39e01c334d1b\",\"artifact\":{\"path\":\"C:\\\\Users\\\\test\\\\Downloads\\\\pentagi-rea-observe-x64.exe\",\"sha256\":\"623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1\"},\"coverage\":{\"status\":\"complete-within-view\",\"examined\":1,\"total\":1,\"next_offset\":null,\"exhausted\":true},\"limitations\":[\"Caller cancellation drains the in-flight MCP request before cleanup; it does not prove that IDA engine work was interrupted.\",\"Complete function body ranges, typed references, unresolved indirect calls, referenced data, and basic blocks are unavailable in this adapter. Empty unsupported dossier facets are unknown, not observed absence.\",\"Headless workers are released through the upstream database lifecycle. Abrupt termination of REA, its proxy, or the supervisor cannot prove worker cleanup; inspect upstream inventory after an interrupted process.\",\"Live results are never replayed from analysis snapshots. Target checks before and after a request do not provide an atomic lock against external GUI changes.\",\"Provider version identifies the REA IDA adapter. IDA engine and upstream distribution versions are unknown unless separately observed; MCP serverInfo is reported independently.\",\"Results describe the current IDA analysis database. Input identity does not prove an unmodified database; patches, annotations, analysis completeness, and database revision remain unknown.\",\"Stack frame records are not evidence of source locals. Rendered comments do not identify regular versus inline origin.\",\"Upstream xrefs classify references as code or data, without proving call edges. Direct callers are unavailable in this profile.\"],\"unknowns\":[\"callers unavailable: Upstream xrefs do not establish direct caller relationships.\",\"cfg unavailable: IDA adapter does not expose basic blocks.\",\"comments unavailable: IDA adapter does not expose typed comments.\",\"native_api was not recorded\",\"native_value_flow was not recorded\",\"references unavailable: IDA adapter does not expose typed reference edges.\",\"strings_names unavailable: IDA adapter does not expose function-referenced strings and names.\",\"swift_string_literal_omissions not recorded\",\"swift_string_literals not recorded\",\"unresolved_calls not recorded\"],\"parent_operation\":\"analyze_function\",\"procedure_address\":\"0x140001000\",\"summary\":{\"procedure\":{\"name\":\"FixtureProbe\",\"address\":\"0x140001000\"},\"pseudocode\":{\"available\":true,\"code_units\":66},\"value_flow\":{\"available\":false,\"truncated\":null},\"facet_availability\":{\"pseudocode\":{\"available\":true},\"assembly\":{\"available\":true},\"comments\":{\"available\":false,\"reason\":\"IDA adapter does not expose typed comments.\"},\"callers\":{\"available\":false,\"reason\":\"Upstream xrefs do not establish direct caller relationships.\"},\"callees\":{\"available\":true},\"references\":{\"available\":false,\"reason\":\"IDA adapter does not expose typed reference edges.\"},\"strings_names\":{\"available\":false,\"reason\":\"IDA adapter does not expose function-referenced strings and names.\"},\"cfg\":{\"available\":false,\"reason\":\"IDA adapter does not expose basic blocks.\"}},\"counts\":{\"assembly\":3,\"basic_blocks\":null,\"comments\":null,\"callers\":null,\"callees\":0,\"incoming_references\":null,\"outgoing_references\":null,\"unresolved_calls\":null,\"referenced_strings\":null,\"referenced_names\":null,\"swift_string_literals\":null,\"swift_string_literal_omissions\":null,\"prototype_conflicts\":null,\"value_flow_operations\":null,\"value_flow_def_use\":null,\"value_flow_effects\":null,\"value_flow_parameters\":null,\"value_flow_parameter_uses\":null},\"limitation_count\":8}},\"confidence\":\"derived\",\"authority\":\"shipped-artifact\",\"environment\":null,\"limitations\":[\"Caller cancellation drains the in-flight MCP request before cleanup; it does not prove that IDA engine work was interrupted.\",\"Complete function body ranges, typed references, unresolved indirect calls, referenced data, and basic blocks are unavailable in this adapter. Empty unsupported dossier facets are unknown, not observed absence.\",\"Headless workers are released through the upstream database lifecycle. Abrupt termination of REA, its proxy, or the supervisor cannot prove worker cleanup; inspect upstream inventory after an interrupted process.\",\"Live results are never replayed from analysis snapshots. Target checks before and after a request do not provide an atomic lock against external GUI changes.\",\"Provider version identifies the REA IDA adapter. IDA engine and upstream distribution versions are unknown unless separately observed; MCP serverInfo is reported independently.\",\"Results describe the current IDA analysis database. Input identity does not prove an unmodified database; patches, annotations, analysis completeness, and database revision remain unknown.\",\"Stack frame records are not evidence of source locals. Rendered comments do not identify regular versus inline origin.\",\"Upstream xrefs classify references as code or data, without proving call edges. Direct callers are unavailable in this profile.\"],\"relationship_coverage\":{\"status\":\"unknown\",\"reason\":\"Callers: Upstream xrefs do not establish direct caller relationships.\",\"limited_directions\":[\"callers\"],\"discovery\":{\"callees\":{\"status\":\"unknown\",\"reason\":\"IDA's callee read does not identify computed or indirect call sites, so it cannot establish every target of such a call; additional callees may remain unknown.\"}}},\"locations\":[{\"kind\":\"artifact-path\",\"path\":\"C:\\\\Users\\\\test\\\\Downloads\\\\pentagi-rea-observe-x64.exe\"},{\"kind\":\"address\",\"address\":\"0x140001000\"}],\"evidence_links\":[\"ev_877dc9a3b572e5dd818dfc5bd4aa2f3de5c225ee42e48f1a409f937ec7ceab7a\"]}"
+    }
+  ],
+  "structuredContent": {
+    "evidence_id": "ev_63171e25c2d7aa6df66f8167564b0632e77dafecfcc2c02afd171898454b5c9b",
+    "evidence_format": 2,
+    "subject": {
+      "identity": {
+        "kind": "file",
+        "sha256": "623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1",
+        "selection": null,
+        "format": "pe",
+        "architecture": "x86_64"
+      },
+      "name": "pentagi-rea-observe-x64.exe",
+      "local_path": "C:\\Users\\test\\Downloads\\pentagi-rea-observe-x64.exe"
+    },
+    "provider": {
+      "id": "rea-analysis-view",
+      "name": "REA analysis view projection",
+      "version": "1"
+    },
+    "analysis_profile": null,
+    "predicate_type": "rea.analysis-view",
+    "operation": "inspect_analysis_view",
+    "parameters": {
+      "parent_evidence_id": "ev_877dc9a3b572e5dd818dfc5bd4aa2f3de5c225ee42e48f1a409f937ec7ceab7a",
+      "view": {
+        "kind": "summary"
+      }
+    },
+    "raw_result": null,
+    "normalized_result": {
+      "kind": "summary",
+      "view": {
+        "kind": "summary"
+      },
+      "parent_evidence_id": "ev_877dc9a3b572e5dd818dfc5bd4aa2f3de5c225ee42e48f1a409f937ec7ceab7a",
+      "parent_digest": "877dc9a3b572e5dd818dfc5bd4aa2f3de5c225ee42e48f1a409f937ec7ceab7a",
+      "view_digest": "fa57333052a4f9e04a335d3f4e91d5fac0e53aa3ba952ce2dccc39e01c334d1b",
+      "artifact": {
+        "path": "C:\\Users\\test\\Downloads\\pentagi-rea-observe-x64.exe",
+        "sha256": "623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1"
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "limitations": [
+        "Caller cancellation drains the in-flight MCP request before cleanup; it does not prove that IDA engine work was interrupted.",
+        "Complete function body ranges, typed references, unresolved indirect calls, referenced data, and basic blocks are unavailable in this adapter. Empty unsupported dossier facets are unknown, not observed absence.",
+        "Headless workers are released through the upstream database lifecycle. Abrupt termination of REA, its proxy, or the supervisor cannot prove worker cleanup; inspect upstream inventory after an interrupted process.",
+        "Live results are never replayed from analysis snapshots. Target checks before and after a request do not provide an atomic lock against external GUI changes.",
+        "Provider version identifies the REA IDA adapter. IDA engine and upstream distribution versions are unknown unless separately observed; MCP serverInfo is reported independently.",
+        "Results describe the current IDA analysis database. Input identity does not prove an unmodified database; patches, annotations, analysis completeness, and database revision remain unknown.",
+        "Stack frame records are not evidence of source locals. Rendered comments do not identify regular versus inline origin.",
+        "Upstream xrefs classify references as code or data, without proving call edges. Direct callers are unavailable in this profile."
+      ],
+      "unknowns": [
+        "callers unavailable: Upstream xrefs do not establish direct caller relationships.",
+        "cfg unavailable: IDA adapter does not expose basic blocks.",
+        "comments unavailable: IDA adapter does not expose typed comments.",
+        "native_api was not recorded",
+        "native_value_flow was not recorded",
+        "references unavailable: IDA adapter does not expose typed reference edges.",
+        "strings_names unavailable: IDA adapter does not expose function-referenced strings and names.",
+        "swift_string_literal_omissions not recorded",
+        "swift_string_literals not recorded",
+        "unresolved_calls not recorded"
+      ],
+      "parent_operation": "analyze_function",
+      "procedure_address": "0x140001000",
+      "summary": {
+        "procedure": {
+          "name": "FixtureProbe",
+          "address": "0x140001000"
+        },
+        "pseudocode": {
+          "available": true,
+          "code_units": 66
+        },
+        "value_flow": {
+          "available": false,
+          "truncated": null
+        },
+        "facet_availability": {
+          "pseudocode": {
+            "available": true
+          },
+          "assembly": {
+            "available": true
+          },
+          "comments": {
+            "available": false,
+            "reason": "IDA adapter does not expose typed comments."
+          },
+          "callers": {
+            "available": false,
+            "reason": "Upstream xrefs do not establish direct caller relationships."
+          },
+          "callees": {
+            "available": true
+          },
+          "references": {
+            "available": false,
+            "reason": "IDA adapter does not expose typed reference edges."
+          },
+          "strings_names": {
+            "available": false,
+            "reason": "IDA adapter does not expose function-referenced strings and names."
+          },
+          "cfg": {
+            "available": false,
+            "reason": "IDA adapter does not expose basic blocks."
+          }
+        },
+        "counts": {
+          "assembly": 3,
+          "basic_blocks": null,
+          "comments": null,
+          "callers": null,
+          "callees": 0,
+          "incoming_references": null,
+          "outgoing_references": null,
+          "unresolved_calls": null,
+          "referenced_strings": null,
+          "referenced_names": null,
+          "swift_string_literals": null,
+          "swift_string_literal_omissions": null,
+          "prototype_conflicts": null,
+          "value_flow_operations": null,
+          "value_flow_def_use": null,
+          "value_flow_effects": null,
+          "value_flow_parameters": null,
+          "value_flow_parameter_uses": null
+        },
+        "limitation_count": 8
+      }
+    },
+    "confidence": "derived",
+    "authority": "shipped-artifact",
+    "environment": null,
+    "limitations": [
+      "Caller cancellation drains the in-flight MCP request before cleanup; it does not prove that IDA engine work was interrupted.",
+      "Complete function body ranges, typed references, unresolved indirect calls, referenced data, and basic blocks are unavailable in this adapter. Empty unsupported dossier facets are unknown, not observed absence.",
+      "Headless workers are released through the upstream database lifecycle. Abrupt termination of REA, its proxy, or the supervisor cannot prove worker cleanup; inspect upstream inventory after an interrupted process.",
+      "Live results are never replayed from analysis snapshots. Target checks before and after a request do not provide an atomic lock against external GUI changes.",
+      "Provider version identifies the REA IDA adapter. IDA engine and upstream distribution versions are unknown unless separately observed; MCP serverInfo is reported independently.",
+      "Results describe the current IDA analysis database. Input identity does not prove an unmodified database; patches, annotations, analysis completeness, and database revision remain unknown.",
+      "Stack frame records are not evidence of source locals. Rendered comments do not identify regular versus inline origin.",
+      "Upstream xrefs classify references as code or data, without proving call edges. Direct callers are unavailable in this profile."
+    ],
+    "relationship_coverage": {
+      "status": "unknown",
+      "reason": "Callers: Upstream xrefs do not establish direct caller relationships.",
+      "limited_directions": [
+        "callers"
+      ],
+      "discovery": {
+        "callees": {
+          "status": "unknown",
+          "reason": "IDA's callee read does not identify computed or indirect call sites, so it cannot establish every target of such a call; additional callees may remain unknown."
+        }
+      }
+    },
+    "locations": [
+      {
+        "kind": "artifact-path",
+        "path": "C:\\Users\\test\\Downloads\\pentagi-rea-observe-x64.exe"
+      },
+      {
+        "kind": "address",
+        "address": "0x140001000"
+      }
+    ],
+    "evidence_links": [
+      "ev_877dc9a3b572e5dd818dfc5bd4aa2f3de5c225ee42e48f1a409f937ec7ceab7a"
+    ]
+  }
+}

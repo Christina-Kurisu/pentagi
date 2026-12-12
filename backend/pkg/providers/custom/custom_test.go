@@ -11,6 +11,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"sync/atomic"
 	"syscall"
 	"testing"
 
@@ -535,4 +536,27 @@ func TestCustom_EveryCallPathPutsTheAgentsAdaptiveEffortOnTheWire(t *testing.T) 
 			assert.Equal(t, "xhigh", effort, "body=%v", server.body)
 		})
 	}
+}
+
+func TestCustom_NewWithHTTPClient_RetainsCallerRedirectPolicy(t *testing.T) {
+	var forwarded atomic.Int32
+	target := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		forwarded.Add(1)
+		w.Header().Set("Content-Type", "application/json")
+		fmt.Fprint(w, `{"data":[{"id":"redirected-model"}]}`)
+	}))
+	defer target.Close()
+	redirect := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { http.Redirect(w, r, target.URL, 302) }))
+	defer redirect.Close()
+	cfg := &config.Config{LLMServerKey: "fixture-key", LLMServerURL: redirect.URL, LLMServerModel: "model"}
+	options, err := DefaultProviderConfig(cfg)
+	require.NoError(t, err)
+	client := &http.Client{CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
+	t.Cleanup(client.CloseIdleConnections)
+	model, err := NewWithHTTPClient(cfg, provider.DefaultProviderNameCustom, options, nil, client)
+	require.NoError(t, err)
+	assert.Empty(t, model.GetModels())
+	assert.Equal(t, int32(0), forwarded.Load())
+	_, err = NewWithHTTPClient(cfg, provider.DefaultProviderNameCustom, options, nil, nil)
+	assert.ErrorContains(t, err, "requires an HTTP client")
 }

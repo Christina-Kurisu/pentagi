@@ -1,0 +1,13 @@
+--- FAIL: TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog (0.16s)
+    ingress_test.go:30: duplicate_key
+    --- FAIL: TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/duplicate (0.00s)
+        ingress_test.go:121: 503 2 1
+    ingress_test.go:30: number_lexeme
+    --- FAIL: TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/fraction (0.00s)
+        ingress_test.go:121: 503 3 2
+    ingress_test.go:30: unicode_scalar
+    --- FAIL: TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog/unicode (0.00s)
+        ingress_test.go:121: 503 4 3
+FAIL
+FAIL	urca/internal/adapters/gateway	0.217s
+FAIL

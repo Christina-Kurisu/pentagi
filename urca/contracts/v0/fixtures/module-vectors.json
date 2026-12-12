@@ -1,0 +1,124 @@
+{
+  "raw_a": {
+    "rows": [
+      {
+        "path": "fixture.exe",
+        "base": "0xffff800000001000",
+        "size": "0x1000"
+      },
+      {
+        "path": "helper.dll",
+        "base": "0xffff800000003000",
+        "size": "0x2000"
+      }
+    ]
+  },
+  "raw_b": {
+    "images": [
+      {
+        "label": "fixture.exe",
+        "start_decimal": "18446603336221200384",
+        "length_decimal": "4096"
+      },
+      {
+        "label": "helper.dll",
+        "start_decimal": "18446603336221208576",
+        "length_decimal": "8192"
+      }
+    ]
+  },
+  "expected_a": {
+    "context": {
+      "project_ref": "project-a",
+      "target_ref": "target-a",
+      "execution_context_ref": "execution-a",
+      "research_session_ref": "session-a",
+      "provider_binding_ref": "binding-a",
+      "context_revision": "3",
+      "binding_revision": "2"
+    },
+    "native_identity": {
+      "verification": "unverified",
+      "process_id": "4242",
+      "process_generation": null,
+      "debugger_generation": null,
+      "artifact_sha256": null,
+      "address_space_ref": "space-a",
+      "verification_basis_ref": null
+    },
+    "modules": [
+      {
+        "name": "fixture.exe",
+        "base_address": "0xffff800000001000",
+        "size_bytes": "4096",
+        "address_space_ref": "space-a"
+      },
+      {
+        "name": "helper.dll",
+        "base_address": "0xffff800000003000",
+        "size_bytes": "8192",
+        "address_space_ref": "space-a"
+      }
+    ],
+    "coverage": {
+      "scope": "selected_process",
+      "completeness": "unknown",
+      "omitted_count": null
+    },
+    "context_validity": "unchanged",
+    "source": {
+      "realization_ref": "fixture-a",
+      "provider_ref": "provider-a",
+      "provider_version": "1.0.0",
+      "capture_kind": "supplied_fixture",
+      "adapter_version": "1.0.0"
+    }
+  },
+  "expected_b": {
+    "context": {
+      "project_ref": "project-a",
+      "target_ref": "target-a",
+      "execution_context_ref": "execution-a",
+      "research_session_ref": "session-a",
+      "provider_binding_ref": "binding-a",
+      "context_revision": "3",
+      "binding_revision": "2"
+    },
+    "native_identity": {
+      "verification": "unverified",
+      "process_id": "4242",
+      "process_generation": null,
+      "debugger_generation": null,
+      "artifact_sha256": null,
+      "address_space_ref": "space-a",
+      "verification_basis_ref": null
+    },
+    "modules": [
+      {
+        "name": "fixture.exe",
+        "base_address": "0xffff800000001000",
+        "size_bytes": "4096",
+        "address_space_ref": "space-a"
+      },
+      {
+        "name": "helper.dll",
+        "base_address": "0xffff800000003000",
+        "size_bytes": "8192",
+        "address_space_ref": "space-a"
+      }
+    ],
+    "coverage": {
+      "scope": "selected_process",
+      "completeness": "unknown",
+      "omitted_count": null
+    },
+    "context_validity": "unchanged",
+    "source": {
+      "realization_ref": "fixture-b",
+      "provider_ref": "provider-b",
+      "provider_version": "1.0.0",
+      "capture_kind": "supplied_fixture",
+      "adapter_version": "1.0.0"
+    }
+  }
+}

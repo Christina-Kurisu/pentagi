@@ -1,0 +1,654 @@
+{
+  "scope": "Independent U1.1 literal profile/schema vectors; not runtime requests or approved identities",
+  "cases": [
+    {
+      "id": "u64-zero",
+      "raw_base64": "IjAi",
+      "definition": "DecimalU64",
+      "stage": "accepted"
+    },
+    {
+      "id": "u64-max",
+      "raw_base64": "IjE4NDQ2NzQ0MDczNzA5NTUxNjE1Ig==",
+      "definition": "DecimalU64",
+      "stage": "accepted"
+    },
+    {
+      "id": "u64-2p53",
+      "raw_base64": "IjkwMDcxOTkyNTQ3NDA5OTIi",
+      "definition": "DecimalU64",
+      "stage": "accepted"
+    },
+    {
+      "id": "u64-overflow",
+      "raw_base64": "IjE4NDQ2NzQ0MDczNzA5NTUxNjE2Ig==",
+      "definition": "DecimalU64",
+      "stage": "schema"
+    },
+    {
+      "id": "u64-all-nines",
+      "raw_base64": "Ijk5OTk5OTk5OTk5OTk5OTk5OTk5Ig==",
+      "definition": "DecimalU64",
+      "stage": "schema"
+    },
+    {
+      "id": "u64-leading-zero",
+      "raw_base64": "IjAxIg==",
+      "definition": "DecimalU64",
+      "stage": "schema"
+    },
+    {
+      "id": "u64-plus",
+      "raw_base64": "IisxIg==",
+      "definition": "DecimalU64",
+      "stage": "schema"
+    },
+    {
+      "id": "u64-minus",
+      "raw_base64": "Ii0xIg==",
+      "definition": "DecimalU64",
+      "stage": "schema"
+    },
+    {
+      "id": "u64-empty",
+      "raw_base64": "IiI=",
+      "definition": "DecimalU64",
+      "stage": "schema"
+    },
+    {
+      "id": "u64-newline",
+      "raw_base64": "IjBcbiI=",
+      "definition": "DecimalU64",
+      "stage": "schema"
+    },
+    {
+      "id": "u64-unicode-digit",
+      "raw_base64": "Iu+8kSI=",
+      "definition": "DecimalU64",
+      "stage": "schema"
+    },
+    {
+      "id": "i64-zero",
+      "raw_base64": "IjAi",
+      "definition": "DecimalI64",
+      "stage": "accepted"
+    },
+    {
+      "id": "i64-min",
+      "raw_base64": "Ii05MjIzMzcyMDM2ODU0Nzc1ODA4Ig==",
+      "definition": "DecimalI64",
+      "stage": "accepted"
+    },
+    {
+      "id": "i64-max",
+      "raw_base64": "IjkyMjMzNzIwMzY4NTQ3NzU4MDci",
+      "definition": "DecimalI64",
+      "stage": "accepted"
+    },
+    {
+      "id": "i64-overflow",
+      "raw_base64": "IjkyMjMzNzIwMzY4NTQ3NzU4MDgi",
+      "definition": "DecimalI64",
+      "stage": "schema"
+    },
+    {
+      "id": "i64-underflow",
+      "raw_base64": "Ii05MjIzMzcyMDM2ODU0Nzc1ODA5Ig==",
+      "definition": "DecimalI64",
+      "stage": "schema"
+    },
+    {
+      "id": "i64-negative-zero",
+      "raw_base64": "Ii0wIg==",
+      "definition": "DecimalI64",
+      "stage": "schema"
+    },
+    {
+      "id": "i64-leading-zero",
+      "raw_base64": "Ii0wMSI=",
+      "definition": "DecimalI64",
+      "stage": "schema"
+    },
+    {
+      "id": "i64-newline",
+      "raw_base64": "Ii0xXG4i",
+      "definition": "DecimalI64",
+      "stage": "schema"
+    },
+    {
+      "id": "revision-one",
+      "raw_base64": "IjEi",
+      "definition": "Revision",
+      "stage": "accepted"
+    },
+    {
+      "id": "revision-max",
+      "raw_base64": "IjE4NDQ2NzQ0MDczNzA5NTUxNjE1Ig==",
+      "definition": "Revision",
+      "stage": "accepted"
+    },
+    {
+      "id": "revision-zero",
+      "raw_base64": "IjAi",
+      "definition": "Revision",
+      "stage": "schema"
+    },
+    {
+      "id": "revision-overflow",
+      "raw_base64": "IjE4NDQ2NzQ0MDczNzA5NTUxNjE2Ig==",
+      "definition": "Revision",
+      "stage": "schema"
+    },
+    {
+      "id": "hex-zero",
+      "raw_base64": "IjB4MCI=",
+      "definition": "HexU64",
+      "stage": "accepted"
+    },
+    {
+      "id": "hex-max",
+      "raw_base64": "IjB4ZmZmZmZmZmZmZmZmZmZmZiI=",
+      "definition": "HexU64",
+      "stage": "accepted"
+    },
+    {
+      "id": "hex-runtime",
+      "raw_base64": "IjB4ZmZmZjgwMDAwMDAwMTAwMCI=",
+      "definition": "HexU64",
+      "stage": "accepted"
+    },
+    {
+      "id": "hex-too-wide",
+      "raw_base64": "IjB4MTAwMDAwMDAwMDAwMDAwMDAi",
+      "definition": "HexU64",
+      "stage": "schema"
+    },
+    {
+      "id": "hex-upper",
+      "raw_base64": "IjB4RkYi",
+      "definition": "HexU64",
+      "stage": "schema"
+    },
+    {
+      "id": "hex-leading-zero",
+      "raw_base64": "IjB4MDEi",
+      "definition": "HexU64",
+      "stage": "schema"
+    },
+    {
+      "id": "hex-no-tag",
+      "raw_base64": "ImZmIg==",
+      "definition": "HexU64",
+      "stage": "schema"
+    },
+    {
+      "id": "hex-newline",
+      "raw_base64": "IjB4MFxuIg==",
+      "definition": "HexU64",
+      "stage": "schema"
+    },
+    {
+      "id": "ref-short",
+      "raw_base64": "ImEi",
+      "definition": "DomainRef",
+      "stage": "accepted"
+    },
+    {
+      "id": "ref-128",
+      "raw_base64": "ImFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIg==",
+      "definition": "DomainRef",
+      "stage": "accepted"
+    },
+    {
+      "id": "ref-129",
+      "raw_base64": "ImFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSI=",
+      "definition": "DomainRef",
+      "stage": "schema"
+    },
+    {
+      "id": "ref-path",
+      "raw_base64": "Ii4uL3NlY3JldCI=",
+      "definition": "DomainRef",
+      "stage": "schema"
+    },
+    {
+      "id": "ref-unicode",
+      "raw_base64": "IumbqiI=",
+      "definition": "DomainRef",
+      "stage": "schema"
+    },
+    {
+      "id": "ref-newline",
+      "raw_base64": "ImFcbiI=",
+      "definition": "DomainRef",
+      "stage": "schema"
+    },
+    {
+      "id": "ref-first-underscore",
+      "raw_base64": "Il9hIg==",
+      "definition": "DomainRef",
+      "stage": "schema"
+    },
+    {
+      "id": "ref-opaque",
+      "raw_base64": "InByb2plY3QtYTowMV90ZXN0LnZhbHVlIg==",
+      "definition": "DomainRef",
+      "stage": "accepted"
+    },
+    {
+      "id": "key-valid",
+      "raw_base64": "ImludGVudC1zdGF0dXMtMDEi",
+      "definition": "ClientOperationKey",
+      "stage": "accepted"
+    },
+    {
+      "id": "key-empty",
+      "raw_base64": "IiI=",
+      "definition": "ClientOperationKey",
+      "stage": "schema"
+    },
+    {
+      "id": "digest-valid",
+      "raw_base64": "IjczYjRhNWMyNjI0MGI0NGZiYTYyOGU3NTU0ZDVhNTU2Y2QxZDk0ZjEwNTczZjBjMDMwNTk3MWJjYmVlODBlYjYi",
+      "definition": "DigestSha256",
+      "stage": "accepted"
+    },
+    {
+      "id": "digest-short",
+      "raw_base64": "ImFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSI=",
+      "definition": "DigestSha256",
+      "stage": "schema"
+    },
+    {
+      "id": "digest-upper",
+      "raw_base64": "IkFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUEi",
+      "definition": "DigestSha256",
+      "stage": "schema"
+    },
+    {
+      "id": "digest-newline",
+      "raw_base64": "ImFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYVxuIg==",
+      "definition": "DigestSha256",
+      "stage": "schema"
+    },
+    {
+      "id": "version-target",
+      "raw_base64": "IjAuMS4wIg==",
+      "definition": "SemanticVersion",
+      "stage": "accepted"
+    },
+    {
+      "id": "version-patch",
+      "raw_base64": "IjAuMS4xIg==",
+      "definition": "SemanticVersion",
+      "stage": "accepted"
+    },
+    {
+      "id": "version-leading-zero",
+      "raw_base64": "IjAuMDEuMCI=",
+      "definition": "SemanticVersion",
+      "stage": "schema"
+    },
+    {
+      "id": "version-prerelease",
+      "raw_base64": "IjAuMS4wLWRyYWZ0Ig==",
+      "definition": "SemanticVersion",
+      "stage": "schema"
+    },
+    {
+      "id": "version-build",
+      "raw_base64": "IjAuMS4wK2J1aWxkIg==",
+      "definition": "SemanticVersion",
+      "stage": "schema"
+    },
+    {
+      "id": "version-prefix",
+      "raw_base64": "InYwLjEuMCI=",
+      "definition": "SemanticVersion",
+      "stage": "schema"
+    },
+    {
+      "id": "version-newline",
+      "raw_base64": "IjAuMS4wXG4i",
+      "definition": "SemanticVersion",
+      "stage": "schema"
+    },
+    {
+      "id": "version-component-overflow",
+      "raw_base64": "IjEwMDAwMDAuMS4wIg==",
+      "definition": "SemanticVersion",
+      "stage": "schema"
+    },
+    {
+      "id": "safe-max",
+      "raw_base64": "OTAwNzE5OTI1NDc0MDk5MQ==",
+      "definition": "SafeInteger",
+      "stage": "accepted"
+    },
+    {
+      "id": "safe-min",
+      "raw_base64": "LTkwMDcxOTkyNTQ3NDA5OTE=",
+      "definition": "SafeInteger",
+      "stage": "accepted"
+    },
+    {
+      "id": "safe-zero",
+      "raw_base64": "MA==",
+      "definition": "SafeInteger",
+      "stage": "accepted"
+    },
+    {
+      "id": "unsafe-integer",
+      "raw_base64": "OTAwNzE5OTI1NDc0MDk5Mg==",
+      "definition": null,
+      "stage": "wire",
+      "code": "unsafe_integer"
+    },
+    {
+      "id": "unsafe-integer-negative",
+      "raw_base64": "LTkwMDcxOTkyNTQ3NDA5OTI=",
+      "definition": null,
+      "stage": "wire",
+      "code": "unsafe_integer"
+    },
+    {
+      "id": "raw-u64",
+      "raw_base64": "MTg0NDY3NDQwNzM3MDk1NTE2MTU=",
+      "definition": null,
+      "stage": "wire",
+      "code": "unsafe_integer"
+    },
+    {
+      "id": "negative-zero",
+      "raw_base64": "LTA=",
+      "definition": null,
+      "stage": "wire",
+      "code": "negative_zero"
+    },
+    {
+      "id": "fraction",
+      "raw_base64": "MS4w",
+      "definition": null,
+      "stage": "wire",
+      "code": "number_lexeme"
+    },
+    {
+      "id": "exponent",
+      "raw_base64": "MWUw",
+      "definition": null,
+      "stage": "wire",
+      "code": "number_lexeme"
+    },
+    {
+      "id": "huge-exponent",
+      "raw_base64": "MWU5OTk=",
+      "definition": null,
+      "stage": "wire",
+      "code": "number_lexeme"
+    },
+    {
+      "id": "nan",
+      "raw_base64": "TmFO",
+      "definition": null,
+      "stage": "wire",
+      "code": "non_json_constant"
+    },
+    {
+      "id": "infinity",
+      "raw_base64": "SW5maW5pdHk=",
+      "definition": null,
+      "stage": "wire",
+      "code": "non_json_constant"
+    },
+    {
+      "id": "negative-infinity",
+      "raw_base64": "LUluZmluaXR5",
+      "definition": null,
+      "stage": "wire",
+      "code": "non_json_constant"
+    },
+    {
+      "id": "duplicate-key",
+      "raw_base64": "eyJhIjoxLCJhIjoyfQ==",
+      "definition": null,
+      "stage": "wire",
+      "code": "duplicate_key"
+    },
+    {
+      "id": "escaped-duplicate",
+      "raw_base64": "eyJhIjoxLCJcdTAwNjEiOjJ9",
+      "definition": null,
+      "stage": "wire",
+      "code": "duplicate_key"
+    },
+    {
+      "id": "nested-duplicate",
+      "raw_base64": "eyJ4IjpbeyJhIjoxLCJhIjoyfV19",
+      "definition": null,
+      "stage": "wire",
+      "code": "duplicate_key"
+    },
+    {
+      "id": "trailing-value",
+      "raw_base64": "e30gW10=",
+      "definition": null,
+      "stage": "wire",
+      "code": "syntax"
+    },
+    {
+      "id": "leading-zero-number",
+      "raw_base64": "MDE=",
+      "definition": null,
+      "stage": "wire",
+      "code": "syntax"
+    },
+    {
+      "id": "raw-control",
+      "raw_base64": "ImEAYiI=",
+      "definition": null,
+      "stage": "wire",
+      "code": "syntax"
+    },
+    {
+      "id": "lone-high",
+      "raw_base64": "Ilx1ZDgwMCI=",
+      "definition": null,
+      "stage": "wire",
+      "code": "unicode_scalar"
+    },
+    {
+      "id": "lone-low",
+      "raw_base64": "Ilx1ZGZmZiI=",
+      "definition": null,
+      "stage": "wire",
+      "code": "unicode_scalar"
+    },
+    {
+      "id": "swapped-surrogates",
+      "raw_base64": "Ilx1ZGU0Mlx1ZDgzZCI=",
+      "definition": null,
+      "stage": "wire",
+      "code": "unicode_scalar"
+    },
+    {
+      "id": "surrogate-key",
+      "raw_base64": "eyJcdWQ4MDAiOjF9",
+      "definition": null,
+      "stage": "wire",
+      "code": "unicode_scalar"
+    },
+    {
+      "id": "bom",
+      "raw_base64": "77u/e30=",
+      "definition": null,
+      "stage": "wire",
+      "code": "bom"
+    },
+    {
+      "id": "malformed-utf8",
+      "raw_base64": "Iv8i",
+      "definition": null,
+      "stage": "wire",
+      "code": "utf8"
+    },
+    {
+      "id": "overlong-utf8",
+      "raw_base64": "IsCvIg==",
+      "definition": null,
+      "stage": "wire",
+      "code": "utf8"
+    },
+    {
+      "id": "encoded-surrogate",
+      "raw_base64": "Iu2ggCI=",
+      "definition": null,
+      "stage": "wire",
+      "code": "utf8"
+    },
+    {
+      "id": "unicode-literal",
+      "raw_base64": "IumbqvCfmYIi",
+      "definition": "UnicodeText",
+      "stage": "accepted",
+      "expected_value": "雪🙂"
+    },
+    {
+      "id": "unicode-pair",
+      "raw_base64": "Ilx1ZDgzZFx1ZGU0MiI=",
+      "definition": "UnicodeText",
+      "stage": "accepted",
+      "expected_value": "🙂"
+    },
+    {
+      "id": "escaped-nul",
+      "raw_base64": "ImFcdTAwMDBiIg==",
+      "definition": "UnicodeText",
+      "stage": "accepted",
+      "expected_value": "a\u0000b"
+    },
+    {
+      "id": "literal-replacement",
+      "raw_base64": "Iu+/vSI=",
+      "definition": "UnicodeText",
+      "stage": "accepted",
+      "expected_value": "�"
+    },
+    {
+      "id": "decomposed",
+      "raw_base64": "ImVcdTAzMDEi",
+      "definition": "UnicodeText",
+      "stage": "accepted",
+      "expected_value": "é"
+    },
+    {
+      "id": "composed",
+      "raw_base64": "IsOpIg==",
+      "definition": "UnicodeText",
+      "stage": "accepted",
+      "expected_value": "é"
+    },
+    {
+      "id": "max-scalar",
+      "raw_base64": "Ilx1ZGJmZlx1ZGZmZiI=",
+      "definition": "UnicodeText",
+      "stage": "accepted",
+      "expected_value": "􏿿"
+    },
+    {
+      "id": "safe-integer-bool",
+      "raw_base64": "dHJ1ZQ==",
+      "definition": "SafeInteger",
+      "stage": "schema"
+    },
+    {
+      "id": "text-null",
+      "raw_base64": "bnVsbA==",
+      "definition": "UnicodeText",
+      "stage": "schema"
+    },
+    {
+      "id": "library-not-request",
+      "raw_base64": "e30=",
+      "definition": "__root__",
+      "stage": "schema"
+    },
+    {
+      "id": "identity-1",
+      "raw_base64": "eyJjYXBhYmlsaXR5X2lkIjogInVyY2EucnVudGltZS5zdGF0dXMiLCAiYWxpYXMiOiAicnVudGltZV9zdGF0dXNfb2JzZXJ2ZSIsICJjb250cmFjdF92ZXJzaW9uIjogIjAuMS4wIiwgInNjaGVtYV9zaGEyNTYiOiAiYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9",
+      "definition": "CapabilityIdentity",
+      "stage": "accepted"
+    },
+    {
+      "id": "identity-2",
+      "raw_base64": "eyJjYXBhYmlsaXR5X2lkIjogInVyY2EucnVudGltZS5tb2R1bGVzIiwgImFsaWFzIjogInJ1bnRpbWVfbW9kdWxlc19vYnNlcnZlIiwgImNvbnRyYWN0X3ZlcnNpb24iOiAiMC4xLjAiLCAic2NoZW1hX3NoYTI1NiI6ICJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn0=",
+      "definition": "CapabilityIdentity",
+      "stage": "accepted"
+    },
+    {
+      "id": "identity-3",
+      "raw_base64": "eyJjYXBhYmlsaXR5X2lkIjogInVyY2EuZXZpZGVuY2UucmVhZCIsICJhbGlhcyI6ICJldmlkZW5jZV9yZWFkIiwgImNvbnRyYWN0X3ZlcnNpb24iOiAiMC4xLjAiLCAic2NoZW1hX3NoYTI1NiI6ICJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn0=",
+      "definition": "CapabilityIdentity",
+      "stage": "accepted"
+    },
+    {
+      "id": "identity-4",
+      "raw_base64": "eyJjYXBhYmlsaXR5X2lkIjogInVyY2Eub3BlcmF0aW9uLmdldCIsICJhbGlhcyI6ICJvcGVyYXRpb25fZ2V0IiwgImNvbnRyYWN0X3ZlcnNpb24iOiAiMC4xLjAiLCAic2NoZW1hX3NoYTI1NiI6ICJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn0=",
+      "definition": "CapabilityIdentity",
+      "stage": "accepted"
+    },
+    {
+      "id": "identity-5",
+      "raw_base64": "eyJjYXBhYmlsaXR5X2lkIjogInVyY2Eub3BlcmF0aW9uLmNhbmNlbCIsICJhbGlhcyI6ICJvcGVyYXRpb25fY2FuY2VsIiwgImNvbnRyYWN0X3ZlcnNpb24iOiAiMC4xLjAiLCAic2NoZW1hX3NoYTI1NiI6ICJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn0=",
+      "definition": "CapabilityIdentity",
+      "stage": "accepted"
+    },
+    {
+      "id": "identity-wrong-alias",
+      "raw_base64": "eyJjYXBhYmlsaXR5X2lkIjogInVyY2EucnVudGltZS5zdGF0dXMiLCAiYWxpYXMiOiAicnVudGltZV9tb2R1bGVzX29ic2VydmUiLCAiY29udHJhY3RfdmVyc2lvbiI6ICIwLjEuMCIsICJzY2hlbWFfc2hhMjU2IjogImFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEifQ==",
+      "definition": "CapabilityIdentity",
+      "stage": "schema"
+    },
+    {
+      "id": "identity-unknown-control",
+      "raw_base64": "eyJjYXBhYmlsaXR5X2lkIjogInVyY2EucnVudGltZS5zdGF0dXMiLCAiYWxpYXMiOiAicnVudGltZV9zdGF0dXNfb2JzZXJ2ZSIsICJjb250cmFjdF92ZXJzaW9uIjogIjAuMS4wIiwgInNjaGVtYV9zaGEyNTYiOiAiYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSIsICJwcm92aWRlcl91cmwiOiAiaHR0cDovL3VudHJ1c3RlZC5pbnZhbGlkIn0=",
+      "definition": "CapabilityIdentity",
+      "stage": "schema"
+    },
+    {
+      "id": "identity-new-contract",
+      "raw_base64": "eyJjYXBhYmlsaXR5X2lkIjogInVyY2EucnVudGltZS5zdGF0dXMiLCAiYWxpYXMiOiAicnVudGltZV9zdGF0dXNfb2JzZXJ2ZSIsICJjb250cmFjdF92ZXJzaW9uIjogIjAuMS4xIiwgInNjaGVtYV9zaGEyNTYiOiAiYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9",
+      "definition": "CapabilityIdentity",
+      "stage": "schema"
+    },
+    {
+      "id": "identity-unknown-capability",
+      "raw_base64": "eyJjYXBhYmlsaXR5X2lkIjogInVyY2EubmF0aXZlLmV4ZWMiLCAiYWxpYXMiOiAicnVudGltZV9zdGF0dXNfb2JzZXJ2ZSIsICJjb250cmFjdF92ZXJzaW9uIjogIjAuMS4wIiwgInNjaGVtYV9zaGEyNTYiOiAiYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9",
+      "definition": "CapabilityIdentity",
+      "stage": "schema"
+    },
+    {
+      "id": "identity-missing-digest",
+      "raw_base64": "eyJjYXBhYmlsaXR5X2lkIjogInVyY2EucnVudGltZS5zdGF0dXMiLCAiYWxpYXMiOiAicnVudGltZV9zdGF0dXNfb2JzZXJ2ZSIsICJjb250cmFjdF92ZXJzaW9uIjogIjAuMS4wIn0=",
+      "definition": "CapabilityIdentity",
+      "stage": "schema"
+    },
+    {
+      "id": "server-independent-version",
+      "raw_base64": "eyJzZXJ2ZXJfbmFtZSI6ICJ1cmNhLXJlc2VhcmNoLWRvbWFpbiIsICJpbXBsZW1lbnRhdGlvbl92ZXJzaW9uIjogIjAuMS4xIiwgIm1jcF9wcm90b2NvbF92ZXJzaW9uIjogIjIwMjUtMTEtMjUifQ==",
+      "definition": "ServerProtocolIdentity",
+      "stage": "accepted"
+    },
+    {
+      "id": "server-wrong-protocol",
+      "raw_base64": "eyJzZXJ2ZXJfbmFtZSI6ICJ1cmNhLXJlc2VhcmNoLWRvbWFpbiIsICJpbXBsZW1lbnRhdGlvbl92ZXJzaW9uIjogIjAuMS4xIiwgIm1jcF9wcm90b2NvbF92ZXJzaW9uIjogIjIwMjYtMDctMjgifQ==",
+      "definition": "ServerProtocolIdentity",
+      "stage": "schema"
+    },
+    {
+      "id": "server-unknown-control",
+      "raw_base64": "eyJzZXJ2ZXJfbmFtZSI6ICJ1cmNhLXJlc2VhcmNoLWRvbWFpbiIsICJpbXBsZW1lbnRhdGlvbl92ZXJzaW9uIjogIjAuMS4xIiwgIm1jcF9wcm90b2NvbF92ZXJzaW9uIjogIjIwMjUtMTEtMjUiLCAiY29udHJhY3RfdmVyc2lvbiI6ICIwLjEuMCJ9",
+      "definition": "ServerProtocolIdentity",
+      "stage": "schema"
+    }
+  ]
+}

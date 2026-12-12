@@ -1,0 +1,5 @@
+--- FAIL: TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims (0.04s)
+    authority_ext_test.go:18: not_authorized
+FAIL
+FAIL	urca/internal/application	0.043s
+FAIL

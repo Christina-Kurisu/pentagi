@@ -1,0 +1,15 @@
+{
+  "status": "qualified",
+  "failure": null,
+  "model_calls": 2,
+  "fixture_calls": 1,
+  "final_answer_verified": true,
+  "mcp_dispatched": false,
+  "exit_code": 0,
+  "probe_binary_sha256": "11b7a6597c24b6ba26fd3c388a6aa397a02b07289f70748b459046adca39f48d",
+  "binding_sha256": "1c7221fd8c38efdc6c7753b2d787a9720ebddbfb70a3f3a58384856a98d9d834",
+  "qualification_sha256": "82b91093bd15a41351a96afad0d32dcb49b097b9081df89fc5384bfb78ff0d14",
+  "timeout_seconds": 120,
+  "max_output_tokens": 2048,
+  "original_u5_binding_changed": false
+}

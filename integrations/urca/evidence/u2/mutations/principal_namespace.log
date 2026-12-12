@@ -1,0 +1,5 @@
+--- FAIL: TestOperations_Submit_PrincipalNamespaceAndFixtureReplacement (0.08s)
+    operations_ext_test.go:273: intent_conflict
+FAIL
+FAIL	urca/internal/application	0.085s
+FAIL

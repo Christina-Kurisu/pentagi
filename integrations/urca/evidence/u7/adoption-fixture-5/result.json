@@ -1,0 +1,101 @@
+{
+  "passed": true,
+  "native_source": "counted_fixture",
+  "actual_native": false,
+  "actual_local_model": true,
+  "actual_docker_host": true,
+  "actual_ordinary_docker_assistant": true,
+  "release_id": "dc76a4bb3854195181fa4b49d7edfcfd1282502cbf9871e0573498f33850a6e6",
+  "image_id": "sha256:40674b183154ab177a99bb0093d9a68dd8bc8f5a46c816d08b1391d52e53a802",
+  "cases": [
+    {
+      "case": "fresh_install_and_private_generation",
+      "passed": true
+    },
+    {
+      "case": "unqualified_promotion_refused",
+      "passed": true
+    },
+    {
+      "case": "packaged_native_host_model_composition",
+      "passed": true
+    },
+    {
+      "case": "canonical_catalog_and_exact_contributor_bytes",
+      "passed": true
+    },
+    {
+      "case": "refresh_history_without_observation",
+      "passed": true
+    },
+    {
+      "case": "owned_host_exit_stops_stack_without_restart",
+      "passed": true
+    },
+    {
+      "case": "interruption_restart_reads_history_without_replay",
+      "passed": true
+    },
+    {
+      "case": "candidate_drained",
+      "passed": true
+    },
+    {
+      "case": "adopted_history_without_replay",
+      "passed": true
+    },
+    {
+      "case": "opt_in_compose_resolves_without_secret_output",
+      "passed": true
+    },
+    {
+      "case": "docker_image_preserves_exact_history",
+      "passed": true
+    },
+    {
+      "case": "cutover_preserves_canonical_records",
+      "passed": true
+    },
+    {
+      "case": "docker_adoption_without_observation",
+      "passed": true
+    },
+    {
+      "case": "rollback_preserves_exact_history_without_replay",
+      "passed": true
+    }
+  ],
+  "native_reads": 6,
+  "native_control_calls": 0,
+  "native_identity": "unverified",
+  "generation_a": "76fb0eb705f0377148331bee3d6c8ee936741bf9c210107c6d32ae19322307a0",
+  "generation_b": "6ba2b5d3bce4fc94814af7cc71570cd946d899733c2fba64ca1800f17be589dc",
+  "history": {
+    "sha256": "688d05f85ede495846a034afef2568b3ec10b1de7896ece518696cd29c95174f",
+    "counts": {
+      "artifact": 1,
+      "audit": 11,
+      "clock": 1,
+      "coordination_policy": 1,
+      "counter": 1,
+      "dispatch": 2,
+      "evidence": 2,
+      "execution_context": 1,
+      "grant": 1,
+      "group": 1,
+      "intent": 2,
+      "operation": 2,
+      "principal": 1,
+      "project": 1,
+      "provider_binding": 1,
+      "public_key": 1,
+      "research_session": 1,
+      "resource": 1,
+      "target": 1,
+      "blob": 2,
+      "conversation": 1
+    },
+    "drained": false
+  },
+  "private_state_preserved_in_original_directory": "/tmp/urca7-qa5"
+}

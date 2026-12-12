@@ -1,0 +1,20 @@
+..F
+======================================================================
+FAIL: test_evaluate_context_eligibility (reference_test.ReferenceTest.test_evaluate_context_eligibility) [H04-assert-current-instead-of-original]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u12-mutant-qsop1i18/integrations/urca/context/reference_test.py", line 16, in test_evaluate_context_eligibility
+    self.assertEqual({k: result[k] for k in ("eligible", "code")}, vector["expected"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': True, 'code': 'historical_eligible'} != {'eligible': False, 'code': 'historical_assertion_mismatch'}
+- {'code': 'historical_eligible', 'eligible': True}
+?                       ^ ^ ^^^               ^^^
+
++ {'code': 'historical_assertion_mismatch', 'eligible': False}
+?                      +++ ^^ ^^^^ ^^^^^^               ^^^^
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.109s
+
+FAILED (failures=1)

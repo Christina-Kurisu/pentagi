@@ -1,0 +1,70 @@
+FFFFFF.F
+======================================================================
+FAIL: test_contracts_validate_closed_shapes (contracts_test.ContractsTest.test_contracts_validate_closed_shapes) [S017-unknown-control-TokenProtectedHeader]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-zj1ll1e3/integrations/urca/authorization/contracts_test.py", line 12, in test_contracts_validate_closed_shapes
+    self.assertEqual(valid(case['component'], case['definition'], case['value']), case['valid'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_contracts_validate_closed_shapes (contracts_test.ContractsTest.test_contracts_validate_closed_shapes) [S049-header-jku-https://]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-zj1ll1e3/integrations/urca/authorization/contracts_test.py", line 12, in test_contracts_validate_closed_shapes
+    self.assertEqual(valid(case['component'], case['definition'], case['value']), case['valid'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_contracts_validate_closed_shapes (contracts_test.ContractsTest.test_contracts_validate_closed_shapes) [S050-header-jwk-{'kty': ]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-zj1ll1e3/integrations/urca/authorization/contracts_test.py", line 12, in test_contracts_validate_closed_shapes
+    self.assertEqual(valid(case['component'], case['definition'], case['value']), case['valid'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_contracts_validate_closed_shapes (contracts_test.ContractsTest.test_contracts_validate_closed_shapes) [S051-header-x5u-file:///]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-zj1ll1e3/integrations/urca/authorization/contracts_test.py", line 12, in test_contracts_validate_closed_shapes
+    self.assertEqual(valid(case['component'], case['definition'], case['value']), case['valid'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_contracts_validate_closed_shapes (contracts_test.ContractsTest.test_contracts_validate_closed_shapes) [S052-header-crit-['b64']]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-zj1ll1e3/integrations/urca/authorization/contracts_test.py", line 12, in test_contracts_validate_closed_shapes
+    self.assertEqual(valid(case['component'], case['definition'], case['value']), case['valid'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_contracts_validate_closed_shapes (contracts_test.ContractsTest.test_contracts_validate_closed_shapes) [S053-header-b64-False]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-zj1ll1e3/integrations/urca/authorization/contracts_test.py", line 12, in test_contracts_validate_closed_shapes
+    self.assertEqual(valid(case['component'], case['definition'], case['value']), case['valid'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R011-header.jku]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-zj1ll1e3/integrations/urca/authorization/reference_test.py", line 14, in test_reference_evaluate_authority_and_management
+    self.assertEqual(evaluate(case['kind'], value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': True, 'code': 'authority_eligible'} != {'eligible': False, 'code': 'token_shape_invalid'}
+- {'code': 'authority_eligible', 'eligible': True}
++ {'code': 'token_shape_invalid', 'eligible': False}
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.296s
+
+FAILED (failures=7)

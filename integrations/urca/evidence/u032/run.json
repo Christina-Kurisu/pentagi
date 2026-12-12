@@ -1,0 +1,157 @@
+{
+  "milestone": "U0.3.2",
+  "run_id": "urca-u032-423c04aa069e",
+  "started_at_utc": "2026-12-10T02:38:20Z",
+  "builder_runtime": "docker.io/library/rust@sha256:1e626a07e55b67d7fe19de7a590519e0cf4b75cf3788b058fa75cf4d599d9b5a",
+  "fixture_binary_sha256": "351680ebecf0a9b3dca314a13ac4302d20dc81fb3b17db4dd9d868a1dd55694d",
+  "config_sha256": "41e9a84c61c0224dc6921edd80c4ea4935c5693b7435982a933d8baf97d427fa",
+  "direct_only": false,
+  "network": "private network namespace; network=none; only loopback; no host ports",
+  "containers": [
+    {
+      "id": "edccf754fe66eb99a5d83b16cc7b97bc3e76a5a839db7e4ed732b144ffd16cc0",
+      "name": "urca-u032-423c04aa069e-fixture",
+      "image_id": "sha256:1e626a07e55b67d7fe19de7a590519e0cf4b75cf3788b058fa75cf4d599d9b5a",
+      "host_config": {
+        "ReadonlyRootfs": true,
+        "CapDrop": [
+          "ALL"
+        ],
+        "SecurityOpt": [
+          "no-new-privileges"
+        ],
+        "Memory": 536870912,
+        "MemorySwap": 536870912,
+        "NanoCpus": 1000000000,
+        "PidsLimit": 128,
+        "PortBindings": {},
+        "NetworkMode": "none"
+      },
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "/home/awkwardly/Projects/modified_source/pentagi/URCA_INITIAL_CONTRACT_EXAMPLES.json",
+          "Destination": "/examples.json",
+          "Mode": "",
+          "RW": false,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/.local/u032/route-qualified",
+          "Destination": "/out",
+          "Mode": "",
+          "RW": true,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/.local/u032/urca-probe",
+          "Destination": "/probe",
+          "Mode": "",
+          "RW": false,
+          "Propagation": "rprivate"
+        }
+      ]
+    },
+    {
+      "id": "b78697a31513f3592066d69915ad35956018197baf32ad57e10b3c93ffff44c8",
+      "name": "urca-u032-423c04aa069e-gateway",
+      "image_id": "sha256:1e626a07e55b67d7fe19de7a590519e0cf4b75cf3788b058fa75cf4d599d9b5a",
+      "host_config": {
+        "ReadonlyRootfs": true,
+        "CapDrop": [
+          "ALL"
+        ],
+        "SecurityOpt": [
+          "no-new-privileges"
+        ],
+        "Memory": 536870912,
+        "MemorySwap": 536870912,
+        "NanoCpus": 1000000000,
+        "PidsLimit": 128,
+        "PortBindings": {},
+        "NetworkMode": "container:edccf754fe66eb99a5d83b16cc7b97bc3e76a5a839db7e4ed732b144ffd16cc0"
+      },
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/gateway.json",
+          "Destination": "/config.json",
+          "Mode": "",
+          "RW": false,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/.local/u032/work/target/x86_64-unknown-linux-gnu/release/agentgateway",
+          "Destination": "/gateway",
+          "Mode": "",
+          "RW": false,
+          "Propagation": "rprivate"
+        }
+      ]
+    }
+  ],
+  "initial_counts": {
+    "dispatches": {},
+    "observations": 0
+  },
+  "gateway_binary_sha256": "b11210c085a4e7a64b7231081d32152ee320c0f1286d3b54fa36c777c2ec9e32",
+  "gateway_version": {
+    "version": "urca-probe-51882729b20d",
+    "git_revision": "51882729b20d7b99d4197551457bce75c2ba89dc",
+    "rust_version": "1.100.0",
+    "build_profile": "release",
+    "build_target": "x86_64-unknown-linux-gnu",
+    "crypto_backend": "aws-lc-rs",
+    "crypto_fips": false
+  },
+  "session_key": "fresh 32-byte random AES key; env-only; value excluded; destroyed with gateway container",
+  "direct_counts_before": {
+    "dispatches": {},
+    "observations": 0
+  },
+  "direct_counts_after": {
+    "dispatches": {
+      "evidence.read": 15,
+      "fixture.error": 1,
+      "modules.list": 2,
+      "status.observe": 3,
+      "wire.echo": 1
+    },
+    "observations": 4
+  },
+  "gateway_counts_before": {
+    "dispatches": {
+      "evidence.read": 15,
+      "fixture.error": 1,
+      "modules.list": 2,
+      "status.observe": 3,
+      "wire.echo": 1
+    },
+    "observations": 4
+  },
+  "gateway_counts_after": {
+    "dispatches": {
+      "evidence.read": 30,
+      "fixture.error": 2,
+      "modules.list": 4,
+      "status.observe": 6,
+      "wire.echo": 2
+    },
+    "observations": 8
+  },
+  "status": "measured",
+  "cleanup": [
+    {
+      "container": "b78697a31513f3592066d69915ad35956018197baf32ad57e10b3c93ffff44c8",
+      "removed": true
+    },
+    {
+      "container": "edccf754fe66eb99a5d83b16cc7b97bc3e76a5a839db7e4ed732b144ffd16cc0",
+      "removed": true
+    }
+  ],
+  "finished_at_utc": "2026-12-10T02:38:21Z"
+}

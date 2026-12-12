@@ -1,0 +1,24 @@
+{
+  "status": "passed_with_measured_limitations",
+  "profile": "baseline",
+  "cases": 69,
+  "counted_provider_effects": 14,
+  "summary": {
+    "configured_http_retries": 0,
+    "protected_provider_effects": 12,
+    "unprotected_manual_replay_effects": 2,
+    "accepted_operations": 16,
+    "mcp_cancel_forwarded": true,
+    "mcp_cancel_does_not_cancel_domain_worker": true,
+    "gateway_timeout_observed": true,
+    "unknown_bindings_quarantined": 2
+  },
+  "limits": [
+    "single running synthetic fixture; no restart/crash recovery guarantee",
+    "synced intent and domain deduplication are fixture behavior, not gateway exactly-once delivery",
+    "no native debugger or native-stop qualification",
+    "no configured alternate target/failover or generic retry/cancellation guarantee",
+    "phase durations include connection setup/teardown; no hard timing bound inferred",
+    "full sink/limit/consolidation checks remain U0.3.5"
+  ]
+}

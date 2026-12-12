@@ -1,0 +1,149 @@
+[
+  {
+    "Command": "\"tail -f /dev/null\"",
+    "CreatedAt": "2026-12-06 16:20:05 +0700 +07",
+    "HealthStatus": "none",
+    "ID": "8e6643a74aae",
+    "Image": "debian:latest",
+    "Labels": "",
+    "LocalVolumes": "1",
+    "Mounts": "pentagi-termin\u2026",
+    "Names": "pentagi-terminal-37",
+    "Networks": "bridge",
+    "Platform": {
+      "architecture": "amd64",
+      "os": "linux"
+    },
+    "Ports": "0.0.0.0:28074-28075->28074-28075/tcp",
+    "RunningFor": "4 days ago",
+    "Size": "57MB (virtual 191MB)",
+    "State": "running",
+    "Status": "Up 2 hours"
+  },
+  {
+    "Command": "\"tail -f /dev/null\"",
+    "CreatedAt": "2026-12-06 15:55:07 +0700 +07",
+    "HealthStatus": "none",
+    "ID": "915d30d7df3d",
+    "Image": "debian:latest",
+    "Labels": "",
+    "LocalVolumes": "1",
+    "Mounts": "pentagi-termin\u2026",
+    "Names": "pentagi-terminal-36",
+    "Networks": "bridge",
+    "Platform": {
+      "architecture": "amd64",
+      "os": "linux"
+    },
+    "Ports": "0.0.0.0:28072-28073->28072-28073/tcp",
+    "RunningFor": "4 days ago",
+    "Size": "8.19kB (virtual 134MB)",
+    "State": "running",
+    "Status": "Up 2 hours"
+  },
+  {
+    "Command": "\"tail -f /dev/null\"",
+    "CreatedAt": "2026-12-06 15:48:10 +0700 +07",
+    "HealthStatus": "none",
+    "ID": "f7a46a63b227",
+    "Image": "debian:latest",
+    "Labels": "",
+    "LocalVolumes": "1",
+    "Mounts": "pentagi-termin\u2026",
+    "Names": "pentagi-terminal-35",
+    "Networks": "bridge",
+    "Platform": {
+      "architecture": "amd64",
+      "os": "linux"
+    },
+    "Ports": "0.0.0.0:28070-28071->28070-28071/tcp",
+    "RunningFor": "4 days ago",
+    "Size": "8.19kB (virtual 134MB)",
+    "State": "running",
+    "Status": "Up 2 hours"
+  },
+  {
+    "Command": "\"/opt/pentagi/bin/en\u2026\"",
+    "CreatedAt": "2026-12-06 15:22:21 +0700 +07",
+    "HealthStatus": "none",
+    "ID": "d6834a11233c",
+    "Image": "vxcontrol/pentagi:latest",
+    "Labels": "com.docker.compose.config-hash=bc76660677cf314e92c31ca0b9b71da3a88fb8af47287d2cd8d6889794025a8a,com.docker.compose.container-number=1,com.docker.compose.depends_on=pgvector:service_healthy:false,com.docker.compose.image=sha256:c6606907b9d6a8d36b8b52008db117d27bab205123295cfacab3ba1a9b821e91,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/home/awkwardly/pentagi/docker-compose.yml,/home/awkwardly/pentagi/docker-compose.override.yml,com.docker.compose.project.working_dir=/home/awkwardly/pentagi,com.docker.compose.project=pentagi,com.docker.compose.replace=pentagi,com.docker.compose.service=pentagi,com.docker.compose.version=5.8.1,com.pentagi.version=2.2.0-ce.hbfe9bf1,org.opencontainers.image.authors=PentAGI Development Team,org.opencontainers.image.created=2026-12-05T20:47:16.441Z,org.opencontainers.image.description=Fully autonomous AI Agents system capable of performing complex penetration testing tasks,org.opencontainers.image.licenses=MIT,org.opencontainers.image.revision=bfe9bf15a5748c71d265cad6c1ef8eab293ce98b,org.opencontainers.image.source=https://github.com/vxcontrol/pentagi,org.opencontainers.image.title=pentagi,org.opencontainers.image.url=https://github.com/vxcontrol/pentagi,org.opencontainers.image.version=2.2.0-ce.hbfe9bf1",
+    "LocalVolumes": "4",
+    "Mounts": "pentagi_pentag\u2026,pentagi_pentag\u2026,pentagi_pentag\u2026,pentagi_pentag\u2026,/var/run/docke\u2026,/home/awkwardl\u2026,/home/awkwardl\u2026,/home/awkwardl\u2026,/home/awkwardl\u2026",
+    "Names": "pentagi",
+    "Networks": "pentagi-network,langfuse-network,observability-network",
+    "Platform": {
+      "architecture": "amd64",
+      "os": "linux"
+    },
+    "Ports": "127.0.0.1:8443->8443/tcp",
+    "RunningFor": "4 days ago",
+    "Size": "36.9kB (virtual 615MB)",
+    "State": "running",
+    "Status": "Up 2 hours"
+  },
+  {
+    "Command": "\"/bin/postgres_expor\u2026\"",
+    "CreatedAt": "2026-12-06 15:22:20 +0700 +07",
+    "HealthStatus": "none",
+    "ID": "662eae8fcb7e",
+    "Image": "quay.io/prometheuscommunity/postgres-exporter:v0.16.0",
+    "Labels": "com.docker.compose.config-hash=7519a486e97ddcb8c6adc9e4922ef787b02c5fba92b40f3745342cfe051c920b,com.docker.compose.container-number=1,com.docker.compose.depends_on=pgvector:service_healthy:false,com.docker.compose.image=sha256:fe38515ba4d00fe9b4e83bc53e7ea38e1eb451d415c5447454ae1a3e043ff13d,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/home/awkwardly/pentagi/docker-compose.yml,/home/awkwardly/pentagi/docker-compose.override.yml,com.docker.compose.project.working_dir=/home/awkwardly/pentagi,com.docker.compose.project=pentagi,com.docker.compose.replace=pgexporter,com.docker.compose.service=pgexporter,com.docker.compose.version=5.8.1,maintainer=The Prometheus Authors <prometheus-developers@googlegroups.com>",
+    "LocalVolumes": "0",
+    "Mounts": "",
+    "Names": "pgexporter",
+    "Networks": "pentagi-network",
+    "Platform": {
+      "architecture": "amd64",
+      "os": "linux"
+    },
+    "Ports": "127.0.0.1:9187->9187/tcp",
+    "RunningFor": "4 days ago",
+    "Size": "4.1kB (virtual 24.2MB)",
+    "State": "running",
+    "Status": "Up 2 hours"
+  },
+  {
+    "Command": "\"docker-entrypoint.s\u2026\"",
+    "CreatedAt": "2026-12-06 15:22:20 +0700 +07",
+    "HealthStatus": "healthy",
+    "ID": "1f09eccd929e",
+    "Image": "vxcontrol/pgvector:latest",
+    "Labels": "com.docker.compose.config-hash=2481e91c39a9cf86f3c33e0c3ea51fc75fbac7ddb14638b802e3759f95c59e20,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:b94c536d5e326512ee4973a7844745aa57abc8cf77588eb3045e3d757a6390c7,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/home/awkwardly/pentagi/docker-compose.yml,/home/awkwardly/pentagi/docker-compose.override.yml,com.docker.compose.project.working_dir=/home/awkwardly/pentagi,com.docker.compose.project=pentagi,com.docker.compose.replace=pgvector,com.docker.compose.service=pgvector,com.docker.compose.version=5.8.1",
+    "LocalVolumes": "1",
+    "Mounts": "pentagi_pentag\u2026",
+    "Names": "pgvector",
+    "Networks": "pentagi-network",
+    "Platform": {
+      "architecture": "amd64",
+      "os": "linux"
+    },
+    "Ports": "127.0.0.1:5432->5432/tcp",
+    "RunningFor": "4 days ago",
+    "Size": "20.5kB (virtual 460MB)",
+    "State": "running",
+    "Status": "Up 2 hours (healthy)"
+  },
+  {
+    "Command": "\"/usr/local/bin/supe\u2026\"",
+    "CreatedAt": "2026-12-06 14:27:21 +0700 +07",
+    "HealthStatus": "healthy",
+    "ID": "0e805313a1eb",
+    "Image": "vxcontrol/scraper:latest",
+    "Labels": "com.docker.compose.config-hash=57c8672caa9eb7a7d340c732892353b1736cf4a757f88917378aef263f01dec6,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:8fe2dfea246564bc9d432790c4439c7aa5140a271554582973f7ced9916d2355,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/home/awkwardly/pentagi/docker-compose.yml,com.docker.compose.project.environment_file=/home/awkwardly/pentagi/.env,com.docker.compose.project.working_dir=/home/awkwardly/pentagi,com.docker.compose.project=pentagi,com.docker.compose.service=scraper,com.docker.compose.version=5.8.1,org.opencontainers.image.authors=VXControl L.L.C-FZ,org.opencontainers.image.description=Headless Chrome service of PentAGI: page HTML, Markdown, links, screenshots and PDF over HTTPS, and interactive browser sessions,org.opencontainers.image.licenses=LicenseRef-PentAGI-Enterprise-EULA,org.opencontainers.image.ref.name=ubuntu,org.opencontainers.image.revision=7a0014b0e127c7e54b1f9d09d50a1c33c6610a1d,org.opencontainers.image.source=https://github.com/vxcontrol/pentagi,org.opencontainers.image.version=7a0014b0",
+    "LocalVolumes": "1",
+    "Mounts": "pentagi_scrape\u2026",
+    "Names": "scraper",
+    "Networks": "pentagi-network",
+    "Platform": {
+      "architecture": "amd64",
+      "os": "linux"
+    },
+    "Ports": "3000/tcp, 127.0.0.1:9443->443/tcp",
+    "RunningFor": "4 days ago",
+    "Size": "41kB (virtual 3.63GB)",
+    "State": "running",
+    "Status": "Up 2 hours (healthy)"
+  }
+]

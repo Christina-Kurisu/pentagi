@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "public_files_scanned": 111,
+  "private_marker_hits": 0,
+  "compact_jwt_hits": 0,
+  "logs": {
+    "app": {
+      "bytes": 208536,
+      "sha256": "6afe6feb1b4343c6feb122d7a649ac02c59bc4f8526e8ed64f122cfe0af587f3",
+      "native_result_marker_hits": 0,
+      "credential_marker_hits": 0
+    },
+    "domain": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_result_marker_hits": 0,
+      "credential_marker_hits": 0
+    },
+    "gateway": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_result_marker_hits": 0,
+      "credential_marker_hits": 0
+    },
+    "rea": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_result_marker_hits": 0,
+      "credential_marker_hits": 0
+    }
+  },
+  "scope": "selected private local configuration; no body-bearing telemetry configured; raw private messages and journals not published"
+}

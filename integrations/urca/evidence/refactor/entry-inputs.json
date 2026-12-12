@@ -1,0 +1,13 @@
+{
+  "purpose": "architecture-preserving file-analysis modularization and fixed-schema compilation",
+  "files": {
+    "urca/internal/fileanalysis/service.go": "9da1e2e7a98bfa09f7b4e1009009839424d11361dfd3927295636051b3251d38",
+    "urca/internal/fileanalysis/service_test.go": "5ae01556ba826dfda3972ccf5b06b90d36049e16c23aac9c8dd4a8cf9c930466",
+    "urca/internal/fileanalysis/contract.go": "b14b6c90f64e3542438b8fa3fc71d7fd670725205db10732f712a6b738d4f1f2",
+    "urca/internal/fileanalysis/contract_test.go": "4c85dbd58a575b2053e002ac133370cca86a072ddb4d19c9ef52d5ef7e57ffb7",
+    "URCA_CURRENT.md": "9aefb82d52447316ee72634a431d2510de63f52e82512a6ac3897ea389c8f225"
+  },
+  "predecessor_manifest": {
+    "URCA_R4_COMPLETION_VALIDATION.json": "8a191a864d8905ca4e272c13a7d2c4a87a05357851e74a8f63eddb31c3554533"
+  }
+}

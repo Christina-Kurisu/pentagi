@@ -1,0 +1,10 @@
+--- FAIL: TestURCA_Submit_ValidatesBodyAndSeparatesViewFromEdit (0.00s)
+    --- FAIL: TestURCA_Submit_ValidatesBodyAndSeparatesViewFromEdit/unknown (0.00s)
+        urca_test.go:64: status=403 body={"msg":"URCA request refused; refresh the conversation and inspect known operations","status":"error"}
+    --- FAIL: TestURCA_Submit_ValidatesBodyAndSeparatesViewFromEdit/duplicate (0.00s)
+        urca_test.go:64: status=403 body={"msg":"URCA request refused; refresh the conversation and inspect known operations","status":"error"}
+    --- FAIL: TestURCA_Submit_ValidatesBodyAndSeparatesViewFromEdit/trailing (0.00s)
+        urca_test.go:64: status=403 body={"msg":"URCA request refused; refresh the conversation and inspect known operations","status":"error"}
+FAIL
+FAIL	pentagi/pkg/server/services	0.014s
+FAIL

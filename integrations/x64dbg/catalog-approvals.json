@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "profile": "debugger-lab",
+  "source_tree_sha256": "7ac6f886301f91a77bcd7861afb65f85e7b44ece7456894b67f1990739839557",
+  "provenance": "Observed through the production MCP client from the compiled source-pinned host REA; input schemas separately validated by qualificationCatalog.",
+  "approvals": [
+    {
+      "raw_name": "observe_debugger_modules",
+      "contract_sha256": "c2f735a5cdb3cb41646ee3e909788325d834f06fb54cd9f852fc94d96ffbcdfc"
+    },
+    {
+      "raw_name": "observe_debugger_status",
+      "contract_sha256": "31a3a191ff9f3e9196d5b08d7b21528dc7ffca573c0fae56d056050e7c0a2ce2"
+    },
+    {
+      "raw_name": "read_debugger_evidence",
+      "contract_sha256": "3cc1eb2a02630dcda22e7436e8deac029c246eb991efeec4dbc2d104cb2acd78"
+    }
+  ]
+}

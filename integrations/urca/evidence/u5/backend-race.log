@@ -1,0 +1,5 @@
+ok  	pentagi/pkg/urca	2.230s
+ok  	pentagi/pkg/providers/localmodel	(cached)
+ok  	pentagi/pkg/providers/custom	(cached)
+ok  	pentagi/pkg/server/services	118.942s
+ok  	pentagi/pkg/controller	107.748s

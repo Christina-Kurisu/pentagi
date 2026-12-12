@@ -1,0 +1,8 @@
+--- FAIL: TestFixture_Handle_PreservesOperationContinuity (0.24s)
+    --- FAIL: TestFixture_Handle_PreservesOperationContinuity/payload (0.00s)
+        fixture_test.go:186: expected intent_conflict: &{map[] [0xc00044a1e0] map[admitted_grant_revision:1 attempt_ref:op-0001-attempt-1 cancellation_requested:false client_key:normal context_revision:1 deadline_utc:2026-12-10T04:04:42.657079602Z duplicate:true effects:confirmed evidence_ref:evidence-op-0001 evidence_sha256:b1ee80335a2be1c55743988e63baba4ff8a5e9c700badef8bf8c443df8f95458 execution:completed intent_sha256:6283ffe7acd15e4e996eb843f78c514778807e560a7049affe790dcfc8d8f9e2 native_stop:unverified operation_ref:op-0001 principal:alice project_ref:project-a provider_counter:1 research_session_ref:research-a response_delivery:prepared retention:retained semantic:success state:terminal] false map[]   <nil>}
+    --- FAIL: TestFixture_Handle_PreservesOperationContinuity/budget (0.00s)
+        fixture_test.go:186: expected intent_conflict: &{map[] [0xc0003b00c0] map[admitted_grant_revision:1 attempt_ref:op-0001-attempt-1 cancellation_requested:false client_key:normal context_revision:1 deadline_utc:2026-12-10T04:04:42.657079602Z duplicate:true effects:confirmed evidence_ref:evidence-op-0001 evidence_sha256:b1ee80335a2be1c55743988e63baba4ff8a5e9c700badef8bf8c443df8f95458 execution:completed intent_sha256:6283ffe7acd15e4e996eb843f78c514778807e560a7049affe790dcfc8d8f9e2 native_stop:unverified operation_ref:op-0001 principal:alice project_ref:project-a provider_counter:1 research_session_ref:research-a response_delivery:prepared retention:retained semantic:success state:terminal] false map[]   <nil>}
+FAIL
+FAIL	pentagi-urca-continuity-probe	1.564s
+FAIL

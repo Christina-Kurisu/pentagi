@@ -1,0 +1,14 @@
+{
+  "files": {
+    "URCA_CURRENT.md": "25277306b6fc97debdc701dfb2190fab8f4d5bbf4ebfaaf63a10759d5c6ce606",
+    "URCA_REMOTE_PROVIDER_IMPLEMENTATION_PLAN.md": "83760421566c7f3711a562ba91166eb58447a3d2dc50137eaa8f68dc74cd2c4c",
+    "urca/internal/fileanalysis/service.go": "0cabd7488f20b7fac238c3ed8ead8f47a2db89cd43cb4671f0628efb4f718b90",
+    "urca/internal/fileanalysis/rea.go": "a57f33a3da73a36ac676311ec13c307110ab690fc279b0ffc51d0da8ca72da00",
+    "urca/cmd/urcafile/main.go": "67351f31a5ffe6f431a2299d2eeb7dc18d8385c44708eeff10082094ccfef4b6",
+    "urca/cmd/urcafile/main_test.go": "46a75068f2ba6b33d8238823a069dedeeadcb87fd8da64623e3a7b16c2081231",
+    "urca/internal/fileanalysis/mcp.go": "d38b6004a095cac5c658db44aa6314922bb5b063478bed0b09fad2ab72bee208"
+  },
+  "predecessor_manifest": {
+    "URCA_R3_COMPLETION_VALIDATION.json": "90d4a4b1f87c7cbe8bbca95de27070069767cf3f99501490672fec54aba0f70b"
+  }
+}

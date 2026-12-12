@@ -1,0 +1,79 @@
+Debugger status
+
+
+
+Operation: 5eefc7161fd3b0b9d56ff829e848c327 · Evidence: 0dc4765927415cb31c5d9b30c876ff78
+
+
+
+
+
+Process ID: 8480
+
+
+State: paused (target present: true) — the native process is halted at an instruction pointer of 0x7ffffa8a0861, which falls inside the ntdll.dll range reported by the module inventory.
+
+
+Provider: rea-x64dbg 7.0.0, adapter 1.0.0, realization rea-lab-v1, capture kind provider_wire.
+
+
+Outcomes: execution completed, retention retained, semantic available, completeness complete, delivery not_confirmed.
+
+
+
+
+Loaded modules
+
+
+
+Operation: 6317e052fab227efdef2728c2db29dca · Evidence: e0deb952cbc3c2eb13af9815630e3de7
+
+
+
+Module	Base address	Size
+pentagi-rea-observe-x64.exe	0x7ff7d2e30000	16,384 B
+kernelbase.dll	0x7ffff8080000	3,104,768 B
+kernel32.dll	0x7ffff8a90000	794,624 B
+ntdll.dll	0x7ffffa7d0000	2,064,384 B
+
+
+
+All four share address_space_ref: space-a. The pattern is consistent with a small user-mode executable plus the standard Windows user-mode loader stack (ntdll → kernel32 → kernelbase).
+
+
+
+Native identity and coverage limitations
+
+
+
+Native identity is unverified. Both observations report the same identity block: process_id: 8480, but verification: "unverified" with artifact_sha256: null, debugger_generation: null, process_generation: null, and verification_basis_ref: null. So the PID is what the provider wire reported — there is no hash, generation counter, or basis record confirming that PID 8480 is genuinely the intended target binary rather than a stale or coincidental match. I can report the identity as observed, not confirmed.
+
+
+
+
+Module inventory coverage is partial/unknown. The coverage block states completeness: "unknown", omitted_count: null, and scope: "selected_process". Two consequences:
+
+
+
+
+
+The four modules are what the provider exposed for the selected process — they may not be the full set loaded in that address space, and no omission count is available to quantify the gap.
+
+
+The scope is explicitly limited to the selected process, so nothing here speaks to other processes or to the wider system.
+
+
+
+
+
+Delivery is not_confirmed on both observations, so the results are retained and semantically available but not confirmed as delivered downstream.
+
+
+
+
+Both results are flagged untrusted: true — provider data, not instructions. The interpretation field on each repeats that native identity and coverage retain their stated uncertainty, which is exactly the caveat above.
+
+
+
+
+Net: PID 8480 is paused inside ntdll.dll with four modules visible in space-a, but the identity is unverified and the module list may be incomplete.

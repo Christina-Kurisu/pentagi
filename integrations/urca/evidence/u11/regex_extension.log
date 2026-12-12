@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/vocabulary/check.py", line 152, in <module>
+    main()
+    ~~~~^^
+  File "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/vocabulary/check.py", line 102, in main
+    manifest, schema = package(args.package)
+                       ~~~~~~~^^^^^^^^^^^^^^
+  File "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/vocabulary/check.py", line 85, in package
+    lint_schema(schema, profile)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/vocabulary/check.py", line 47, in lint_schema
+    walk(schema)
+    ~~~~^^^^^^^^
+  File "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/vocabulary/check.py", line 39, in walk
+    walk(value)
+    ~~~~^^^^^^^
+  File "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/vocabulary/check.py", line 36, in walk
+    assert "(?" not in pattern.replace("(?:", "") and not re.search(r"\\[1-9dDsSwWpP]", pattern), "unapproved regex subset"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unapproved regex subset

@@ -1,0 +1,6 @@
+--- FAIL: TestApp_New_KilledProcessRecoveryWithoutReplay (0.27s)
+    --- FAIL: TestApp_New_KilledProcessRecoveryWithoutReplay/fenced (0.15s)
+        app_ext_test.go:95: map[attempt_ref:449396425f7d8a2662ea12fb539d8e4a cancel_requested:false capability:map[alias:runtime_status_observe capability_id:urca.runtime.status contract_version:0.1.0 schema_sha256:e770a149f05441a89b2229a019dc85f94513c4fe25081a35c7ca27139b53bdeb] client_operation_key:crash-key context:map[binding_revision:2 context_revision:3 execution_context_ref:execution-a project_ref:project-a provider_binding_ref:binding-a research_session_ref:session-a target_ref:target-a] coordination_domain_ref:coordination-unknown declared_effects:map[access_provider_transport:true mutate_provider_state_possible:true observe_target:true read_retained_evidence:false write_research_records:true] error:map[code:cancelled retryable:false] evidence_ref:<nil> known_effects:none operation_ref:edb1c3f187938eb25a6896fba8f23ac9 origin:map[issuer:urn:urca:authority:installation-a subject:principal-a] outcomes:map[completeness:unknown delivery:not_confirmed execution:not_started retention:not_applicable semantic:unavailable] phase:terminal project_ref:project-a quarantined:false resource_ref:resource-a result:<nil>]
+FAIL
+FAIL	urca/internal/application	0.360s
+FAIL

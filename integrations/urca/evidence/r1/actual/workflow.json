@@ -1,0 +1,12 @@
+{
+  "analysis_completed": true,
+  "server": {
+    "name": "rea",
+    "version": "7.1.0"
+  },
+  "target": "C:\\Users\\test\\Downloads\\pentagi-rea-observe-x64.exe",
+  "artifact_sha256": "623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1",
+  "analysis_evidence_id": "ev_877dc9a3b572e5dd818dfc5bd4aa2f3de5c225ee42e48f1a409f937ec7ceab7a",
+  "expected_source_fact": "FixtureProbe returns its argument XOR 0x51a1",
+  "target_execution_requested": false
+}

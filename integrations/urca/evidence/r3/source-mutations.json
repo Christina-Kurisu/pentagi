@@ -1,0 +1,88 @@
+{
+  "passed": true,
+  "faults": [
+    {
+      "fault": "static context",
+      "source": "file.go",
+      "test": "TestFile_HistoryConfig",
+      "assertion_failure": true
+    },
+    {
+      "fault": "model disclosure permission",
+      "source": "file.go",
+      "test": "TestFile_HistoryConfig",
+      "assertion_failure": true
+    },
+    {
+      "fault": "selected catalog schema",
+      "source": "file.go",
+      "test": "TestFile_Client",
+      "assertion_failure": true
+    },
+    {
+      "fault": "selected catalog profile",
+      "source": "file.go",
+      "test": "TestFile_Client",
+      "assertion_failure": true
+    },
+    {
+      "fault": "domain owner",
+      "source": "file.go",
+      "test": "TestFile_Client",
+      "assertion_failure": true
+    },
+    {
+      "fault": "result context",
+      "source": "file.go",
+      "test": "TestFile_Client",
+      "assertion_failure": true
+    },
+    {
+      "fault": "result capability",
+      "source": "file.go",
+      "test": "TestFile_Client",
+      "assertion_failure": true
+    },
+    {
+      "fault": "retained tool removal",
+      "source": "file.go",
+      "test": "TestFile_Runtime",
+      "assertion_failure": true
+    },
+    {
+      "fault": "actual citation guard",
+      "source": "runtime.go",
+      "test": "TestFile_Runtime",
+      "assertion_failure": true
+    },
+    {
+      "fault": "multiple analysis guard",
+      "source": "runtime.go",
+      "test": "TestFile_Runtime",
+      "assertion_failure": true
+    },
+    {
+      "fault": "unoffered tool guard",
+      "source": "runtime.go",
+      "test": "TestFile_Runtime",
+      "assertion_failure": true
+    },
+    {
+      "fault": "file turn deadline",
+      "source": "runtime.go",
+      "test": "TestFile_Runtime",
+      "assertion_failure": true
+    },
+    {
+      "fault": "static prompt selection",
+      "source": "runtime.go",
+      "test": "TestFile_Runtime",
+      "assertion_failure": true
+    }
+  ],
+  "disposable_copies_only": true,
+  "per_process_address_space_bytes": 8589934592,
+  "go_memory_target_bytes": 805306368,
+  "per_process_cpu_seconds": 60,
+  "per_process_wall_seconds": 75
+}

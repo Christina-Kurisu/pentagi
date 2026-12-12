@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "canonical_operations_after_browser": 1,
+  "canonical_operations_after_retained_client": 1,
+  "operation_ref": "fo-0f53e6e60a54376fd34102f8406901b3",
+  "credential_marker_hits": 0,
+  "compact_jwt_hits": 0,
+  "research_body_hits_in_selected_service_logs": 0,
+  "owned_services_stopped": true,
+  "vm_or_debugger_stopped": false,
+  "ordinary_application_modified": false,
+  "private_state_archived": false,
+  "model_messages_exported": false,
+  "scope": "selected benign-fixture SDK/browser exports and owned service logs; private state retained locally",
+  "admitted_files": {
+    "browser/retained-follow-up.png": "490d25f1a9a2fad2310fd330463c3b327468f392ac6a027b7fcb744ef63e3429",
+    "browser/status.json": "4c539dd4cad0c780ebb2ae251a718374ce1217d99306c9359f6916848c5324f5",
+    "browser/layout.json": "82a0c591553ae9f665f6271e0036edf0011875ac74a57256673b9cdb0e188602",
+    "browser/browser.json": "f903a00e2df62d3c8e910672819d8c8e6d465e2e0fbd606af9ceb6adc0a77c92",
+    "browser/analysis-answer.png": "cb4c4979027e3e5d7521852233a0d904f5a83e8410c12f2690a4b8b343744d72",
+    "browser/first-turn.json": "9b7ba29deeb8b60e8a73c42e02bd2efabd0fe60739b26e0efe62c119a3c5d9b5",
+    "browser/follow-up.json": "86f5bcc658a5b26ae7d4448aae9b6d4b4de8b19e5bfc284c60d996a20a774b92",
+    "canonical/page-1.json": "5a2e0b377fe06cd5b4676bc874941ea88f87d1ea955b7110e3b23c8fbf4e953f",
+    "canonical/page-0.json": "e09fe80e6f85f92fc2a08b7216818fe282646be63de1e4111a73dcc91be63526",
+    "canonical/representation.json": "d355ac2b7673e4200c64a6477833736d6f416413c3715d618adadc0e130c9f08",
+    "canonical/acceptance.json": "1b703ec87532b01328c9925d2d317baf311a558f4ba8931b3d12720f0357b8c9",
+    "canonical/page-3.json": "7e8ff8e8bf6fed43a0d149e94cf1278c583a1d1b772cbb441fe9f158930115c2",
+    "canonical/page-2.json": "87a869e8ccba6e928c45187f5185ebd650c3ceed1872cee1893d64967cb22b7e",
+    "canonical/operation.json": "8d309923c08b5d56062a8d1e2b4cb02706905c61774bfcee166c3db73d2d4fa9",
+    "canonical/calls.json": "6ddfd4e3295fb47e61ba26f76ee14f060bbd9cdb061ddc0f90bc28a0c24de68e"
+  }
+}

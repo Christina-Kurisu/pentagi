@@ -1,0 +1,281 @@
+package fileanalysis
+
+import (
+	"context"
+	"encoding/base64"
+	"fmt"
+	"strings"
+	"sync"
+	"sync/atomic"
+	"testing"
+	"time"
+
+	"urca/internal/domain"
+	"urca/internal/ports"
+)
+
+func TestService_Submit_RetainsImmutableIntentEvidenceAndRestartWithoutReplay(t *testing.T) {
+	p := &providerFixture{reply: Reply{Execution: "completed", Cleanup: "confirmed", Facts: domain.Object{"pseudocode": "return a1 ^ 0x51A1u;"}, Source: []byte(`{"original":"provider answer"}`)}}
+	s, store := serviceFixture(t, p)
+	r := requestFixture("same-key")
+	op, e := s.Submit(context.Background(), "operator-a", r)
+	if e != nil {
+		t.Fatal(e)
+	}
+	ref := domain.Text(op, "operation_ref")
+	op = terminal(t, s, ref)
+	if domain.Map(op, "outcomes")["retention"] != "saved" || domain.Map(op, "outcomes")["execution"] != "completed" || domain.Map(op, "outcomes")["semantic"] != "succeeded" || domain.Map(op, "result")["pseudocode"] != "return a1 ^ 0x51A1u;" {
+		t.Fatal(op)
+	}
+	if op["cleanup"] != "confirmed" || op["quarantined"] != false || op["request"] != nil {
+		t.Fatal(op)
+	}
+	var wg sync.WaitGroup
+	for i := 0; i < 12; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			duplicate, e := s.Submit(context.Background(), "operator-a", r)
+			if e != nil || duplicate["operation_ref"] != ref {
+				t.Error(duplicate, e)
+			}
+		}()
+	}
+	wg.Wait()
+	r["delivery"] = domain.Object{"wait_ms": 20000}
+	r["bounds"] = domain.Object{"operation_timeout_ms": 180000, "max_inline_bytes": 8192}
+	if duplicate, e := s.Submit(context.Background(), "operator-a", r); e != nil || duplicate["operation_ref"] != ref {
+		t.Fatal(duplicate, e)
+	}
+	changed := domain.Copy(r)
+	domain.Map(changed, "arguments")["procedure"] = "OtherFunction"
+	_, e = s.Submit(context.Background(), "operator-a", changed)
+	requireCode(t, e, "intent_conflict")
+	changed = domain.Copy(r)
+	domain.Map(changed, "bounds")["operation_timeout_ms"] = 1000
+	_, e = s.Submit(context.Background(), "operator-a", changed)
+	requireCode(t, e, "intent_conflict")
+	evidence := domain.Text(op, "evidence_ref")
+	read := domain.Object{"context": contextObject(configFixture().Context), "evidence_ref": evidence, "offset": 0, "limit": 73, "expected_sha256": strings.TrimPrefix(evidence, "fe-")}
+	var raw []byte
+	for page := 0; page < 100; page++ {
+		part, e := s.Read(context.Background(), "operator-a", read)
+		if e != nil {
+			t.Fatal(e)
+		}
+		data, e := base64.StdEncoding.DecodeString(domain.Text(part, "data_base64"))
+		if e != nil {
+			t.Fatal(e)
+		}
+		raw = append(raw, data...)
+		if part["next_offset"] == nil {
+			break
+		}
+		read["offset"] = part["next_offset"]
+	}
+	if domain.Digest(raw) != strings.TrimPrefix(evidence, "fe-") {
+		t.Fatal("evidence bytes changed")
+	}
+	container := document(raw)
+	source, e := base64.StdEncoding.DecodeString(domain.Text(container, "source_base64"))
+	if e != nil || string(source) != `{"original":"provider answer"}` {
+		t.Fatal(string(source), e)
+	}
+	read["expected_sha256"] = strings.Repeat("a", 64)
+	_, e = s.Read(context.Background(), "operator-a", read)
+	requireCode(t, e, "digest_mismatch")
+	s.Close()
+	restarted, e := New(store, p, configFixture())
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer restarted.Close()
+	duplicate, e := restarted.Submit(context.Background(), "operator-a", r)
+	if e != nil || duplicate["operation_ref"] != ref || p.calls.Load() != 1 {
+		t.Fatal(duplicate, e, p.calls.Load())
+	}
+	changedConfig := configFixture()
+	changedConfig.SHA256 = strings.Repeat("b", 64)
+	_, e = New(store, p, changedConfig)
+	requireCode(t, e, "binding_changed")
+}
+
+func TestService_Submit_FencesBeforeDispatchAndRejectsOtherOwnersAndBusyRequests(t *testing.T) {
+	p := &providerFixture{entered: make(chan struct{}, 1), release: make(chan struct{}), reply: Reply{Execution: "unknown", Cleanup: "unverified", Code: "provider_dispatch_unknown"}}
+	s, store := serviceFixture(t, p)
+	r := requestFixture("fenced")
+	_, e := s.Submit(context.Background(), "other-owner", r)
+	requireCode(t, e, "not_authorized")
+	wrong := domain.Copy(r)
+	domain.Map(wrong, "context")["artifact_ref"] = "different"
+	_, e = s.Submit(context.Background(), "operator-a", wrong)
+	requireCode(t, e, "stale_context")
+	op, e := s.Submit(context.Background(), "operator-a", r)
+	if e != nil {
+		t.Fatal(e)
+	}
+	ref := domain.Text(op, "operation_ref")
+	select {
+	case <-p.entered:
+	case <-time.After(5 * time.Second):
+		t.Fatal("provider never entered")
+	}
+	e = store.Update(context.Background(), func(tx ports.Tx) error {
+		stored, e := tx.Get("file.operation", ref)
+		if e != nil {
+			return e
+		}
+		if stored["phase"] != "fenced" || domain.Text(stored, "intent_sha256") == "" {
+			t.Error(stored)
+		}
+		return nil
+	})
+	if e != nil {
+		t.Fatal(e)
+	}
+	_, e = s.Submit(context.Background(), "operator-a", requestFixture("fresh"))
+	requireCode(t, e, "resource_busy")
+	duplicate, e := s.Submit(context.Background(), "operator-a", r)
+	if e != nil || duplicate["operation_ref"] != ref || p.calls.Load() != 1 {
+		t.Fatal(duplicate, e)
+	}
+	lookup := domain.Object{"context": r["context"], "selector": domain.Object{"operation_ref": ref}}
+	_, e = s.Get(context.Background(), "other-owner", lookup)
+	requireCode(t, e, "not_authorized")
+	close(p.release)
+	op = terminal(t, s, ref)
+	if domain.Map(op, "outcomes")["execution"] != "unknown" || op["quarantined"] != true {
+		t.Fatal(op)
+	}
+	_, e = s.Submit(context.Background(), "operator-a", requestFixture("fresh"))
+	requireCode(t, e, "resource_quarantined")
+	if p.calls.Load() != 1 {
+		t.Fatal(p.calls.Load())
+	}
+}
+
+func TestService_New_RecoversFenceWithoutAnalysisAndPreservesQuarantine(t *testing.T) {
+	p := &providerFixture{reply: Reply{Execution: "completed", Cleanup: "confirmed"}}
+	s, store := serviceFixture(t, p)
+	r := requestFixture("crashed")
+	op, e := s.Submit(context.Background(), "operator-a", r)
+	if e != nil {
+		t.Fatal(e)
+	}
+	ref := domain.Text(op, "operation_ref")
+	terminal(t, s, ref)
+	s.Close()
+	e = store.Update(context.Background(), func(tx ports.Tx) error {
+		row, e := tx.Get("file.operation", ref)
+		if e != nil {
+			return e
+		}
+		row["phase"] = "fenced"
+		return tx.Put("file.operation", ref, row)
+	})
+	if e != nil {
+		t.Fatal(e)
+	}
+	restarted, e := New(store, p, configFixture())
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer restarted.Close()
+	op, e = restarted.Submit(context.Background(), "operator-a", r)
+	if e != nil || op["phase"] != "terminal" || domain.Map(op, "outcomes")["execution"] != "unknown" || op["quarantined"] != true || p.calls.Load() != 1 {
+		t.Fatal(op, e, p.calls.Load())
+	}
+	_, e = restarted.Submit(context.Background(), "operator-a", requestFixture("fresh"))
+	requireCode(t, e, "resource_quarantined")
+}
+
+type retentionFault struct {
+	ports.Store
+	fail atomic.Bool
+}
+type retentionTx struct {
+	ports.Tx
+	ctx   context.Context
+	owner *retentionFault
+}
+
+func (t retentionTx) PutBlob(ref string, raw []byte) error {
+	if e := t.ctx.Err(); e != nil {
+		return e
+	}
+	if t.owner.fail.CompareAndSwap(true, false) {
+		return fmt.Errorf("injected_source_write_failure")
+	}
+	return t.Tx.PutBlob(ref, raw)
+}
+func (s *retentionFault) Update(ctx context.Context, fn func(ports.Tx) error) error {
+	return s.Store.Update(ctx, func(tx ports.Tx) error { return fn(retentionTx{Tx: tx, ctx: ctx, owner: s}) })
+}
+
+func TestService_Submit_RetainsKnownExecutionWhenSourceRetentionFails(t *testing.T) {
+	p := &providerFixture{reply: Reply{Execution: "completed", Cleanup: "confirmed", Facts: domain.Object{"pseudocode": "known"}, Source: []byte(`{"original":true}`)}}
+	s, store := serviceFixture(t, p)
+	s.Close()
+	fault := &retentionFault{Store: store}
+	fault.fail.Store(true)
+	app, e := New(fault, p, configFixture())
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer app.Close()
+	op, e := app.Submit(context.Background(), "operator-a", requestFixture("retention-failed"))
+	if e != nil {
+		t.Fatal(e)
+	}
+	op = terminal(t, app, domain.Text(op, "operation_ref"))
+	if domain.Map(op, "outcomes")["execution"] != "completed" || domain.Map(op, "outcomes")["retention"] != "failed" || op["evidence_ref"] != nil || op["error"] != "retention_failed" || domain.Map(op, "result")["pseudocode"] != "known" || p.calls.Load() != 1 {
+		t.Fatal(op, p.calls.Load())
+	}
+}
+
+func TestService_Submit_MapsProviderFailuresWithoutReplay(t *testing.T) {
+	for _, test := range []struct {
+		mode, execution, code string
+		quarantine            bool
+		analyze               int
+	}{
+		{"lost", "unknown", "provider_dispatch_unknown", true, 1},
+		{"schema", "not_started", "provider_schema_changed", false, 0},
+		{"hash", "completed", "artifact_identity_mismatch", false, 0},
+		{"unavailable", "not_started", "analysis_provider_unavailable", false, 0},
+	} {
+		t.Run(test.mode, func(t *testing.T) {
+			p := remoteFixture(t, test.mode)
+			provider, e := NewREA(p.config)
+			if e != nil {
+				t.Fatal(e)
+			}
+			base, store := serviceFixture(t, &providerFixture{})
+			base.Close()
+			// Each selected provider endpoint is sealed into its own private state.
+			e = store.Update(context.Background(), func(tx ports.Tx) error { return tx.Delete("file.config", "binding") })
+			if e != nil {
+				t.Fatal(e)
+			}
+			s, e := New(store, provider, p.config)
+			if e != nil {
+				t.Fatal(e)
+			}
+			defer s.Close()
+			r := requestFixture("provider-failure")
+			op, e := s.Submit(context.Background(), "operator-a", r)
+			if e != nil {
+				t.Fatal(e)
+			}
+			ref := domain.Text(op, "operation_ref")
+			op = terminal(t, s, ref)
+			if domain.Map(op, "outcomes")["execution"] != test.execution || op["error"] != test.code || op["quarantined"] != test.quarantine || domain.Map(op, "outcomes")["semantic"] != "failed" {
+				t.Fatal(op)
+			}
+			duplicate, e := s.Submit(context.Background(), "operator-a", r)
+			if e != nil || duplicate["operation_ref"] != ref || p.count("analyze_function") != test.analyze {
+				t.Fatal(duplicate, e, p.names)
+			}
+		})
+	}
+}

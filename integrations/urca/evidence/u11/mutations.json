@@ -1,0 +1,82 @@
+[
+  {
+    "case": "baseline",
+    "exit_code": 0,
+    "baseline_passed": true
+  },
+  {
+    "case": "decoded_duplicate",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "unsafe_number",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "negative_zero",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "fraction",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "constant",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "unicode_scalar",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "body_bound",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "depth_bound",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "node_bound",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "unknown_control",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "uint64_bound",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "hex_canonicality",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "contract_version",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "alias_mapping",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "library_root",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  }
+]

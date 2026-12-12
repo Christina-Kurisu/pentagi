@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "faults": [
+    {
+      "fault": 1,
+      "removed_check": "assert opened ==",
+      "assertion_failure": true
+    },
+    {
+      "fault": 2,
+      "removed_check": "fixture XOR pseudocode fact",
+      "assertion_failure": true
+    },
+    {
+      "fault": 3,
+      "removed_check": "analysis['relationship_coverage']['status']",
+      "assertion_failure": true
+    },
+    {
+      "fault": 4,
+      "removed_check": "summary['normalized_result']['parent_evidence_id'] ==",
+      "assertion_failure": true
+    },
+    {
+      "fault": 5,
+      "removed_check": "value(directory, 'close') is None",
+      "assertion_failure": true
+    },
+    {
+      "fault": 6,
+      "removed_check": "cleanup['owned_target_released'] is True",
+      "assertion_failure": true
+    },
+    {
+      "fault": 7,
+      "removed_check": "captured response changed",
+      "assertion_failure": true
+    },
+    {
+      "fault": 8,
+      "removed_check": "parameters']['engine_version'] is None",
+      "assertion_failure": true
+    }
+  ],
+  "semantic_controls_recompute_response_hashes": true,
+  "disposable_copies_only": true,
+  "per_process_memory_bytes": 536870912,
+  "per_process_cpu_seconds": 25,
+  "per_process_wall_seconds": 35
+}

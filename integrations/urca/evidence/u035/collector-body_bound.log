@@ -1,0 +1,6 @@
+--- FAIL: TestMain_ServeHTTP_RecordsBoundedSignals (0.09s)
+    --- FAIL: TestMain_ServeHTTP_RecordsBoundedSignals/oversized_body (0.04s)
+        main_test.go:69: response 200, expected 413: 
+FAIL
+FAIL	pentagi-urca-sink-collector	0.094s
+FAIL

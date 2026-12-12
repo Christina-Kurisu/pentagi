@@ -1,0 +1,14 @@
+--- FAIL: TestIntent_Encode_LiteralGrammar (0.00s)
+    --- FAIL: TestIntent_Encode_LiteralGrammar/composed (0.00s)
+        intent_test.go:83: literal grammar mismatch: 73313ac3a9 <nil>
+    --- FAIL: TestIntent_Encode_LiteralGrammar/decomposed (0.00s)
+        intent_test.go:83: literal grammar mismatch: 73323a65cc81 <nil>
+    --- FAIL: TestIntent_Encode_LiteralGrammar/astral (0.00s)
+        intent_test.go:83: literal grammar mismatch: 73313af09f9880 <nil>
+    --- FAIL: TestIntent_Encode_LiteralGrammar/replacement (0.00s)
+        intent_test.go:83: literal grammar mismatch: 73313aefbfbd <nil>
+    --- FAIL: TestIntent_Encode_LiteralGrammar/unicode-keys (0.00s)
+        intent_test.go:83: literal grammar mismatch: 6f343a73313a6169313b73313ac3a969323b73313aefbfbd69333b73313af090808069343b <nil>
+FAIL
+FAIL	urca/internal/domain	0.006s
+FAIL

@@ -1,0 +1,16 @@
+{
+  "owned_processes_stopped": true,
+  "owned_process_count": 4,
+  "private_state_removed_on_exit": true,
+  "operational_logs_scanned": [
+    "route",
+    "gateway",
+    "gateway-restarted",
+    "route-restarted"
+  ],
+  "credential_markers": 11,
+  "session_markers": 9,
+  "argument_and_evidence_markers": 6,
+  "marker_hits": 0,
+  "no_external_network": true
+}

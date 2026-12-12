@@ -1,0 +1,42 @@
+[
+  {
+    "case": "authority_whitespace",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "management_whitespace",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "common_import",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "context_import",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "context_payload",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "remote_reference",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "reference_cycle",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "duplicate_identity",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  }
+]

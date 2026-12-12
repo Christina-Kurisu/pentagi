@@ -168,7 +168,7 @@ func loadDeployment(path, tenant string) (map[string]*deploymentEntry, error) {
 		owner := WorkspaceOwner{TenantID: workspace.TenantID, UserID: workspace.UserID, FlowID: workspace.FlowID}
 		identity := WorkspaceIdentity{WorkspaceID: workspace.WorkspaceID, InstanceID: workspace.InstanceID, Generation: workspace.Generation}
 		if !exists || entries[workspace.Server] != nil || owner.TenantID != tenant || !validBindingMetadata(identity, owner) ||
-			(workspace.Disclosure != "operator_only" && workspace.Disclosure != "local_mock") || len(workspace.Roles) == 0 || len(workspace.Roles) > 32 || workspace.Approvals == nil || len(workspace.Approvals) > 1024 ||
+			(workspace.Disclosure != "operator_only" && workspace.Disclosure != "local_mock" && !IsREAQualificationProfile(workspace.Disclosure)) || len(workspace.Roles) == 0 || len(workspace.Roles) > 32 || workspace.Approvals == nil || len(workspace.Approvals) > 1024 ||
 			instances[identity.InstanceID] || endpoints[server.URL] || flows[owner.FlowID] {
 			return nil, ErrInvalidDeployment
 		}

@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "changed_provider_disables_continuation",
+      "passed": true
+    },
+    {
+      "case": "changed_provider_denies_turn",
+      "passed": true
+    },
+    {
+      "case": "changed_provider_retains_history",
+      "passed": true
+    },
+    {
+      "case": "changed_context_denies_turn",
+      "passed": true
+    },
+    {
+      "case": "revoked_owner_cannot_read",
+      "passed": true
+    },
+    {
+      "case": "cancel_retains_known_results_without_native_stop",
+      "passed": true
+    },
+    {
+      "case": "restart_marks_interrupted_without_replay",
+      "passed": true
+    },
+    {
+      "case": "restart_retains_answer_and_references",
+      "passed": true
+    },
+    {
+      "case": "private_reasoning_not_in_api",
+      "passed": true
+    }
+  ],
+  "domain_operations_before": 2,
+  "domain_operations_after": 2,
+  "native_stop_attempted": false,
+  "restarted_app_pid": 260868
+}

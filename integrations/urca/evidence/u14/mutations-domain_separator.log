@@ -1,0 +1,356 @@
+FFFFFFFFFFFFFF.....FFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_codec_commitment_literal_normalization_bytes_and_digest (codec_test.CodecTest.test_codec_commitment_literal_normalization_bytes_and_digest) [status-omitted-defaults]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-vpw19ns4/integrations/urca/submission/codec_test.py", line 35, in test_codec_commitment_literal_normalization_bytes_and_digest
+    self.assertEqual(result['intent_bytes'], bytes.fromhex(case['expected_hex']))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'URCA-INTENTv1o6:s9:argumentso0:s6:boundso2:s16:max_i[582 chars]al-a' != b'URCA-INTENT\x00v1\x00o6:s9:argumentso0:s6:boundso2:s[590 chars]al-a'
+
+======================================================================
+FAIL: test_codec_commitment_literal_normalization_bytes_and_digest (codec_test.CodecTest.test_codec_commitment_literal_normalization_bytes_and_digest) [modules-omitted-defaults]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-vpw19ns4/integrations/urca/submission/codec_test.py", line 35, in test_codec_commitment_literal_normalization_bytes_and_digest
+    self.assertEqual(result['intent_bytes'], bytes.fromhex(case['expected_hex']))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'URCA-INTENTv1o6:s9:argumentso1:s9:max_itemsi128;s6:b[601 chars]al-a' != b'URCA-INTENT\x00v1\x00o6:s9:argumentso1:s9:max_itemsi[609 chars]al-a'
+
+======================================================================
+FAIL: test_codec_commitment_literal_normalization_bytes_and_digest (codec_test.CodecTest.test_codec_commitment_literal_normalization_bytes_and_digest) [status-explicit-defaults-wait]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-vpw19ns4/integrations/urca/submission/codec_test.py", line 35, in test_codec_commitment_literal_normalization_bytes_and_digest
+    self.assertEqual(result['intent_bytes'], bytes.fromhex(case['expected_hex']))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'URCA-INTENTv1o6:s9:argumentso0:s6:boundso2:s16:max_i[582 chars]al-a' != b'URCA-INTENT\x00v1\x00o6:s9:argumentso0:s6:boundso2:s[590 chars]al-a'
+
+======================================================================
+FAIL: test_codec_commitment_literal_normalization_bytes_and_digest (codec_test.CodecTest.test_codec_commitment_literal_normalization_bytes_and_digest) [modules-explicit-default]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-vpw19ns4/integrations/urca/submission/codec_test.py", line 35, in test_codec_commitment_literal_normalization_bytes_and_digest
+    self.assertEqual(result['intent_bytes'], bytes.fromhex(case['expected_hex']))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'URCA-INTENTv1o6:s9:argumentso1:s9:max_itemsi128;s6:b[601 chars]al-a' != b'URCA-INTENT\x00v1\x00o6:s9:argumentso1:s9:max_itemsi[609 chars]al-a'
+
+======================================================================
+FAIL: test_codec_commitment_literal_normalization_bytes_and_digest (codec_test.CodecTest.test_codec_commitment_literal_normalization_bytes_and_digest) [modules-1]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-vpw19ns4/integrations/urca/submission/codec_test.py", line 35, in test_codec_commitment_literal_normalization_bytes_and_digest
+    self.assertEqual(result['intent_bytes'], bytes.fromhex(case['expected_hex']))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'URCA-INTENTv1o6:s9:argumentso1:s9:max_itemsi1;s6:bou[599 chars]al-a' != b'URCA-INTENT\x00v1\x00o6:s9:argumentso1:s9:max_itemsi[607 chars]al-a'
+
+======================================================================
+FAIL: test_codec_commitment_literal_normalization_bytes_and_digest (codec_test.CodecTest.test_codec_commitment_literal_normalization_bytes_and_digest) [modules-256]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-vpw19ns4/integrations/urca/submission/codec_test.py", line 35, in test_codec_commitment_literal_normalization_bytes_and_digest
+    self.assertEqual(result['intent_bytes'], bytes.fromhex(case['expected_hex']))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'URCA-INTENTv1o6:s9:argumentso1:s9:max_itemsi256;s6:b[601 chars]al-a' != b'URCA-INTENT\x00v1\x00o6:s9:argumentso1:s9:max_itemsi[609 chars]al-a'
+
+======================================================================
+FAIL: test_codec_commitment_literal_normalization_bytes_and_digest (codec_test.CodecTest.test_codec_commitment_literal_normalization_bytes_and_digest) [minimum-bounds]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-vpw19ns4/integrations/urca/submission/codec_test.py", line 35, in test_codec_commitment_literal_normalization_bytes_and_digest
+    self.assertEqual(result['intent_bytes'], bytes.fromhex(case['expected_hex']))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'URCA-INTENTv1o6:s9:argumentso0:s6:boundso2:s16:max_i[575 chars]al-a' != b'URCA-INTENT\x00v1\x00o6:s9:argumentso0:s6:boundso2:s[583 chars]al-a'
+
+======================================================================
+FAIL: test_codec_commitment_literal_normalization_bytes_and_digest (codec_test.CodecTest.test_codec_commitment_literal_normalization_bytes_and_digest) [u64-revision]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-vpw19ns4/integrations/urca/submission/codec_test.py", line 35, in test_codec_commitment_literal_normalization_bytes_and_digest
+    self.assertEqual(result['intent_bytes'], bytes.fromhex(case['expected_hex']))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'URCA-INTENTv1o6:s9:argumentso0:s6:boundso2:s16:max_i[602 chars]al-a' != b'URCA-INTENT\x00v1\x00o6:s9:argumentso0:s6:boundso2:s[610 chars]al-a'
+
+======================================================================
+FAIL: test_codec_commitment_literal_normalization_bytes_and_digest (codec_test.CodecTest.test_codec_commitment_literal_normalization_bytes_and_digest) [changed-binding]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-vpw19ns4/integrations/urca/submission/codec_test.py", line 35, in test_codec_commitment_literal_normalization_bytes_and_digest
+    self.assertEqual(result['intent_bytes'], bytes.fromhex(case['expected_hex']))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'URCA-INTENTv1o6:s9:argumentso0:s6:boundso2:s16:max_i[582 chars]al-a' != b'URCA-INTENT\x00v1\x00o6:s9:argumentso0:s6:boundso2:s[590 chars]al-a'
+
+======================================================================
+FAIL: test_codec_commitment_literal_normalization_bytes_and_digest (codec_test.CodecTest.test_codec_commitment_literal_normalization_bytes_and_digest) [changed-schema-identity]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-vpw19ns4/integrations/urca/submission/codec_test.py", line 35, in test_codec_commitment_literal_normalization_bytes_and_digest
+    self.assertEqual(result['intent_bytes'], bytes.fromhex(case['expected_hex']))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'URCA-INTENTv1o6:s9:argumentso0:s6:boundso2:s16:max_i[582 chars]al-a' != b'URCA-INTENT\x00v1\x00o6:s9:argumentso0:s6:boundso2:s[590 chars]al-a'
+
+======================================================================
+FAIL: test_codec_commitment_literal_normalization_bytes_and_digest (codec_test.CodecTest.test_codec_commitment_literal_normalization_bytes_and_digest) [changed-subject]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-vpw19ns4/integrations/urca/submission/codec_test.py", line 35, in test_codec_commitment_literal_normalization_bytes_and_digest
+    self.assertEqual(result['intent_bytes'], bytes.fromhex(case['expected_hex']))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'URCA-INTENTv1o6:s9:argumentso0:s6:boundso2:s16:max_i[582 chars]al-b' != b'URCA-INTENT\x00v1\x00o6:s9:argumentso0:s6:boundso2:s[590 chars]al-b'
+
+======================================================================
+FAIL: test_codec_commitment_literal_normalization_bytes_and_digest (codec_test.CodecTest.test_codec_commitment_literal_normalization_bytes_and_digest) [key-excluded]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-vpw19ns4/integrations/urca/submission/codec_test.py", line 35, in test_codec_commitment_literal_normalization_bytes_and_digest
+    self.assertEqual(result['intent_bytes'], bytes.fromhex(case['expected_hex']))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'URCA-INTENTv1o6:s9:argumentso0:s6:boundso2:s16:max_i[582 chars]al-a' != b'URCA-INTENT\x00v1\x00o6:s9:argumentso0:s6:boundso2:s[590 chars]al-a'
+
+======================================================================
+FAIL: test_codec_commitment_literal_normalization_bytes_and_digest (codec_test.CodecTest.test_codec_commitment_literal_normalization_bytes_and_digest) [wait-zero]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-vpw19ns4/integrations/urca/submission/codec_test.py", line 35, in test_codec_commitment_literal_normalization_bytes_and_digest
+    self.assertEqual(result['intent_bytes'], bytes.fromhex(case['expected_hex']))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'URCA-INTENTv1o6:s9:argumentso0:s6:boundso2:s16:max_i[582 chars]al-a' != b'URCA-INTENT\x00v1\x00o6:s9:argumentso0:s6:boundso2:s[590 chars]al-a'
+
+======================================================================
+FAIL: test_codec_commitment_literal_normalization_bytes_and_digest (codec_test.CodecTest.test_codec_commitment_literal_normalization_bytes_and_digest) [all-member-orders-reversed]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-vpw19ns4/integrations/urca/submission/codec_test.py", line 35, in test_codec_commitment_literal_normalization_bytes_and_digest
+    self.assertEqual(result['intent_bytes'], bytes.fromhex(case['expected_hex']))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'URCA-INTENTv1o6:s9:argumentso0:s6:boundso2:s16:max_i[582 chars]al-a' != b'URCA-INTENT\x00v1\x00o6:s9:argumentso0:s6:boundso2:s[590 chars]al-a'
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R001-new-status]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-vpw19ns4/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dec[36 chars]ent_sha256': 'd18d7124aabd2ac24ab7d279ec644ae4[118 chars]ey']} != {'dec[36 chars]ent_slots_delta': 1, 'provider_calls': 0, 'loo[118 chars]731'}
+  {'decision': 'new_intent_candidate',
+-  'intent_sha256': 'd18d7124aabd2ac24ab7d279ec644ae473d767b69d208d01dcfcb19ce9437c8f',
++  'intent_sha256': '3f72225c81c52331eb8dd08d27a5ede8b3cfbeef90ac9c8177e24614eaedb731',
+   'intent_slots_delta': 1,
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R002-identical-existing]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-vpw19ns4/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'intent_conflict', 'intent_slots_delta': 0[60 chars]ey']} != {'decision': 'existing_operation', 'intent_slots_delta'[95 chars]n-a'}
+- {'decision': 'intent_conflict',
++ {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
++  'operation_ref': 'operation-a',
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R003-existing-at-capacity]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-vpw19ns4/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'intent_conflict', 'intent_slots_delta': 0[60 chars]ey']} != {'decision': 'existing_operation', 'intent_slots_delta'[95 chars]n-a'}
+- {'decision': 'intent_conflict',
++ {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
++  'operation_ref': 'operation-a',
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R005-old-live-unavailable-read-current]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-vpw19ns4/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'intent_conflict', 'intent_slots_delta': 0[60 chars]ey']} != {'decision': 'existing_operation', 'intent_slots_delta'[95 chars]n-a'}
+- {'decision': 'intent_conflict',
++ {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
++  'operation_ref': 'operation-a',
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R009-wait-change]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-vpw19ns4/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'intent_conflict', 'intent_slots_delta': 0[60 chars]ey']} != {'decision': 'existing_operation', 'intent_slots_delta'[95 chars]n-a'}
+- {'decision': 'intent_conflict',
++ {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
++  'operation_ref': 'operation-a',
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R010-transport-and-credential-rotation]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-vpw19ns4/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'intent_conflict', 'intent_slots_delta': 0[60 chars]ey']} != {'decision': 'existing_operation', 'intent_slots_delta'[95 chars]n-a'}
+- {'decision': 'intent_conflict',
++ {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
++  'operation_ref': 'operation-a',
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R011-explicit-defaults-match]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-vpw19ns4/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'intent_conflict', 'intent_slots_delta': 0[60 chars]ey']} != {'decision': 'existing_operation', 'intent_slots_delta'[95 chars]n-a'}
+- {'decision': 'intent_conflict',
++ {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
++  'operation_ref': 'operation-a',
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R030-retired-capability-still-readable]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-vpw19ns4/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'intent_conflict', 'intent_slots_delta': 0[60 chars]ey']} != {'decision': 'existing_operation', 'intent_slots_delta'[95 chars]n-a'}
+- {'decision': 'intent_conflict',
++ {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
++  'operation_ref': 'operation-a',
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R045-separate-client-key]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-vpw19ns4/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dec[36 chars]ent_sha256': 'd18d7124aabd2ac24ab7d279ec644ae4[118 chars]ey']} != {'dec[36 chars]ent_slots_delta': 1, 'provider_calls': 0, 'loo[118 chars]731'}
+  {'decision': 'new_intent_candidate',
+-  'intent_sha256': 'd18d7124aabd2ac24ab7d279ec644ae473d767b69d208d01dcfcb19ce9437c8f',
++  'intent_sha256': '3f72225c81c52331eb8dd08d27a5ede8b3cfbeef90ac9c8177e24614eaedb731',
+   'intent_slots_delta': 1,
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R050-exact-body-bound]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-vpw19ns4/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'intent_conflict', 'intent_slots_delta': 0[60 chars]ey']} != {'decision': 'existing_operation', 'intent_slots_delta'[95 chars]n-a'}
+- {'decision': 'intent_conflict',
++ {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
++  'operation_ref': 'operation-a',
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R053-known-key-at-all-64-reservations]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-vpw19ns4/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'intent_conflict', 'intent_slots_delta': 0[60 chars]ey']} != {'decision': 'existing_operation', 'intent_slots_delta'[95 chars]n-a'}
+- {'decision': 'intent_conflict',
++ {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
++  'operation_ref': 'operation-a',
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R054-escaped-key-same-value]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-vpw19ns4/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'intent_conflict', 'intent_slots_delta': 0[60 chars]ey']} != {'decision': 'existing_operation', 'intent_slots_delta'[95 chars]n-a'}
+- {'decision': 'intent_conflict',
++ {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
++  'operation_ref': 'operation-a',
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R056-new-modules]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-vpw19ns4/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dec[36 chars]ent_sha256': '2e51f6650f72908695e9f8b63a4ed33e[118 chars]ey']} != {'dec[36 chars]ent_slots_delta': 1, 'provider_calls': 0, 'loo[118 chars]98b'}
+  {'decision': 'new_intent_candidate',
+-  'intent_sha256': '2e51f6650f72908695e9f8b63a4ed33e1c31997150a44571c31bc145536838f4',
++  'intent_sha256': 'eee67e7863ac5a0a41e6ba8260624f1e0956a388b86f2c2670329ee01bec798b',
+   'intent_slots_delta': 1,
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R057-known-modules-default]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-vpw19ns4/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'intent_conflict', 'intent_slots_delta': 0[60 chars]ey']} != {'decision': 'existing_operation', 'intent_slots_delta'[95 chars]n-a'}
+- {'decision': 'intent_conflict',
++ {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
++  'operation_ref': 'operation-a',
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R058-known-modules-explicit-default]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-vpw19ns4/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'intent_conflict', 'intent_slots_delta': 0[60 chars]ey']} != {'decision': 'existing_operation', 'intent_slots_delta'[95 chars]n-a'}
+- {'decision': 'intent_conflict',
++ {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
++  'operation_ref': 'operation-a',
+   'provider_calls': 0}
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.162s
+
+FAILED (failures=29)

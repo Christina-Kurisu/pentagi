@@ -1,0 +1,18 @@
+{
+  "owner_ref": "r2-local-operator",
+  "context": {
+    "project_ref": "r2-owned-fixture",
+    "artifact_ref": "r2-observe-x64",
+    "environment_ref": "r2-windows-vm",
+    "provider_binding_ref": "r2-rea-ida",
+    "binding_revision": "1"
+  },
+  "endpoint": "http://127.0.0.1:8765/mcp",
+  "path": "C:\\Users\\test\\Downloads\\pentagi-rea-observe-x64.exe",
+  "sha256": "623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1",
+  "server_started_at": "2026-12-11T04:11:26.586Z",
+  "server_path": "C:\\Users\\test\\AppData\\Roaming\\npm\\node_modules\\rea-agents\\scripts\\rea.mjs",
+  "registration_digest": "48e59214b1b03202306da93d8358e00104912e5e2292904cdae8640ef0ee5796",
+  "allow_analysis_process": true,
+  "allow_analysis_workspace": true
+}

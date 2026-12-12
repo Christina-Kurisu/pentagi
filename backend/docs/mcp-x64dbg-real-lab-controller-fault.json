@@ -1,0 +1,56 @@
+{
+  "fault": "real lab workflow routed into the mock-only script",
+  "fault_detected_behaviorally": true,
+  "source_unchanged": true,
+  "controls": [
+    "baseline",
+    "restored"
+  ],
+  "limits": {
+    "test_family_seconds": 60,
+    "build_family_seconds": 180,
+    "family_rss_bytes": 1073741824
+  },
+  "results": [
+    {
+      "name": "controller-baseline",
+      "returncode": 0,
+      "seconds": 3.976,
+      "peak_family_rss_bytes": 124612608,
+      "limit_exceeded": null,
+      "output_sha256": "cf797baa3d96ca5c4f5fc514c4010865029a45246db947107bd2202928368bbb"
+    },
+    {
+      "name": "controller-mutant-build",
+      "returncode": 0,
+      "seconds": 3.528,
+      "peak_family_rss_bytes": 932696064,
+      "limit_exceeded": null,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "controller-misrouted-lab",
+      "returncode": 1,
+      "seconds": 2.34,
+      "peak_family_rss_bytes": 116756480,
+      "limit_exceeded": null,
+      "output_sha256": "48559f2c20efba57fa281fb443b42c3a29429b45e59505f304da1fe426247068"
+    },
+    {
+      "name": "controller-restored-build",
+      "returncode": 0,
+      "seconds": 12.273,
+      "peak_family_rss_bytes": 921759744,
+      "limit_exceeded": null,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "controller-restored",
+      "returncode": 0,
+      "seconds": 3.88,
+      "peak_family_rss_bytes": 137404416,
+      "limit_exceeded": null,
+      "output_sha256": "5194252be8222a2c367e7b1f6cd802d0bd35222a58b5a27e81b905a400014876"
+    }
+  ]
+}

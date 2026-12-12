@@ -1,0 +1,777 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:urca:diagnostic:context-sdk-bundle:1",
+  "$defs": {
+    "LiveContext": {
+      "type": "object",
+      "properties": {
+        "project_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "target_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "execution_context_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "research_session_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "provider_binding_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "context_revision": {
+          "$ref": "#/$defs/Common_Revision"
+        },
+        "binding_revision": {
+          "$ref": "#/$defs/Common_Revision"
+        }
+      },
+      "required": [
+        "project_ref",
+        "target_ref",
+        "execution_context_ref",
+        "research_session_ref",
+        "provider_binding_ref",
+        "context_revision",
+        "binding_revision"
+      ],
+      "additionalProperties": false
+    },
+    "HistoricalAccessContext": {
+      "type": "object",
+      "properties": {
+        "project_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "asserted_context": {
+          "$ref": "#/$defs/LiveContext"
+        }
+      },
+      "required": [
+        "project_ref"
+      ],
+      "additionalProperties": false
+    },
+    "ProjectRecord": {
+      "type": "object",
+      "properties": {
+        "installation_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "project_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "project_revision": {
+          "$ref": "#/$defs/Common_Revision"
+        },
+        "state": {
+          "enum": [
+            "active",
+            "closed"
+          ]
+        }
+      },
+      "required": [
+        "installation_ref",
+        "project_ref",
+        "project_revision",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "ArtifactDescriptor": {
+      "type": "object",
+      "properties": {
+        "project_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "artifact_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "artifact_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Common_DigestSha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "availability": {
+          "enum": [
+            "local_reference",
+            "external_reference",
+            "unavailable"
+          ]
+        }
+      },
+      "required": [
+        "project_ref",
+        "artifact_ref",
+        "artifact_sha256",
+        "availability"
+      ],
+      "additionalProperties": false
+    },
+    "TargetRecord": {
+      "type": "object",
+      "properties": {
+        "project_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "target_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "target_revision": {
+          "$ref": "#/$defs/Common_Revision"
+        },
+        "artifact_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Common_DomainRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "project_ref",
+        "target_ref",
+        "target_revision",
+        "artifact_ref",
+        "enabled"
+      ],
+      "additionalProperties": false
+    },
+    "ExecutionContextRecord": {
+      "type": "object",
+      "properties": {
+        "project_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "target_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "execution_context_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "environment_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "execution_revision": {
+          "$ref": "#/$defs/Common_Revision"
+        },
+        "address_space_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Common_DomainRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "project_ref",
+        "target_ref",
+        "execution_context_ref",
+        "environment_ref",
+        "execution_revision",
+        "address_space_ref"
+      ],
+      "additionalProperties": false
+    },
+    "ResearchSessionRecord": {
+      "type": "object",
+      "properties": {
+        "project_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "target_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "execution_context_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "research_session_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "context_revision": {
+          "$ref": "#/$defs/Common_Revision"
+        },
+        "target_revision_snapshot": {
+          "$ref": "#/$defs/Common_Revision"
+        },
+        "execution_revision_snapshot": {
+          "$ref": "#/$defs/Common_Revision"
+        },
+        "state": {
+          "enum": [
+            "active",
+            "suspended",
+            "closed"
+          ]
+        }
+      },
+      "required": [
+        "project_ref",
+        "target_ref",
+        "execution_context_ref",
+        "research_session_ref",
+        "context_revision",
+        "target_revision_snapshot",
+        "execution_revision_snapshot",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "ProviderBindingRecord": {
+      "type": "object",
+      "properties": {
+        "project_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "target_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "execution_context_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "research_session_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "provider_binding_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "resource_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "realization_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "qualification_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "binding_revision": {
+          "$ref": "#/$defs/Common_Revision"
+        },
+        "state": {
+          "enum": [
+            "active",
+            "unavailable",
+            "retired"
+          ]
+        }
+      },
+      "required": [
+        "project_ref",
+        "target_ref",
+        "execution_context_ref",
+        "research_session_ref",
+        "provider_binding_ref",
+        "resource_ref",
+        "realization_ref",
+        "qualification_ref",
+        "binding_revision",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "CoordinationPolicy": {
+      "type": "object",
+      "properties": {
+        "installation_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "unverified_coordination_domain_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        }
+      },
+      "required": [
+        "installation_ref",
+        "unverified_coordination_domain_ref"
+      ],
+      "additionalProperties": false
+    },
+    "ResourceRecord": {
+      "type": "object",
+      "properties": {
+        "installation_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "resource_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "coordination_domain_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "owner_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "resource_revision": {
+          "$ref": "#/$defs/Common_Revision"
+        },
+        "owner_kind": {
+          "enum": [
+            "operator",
+            "external_provider",
+            "domain"
+          ]
+        },
+        "cleanup_authority": {
+          "enum": [
+            "none",
+            "explicit_owner_only"
+          ]
+        },
+        "coordination_scope": {
+          "const": "domain_requests_only"
+        },
+        "native_correspondence": {
+          "enum": [
+            "unverified",
+            "verified"
+          ]
+        },
+        "correspondence_basis_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Common_DomainRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reconciliation_state": {
+          "enum": [
+            "clear",
+            "required"
+          ]
+        },
+        "active_operation_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Common_DomainRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "partition_basis_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Common_DomainRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "installation_ref",
+        "resource_ref",
+        "coordination_domain_ref",
+        "owner_ref",
+        "resource_revision",
+        "owner_kind",
+        "cleanup_authority",
+        "coordination_scope",
+        "native_correspondence",
+        "correspondence_basis_ref",
+        "reconciliation_state",
+        "active_operation_ref",
+        "partition_basis_ref"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "native_correspondence": {
+              "const": "unverified"
+            }
+          }
+        },
+        {
+          "properties": {
+            "native_correspondence": {
+              "const": "verified"
+            },
+            "correspondence_basis_ref": {
+              "$ref": "#/$defs/Common_DomainRef"
+            }
+          }
+        }
+      ]
+    },
+    "UnverifiedNativeIdentity": {
+      "type": "object",
+      "properties": {
+        "verification": {
+          "const": "unverified"
+        },
+        "process_id": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/Common_DecimalU64"
+                },
+                {
+                  "not": {
+                    "const": "0"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "process_generation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Common_DomainRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "debugger_generation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Common_DomainRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "artifact_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Common_DigestSha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "address_space_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Common_DomainRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verification_basis_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Common_DomainRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "verification",
+        "process_id",
+        "process_generation",
+        "debugger_generation",
+        "artifact_sha256",
+        "address_space_ref",
+        "verification_basis_ref"
+      ],
+      "additionalProperties": false
+    },
+    "VerifiedNativeIdentity": {
+      "type": "object",
+      "properties": {
+        "verification": {
+          "const": "verified"
+        },
+        "process_id": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Common_DecimalU64"
+            },
+            {
+              "not": {
+                "const": "0"
+              }
+            }
+          ]
+        },
+        "process_generation": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "debugger_generation": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "artifact_sha256": {
+          "$ref": "#/$defs/Common_DigestSha256"
+        },
+        "address_space_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "verification_basis_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        }
+      },
+      "required": [
+        "verification",
+        "process_id",
+        "process_generation",
+        "debugger_generation",
+        "artifact_sha256",
+        "address_space_ref",
+        "verification_basis_ref"
+      ],
+      "additionalProperties": false
+    },
+    "NativeIdentity": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/UnverifiedNativeIdentity"
+        },
+        {
+          "$ref": "#/$defs/VerifiedNativeIdentity"
+        }
+      ]
+    },
+    "RetainedRecordContext": {
+      "type": "object",
+      "properties": {
+        "project_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "record_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "producing_operation_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "producing_attempt_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "producing_resource_ref": {
+          "$ref": "#/$defs/Common_DomainRef"
+        },
+        "captured_context": {
+          "$ref": "#/$defs/LiveContext"
+        },
+        "native_identity": {
+          "$ref": "#/$defs/NativeIdentity"
+        }
+      },
+      "required": [
+        "project_ref",
+        "record_ref",
+        "producing_operation_ref",
+        "producing_attempt_ref",
+        "producing_resource_ref",
+        "captured_context",
+        "native_identity"
+      ],
+      "additionalProperties": false
+    },
+    "Common_DomainRef": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+      "not": {
+        "pattern": "[^A-Za-z0-9._:-]"
+      }
+    },
+    "Common_ClientOperationKey": {
+      "$ref": "#/$defs/Common_DomainRef"
+    },
+    "Common_DecimalU64": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20,
+      "pattern": "^(?:0|[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]{1}|1844674407370955161[0-4]|18446744073709551615)$",
+      "not": {
+        "pattern": "[^0-9]"
+      }
+    },
+    "Common_DecimalI64": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20,
+      "pattern": "^(?:(?:0|[1-9][0-9]{0,17}|[1-8][0-9]{18}|9[0-1][0-9]{17}|92[0-1][0-9]{16}|922[0-2][0-9]{15}|9223[0-2][0-9]{14}|92233[0-6][0-9]{13}|922337[0-1][0-9]{12}|92233720[0-2][0-9]{10}|922337203[0-5][0-9]{9}|9223372036[0-7][0-9]{8}|92233720368[0-4][0-9]{7}|922337203685[0-3][0-9]{6}|9223372036854[0-6][0-9]{5}|92233720368547[0-6][0-9]{4}|922337203685477[0-4][0-9]{3}|9223372036854775[0-7][0-9]{2}|922337203685477580[0-6]|9223372036854775807)|-(?:(?:0|[1-9][0-9]{0,17}|[1-8][0-9]{18}|9[0-1][0-9]{17}|92[0-1][0-9]{16}|922[0-2][0-9]{15}|9223[0-2][0-9]{14}|92233[0-6][0-9]{13}|922337[0-1][0-9]{12}|92233720[0-2][0-9]{10}|922337203[0-5][0-9]{9}|9223372036[0-7][0-9]{8}|92233720368[0-4][0-9]{7}|922337203685[0-3][0-9]{6}|9223372036854[0-6][0-9]{5}|92233720368547[0-6][0-9]{4}|922337203685477[0-4][0-9]{3}|9223372036854775[0-7][0-9]{2}|922337203685477580[0-7]|9223372036854775808)))$",
+      "not": {
+        "pattern": "[^0-9-]"
+      },
+      "allOf": [
+        {
+          "not": {
+            "const": "-0"
+          }
+        }
+      ]
+    },
+    "Common_Revision": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Common_DecimalU64"
+        },
+        {
+          "not": {
+            "const": "0"
+          }
+        }
+      ]
+    },
+    "Common_HexU64": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 18,
+      "pattern": "^0x(?:0|[1-9a-f][0-9a-f]{0,15})$",
+      "not": {
+        "pattern": "[^0-9a-fx]"
+      }
+    },
+    "Common_DigestSha256": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "not": {
+        "pattern": "[^0-9a-f]"
+      }
+    },
+    "Common_SafeInteger": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "Common_UnicodeText": {
+      "type": "string"
+    },
+    "Common_SemanticVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20,
+      "pattern": "^(?:0|[1-9][0-9]{0,5})\\.(?:0|[1-9][0-9]{0,5})\\.(?:0|[1-9][0-9]{0,5})$",
+      "not": {
+        "pattern": "[^0-9.]"
+      }
+    },
+    "Common_CapabilityIdentity": {
+      "type": "object",
+      "properties": {
+        "capability_id": {
+          "type": "string"
+        },
+        "alias": {
+          "type": "string"
+        },
+        "contract_version": {
+          "const": "0.1.0"
+        },
+        "schema_sha256": {
+          "$ref": "#/$defs/Common_DigestSha256"
+        }
+      },
+      "required": [
+        "capability_id",
+        "alias",
+        "contract_version",
+        "schema_sha256"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "capability_id": {
+              "const": "urca.runtime.status"
+            },
+            "alias": {
+              "const": "runtime_status_observe"
+            }
+          }
+        },
+        {
+          "properties": {
+            "capability_id": {
+              "const": "urca.runtime.modules"
+            },
+            "alias": {
+              "const": "runtime_modules_observe"
+            }
+          }
+        },
+        {
+          "properties": {
+            "capability_id": {
+              "const": "urca.evidence.read"
+            },
+            "alias": {
+              "const": "evidence_read"
+            }
+          }
+        },
+        {
+          "properties": {
+            "capability_id": {
+              "const": "urca.operation.get"
+            },
+            "alias": {
+              "const": "operation_get"
+            }
+          }
+        },
+        {
+          "properties": {
+            "capability_id": {
+              "const": "urca.operation.cancel"
+            },
+            "alias": {
+              "const": "operation_cancel"
+            }
+          }
+        }
+      ]
+    },
+    "Common_ServerProtocolIdentity": {
+      "type": "object",
+      "properties": {
+        "server_name": {
+          "const": "urca-research-domain"
+        },
+        "implementation_version": {
+          "$ref": "#/$defs/Common_SemanticVersion"
+        },
+        "mcp_protocol_version": {
+          "const": "2025-11-25"
+        }
+      },
+      "required": [
+        "server_name",
+        "implementation_version",
+        "mcp_protocol_version"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "not": {}
+}

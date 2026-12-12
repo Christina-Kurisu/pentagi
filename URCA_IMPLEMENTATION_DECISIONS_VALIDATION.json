@@ -1,0 +1,508 @@
+{
+  "recorded_at_utc": "2026-12-10T04:48:16.074534+00:00",
+  "milestone": "U0.4",
+  "status": "complete_for_implementation_selection",
+  "major_stage": "U0 remains in progress",
+  "next_unit": "U0.5 contract reconciliation and U1 milestone plan",
+  "scope": "Source/evidence-based implementation and trust choices; no runtime implementation, deployment or qualification",
+  "selected_profile": {
+    "module_path": "urca/",
+    "module_name": "urca",
+    "implementation": "Go 1.26.5",
+    "sdk": "github.com/modelcontextprotocol/go-sdk v1.9.0",
+    "jwt_library": "github.com/golang-jwt/jwt/v5 v5.3.1",
+    "protocol": "2025-11-25",
+    "server_identity": "urca-research-domain",
+    "first_contract_release_target": "0.1.0 after U1; 0.1-draft remains historical input",
+    "store": "SQLite; local volume; single writer; immutable BLOB representations",
+    "sqlite_driver_initial_pin": "github.com/mattn/go-sqlite3 v1.14.24",
+    "sqlite_driver_runtime_qualified": false,
+    "canonical_target_count": 1,
+    "gateway_automatic_retries": 0,
+    "fallback_list_cache": false,
+    "private_zero_ttl_hints": true,
+    "origin_token_passthrough": true,
+    "domain_current_grant_checks": true,
+    "telemetry_body_exports": false,
+    "gateway_admin_listeners": false,
+    "management_socket": "private Unix socket",
+    "authority": "operator-controlled installation RS256 issuer; five-minute maximum token lifetime; live domain grants",
+    "signing_key_mounted_in_gateway_domain_browser_model": false,
+    "network": "single-host private containers; domain loopback; gateway-only service-facing MCP",
+    "private_plaintext_lab_scope_only": true,
+    "remote_tls_profile_qualified": false,
+    "canonical_aliases": [
+      "runtime_status_observe",
+      "runtime_modules_observe",
+      "evidence_read",
+      "operation_get",
+      "operation_cancel"
+    ],
+    "first_realizations": "two independently shaped fixture adapters; external REA later in U4"
+  },
+  "decisions": [
+    {
+      "id": "D01",
+      "choice": "Independent top-level urca/ Go module with domain-owned ports; create in U2 after U1 contracts",
+      "alternatives": [
+        "embed in PentAGI backend",
+        "embed in REA",
+        "immediate separate repository"
+      ],
+      "evidence": [
+        "URCA_v0.4_Architecture_and_Workflows.md",
+        "URCA_REUSE_ASSESSMENT.md",
+        "backend/pkg/mcp/invocation.go"
+      ],
+      "consequences": "No host database types or provider implementation imports in the core; standalone build and package dependency gates",
+      "runtime_gate_owners": [
+        "U1 contracts",
+        "U2 package/import independence"
+      ],
+      "runtime_qualified": false
+    },
+    {
+      "id": "D02",
+      "choice": "Go 1.26.5; Go MCP SDK v1.9.0; JWT v5.3.1; explicit MCP 2025-11-25 with a bounded lossless adapter",
+      "alternatives": [
+        "TypeScript SDK",
+        "Rust domain server",
+        "SDK fork or second protocol stack"
+      ],
+      "evidence": [
+        "backend/go.mod",
+        "backend/go.sum",
+        "backend/pkg/mcp/schema.go",
+        "URCA_GATEWAY_COMPATIBILITY_VALIDATION.json",
+        "integrations/urca/evidence/u04/mcp-sdk-LICENSE.txt"
+      ],
+      "consequences": "SDK schema maps are not exact numeric constraints; retain raw schemas, strict typed values and applicable notices",
+      "runtime_gate_owners": [
+        "U1 exact schema/codec vectors",
+        "U2 adapter",
+        "U3 both-hop conformance",
+        "U7 dependency/native packaging"
+      ],
+      "runtime_qualified": false
+    },
+    {
+      "id": "D03",
+      "choice": "Reuse gateway process, SDK APIs and external REA service; adapt small host patterns/cases without host imports",
+      "alternatives": [
+        "copy REA ledger/ownership subsystem",
+        "reuse host runtime as domain core",
+        "cross-language FFI for leaf helpers"
+      ],
+      "evidence": [
+        "URCA_REUSE_ASSESSMENT.md",
+        "backend/pkg/mcp/http.go",
+        "backend/pkg/mcp/results.go"
+      ],
+      "consequences": "New code supplies domain persistence/admission/translation gaps; existing services and qualified host profile remain owned by their current components",
+      "runtime_gate_owners": [
+        "U2 mock implementations and substitution",
+        "U4 external REA",
+        "U5 host integration"
+      ],
+      "runtime_qualified": false
+    },
+    {
+      "id": "D04",
+      "choice": "SQLite on local volume; database/sql and initial go-sqlite3 v1.14.24 pin; one writer, WAL/FULL, immutable bounded BLOBs",
+      "alternatives": [
+        "PentAGI PostgreSQL rows",
+        "separate PostgreSQL service",
+        "JSONL plus loose files",
+        "REA in-memory EvidenceLedger"
+      ],
+      "evidence": [
+        "backend/go.mod",
+        "backend/go.sum",
+        "URCA_GATEWAY_CONTINUITY_VALIDATION.json",
+        "URCA_INITIAL_CONTRACT_DRAFT.md"
+      ],
+      "consequences": "Independent domain IDs/state; no atomic file/DB gap; CGO/driver/native review, durability and backup tests required before support",
+      "runtime_gate_owners": [
+        "U1 record/reference contracts",
+        "U2 store/recovery/driver build",
+        "U7 packaging/backup"
+      ],
+      "runtime_qualified": false
+    },
+    {
+      "id": "D05",
+      "choice": "Immutable scoped intent and durable dispatch fence; restart preserves known outcomes and quarantines fenced unknown work",
+      "alternatives": [
+        "transport ID deduplication",
+        "automatic replay of pending/running work",
+        "switch provider or key after uncertainty"
+      ],
+      "evidence": [
+        "URCA_GATEWAY_CONTINUITY_VALIDATION.json",
+        "URCA_GATEWAY_CONTINUITY.md",
+        "URCA_INITIAL_CONTRACT_DRAFT.md"
+      ],
+      "consequences": "No exactly-once native guarantee; current-grant/resource admission and explicit reconciliation; no new-key/binding alias bypass",
+      "runtime_gate_owners": [
+        "U1 state machine and intent codec",
+        "U2 crash/concurrency tests",
+        "U4 native reconciliation/cleanup"
+      ],
+      "runtime_qualified": false
+    },
+    {
+      "id": "D06",
+      "choice": "Operator RS256 installation issuer, five-minute tokens, public-key allowlist and live domain grant intersection; separate provider credentials",
+      "alternatives": [
+        "shared backend identity replaces origin",
+        "trust project/user headers",
+        "mount unrestricted issuer key in host or domain",
+        "public OIDC/token exchange in first slice"
+      ],
+      "evidence": [
+        "URCA_GATEWAY_AUTHORITY_VALIDATION.json",
+        "integrations/urca/continuity/identity.go",
+        "integrations/urca/continuity/fixture.go",
+        "URCA_INITIAL_CONTRACT_DRAFT.md"
+      ],
+      "consequences": "Manual operator-issued client tokens first; rotation/revocation and later unattended narrowed host issuance require owning tests",
+      "runtime_gate_owners": [
+        "U1 authority schema",
+        "U2 current grant/queued dispatch",
+        "U3 session/cache/key changes",
+        "U5 scoped host issuer/broker"
+      ],
+      "runtime_qualified": false
+    },
+    {
+      "id": "D07",
+      "choice": "Private 0700 runtime directory/0600 Unix management socket; operator CLI; static adapter registry; five canonical aliases",
+      "alternatives": [
+        "agent-visible registration/reconciliation",
+        "public management port",
+        "dynamic plugin loader",
+        "raw provider catalog federation"
+      ],
+      "evidence": [
+        "URCA_INITIAL_CONTRACT_DRAFT.md",
+        "URCA_PLAN_AUDIT.md",
+        "URCA_GATEWAY_SINKS_VALIDATION.json"
+      ],
+      "consequences": "Same-UID local operator is trusted; management remains outside browser/model; provisioned names do not attest native identity",
+      "runtime_gate_owners": [
+        "U1 management/control contracts",
+        "U2 local management/admission",
+        "U3 catalog exposure"
+      ],
+      "runtime_qualified": false
+    },
+    {
+      "id": "D08",
+      "choice": "Single-host private container profile; loopback domain listener in namespace shared with gateway; same-authority direct-test profile",
+      "alternatives": [
+        "publish domain port to LAN",
+        "bypass auth for local tests",
+        "require remote deployment immediately"
+      ],
+      "evidence": [
+        "URCA_GATEWAY_AUTHORITY_VALIDATION.json",
+        "URCA_GATEWAY_SINKS_VALIDATION.json",
+        "URCA_PLAN_AUDIT.md"
+      ],
+      "consequences": "Only gateway MCP is service-facing; private plaintext is explicit limited lab scope; actual reachability/TLS and remote support remain unqualified",
+      "runtime_gate_owners": [
+        "U2 direct standalone server",
+        "U3 actual network/access profile",
+        "U7 remote TLS/packaging if selected"
+      ],
+      "runtime_qualified": false
+    },
+    {
+      "id": "D09",
+      "choice": "Pinned gateway: one stateful target, conditional names, no fallback cache, zero retries, strict original JWT; qualify original-body buffering",
+      "alternatives": [
+        "warm fallback catalog cache",
+        "transparent HTTP retry/failover",
+        "raw provider aggregation",
+        "custom replacement gateway"
+      ],
+      "evidence": [
+        "URCA_GATEWAY_COMPATIBILITY_VALIDATION.json",
+        "URCA_GATEWAY_AUTHORITY_VALIDATION.json",
+        "URCA_GATEWAY_CONTINUITY_VALIDATION.json",
+        "URCA_GATEWAY_SINKS_VALIDATION.json",
+        "../agentgateway/crates/agentgateway/src/http/buffer.rs",
+        "../agentgateway/schema/config.json"
+      ],
+      "consequences": "16 KiB pre-reserialization bound is a hard deployment gate; existing buffering facilities are candidates, not runtime proof",
+      "runtime_gate_owners": [
+        "U1 supported profile and bounds",
+        "U3 actual buffering/cache/session/timeout tests"
+      ],
+      "runtime_qualified": false
+    },
+    {
+      "id": "D10",
+      "choice": "urca-research-domain identity; 0.1.0 contract target after U1; independent protocol/contract/schema/codec/store/provider identities",
+      "alternatives": [
+        "inherit SDK latest protocol",
+        "same alias silently changes semantics",
+        "coerce old evidence to newest schema by reobservation"
+      ],
+      "evidence": [
+        "URCA_INITIAL_CONTRACT_DRAFT.md",
+        "URCA_GATEWAY_COMPATIBILITY_VALIDATION.json",
+        "backend/pkg/mcp/qualification.go"
+      ],
+      "consequences": "Breaking pre-1.0 changes use a new minor contract and explicit approval; U0.2 examples remain provisional until U0.5/U1 reconciliation",
+      "runtime_gate_owners": [
+        "U0.5 draft reconciliation",
+        "U1 compatibility policy",
+        "U3/U4/U5 version-scoped qualification"
+      ],
+      "runtime_qualified": false
+    },
+    {
+      "id": "D11",
+      "choice": "Finite initial quotas and scheduler; operational body telemetry/admin off; operator-only data sink until destination-bound U5 delivery",
+      "alternatives": [
+        "use byte limits as model token guarantees",
+        "metadata-only default logs are universally safe",
+        "delete old keys to reopen quota",
+        "automatic native/model disclosure"
+      ],
+      "evidence": [
+        "URCA_GATEWAY_SINKS_VALIDATION.json",
+        "URCA_GATEWAY_SINKS.md",
+        "URCA_INITIAL_CONTRACT_DRAFT.md",
+        "backend/pkg/mcp/results.go"
+      ],
+      "consequences": "64 durable intent records and 64 MiB logical representation budget; no silent pruning; qualify event/base64/WAL/disk/overload accounting and telemetry allowlist",
+      "runtime_gate_owners": [
+        "U1 bounds and sink contracts",
+        "U2 quota enforcement",
+        "U3 marker/stream/ingress gates",
+        "U5 model destinations",
+        "U7 operations"
+      ],
+      "runtime_qualified": false
+    },
+    {
+      "id": "D12",
+      "choice": "Two shaped mock realizations for status/modules/evidence/operation control before external REA; preserve existing host profile/journals",
+      "alternatives": [
+        "start with live debugger only",
+        "port provider native ownership into domain",
+        "URL-only host cutover",
+        "wildcard approval or implicit journal migration"
+      ],
+      "evidence": [
+        "URCA_INITIAL_CONTRACT_DRAFT.md",
+        "URCA_REUSE_ASSESSMENT.md",
+        "backend/pkg/mcp/qualification.go",
+        "backend/pkg/mcp/invocation.go"
+      ],
+      "consequences": "Adapter/provider retain native cleanup limits; host owns turns/model/delivery, domain owns research/outcomes; no lab reset or target stop implied",
+      "runtime_gate_owners": [
+        "U2 mock substitution",
+        "U4 provider/native ownership",
+        "U5 separate host profile",
+        "U7 adoption/rollback"
+      ],
+      "runtime_qualified": false
+    }
+  ],
+  "gateway_gap_disposition": [
+    {
+      "finding": "SDK-decoded schema maps round large integer bounds; raw schema/result values remain exact",
+      "decision_ids": [
+        "D02",
+        "D10"
+      ],
+      "runtime_gate_owners": "U0.4 SDK decision; U1 strict contract/conformance",
+      "status": "selected implementation response; runtime qualification pending"
+    },
+    {
+      "finding": "Gateway transforms selected cache metadata, upstream capabilities and JSON/SSE framing",
+      "decision_ids": [
+        "D09",
+        "D10"
+      ],
+      "runtime_gate_owners": "U0.4 profile; U1/U3 compatibility",
+      "status": "selected implementation response; runtime qualification pending"
+    },
+    {
+      "finding": "Warm catalog revocation and transport session expiry/deletion/resumption have measured limitations",
+      "decision_ids": [
+        "D06",
+        "D09"
+      ],
+      "runtime_gate_owners": "U0.4 trust/profile; U3 cache/session qualification",
+      "status": "selected implementation response; runtime qualification pending"
+    },
+    {
+      "finding": "Explicit expressions export body/bearer data; metadata-only stdout/OTLP includes raw sessions; admin is reachable without authentication in the private profile",
+      "decision_ids": [
+        "D06",
+        "D08",
+        "D11"
+      ],
+      "runtime_gate_owners": "U0.4 sink and management trust; U3 enforcement",
+      "status": "selected implementation response; runtime qualification pending"
+    },
+    {
+      "finding": "Fixture body bound does not enforce original client bytes after gateway reserialization",
+      "decision_ids": [
+        "D09",
+        "D11"
+      ],
+      "runtime_gate_owners": "U1 supported budgets; U3 ingress enforcement",
+      "status": "selected implementation response; runtime qualification pending"
+    },
+    {
+      "finding": "Durable journal recovery, multi-process intent ownership and reconciliation are absent from the fixture",
+      "decision_ids": [
+        "D04",
+        "D05"
+      ],
+      "runtime_gate_owners": "U0.4 persistence/ownership; U2/U3 implementation",
+      "status": "selected implementation response; runtime qualification pending"
+    },
+    {
+      "finding": "Unknown provider replies quarantine bindings; transport cancellation does not prove native stop",
+      "decision_ids": [
+        "D05",
+        "D12"
+      ],
+      "runtime_gate_owners": "U1 outcomes; U2/U4 provider cancellation and cleanup",
+      "status": "selected implementation response; runtime qualification pending"
+    }
+  ],
+  "ownership": {
+    "research_context_bindings_grants_operations_attempts_evidence": "domain and its private store",
+    "issuer_private_key": "trusted operator outside gateway/domain/host model boundary",
+    "origin_identity": "configured issuer plus independent domain current-grant validation",
+    "downstream_credentials_and_translation": "qualified matching provider adapter",
+    "transport_sessions_and_routing": "gateway and endpoint SDK; never domain research authority",
+    "native_resources_and_cleanup": "actual provider/resource owner; domain records obligations and uncertainty",
+    "host_turns_model_selection_delivery_journals": "PentAGI; no implicit migration",
+    "model_result_destination": "host-authorized conversation/model binding in U5; disabled for this standalone slice",
+    "retained_data_and_audit_policy": "domain; current record access, immutable representations and explicit quotas"
+  },
+  "dependency_direction": {
+    "domain": [
+      "standard library"
+    ],
+    "ports": [
+      "domain"
+    ],
+    "application": [
+      "domain",
+      "ports"
+    ],
+    "adapters": [
+      "domain",
+      "ports",
+      "application as applicable",
+      "selected SDK/SQL/provider libraries"
+    ],
+    "composition": [
+      "application",
+      "concrete adapters"
+    ],
+    "forbidden_core_dependencies": [
+      "PentAGI database/flow types",
+      "REA implementation/native payload paths",
+      "gateway routing internals",
+      "MCP SDK types",
+      "SQL row types"
+    ]
+  },
+  "validation": {
+    "kind": "documentation/source verification only",
+    "previous_gateway_evidence": "integrations/urca/evidence/u04/prior-gateway-verification.json",
+    "previous_gateway_new_artifacts_verified": 149,
+    "previous_gateway_frozen_artifacts_verified": 140,
+    "source_review": "integrations/urca/evidence/u04/source-review.json",
+    "protected_modified_files": "integrations/urca/evidence/u04/protected-inputs.json",
+    "application_tests_run": false,
+    "reason_no_application_tests": "No application behavior changed; owning runtime tests remain future gates",
+    "result": "passed_for_decision_record",
+    "protected_modified_files_verified_unchanged": 43,
+    "gateway_gaps_dispositioned": 7
+  },
+  "production_files_changed": false,
+  "runtime_work_performed": false,
+  "private_lab_credentials_or_journals_opened": false,
+  "input_sha256": {
+    "URCA_INITIAL_CONTRACT_DRAFT.md": "e6c4c520a0f9adea04c744a1f6820ad3da93ff3e89495fe8078a24dde7b92fc4",
+    "URCA_REUSE_ASSESSMENT.md": "859aa62200a5db80a4c762083105d6ed80317936ff14630d4d7d6d7175038beb",
+    "URCA_GATEWAY_COMPATIBILITY_VALIDATION.json": "164402c5dc623251833f38cc09d5c10c32d5463719768d1f8d1d3d3d2c0af0c1",
+    "URCA_GATEWAY_AUTHORITY_VALIDATION.json": "1cd62dff9f7ba81fc3fa1b21422e13db9975f1ebf44c41eccc7e49de3e7a65a2",
+    "URCA_GATEWAY_CONTINUITY_VALIDATION.json": "252ec3d41fd1859cba607cfe8a490fc9d5b3475f1acaad61c18f369ae5188ea3",
+    "URCA_GATEWAY_SINKS_VALIDATION.json": "465f1580accdbedda3c093da7c7dc7e24f44212302933b263086626bafbc6c0b",
+    "URCA_GATEWAY_AUTHORITY.md": "745fab6429c17ebe52f3aca074e6f8010f4eff357a2d994c0e7645c542c8e199",
+    "URCA_GATEWAY_CONTINUITY.md": "68161eb90bb93577b934a31855b97b906d2180aa0692d139dcc0430bb08841e9",
+    "URCA_GATEWAY_SINKS.md": "1834d24c3277753cb4d251e2d59c601c39afcbbac5c1bc987b80750b7ad0a79d",
+    "backend/go.mod": "2444891be199e234a13f530f6498cc4b929fd5e65ae72293c27b29623e7ce220",
+    "backend/go.sum": "bf16630f0e99cd173f38518ae707c8804b18ab60423471784155520b709ca02b",
+    "backend/pkg/mcp/schema.go": "2907546f1ff501c85d181e23e8ac3a08da89a757bb37efe1c59b5cc860c45d4c",
+    "backend/pkg/mcp/http.go": "53cb57cf6636ae382afdbf26cc794d1c0f832e64d20bb158058afe09abcd0342",
+    "backend/pkg/mcp/invocation.go": "d467842d5f2dee412ea96681550e4f31acef362713913e4d0cfca08c8b49e6e4",
+    "backend/pkg/mcp/results.go": "be9477f6d3f2009b8c98474a015184adc963319ff0107e2754cb1ea8659a2d78",
+    "backend/pkg/mcp/qualification.go": "31f574cdc1af38dfebe7cef07c646a7a3086655011b5c7ffeb4f621b27bf6054",
+    "../agentgateway/schema/config.json": "cd0a3a0ab20aa9e5b90d61f8a410c334a2a889296392bf9df904a4a9bb777ef2",
+    "../agentgateway/crates/agentgateway/src/http/buffer.rs": "7dc6d4e0207636189d1e8f382996b67c87ae1cae455af5bbe93e5010321688c5",
+    "integrations/urca/continuity/fixture.go": "2b20d2d91eeaaad3f2f3cf31895ed14bf66c6252b8a85506f8be08a7cf3c274b",
+    "integrations/urca/continuity/identity.go": "1fbcc404ed0f240d5e0c73f231abccbf85448523189be09adf6f5a587320b8c3",
+    "LICENSE": "8faba2b47ad7f593df409ac0c145bb55421edd45b72324df868d2178d5c617c7",
+    "integrations/urca/evidence/u04/mcp-sdk-LICENSE.txt": "af679003d933f045393a6a029f43da113f9ae364eac651d9ae268392985580f5",
+    "URCA_v0.4_Architecture_and_Workflows.md": "4681f2379617e45887da803a0f2c0c4b28c2dd61d0523a5ee8324fa3c179f8d7",
+    "URCA_PLAN_AUDIT.md": "916d1f2d801de804cc5e1c96b6209b0bad1b1cb145332cad9ad3ffd29828b181"
+  },
+  "documents_checked": [
+    "URCA_IMPLEMENTATION_DECISIONS.md",
+    "URCA_U0_MILESTONES.md",
+    "URCA_IMPLEMENTATION_PLAN.md",
+    "URCA_GATEWAY_COMPATIBILITY.md",
+    "PROJECT_GUIDE.md",
+    "URCA_v0.4_REVIEW_NOTES.md"
+  ],
+  "unqualified": [
+    "server/store/issuer/management implementation",
+    "SQLite CGO/native source/license/build and durability",
+    "crash/restart and multi-process behavior",
+    "actual deployment ingress buffering and remote TLS",
+    "live key rotation/revocation races, signing custody and host delegated issuance",
+    "native/provider identity/stop/cleanup and real interchangeability",
+    "SDK/raw schemas and complete event/retention/resource bounds on the actual server",
+    "destination-bound local-model result loop and migration/rollback",
+    "original duplicate-key/malformed JSON rejection before gateway reserialization"
+  ],
+  "artifact_sha256": {
+    "URCA_IMPLEMENTATION_DECISIONS.md": {
+      "bytes": 28736,
+      "sha256": "b9d933aa6f5307e5c7d2c3b62570e7f43b39b32fbc4f17ae424358fd9f182d7b"
+    },
+    "integrations/urca/decisions/validate.py": {
+      "bytes": 3895,
+      "sha256": "1359cb0e00e79f0ffff760cf89d3d4268cdee5e3e8081b3f4c481f299295acc3"
+    },
+    "integrations/urca/evidence/u04/mcp-sdk-LICENSE.txt": {
+      "bytes": 12223,
+      "sha256": "af679003d933f045393a6a029f43da113f9ae364eac651d9ae268392985580f5"
+    },
+    "integrations/urca/evidence/u04/prior-gateway-verification.json": {
+      "bytes": 246,
+      "sha256": "9b7d607b5e2b1663b9d6cddab2be326e7b36bb002eb7da0bfedd1f11a601a2ba"
+    },
+    "integrations/urca/evidence/u04/protected-inputs.json": {
+      "bytes": 6484,
+      "sha256": "01742425f4915060d4e118a40962d51ba1e06336e548d743ea604b40d7bbf787"
+    },
+    "integrations/urca/evidence/u04/source-review.json": {
+      "bytes": 2959,
+      "sha256": "9e15f248c650910795edae715e4241ba25275aba8f38fd212e9ce34f096066c8"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+test_stop_accepts_confirmed_cleanup_before_the_supervisor_disappears (manage_test.TestManage.test_stop_accepts_confirmed_cleanup_before_the_supervisor_disappears) ... FAIL
+
+======================================================================
+FAIL: test_stop_accepts_confirmed_cleanup_before_the_supervisor_disappears (manage_test.TestManage.test_stop_accepts_confirmed_cleanup_before_the_supervisor_disappears)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u7-faults-v_s6_yhn/pentagi/integrations/urca/adoption/manage_test.py", line 27, in test_stop_accepts_confirmed_cleanup_before_the_supervisor_disappears
+    manage.main()
+    ~~~~~~~~~~~^^
+  File "/tmp/urca-u7-faults-v_s6_yhn/pentagi/integrations/urca/adoption/manage.py", line 136, in main
+    if owner(root) is None:
+       ~~~~~^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1245, in _execute_mock_call
+    raise result
+AssertionError: process exited during polling
+
+----------------------------------------------------------------------
+Ran 1 test in 0.187s
+
+FAILED (failures=1)

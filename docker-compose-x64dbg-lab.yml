@@ -1,0 +1,28 @@
+services:
+  pentagi:
+    image: local/pentagi-rea-lab:current
+    build:
+      context: .
+      dockerfile: Dockerfile
+    network_mode: host
+    networks: !reset []
+    ports: !reset []
+    environment:
+      MCP_ENABLED: "true"
+      MCP_CONFIG_PATH: ${PENTAGI_REA_LAB_DIR:?Set the absolute private lab directory}/deployment.json
+      MCP_STATE_DIR: ${PENTAGI_REA_LAB_DIR:?Set the absolute private lab directory}/state
+      SERVER_HOST: "127.0.0.1"
+      SERVER_PORT: ${PENTAGI_REA_LAB_PORT:-8443}
+      DATABASE_URL: postgres://${PENTAGI_POSTGRES_USER:-postgres}:${PENTAGI_POSTGRES_PASSWORD:-postgres}@127.0.0.1:${PGVECTOR_LISTEN_PORT:-5432}/${PENTAGI_POSTGRES_DB:-pentagidb}?sslmode=disable
+    volumes:
+      - type: bind
+        source: ${PENTAGI_REA_LAB_DIR:?Set the absolute private lab directory}
+        target: ${PENTAGI_REA_LAB_DIR:?Set the absolute private lab directory}
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${PENTAGI_REA_LAB_DIR:?Set the absolute private lab directory}/state
+        target: ${PENTAGI_REA_LAB_DIR:?Set the absolute private lab directory}/state
+        bind:
+          create_host_path: false

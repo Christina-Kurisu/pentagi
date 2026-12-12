@@ -1,0 +1,151 @@
+{
+  "status": 200,
+  "curl_exit": 0,
+  "headers": {
+    "content-type": "application/json",
+    "vary": "origin",
+    "access-control-allow-credentials": "true",
+    "access-control-expose-headers": "content-type,content-length",
+    "content-length": "1525",
+    "date": "Thu, 10 Dec 2026 04:29:40 GMT"
+  },
+  "body": "{\"config\":{\"adminAddr\":\"127.0.0.1:18733\",\"statsAddr\":\"127.0.0.1:18734\",\"readinessAddr\":\"127.0.0.1:18735\",\"enableIpv6\":false,\"workerThreads\":2,\"mcp\":{\"sessionTtl\":\"60s\"},\"logging\":{\"level\":\"info\",\"format\":\"json\",\"database\":{\"enabled\":true,\"url\":\"sqlite:///sink/request-logs.db\"}}},\"binds\":[{\"port\":18732,\"listeners\":[{\"routes\":[{\"name\":\"urca-u035-sinks\",\"matches\":[{\"path\":{\"exact\":\"/mcp\"}}],\"policies\":{\"timeout\":{\"requestTimeout\":\"1s\",\"backendRequestTimeout\":\"1s\",\"responseIdleTimeout\":\"1s\"},\"retry\":{\"attempts\":0},\"jwtAuth\":{\"mode\":\"strict\",\"issuer\":\"https://urca.invalid/issuer\",\"audiences\":[\"urn:urca:fixture\"],\"jwks\":{\"file\":\"/config/jwks.json\"},\"preserveToken\":true,\"jwtValidationOptions\":{\"requiredClaims\":[\"exp\",\"nbf\",\"aud\",\"iss\",\"sub\"]}},\"backendAuth\":{\"passthrough\":{}}},\"backends\":[{\"mcp\":{\"statefulMode\":\"stateful\",\"prefixMode\":\"conditional\",\"failureMode\":\"failClosed\",\"targets\":[{\"name\":\"urca-fixture\",\"mcp\":{\"host\":\"127.0.0.1\",\"port\":18731,\"path\":\"/mcp\"}}]}}]}]}]}],\"frontendPolicies\":{\"accessLog\":{\"filter\":\"true\",\"add\":{\"selected_tool\":\"mcp.tool.name\"},\"otlp\":{\"host\":\"127.0.0.1:18736\",\"protocol\":\"http\",\"path\":\"/v1/logs\",\"export\":{\"batch\":{\"interval\":\"100ms\",\"maxRecords\":32,\"maxBytes\":262144},\"queue\":{\"maxRecords\":128,\"maxBytes\":1048576}}}},\"tracing\":{\"host\":\"127.0.0.1:18736\",\"protocol\":\"http\",\"path\":\"/v1/traces\",\"randomSampling\":true,\"attributes\":{\"selected_tool\":\"mcp.tool.name\"},\"export\":{\"batch\":{\"interval\":\"100ms\",\"maxRecords\":32,\"maxBytes\":262144},\"queue\":{\"maxRecords\":128,\"maxBytes\":1048576}}}}}",
+  "json": {
+    "config": {
+      "adminAddr": "127.0.0.1:18733",
+      "statsAddr": "127.0.0.1:18734",
+      "readinessAddr": "127.0.0.1:18735",
+      "enableIpv6": false,
+      "workerThreads": 2,
+      "mcp": {
+        "sessionTtl": "60s"
+      },
+      "logging": {
+        "level": "info",
+        "format": "json",
+        "database": {
+          "enabled": true,
+          "url": "sqlite:///sink/request-logs.db"
+        }
+      }
+    },
+    "binds": [
+      {
+        "port": 18732,
+        "listeners": [
+          {
+            "routes": [
+              {
+                "name": "urca-u035-sinks",
+                "matches": [
+                  {
+                    "path": {
+                      "exact": "/mcp"
+                    }
+                  }
+                ],
+                "policies": {
+                  "timeout": {
+                    "requestTimeout": "1s",
+                    "backendRequestTimeout": "1s",
+                    "responseIdleTimeout": "1s"
+                  },
+                  "retry": {
+                    "attempts": 0
+                  },
+                  "jwtAuth": {
+                    "mode": "strict",
+                    "issuer": "https://urca.invalid/issuer",
+                    "audiences": [
+                      "urn:urca:fixture"
+                    ],
+                    "jwks": {
+                      "file": "/config/jwks.json"
+                    },
+                    "preserveToken": true,
+                    "jwtValidationOptions": {
+                      "requiredClaims": [
+                        "exp",
+                        "nbf",
+                        "aud",
+                        "iss",
+                        "sub"
+                      ]
+                    }
+                  },
+                  "backendAuth": {
+                    "passthrough": {}
+                  }
+                },
+                "backends": [
+                  {
+                    "mcp": {
+                      "statefulMode": "stateful",
+                      "prefixMode": "conditional",
+                      "failureMode": "failClosed",
+                      "targets": [
+                        {
+                          "name": "urca-fixture",
+                          "mcp": {
+                            "host": "127.0.0.1",
+                            "port": 18731,
+                            "path": "/mcp"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "frontendPolicies": {
+      "accessLog": {
+        "filter": "true",
+        "add": {
+          "selected_tool": "mcp.tool.name"
+        },
+        "otlp": {
+          "host": "127.0.0.1:18736",
+          "protocol": "http",
+          "path": "/v1/logs",
+          "export": {
+            "batch": {
+              "interval": "100ms",
+              "maxRecords": 32,
+              "maxBytes": 262144
+            },
+            "queue": {
+              "maxRecords": 128,
+              "maxBytes": 1048576
+            }
+          }
+        }
+      },
+      "tracing": {
+        "host": "127.0.0.1:18736",
+        "protocol": "http",
+        "path": "/v1/traces",
+        "randomSampling": true,
+        "attributes": {
+          "selected_tool": "mcp.tool.name"
+        },
+        "export": {
+          "batch": {
+            "interval": "100ms",
+            "maxRecords": 32,
+            "maxBytes": 262144
+          },
+          "queue": {
+            "maxRecords": 128,
+            "maxBytes": 1048576
+          }
+        }
+      }
+    }
+  },
+  "request_bytes": 0
+}

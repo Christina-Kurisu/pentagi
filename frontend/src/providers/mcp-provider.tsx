@@ -16,6 +16,19 @@ export interface MCPInvocation {
     toolcall_id: string;
 }
 
+export interface MCPModelState {
+    advertised_models: string[];
+    binding_revision?: string;
+    endpoint?: string;
+    mode: string;
+    preserve_reasoning: boolean;
+    provider?: string;
+    requested_model?: string;
+    result_reasoning: boolean;
+    status: string;
+    tool_protocol?: string;
+}
+
 export interface MCPState {
     bound: boolean;
     cleanup_required: boolean;
@@ -27,6 +40,7 @@ export interface MCPState {
     instance_id?: string;
     local_close_done: boolean;
     log_states: MCPInvocation[];
+    model?: MCPModelState;
     native_cancellation: string;
     native_readiness: string;
     policy_revision: string;
@@ -36,6 +50,34 @@ export interface MCPState {
     total_invocations: number;
     unknown_work: boolean;
     workspace_id?: string;
+}
+
+export interface MCPWebInput {
+    arguments_json?: string;
+    catalog_revision?: string;
+    contract_sha256?: string;
+    message?: string;
+    mode: 'chat' | 'tool';
+    model_binding?: string;
+    tool?: string;
+}
+
+export interface MCPWebResponse {
+    call_id?: string;
+    duplicate: boolean;
+    generation: string;
+    message?: string;
+    outcome?: string;
+    result_retained: boolean;
+    semantic?: string;
+}
+
+export interface MCPWebTool {
+    catalog_revision: string;
+    contract_sha256: string;
+    description: string;
+    input_schema: unknown;
+    name: string;
 }
 
 type MCPAction = 'halt' | 'investigate' | 'prepare' | 'reconcile' | 'run';
@@ -48,17 +90,22 @@ interface MCPContextValue {
     resetDelivery: () => void;
     result: null | string;
     state: MCPState | null;
+    submit: (input: MCPWebInput) => Promise<void>;
+    tools: MCPWebTool[];
     uncertainDelivery: boolean;
+    webReply: MCPWebResponse | null;
 }
 
 const deliveryKey = (flowId: null | string, action: MCPAction) => `pentagi:mcp-delivery-v1:${flowId}:${action}`;
+const webDeliveryKey = (flowId: null | string) => `pentagi:mcp-web-delivery-v1:${flowId}`;
 const deliveryWarning = 'Delivery was not confirmed. Inspect status; another attempt uses the same request ID.';
 
 function hasDelivery(flowId: null | string) {
     try {
         return Boolean(
             sessionStorage.getItem(deliveryKey(flowId, 'run')) ||
-            sessionStorage.getItem(deliveryKey(flowId, 'investigate')),
+            sessionStorage.getItem(deliveryKey(flowId, 'investigate')) ||
+            sessionStorage.getItem(webDeliveryKey(flowId)),
         );
     } catch {
         return false;
@@ -96,6 +143,12 @@ function MCPSession({ children, flowId }: { children: ReactNode; flowId: null | 
     const [uncertainDelivery, setUncertainDelivery] = useState(() => hasDelivery(flowId));
     const [result, setResult] = useState<null | string>(null);
     const [pending, setPending] = useState<ReadonlySet<string>>(new Set());
+    const [tools, setTools] = useState<MCPWebTool[]>([]);
+    const [webReply, setWebReply] = useState<MCPWebResponse | null>(null);
+    const webTicket = useRef<null | {
+        input: string;
+        payload: MCPWebInput & { generation: string; instance_id: string; policy_revision: string; request_id: string };
+    }>(null);
     const epoch = useRef({ value: 0 });
     const sequence = useRef(0);
     const resultSequence = useRef(0);
@@ -124,17 +177,31 @@ function MCPSession({ children, flowId }: { children: ReactNode; flowId: null | 
                     value.workspace_id,
                     value.instance_id,
                     value.generation,
+                    value.model?.binding_revision,
+                    value.model?.status,
                 ]);
 
                 if (identity.current !== null && identity.current !== nextIdentity) {
                     resultSequence.current++;
                     accessEpoch.current++;
                     setResult(null);
+                    setWebReply(null);
+                    setTools([]);
                 }
 
                 identity.current = nextIdentity;
                 setState(value);
                 setStatusError(null);
+
+                if (value.bound && value.readiness.endsWith('_ready')) {
+                    const list = unwrapApiResponse(await api.get<MCPWebTool[]>(`${base}/tools`));
+
+                    if (currentEpoch === epoch.current.value && request === applied.current) {
+                        setTools(Array.isArray(list) ? list : []);
+                    }
+                } else {
+                    setTools([]);
+                }
             }
         } catch {
             if (currentEpoch === epoch.current.value && request >= applied.current) {
@@ -143,6 +210,8 @@ function MCPSession({ children, flowId }: { children: ReactNode; flowId: null | 
                 accessEpoch.current++;
                 identity.current = null;
                 setState(null);
+                setTools([]);
+                setWebReply(null);
                 setResult(null);
                 setStatusError('MCP status is unavailable or access was denied.');
             }
@@ -278,6 +347,114 @@ function MCPSession({ children, flowId }: { children: ReactNode; flowId: null | 
         [base],
     );
 
+    const submit = useCallback(
+        async (input: MCPWebInput) => {
+            if (!base || !state || activeActions.current.size > 0 || !state.readiness.endsWith('_ready')) {
+                return;
+            }
+
+            const currentEpoch = epoch.current.value;
+            const access = accessEpoch.current;
+            const selectedInput: MCPWebInput =
+                input.mode === 'chat' ? { ...input, model_binding: state.model?.binding_revision ?? '' } : input;
+
+            if (input.mode === 'chat' && state.model?.status !== 'ready') {
+                setActionError(
+                    'The local model binding is unavailable or has changed. Refresh its status before sending.',
+                );
+
+                return;
+            }
+
+            const serialized = JSON.stringify(selectedInput);
+
+            try {
+                const stored = sessionStorage.getItem(webDeliveryKey(flowId));
+
+                if (stored && !webTicket.current) {
+                    webTicket.current = JSON.parse(stored);
+                }
+            } catch {
+                setActionError('Request identity could not be read. No request was sent.');
+
+                return;
+            }
+
+            if (
+                webTicket.current &&
+                (webTicket.current.input !== serialized ||
+                    webTicket.current.payload.instance_id !== state.instance_id ||
+                    webTicket.current.payload.generation !== state.generation ||
+                    webTicket.current.payload.policy_revision !== state.policy_revision)
+            ) {
+                setActionError(
+                    'An earlier request has uncertain delivery. Retry it unchanged or inspect history before starting a new observation.',
+                );
+
+                return;
+            }
+
+            webTicket.current ??= {
+                input: serialized,
+                payload: {
+                    ...selectedInput,
+                    generation: state.generation,
+                    instance_id: state.instance_id ?? '',
+                    policy_revision: state.policy_revision,
+                    request_id: crypto.randomUUID(),
+                },
+            };
+
+            try {
+                sessionStorage.setItem(webDeliveryKey(flowId), JSON.stringify(webTicket.current));
+            } catch {
+                setActionError('Request identity could not be retained. No request was sent.');
+
+                return;
+            }
+
+            activeActions.current.add('run');
+            setPending((value) => new Set([...value, 'request']));
+            setWebReply(null);
+            setResult(null);
+            setActionError(null);
+
+            try {
+                const reply = unwrapApiResponse(
+                    await api.post<MCPWebResponse>(`${base}/requests`, webTicket.current.payload, { timeout: 95000 }),
+                );
+                sessionStorage.removeItem(webDeliveryKey(flowId));
+                webTicket.current = null;
+                setUncertainDelivery(hasDelivery(flowId));
+
+                if (currentEpoch !== epoch.current.value || access !== accessEpoch.current) {
+                    return;
+                }
+
+                setWebReply(reply);
+
+                if (reply.result_retained && reply.call_id) {
+                    await loadResult({ call_id: reply.call_id, generation: reply.generation } as MCPInvocation);
+                }
+
+                await refresh();
+            } catch {
+                if (currentEpoch === epoch.current.value && access === accessEpoch.current) {
+                    setUncertainDelivery(true);
+                    setActionError(
+                        'MCP request was refused or delivery was not confirmed. No automatic retry was made. Inspect history; retrying the unchanged request reuses its ID.',
+                    );
+                }
+            } finally {
+                if (currentEpoch === epoch.current.value) {
+                    activeActions.current.delete('run');
+                    setPending((value) => new Set([...value].filter((item) => item !== 'request')));
+                }
+            }
+        },
+        [base, flowId, state, loadResult, refresh],
+    );
+
     const resetDelivery = useCallback(() => {
         if (activeActions.current.size > 0) {
             return;
@@ -286,6 +463,8 @@ function MCPSession({ children, flowId }: { children: ReactNode; flowId: null | 
         try {
             sessionStorage.removeItem(deliveryKey(flowId, 'run'));
             sessionStorage.removeItem(deliveryKey(flowId, 'investigate'));
+            sessionStorage.removeItem(webDeliveryKey(flowId));
+            webTicket.current = null;
             setUncertainDelivery(false);
             setActionError(null);
         } catch {
@@ -304,7 +483,10 @@ function MCPSession({ children, flowId }: { children: ReactNode; flowId: null | 
                 resetDelivery,
                 result,
                 state,
+                submit,
+                tools,
                 uncertainDelivery,
+                webReply,
             }}
         >
             {children}

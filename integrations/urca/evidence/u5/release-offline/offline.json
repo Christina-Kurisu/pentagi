@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "model_endpoint_unavailable": true,
+  "authenticated_history_readable": true,
+  "new_turn_denied": 503,
+  "domain_operations_before": 2,
+  "domain_operations_after": 2,
+  "native_stop_attempted": false,
+  "conversation": "82b441ce92ef32330b877a0d2238360b"
+}

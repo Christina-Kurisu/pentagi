@@ -293,7 +293,7 @@ func (ce *customExecutor) Execute(
 ) (string, error) {
 	if metadata, remote := ce.mcpTools[name]; remote {
 		ctx = disclosure.Restrict(ctx, ce.mcpPolicy, false)
-		if ce.mcpConfig != nil && ce.mcpConfig.MockExecution {
+		if ce.mcpConfig != nil && (ce.mcpConfig.MockExecution || ce.mcpConfig.LabExecution) {
 			return ce.executeMCP(ctx, id, name, args, metadata)
 		}
 		return mcpPreviewBlocked, nil

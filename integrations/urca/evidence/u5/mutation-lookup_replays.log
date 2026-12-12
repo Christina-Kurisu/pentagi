@@ -1,0 +1,5 @@
+--- FAIL: TestRuntime_Submit_KeepsUncertainKeyAndRecoversWithoutReplay (0.05s)
+    runtime_test.go:103: lookup failed: urca_lookup_unconfirmed
+FAIL
+FAIL	pentagi/pkg/urca	0.054s
+FAIL

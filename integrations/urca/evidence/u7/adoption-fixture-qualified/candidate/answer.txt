@@ -1,0 +1,101 @@
+Debugger status
+
+
+
+Operation: runtime_status_observe — operation_ref 21d9dd72b3a2d86cec76f8bd84e76116, evidence_ref 26f88c463b2a7e726f1615d6dfc1e861
+
+
+
+
+
+Process ID: 4242 (reported in the native_identity block)
+
+
+State: paused — the target is present (target_present: true) and the observation phase is terminal, i.e. the capture completed; this is a paused debugger state, not a stopped native process.
+
+
+Instruction pointer: 0x140001000
+
+
+Outcome metadata: execution completed, retention retained, semantic available, delivery not_confirmed.
+
+
+
+
+Loaded modules
+
+
+
+Operation: runtime_modules_observe — operation_ref f337bbec0886af766061d9e7ddf55026, evidence_ref 2bd4b7a5d1c045af91d8523e2af06266
+
+
+
+
+Two modules were reported, both in address space space-a:
+
+
+
+Module	Base address	Size
+C:\fixture\synthetic.exe	0x140000000	8192 bytes
+C:\fixture\synthetic.dll	0x180000000	12288 bytes
+
+
+
+The module observation's own outcome metadata reports completeness partial, consistent with the coverage block below.
+
+
+
+Native identity limitations
+
+
+
+Both observations carry the same native_identity block for PID 4242, and in both cases verification is unverified:
+
+
+
+
+
+artifact_sha256: null — no binary hash was captured, so the executable's identity cannot be confirmed against a known artifact.
+
+
+debugger_generation: null and process_generation: null — no generation counters, so we cannot tell whether this PID reflects a fresh process or a recycled/reused identifier.
+
+
+verification_basis_ref: null — no basis reference supports the identity claim.
+
+
+
+
+
+So PID 4242 is what the provider reports, but its native identity is asserted, not verified.
+
+
+
+Inventory coverage limitations
+
+
+
+The modules observation reports coverage as:
+
+
+
+
+
+completeness: "unknown" — the inventory may or may not be exhaustive; nothing establishes that these two modules are all that is loaded.
+
+
+omitted_count: null — no count of omitted modules is available, so we cannot quantify what is missing.
+
+
+scope: "selected_process" — the scan is scoped to the selected process only, not the whole system.
+
+
+
+
+
+Note also that the status observation's outcomes.completeness: "complete" describes the observation outcome, not the module inventory — the module coverage itself remains unknown/partial.
+
+
+
+
+Bottom line: the target is a paused process (PID 4242, IP 0x140001000) with two observed modules (synthetic.exe, synthetic.dll), but native identity is unverified (no artifact hash, no generation counters) and module inventory coverage is unknown and process-scoped, so neither the identity nor the completeness of the module list can be claimed as established.

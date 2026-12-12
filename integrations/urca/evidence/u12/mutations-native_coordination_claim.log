@@ -1,0 +1,14 @@
+.F.
+======================================================================
+FAIL: test_validator_closed_context_records (contracts_test.ContractsTest.test_validator_closed_context_records) [S32-native-lock-scope]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u12-mutant-gerqqfnh/integrations/urca/context/contracts_test.py", line 12, in test_validator_closed_context_records
+    self.assertEqual(VALIDATORS[vector["definition"]].is_valid(vector["value"]), vector["valid"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.108s
+
+FAILED (failures=1)

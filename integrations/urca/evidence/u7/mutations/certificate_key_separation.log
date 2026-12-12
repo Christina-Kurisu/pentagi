@@ -1,0 +1,15 @@
+test_public_certificate_allows_readable_certificates_and_refuses_keys_or_shared_writes (private_test.TestPrivate.test_public_certificate_allows_readable_certificates_and_refuses_keys_or_shared_writes) ... FAIL
+
+======================================================================
+FAIL: test_public_certificate_allows_readable_certificates_and_refuses_keys_or_shared_writes (private_test.TestPrivate.test_public_certificate_allows_readable_certificates_and_refuses_keys_or_shared_writes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u7-faults-v_s6_yhn/pentagi/integrations/urca/adoption/private_test.py", line 18, in test_public_certificate_allows_readable_certificates_and_refuses_keys_or_shared_writes
+    with self.assertRaisesRegex(AssertionError, 'private material in public certificate'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

@@ -1,0 +1,33 @@
+
+ RUN  v4.1.9 /tmp/pentagi-u5-ui-faults-mj7jjp22/frontend
+
+ ❯ src/features/flows/urca/flow-urca-assistant.test.tsx (4 tests | 1 failed) 198ms
+     × disables continuation after binding changes but keeps history 18ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/flows/urca/flow-urca-assistant.test.tsx > FlowURCAAssistant > disables continuation after binding changes but keeps history
+Error: expect(element).toBeDisabled()
+
+Received element is not disabled:
+  <button
+  class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 h-9 px-4 py-2 bg-primary text-primary-foreground shadow-sm hover:bg-primary/90"
+  data-slot="button"
+  type="button"
+/>
+ ❯ src/features/flows/urca/flow-urca-assistant.test.tsx:98:79
+     96|         await screen.findByLabelText('Research assistant answer');
+     97|         fireEvent.change(screen.getByLabelText('Research message'), { …
+     98|         expect(screen.getByRole('button', { name: 'Send research messa…
+       |                                                                               ^
+     99|     });
+    100| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  00:17:11
+   Duration  980ms (transform 55ms, setup 93ms, import 129ms, tests 198ms, environment 413ms)
+

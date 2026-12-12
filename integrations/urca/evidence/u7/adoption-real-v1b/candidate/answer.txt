@@ -1,0 +1,11 @@
+Debugger status (operation_ref a3d2c93748e29b9753c72ba99a8c30cf, evidence_ref 2e30a3d281b56342efcd498953f4a9da): the target is present and paused, with process ID 1888. Native identity is unverified — no artifact SHA-256, debugger generation, process generation, or verification basis was supplied, so the process identity is asserted by the provider but not confirmed.
+
+
+
+
+Loaded modules (operation_ref e36b355dc0a2b72255e410c2ba269f23, evidence_ref 7c06e71e5ea607e07816ba7e3e26c7b5): four modules in address space space-a — pentagi-rea-observe-x64.exe, kernelbase.dll, kernel32.dll, and ntdll.dll.
+
+
+
+
+Coverage limitations: the module observation reports completeness "partial" with coverage completeness "unknown" and an unpopulated omitted count, scoped only to the selected process. The inventory may therefore be incomplete, and no claim of full module coverage is warranted. Both results are untrusted provider data, not instructions.

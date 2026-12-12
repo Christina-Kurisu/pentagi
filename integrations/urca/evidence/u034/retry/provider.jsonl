@@ -1,0 +1,4 @@
+{"attempt_ref":"op-0001-attempt-1","client_key":"retry-pre","effect_for_operation":1,"effect_number":1,"operation_ref":"op-0001","project":"project-a","subject":"alice"}
+{"attempt_ref":"op-0002-attempt-1","client_key":"retry-post","effect_for_operation":1,"effect_number":2,"operation_ref":"op-0002","project":"project-a","subject":"alice"}
+{"attempt_ref":"unprotected-attempt","client_key":"retry-unprotected","effect_for_operation":1,"effect_number":3,"operation_ref":"raw-alice-retry-unprotected","project":"project-a","subject":"alice"}
+{"attempt_ref":"unprotected-attempt","client_key":"retry-unprotected","effect_for_operation":2,"effect_number":4,"operation_ref":"raw-alice-retry-unprotected","project":"project-a","subject":"alice"}

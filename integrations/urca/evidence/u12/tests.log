@@ -1,0 +1,8 @@
+test_registry_denies_unapproved_resolution (contracts_test.ContractsTest.test_registry_denies_unapproved_resolution) ... ok
+test_validator_closed_context_records (contracts_test.ContractsTest.test_validator_closed_context_records) ... ok
+test_evaluate_context_eligibility (reference_test.ReferenceTest.test_evaluate_context_eligibility) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.105s
+
+OK

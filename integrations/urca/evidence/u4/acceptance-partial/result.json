@@ -1,0 +1,103 @@
+{
+  "status": "passed_actual_rea_canonical_route",
+  "mode": "partial",
+  "expected_pid": "4242",
+  "native_identity": "unverified",
+  "cases": [
+    {
+      "case": "canonical_five_tools",
+      "passed": true
+    },
+    {
+      "case": "completed_0",
+      "passed": true,
+      "outcomes": {
+        "completeness": "complete",
+        "delivery": "not_confirmed",
+        "execution": "completed",
+        "retention": "retained",
+        "semantic": "available"
+      }
+    },
+    {
+      "case": "same_key_no_replay_0",
+      "passed": true,
+      "reads_before": 0,
+      "reads_after": 1
+    },
+    {
+      "case": "exact_representation_0",
+      "passed": true,
+      "bytes": 14395,
+      "sha256": "ed647847ac735b083cc9ec774ad4e6f301ecbcbbe37d9a6d878d12a341672a7a"
+    },
+    {
+      "case": "complete_source_closure_0",
+      "passed": true,
+      "records": 1
+    },
+    {
+      "case": "completed_1",
+      "passed": true,
+      "outcomes": {
+        "completeness": "partial",
+        "delivery": "not_confirmed",
+        "execution": "completed",
+        "retention": "retained",
+        "semantic": "available"
+      }
+    },
+    {
+      "case": "same_key_no_replay_1",
+      "passed": true,
+      "reads_before": 1,
+      "reads_after": 4
+    },
+    {
+      "case": "exact_representation_1",
+      "passed": true,
+      "bytes": 55400,
+      "sha256": "e4cd357386887eebd49b5d58e595c28203861007503710ee1e6b59209d9650f2"
+    },
+    {
+      "case": "complete_source_closure_1",
+      "passed": true,
+      "records": 4
+    },
+    {
+      "case": "unverified_native_identity",
+      "passed": true
+    },
+    {
+      "case": "module_completeness_not_promoted",
+      "passed": true
+    },
+    {
+      "case": "native_tool_not_exposed",
+      "passed": true
+    },
+    {
+      "case": "invalid_authority_no_dispatch",
+      "passed": true
+    },
+    {
+      "case": "two_domain_operations",
+      "passed": true,
+      "counts": {
+        "operation": 2,
+        "intent": 2,
+        "evidence": 2
+      }
+    }
+  ],
+  "native_reads": 4,
+  "native_control_calls": 0,
+  "durable_counts": {
+    "operation": 2,
+    "intent": 2,
+    "evidence": 2
+  },
+  "gateway_sha256": "b11210c085a4e7a64b7231081d32152ee320c0f1286d3b54fa36c777c2ec9e32",
+  "rea_source_tree_sha256": "7ac6f886301f91a77bcd7861afb65f85e7b44ece7456894b67f1990739839557",
+  "composition_sha256": "af344addd53cc05b4533fbffff76048445abd145b98a392c22dae012e8e66af5"
+}

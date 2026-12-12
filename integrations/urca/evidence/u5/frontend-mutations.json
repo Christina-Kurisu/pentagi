@@ -1,0 +1,25 @@
+{
+  "scope": "disposable frontend copy, bounded process groups",
+  "faults": [
+    {
+      "fault": "active_external_content",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "fault": "changed_binding",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "fault": "refresh_writes",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "fault": "target_selection",
+      "assertion_failure": true,
+      "exit_code": 1
+    }
+  ]
+}

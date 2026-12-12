@@ -1,0 +1,30 @@
+{
+  "status": "implementation_complete_final_live_acceptance_pending",
+  "milestones_closed": [
+    "U6.1",
+    "U6.2",
+    "U6.3",
+    "U6.4",
+    "U6.5"
+  ],
+  "remaining": [
+    "U6.6 final artifact actual host/model acceptance",
+    "U6.7 final live compatibility cross-check",
+    "U6.8 final commitment closure"
+  ],
+  "final_binary_sha256": "0cf21769c5e857a8cd71bd274f5a1bd15f81d06490aeb2dc554c9f2df696e233",
+  "fixture_modes_passed": 5,
+  "race_packages": 14,
+  "passed_test_entries": 276,
+  "skipped_tests": 0,
+  "source_faults_detected": 21,
+  "receipt_faults_rejected": 10,
+  "native_readiness": {
+    "error": "TimeoutError",
+    "elapsed_seconds": 6.01
+  },
+  "next_command": "python3 integrations/urca/extensions/run.py --mode real --expected-pid 1888 --host --output integrations/urca/evidence/u6/qualified-real",
+  "user_u5_preserved": true,
+  "u7_started": false,
+  "implementation_artifacts_ready": true
+}

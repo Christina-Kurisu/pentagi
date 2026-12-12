@@ -1,0 +1,21 @@
+......F
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R008-current-project-denied]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-ru8_el6p/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'existing_operation', 'operation_ref': 'op[95 chars]ey']} != {'decision': 'project_not_accessible', 'intent_slots_de[39 chars]: []}
+- {'decision': 'existing_operation',
++ {'decision': 'project_not_accessible',
+   'intent_slots_delta': 0,
++  'lookups': [],
+-  'lookups': ['issuer_subject_project_key'],
+-  'operation_ref': 'operation-a',
+   'provider_calls': 0}
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.154s
+
+FAILED (failures=1)

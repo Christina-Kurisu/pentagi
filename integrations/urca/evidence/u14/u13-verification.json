@@ -1,0 +1,12 @@
+{
+  "status": "passed_for_U1.3_contract_reference_only",
+  "authority_definitions": 15,
+  "management_definitions": 24,
+  "schema_cases": 128,
+  "semantic_cases": 146,
+  "mutations_detected": 46,
+  "package_controls_detected": 8,
+  "protected_modified_files_unchanged": 43,
+  "full_contract_released": false,
+  "next_at_U1.3_exit": "U1.4 submission and immutable intent codec"
+}

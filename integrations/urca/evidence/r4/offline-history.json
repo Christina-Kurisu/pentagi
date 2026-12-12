@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "selected_provider_endpoint_unreachable": true,
+  "retained_fact_read": true,
+  "operation_ref": "fo-e22c0619a855c5337886907e71100428",
+  "evidence_ref": "fe-1b3ddef77b5218ee87a251d47fa47a7441a0eb15d3ca32be64e7e4383b6b3650",
+  "analysis_submitted": false
+}

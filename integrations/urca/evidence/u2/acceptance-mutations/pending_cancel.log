@@ -1,0 +1,6 @@
+--- FAIL: TestOperations_Get_CancellationBeforeAndAfterFence (0.22s)
+    --- FAIL: TestOperations_Get_CancellationBeforeAndAfterFence/false (0.12s)
+        operations_ext_test.go:190: 1
+FAIL
+FAIL	urca/internal/application	0.220s
+FAIL

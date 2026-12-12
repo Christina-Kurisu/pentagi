@@ -1,0 +1,8 @@
+test_changed_capture_bytes_are_rejected (check_test.TestCheck.test_changed_capture_bytes_are_rejected) ... ok
+test_changed_semantics_are_rejected_even_with_matching_capture_checksums (check_test.TestCheck.test_changed_semantics_are_rejected_even_with_matching_capture_checksums) ... ok
+test_real_capture_has_the_known_source_fact_and_owned_cleanup (check_test.TestCheck.test_real_capture_has_the_known_source_fact_and_owned_cleanup) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.072s
+
+OK

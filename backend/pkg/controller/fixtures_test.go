@@ -4,9 +4,14 @@ import (
 	"archive/tar"
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"io"
 	"maps"
+	"os"
+	"path/filepath"
+	"pentagi/internal/mcptest"
+	"pentagi/pkg/mcp"
 	"slices"
 	"sync"
 	"sync/atomic"
@@ -1719,4 +1724,167 @@ func (p generatorFakeProvider) GenerateSubtasks(ctx context.Context, _ int64) ([
 
 func (p generatorFakeProvider) RefineSubtasks(context.Context, int64) ([]tools.SubtaskInfo, error) {
 	return p.refined, p.refineErr
+}
+
+type mcpRuntimeDB struct {
+	flow *database.Flow
+	database.Querier
+	mu          sync.Mutex
+	rows        map[int64]database.Toolcall
+	failFinish  bool
+	foreign     bool
+	writes      int
+	afterFinish context.CancelFunc
+}
+
+func (q *mcpRuntimeDB) GetUserFlow(ctx context.Context, p database.GetUserFlowParams) (database.Flow, error) {
+	if err := ctx.Err(); err != nil {
+		return database.Flow{}, err
+	}
+	if p.UserID != 7 || p.ID != 41 {
+		return database.Flow{}, sql.ErrNoRows
+	}
+	q.mu.Lock()
+	defer q.mu.Unlock()
+	if q.flow != nil {
+		return *q.flow, nil
+	}
+	return database.Flow{ID: 41, UserID: 7}, nil
+}
+func (q *mcpRuntimeDB) GetFlowTasks(ctx context.Context, _ int64) ([]database.Task, error) {
+	return nil, ctx.Err()
+}
+func (q *mcpRuntimeDB) CreateToolcall(ctx context.Context, p database.CreateToolcallParams) (database.Toolcall, error) {
+	if err := ctx.Err(); err != nil {
+		return database.Toolcall{}, err
+	}
+	q.mu.Lock()
+	defer q.mu.Unlock()
+	q.writes++
+	row := database.Toolcall{ID: int64(len(q.rows) + 1), CallID: p.CallID, Name: p.Name, Args: p.Args, Status: p.Status, FlowID: p.FlowID}
+	q.rows[row.ID] = row
+	return row, nil
+}
+func (q *mcpRuntimeDB) GetFlowToolcall(ctx context.Context, p database.GetFlowToolcallParams) (database.Toolcall, error) {
+	if err := ctx.Err(); err != nil {
+		return database.Toolcall{}, err
+	}
+	q.mu.Lock()
+	defer q.mu.Unlock()
+	row, ok := q.rows[p.ID]
+	if !ok || row.FlowID != p.FlowID {
+		return row, sql.ErrNoRows
+	}
+	if q.foreign {
+		row.FlowID = 99
+	}
+	return row, nil
+}
+func (q *mcpRuntimeDB) GetCallToolcall(ctx context.Context, id string) (database.Toolcall, error) {
+	if err := ctx.Err(); err != nil {
+		return database.Toolcall{}, err
+	}
+	q.mu.Lock()
+	defer q.mu.Unlock()
+	for _, row := range q.rows {
+		if row.CallID == id {
+			return row, nil
+		}
+	}
+	return database.Toolcall{}, sql.ErrNoRows
+}
+func (q *mcpRuntimeDB) UpdateToolcallFinishedResult(ctx context.Context, p database.UpdateToolcallFinishedResultParams) (database.Toolcall, error) {
+	return q.update(ctx, p.ID, p.Result, database.ToolcallStatusFinished)
+}
+func (q *mcpRuntimeDB) UpdateToolcallFailedResult(ctx context.Context, p database.UpdateToolcallFailedResultParams) (database.Toolcall, error) {
+	return q.update(ctx, p.ID, p.Result, database.ToolcallStatusFailed)
+}
+func (q *mcpRuntimeDB) update(ctx context.Context, id int64, result string, status database.ToolcallStatus) (database.Toolcall, error) {
+	if err := ctx.Err(); err != nil {
+		return database.Toolcall{}, err
+	}
+	q.mu.Lock()
+	defer q.mu.Unlock()
+	if q.failFinish {
+		return database.Toolcall{}, errors.New("fixture write failure")
+	}
+	row := q.rows[id]
+	row.Status, row.Result = status, result
+	q.rows[id] = row
+	q.writes++
+	if q.afterFinish != nil {
+		q.afterFinish()
+	}
+	return row, nil
+}
+
+type mcpRuntimeRig struct {
+	runtime    *MCPRuntime
+	deployment *mcp.Deployment
+	server     *mcptest.Server
+	db         *mcpRuntimeDB
+	action     MCPAction
+	state      string
+}
+
+func newMCPRuntimeRig(t *testing.T, options mcptest.Options) mcpRuntimeRig {
+	t.Helper()
+	options.Token = "fixture-token"
+	options.Access = &mcptest.WorkspaceAccess{Owner: mcptest.AccessPrincipal{TenantID: "lab", UserID: 7, FlowID: 41}, WorkspaceID: "mock-workspace-001", InstanceID: "mock-instance-001", Generation: 1}
+	server, err := mcptest.Start(options)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() {
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		_ = server.Close(ctx)
+	})
+	root := t.TempDir()
+	token, path, state := filepath.Join(root, "token"), filepath.Join(root, "deployment.json"), filepath.Join(root, "state")
+	if err := os.WriteFile(token, []byte("fixture-token"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	raw, _ := json.Marshal(map[string]any{"version": 1, "profile": "fixed-owner-v1", "servers": []any{map[string]any{"name": "fixture", "url": server.URL(), "token_file": token}}, "workspaces": []any{map[string]any{"server": "fixture", "tenant_id": "lab", "user_id": 7, "flow_id": 41, "workspace_id": "mock-workspace-001", "instance_id": "mock-instance-001", "generation": 1, "roles": []string{"pentester"}, "disclosure": "local_mock", "approvals": []any{}}}})
+	if err := os.WriteFile(path, raw, 0600); err != nil {
+		t.Fatal(err)
+	}
+	registry, err := mcp.CreateDurableWorkspaceRegistry(state)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := registry.Shutdown(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	deployment, err := mcp.OpenDeployment(true, path, state, "lab")
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = deployment.Shutdown(context.Background()) })
+	db := &mcpRuntimeDB{rows: map[int64]database.Toolcall{}}
+	runtime := NewMCPRuntime(db, &config.Config{TenantID: "lab"}, subscriptions.NewSubscriptionsController(), deployment)
+	action := MCPAction{Generation: 1, PolicyRevision: 1, RequestID: "304ca0d5-1d51-4d13-9cc9-10e2ef0baeed"}
+	if err := runtime.Prepare(context.Background(), 7, 41, action); err != nil {
+		t.Fatal(err)
+	}
+	owner := mcp.WorkspaceOwner{TenantID: "lab", UserID: 7, FlowID: 41}
+	serverName, caller, err := deployment.OwnerRoute(owner)
+	if err != nil {
+		t.Fatal(err)
+	}
+	catalog, err := deployment.RefreshCatalog(context.Background(), serverName, caller, mcp.CatalogOptions{Profile: mcp.PortableObjectV1})
+	if err != nil {
+		t.Fatal(err)
+	}
+	digest := ""
+	for _, tool := range catalog.Tools {
+		if tool.RawName == "fixture_metadata" {
+			digest = tool.ContractSHA256
+		}
+	}
+	if _, err := deployment.ReplacePolicy("fixture", 1, mcp.AuthorizationPolicy{Enabled: true, Approvals: []mcp.ScopedToolApproval{{ToolApproval: mcp.ToolApproval{Server: "fixture", RawName: "fixture_metadata", ContractSHA256: digest}, Principals: []mcp.Principal{caller.Principal}}}}); err != nil {
+		t.Fatal(err)
+	}
+	action.PolicyRevision = 2
+	return mcpRuntimeRig{runtime, deployment, server, db, action, state}
 }

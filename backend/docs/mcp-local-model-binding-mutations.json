@@ -1,0 +1,94 @@
+{
+  "faults": [
+    {
+      "fault": "qualified proof",
+      "detected": true,
+      "exit": 1,
+      "peak_process_family_rss": 16121856
+    },
+    {
+      "fault": "configuration digest",
+      "detected": true,
+      "exit": 1,
+      "peak_process_family_rss": 11931648
+    },
+    {
+      "fault": "owner scope",
+      "detected": true,
+      "exit": 1,
+      "peak_process_family_rss": 11976704
+    },
+    {
+      "fault": "binding revision",
+      "detected": true,
+      "exit": 1,
+      "peak_process_family_rss": 11927552
+    },
+    {
+      "fault": "file snapshot",
+      "detected": true,
+      "exit": 1,
+      "peak_process_family_rss": 62799872
+    },
+    {
+      "fault": "private permissions",
+      "detected": true,
+      "exit": 1,
+      "peak_process_family_rss": 13742080
+    },
+    {
+      "fault": "served roots",
+      "detected": true,
+      "exit": 1,
+      "peak_process_family_rss": 17043456
+    },
+    {
+      "fault": "flow model selection",
+      "detected": true,
+      "exit": 1,
+      "peak_process_family_rss": 134197248
+    },
+    {
+      "fault": "chat binding gate",
+      "detected": true,
+      "exit": 1,
+      "peak_process_family_rss": 143921152
+    },
+    {
+      "fault": "raw tool identity",
+      "detected": true,
+      "exit": 1,
+      "peak_process_family_rss": 84336640
+    },
+    {
+      "fault": "truncated plan",
+      "detected": true,
+      "exit": 1,
+      "peak_process_family_rss": 85524480
+    },
+    {
+      "fault": "HTTP binding decode",
+      "detected": true,
+      "exit": 1,
+      "peak_process_family_rss": 91619328
+    },
+    {
+      "fault": "browser model revision",
+      "detected": true,
+      "exit": 1,
+      "peak_process_family_rss": 353517568
+    },
+    {
+      "fault": "pending intent binding",
+      "detected": true,
+      "exit": 1,
+      "peak_process_family_rss": 351125504
+    }
+  ],
+  "workspace_source_mutated": false,
+  "test_family_memory_limit_bytes": 1073741824,
+  "test_family_deadline_seconds": {
+    "go": 45,
+    "frontend": 60
+  }
+}

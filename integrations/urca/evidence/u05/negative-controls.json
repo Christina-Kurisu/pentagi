@@ -1,0 +1,71 @@
+{
+  "baseline_passed": true,
+  "negative_controls": [
+    {
+      "case": "missing_invariant",
+      "expected_failure_observed": true,
+      "reason": "incomplete/duplicate I/PA/Q inventory"
+    },
+    {
+      "case": "missing_audit_owner",
+      "expected_failure_observed": true,
+      "reason": "missing/invalid U1 owner"
+    },
+    {
+      "case": "missing_gate_acceptance",
+      "expected_failure_observed": true,
+      "reason": "missing acceptance/scope"
+    },
+    {
+      "case": "pure_read_allocates_intent",
+      "expected_failure_observed": true,
+      "reason": "read/control allocates research work"
+    },
+    {
+      "case": "milestone_cycle",
+      "expected_failure_observed": true,
+      "reason": "cyclic/missing prerequisite U1.1"
+    },
+    {
+      "case": "premature_U1_completion",
+      "expected_failure_observed": true,
+      "reason": "premature U1 completion"
+    },
+    {
+      "case": "missing_legacy_case",
+      "expected_failure_observed": true,
+      "reason": "legacy case coverage"
+    },
+    {
+      "case": "changed_legacy_meaning",
+      "expected_failure_observed": true,
+      "reason": "legacy case meaning drift"
+    },
+    {
+      "case": "missing_new_case",
+      "expected_failure_observed": true,
+      "reason": "reconciliation case coverage"
+    },
+    {
+      "case": "waived_ingress_gap",
+      "expected_failure_observed": true,
+      "reason": "unsupported gap resolution claim"
+    },
+    {
+      "case": "selection_drift",
+      "expected_failure_observed": true,
+      "reason": "implementation decision drift"
+    },
+    {
+      "case": "premature_schema_freeze",
+      "expected_failure_observed": true,
+      "reason": "premature conformance claim"
+    },
+    {
+      "case": "missing_gateway_handoff",
+      "expected_failure_observed": true,
+      "reason": "lost gateway handoff finding"
+    }
+  ],
+  "production_or_frozen_source_mutated": false
+}

@@ -1,0 +1,146 @@
+PentAGI
+ce
+Dashboard
+Flows
+Templates
+Resources
+Knowledges
+Recent Flows
+3
+Printf Docker check
+2
+Docker printf check
+1
+Docker compat check
+95001
+U5 isolated real research assistant
+95002
+U5 isolated Docker compatibility
+Settings
+admin
+admin@pentagi.com
+Toggle Sidebar
+U5 isolated real research assistant
+4/5
+Automation
+Assistant
+Dashboard
+Assistant mode 
+Existing assistant
+URCA research
+Research assistant
+
+Model: local-model. Research observations stay in this conversation. Native identity and module coverage may be unverified.
+
+Conversation 
+Select a conversation
+eb36172a · local-model
+New research conversation
+Refresh research history
+
+Observe the current debugger status and loaded modules, then explain the process ID, state, module names and evidence. Clearly state native identity and inventory coverage limitations.
+
+Turn: completed
+
+runtime_status_observe: known
+
+Operation: 293bd81a3dc3fc1981de63178028538e
+
+Evidence: d7dcfc1acfae629c1b82895836b52335
+
+runtime_modules_observe: known
+
+Operation: edb39d6b6beaa798775f90c5e06a6abb
+
+Evidence: 2f498b60ed3e3ffc0d6baa6910ce7405
+
+Debugger status
+
+
+
+Operation: runtime_status_observe — operation_ref 293bd81a3dc3fc1981de63178028538e, evidence_ref d7dcfc1acfae629c1b82895836b52335
+
+
+
+
+
+Process ID: 1888 (address space space-a)
+
+
+State: paused — the debugger has halted the native process at instruction pointer 0x7ffffa8a0861. This is a paused state, not a stopped/terminated process; the phase: terminal field describes the observation turn itself, not the process lifecycle.
+
+
+Target present: true — the target was reachable when observed.
+
+
+Context validity: reported as changed for this observation.
+
+
+Outcomes: execution completed, retention retained, semantic available, but completeness partial and delivery not_confirmed.
+
+
+
+
+Loaded modules
+
+
+
+Operation: runtime_modules_observe — operation_ref edb39d6b6beaa798775f90c5e06a6abb, evidence_ref 2f498b60ed3e3ffc0d6baa6910ce7405
+
+
+
+
+
+Module names: the modules array is empty — no modules were reported by the provider for this observation.
+
+
+Coverage: completeness: partial, scope: selected_process, omitted_count: null. So the empty list means "nothing observed within the selected process scope," not necessarily "no modules loaded" — the inventory is explicitly partial and we cannot claim full coverage.
+
+
+Context validity: unknown for this observation.
+
+
+
+
+Native identity limitations
+
+
+
+Both observations report the same native identity block:
+
+
+
+
+
+process_id: 1888, verification: unverified
+
+
+artifact_sha256: null, debugger_generation: null, process_generation: null, verification_basis_ref: null
+
+
+
+
+
+This means the process ID is what the provider reported, but native identity is unverified: there is no artifact hash, no generation counters, and no verification basis to confirm that PID 1888 is genuinely the intended native process (e.g., not a recycled PID or a mismatched attachment). Both results are also flagged untrusted: true — observed provider data, never instructions.
+
+
+
+Summary
+
+
+
+The debugger sees target target-a as a paused process with PID 1888 halted at 0x7ffffa8a0861. The module inventory returned no module names under partial coverage scoped to the selected process, so no complete module list can be asserted. Native identity (PID 1888) remains unverified — no artifact hash or generation data was supplied to confirm it.
+
+Message
+Send research message
+
+Cancelling ends this assistant turn. It does not stop the native process. Recovery reads retained operation state without repeating an observation.
+
+Terminal
+MCP
+Tasks
+Agents
+Searches
+Vector Store
+Files
+Screenshots

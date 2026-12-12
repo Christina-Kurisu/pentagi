@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "release_id": "22cce0441794f6202fe0faf4bca9a8ff2b1628433e0b755f19665a577a3e93f5",
+  "image_id": "sha256:c864baf311af473fc365d2988ef739440cd0e9df571f44b3f061365142d1a4ba",
+  "same_image_layers": true,
+  "archive_sha256": "4f535974c48656a26550da4a0782e817770491ae8cde4eb851c3b57a234e31ae",
+  "separate_payload_directories": [
+    "u7-adoption-v1",
+    "u7-adoption-v1-repeat"
+  ],
+  "payload_files": 8387,
+  "runtime_packages": 59,
+  "frontend_production_packages": 459,
+  "go_notice_files": 178
+}

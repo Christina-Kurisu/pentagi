@@ -1,0 +1,10 @@
+
+ RUN  v5.1.2 /home/awkwardly/Projects/modified_source/pentagi/.s4-audit-work/rea
+
+ ✓ |services| src/application/JsonInputFileRefusal.test.ts (3 tests) 20ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  09:45:47
+   Duration  383ms (import 50%, transform 39%, tests 7%, worker 4%)
+

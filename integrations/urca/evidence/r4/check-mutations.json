@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "faults": [
+    {
+      "fault": "uncertain execution",
+      "assertion_failure": true
+    },
+    {
+      "fault": "history refusal",
+      "assertion_failure": true
+    }
+  ],
+  "disposable_copies_only": true,
+  "per_process_address_space_bytes": 536870912,
+  "per_process_cpu_seconds": 15,
+  "per_process_wall_seconds": 20
+}

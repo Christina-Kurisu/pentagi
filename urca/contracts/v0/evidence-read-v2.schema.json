@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:urca:contracts:0.1.0:evidence-read:2",
+  "$defs": {
+    "Request": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:urca:contracts:0.1.0:context:1#/$defs/HistoricalAccessContext"
+        },
+        "evidence_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "representation_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "expected_sha256": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DigestSha256"
+        },
+        "offset_bytes": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DecimalU64"
+        },
+        "limit_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+        }
+      },
+      "required": [
+        "context",
+        "evidence_ref"
+      ],
+      "additionalProperties": false
+    },
+    "Page": {
+      "type": "object",
+      "properties": {
+        "evidence_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "representation_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "content_sha256": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DigestSha256"
+        },
+        "offset_bytes": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DecimalU64"
+        },
+        "next_offset_bytes": {
+          "anyOf": [
+            {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DecimalU64"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "total_bytes": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DecimalU64"
+        },
+        "data_base64": {
+          "type": "string",
+          "maxLength": 21848
+        },
+        "eof": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "evidence_ref",
+        "representation_ref",
+        "content_sha256",
+        "offset_bytes",
+        "next_offset_bytes",
+        "total_bytes",
+        "data_base64",
+        "eof"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "not": {}
+}

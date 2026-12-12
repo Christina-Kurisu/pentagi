@@ -1,0 +1,12 @@
+--- FAIL: TestMain_Run_RejectsDifferentConfiguredNativeScopesBeforeStartup (0.03s)
+    --- FAIL: TestMain_Run_RejectsDifferentConfiguredNativeScopesBeforeStartup/endpoint (0.00s)
+        main_test.go:47: configured native mismatch reached startup: component_profile_invalid
+    --- FAIL: TestMain_Run_RejectsDifferentConfiguredNativeScopesBeforeStartup/pid (0.00s)
+        main_test.go:47: configured native mismatch reached startup: component_profile_invalid
+    --- FAIL: TestMain_Run_RejectsDifferentConfiguredNativeScopesBeforeStartup/space (0.00s)
+        main_test.go:47: configured native mismatch reached startup: component_profile_invalid
+    --- FAIL: TestMain_Run_RejectsDifferentConfiguredNativeScopesBeforeStartup/context (0.00s)
+        main_test.go:47: configured native mismatch reached startup: component_profile_invalid
+FAIL
+FAIL	urca/cmd/urcaextend	0.028s
+FAIL

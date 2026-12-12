@@ -1,0 +1,148 @@
+{
+  "milestone": "U0.3.4",
+  "run_id": "urca-u034-52567b4edacd",
+  "started_at_utc": "2026-12-10T03:34:30Z",
+  "gateway_binary_sha256": "b11210c085a4e7a64b7231081d32152ee320c0f1286d3b54fa36c777c2ec9e32",
+  "fixture_client_binary_sha256": "e54ecfb89b31ee85e44bc258d7b5d4ccc8043735e3ac63fc9f02af7565d5c2af",
+  "runtime_image": "docker.io/library/rust@sha256:1e626a07e55b67d7fe19de7a590519e0cf4b75cf3788b058fa75cf4d599d9b5a",
+  "network": "fixture network=none; gateway shares private namespace; loopback only; no host ports",
+  "config_template_sha256": "c838e1b6b1c6b83d79eeecbf37890b1414fc0a365a044d0bc0d27ea1486b429e",
+  "profile": "retry",
+  "cache_profile": "no fallback; private zero-TTL fixture hints",
+  "containers": [
+    {
+      "id": "4cfd2941d9e650f7ee89cc7ae02802e29e0f695d6ee3bee1a248b9e08670ff30",
+      "image_id": "sha256:1e626a07e55b67d7fe19de7a590519e0cf4b75cf3788b058fa75cf4d599d9b5a",
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/.local/u034/continuity-probe",
+          "Destination": "/probe",
+          "Mode": "",
+          "RW": false,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/.local/u034/observed-retry",
+          "Destination": "/work",
+          "Mode": "",
+          "RW": true,
+          "Propagation": "rprivate"
+        }
+      ],
+      "user": "1000:1000",
+      "host_config": {
+        "ReadonlyRootfs": true,
+        "CapDrop": [
+          "ALL"
+        ],
+        "SecurityOpt": [
+          "no-new-privileges"
+        ],
+        "Memory": 536870912,
+        "MemorySwap": 536870912,
+        "NanoCpus": 1000000000,
+        "PidsLimit": 128,
+        "PortBindings": {},
+        "NetworkMode": "none"
+      }
+    },
+    {
+      "id": "5f1182b89da0237fc90bfea705a64535a6e1c7a279692da6ff51aa3ba993586f",
+      "image_id": "sha256:1e626a07e55b67d7fe19de7a590519e0cf4b75cf3788b058fa75cf4d599d9b5a",
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/.local/u034/observed-retry/config",
+          "Destination": "/config",
+          "Mode": "",
+          "RW": false,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/.local/u032/work/target/x86_64-unknown-linux-gnu/release/agentgateway",
+          "Destination": "/gateway",
+          "Mode": "",
+          "RW": false,
+          "Propagation": "rprivate"
+        }
+      ],
+      "user": "1000:1000",
+      "host_config": {
+        "ReadonlyRootfs": true,
+        "CapDrop": [
+          "ALL"
+        ],
+        "SecurityOpt": [
+          "no-new-privileges"
+        ],
+        "Memory": 536870912,
+        "MemorySwap": 536870912,
+        "NanoCpus": 1000000000,
+        "PidsLimit": 128,
+        "PortBindings": {},
+        "NetworkMode": "container:4cfd2941d9e650f7ee89cc7ae02802e29e0f695d6ee3bee1a248b9e08670ff30"
+      }
+    }
+  ],
+  "final_state": {
+    "attempts": {
+      "alice|project-a|retry-post|operation.get": 1,
+      "alice|project-a|retry-post|operation.observe": 2,
+      "alice|project-a|retry-pre|operation.get": 1,
+      "alice|project-a|retry-pre|operation.observe": 2,
+      "alice|project-a|retry-unprotected|fixture.unprotected": 2
+    },
+    "operations": 2,
+    "provider": {
+      "active": 0,
+      "effects": {
+        "op-0001": 1,
+        "op-0002": 1,
+        "raw-alice-retry-unprotected": 2
+      },
+      "request_context_done": {
+        "op-0001": false,
+        "op-0002": false,
+        "raw-alice-retry-unprotected": false
+      },
+      "requests": {
+        "op-0001": 1,
+        "op-0002": 1,
+        "raw-alice-retry-unprotected": 2
+      },
+      "total_effects": 4
+    },
+    "provisioned_bindings": 2,
+    "quarantined_bindings": {},
+    "rpc_requests": {
+      "": 8,
+      "initialize": 8,
+      "notifications/initialized": 8,
+      "tools/call": 8
+    },
+    "wait_cancellations": 0,
+    "wire_faults": {
+      "alice|project-a|retry-post": 1,
+      "alice|project-a|retry-pre": 1,
+      "alice|project-a|retry-unprotected": 1
+    },
+    "workers": 0
+  },
+  "status": "measured",
+  "cleanup": [
+    {
+      "container": "5f1182b89da0237fc90bfea705a64535a6e1c7a279692da6ff51aa3ba993586f",
+      "removed": true
+    },
+    {
+      "container": "4cfd2941d9e650f7ee89cc7ae02802e29e0f695d6ee3bee1a248b9e08670ff30",
+      "removed": true
+    }
+  ],
+  "private_material_removed": true,
+  "session_key": "fresh 32-byte AES key; environment only; value excluded; owned container removed",
+  "finished_at_utc": "2026-12-10T03:34:32Z"
+}

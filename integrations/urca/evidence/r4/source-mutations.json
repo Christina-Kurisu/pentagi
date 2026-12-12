@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "faults": [
+    {
+      "fault": "package content",
+      "assertion_failure": true
+    },
+    {
+      "fault": "package mode",
+      "assertion_failure": true
+    },
+    {
+      "fault": "selected release",
+      "assertion_failure": true
+    },
+    {
+      "fault": "package inventory",
+      "assertion_failure": true
+    },
+    {
+      "fault": "pinned private inputs",
+      "assertion_failure": true
+    },
+    {
+      "fault": "private permissions",
+      "assertion_failure": true
+    },
+    {
+      "fault": "fixed owner",
+      "assertion_failure": true
+    },
+    {
+      "fault": "analysis effect",
+      "assertion_failure": true
+    },
+    {
+      "fault": "stopped release selection",
+      "assertion_failure": true
+    },
+    {
+      "fault": "stale readiness",
+      "assertion_failure": true
+    },
+    {
+      "fault": "owned process identity",
+      "assertion_failure": true
+    },
+    {
+      "fault": "immutable tool bytecode",
+      "assertion_failure": true
+    },
+    {
+      "fault": "history submission",
+      "assertion_failure": true
+    },
+    {
+      "fault": "history uncertainty",
+      "assertion_failure": true
+    }
+  ],
+  "disposable_copies_only": true,
+  "per_process_address_space_bytes": 4294967296,
+  "per_process_cpu_seconds": 40,
+  "per_process_wall_seconds": 50
+}

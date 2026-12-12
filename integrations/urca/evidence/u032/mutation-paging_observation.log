@@ -1,0 +1,5 @@
+--- FAIL: TestFixture_Handle_PreservesWireAndCounts (0.06s)
+    fixture_test.go:54: observation count before/after paging: 4/19
+FAIL
+FAIL	pentagi-urca-probe	0.068s
+FAIL

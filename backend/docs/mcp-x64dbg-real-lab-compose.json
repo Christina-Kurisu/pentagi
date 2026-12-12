@@ -1,0 +1,13 @@
+{
+  "scope": "Compose configuration only; Docker daemon unavailable, no deployment attempted",
+  "validation": "passed",
+  "network_mode": "host",
+  "ui_bind": "127.0.0.1",
+  "published_port_remapping_removed": true,
+  "bridge_network_attachments_removed": true,
+  "database_uses_host_published_port": true,
+  "private_config_read_only": true,
+  "state_writable_submount": true,
+  "missing_bind_path_creation_disabled": true,
+  "image_built_from_modified_repository": true
+}

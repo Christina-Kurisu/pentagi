@@ -1,0 +1,10 @@
+{
+  "operation": {
+    "error": {
+      "code": "resource_quarantined",
+      "retryable": false
+    }
+  },
+  "requested_key": "r4-fresh-while-quarantined",
+  "lookup_only": false
+}

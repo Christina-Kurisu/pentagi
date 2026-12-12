@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "image_id": "sha256:a5174c93ad5c1544cdd0eb4faa92fcc52ccda9fc08bfa5fe7472c8dc3061c372",
+  "release_id": "70908ddf8f78322da3090bbadeea12b6783b6efb81be819bc2e5fa3c0dbc061a",
+  "host_sha256": "c729114b04fb9200f600a57139c76e5738388503269b498ef01469dc1a83e8f3",
+  "rootfs_layers": [
+    "sha256:6235afdb9b54f2fc898b2ad5759a81faaab44e87e3ea48deb2f6bd273e5ab679",
+    "sha256:3c4c5b5c492e267c11a21a3baadb9e92751837f3f7a88b71a74f96fb08a054be",
+    "sha256:27845832f3174c9c8c1eb31819e87d30b3ada8a5cd74b4b3da4bd5db4b98f6d7",
+    "sha256:e35831c7e4a8f8187ce322644bd7d804bc995174033920d00f926d93d537e7a0"
+  ],
+  "build_network": "none",
+  "base": "scratch",
+  "credential_files_copied": 0,
+  "dockerfile_sha256": "088b59206d443ede25ed96e58885d7bb9f2afb4c72f0ec88f670c55d29dd4c47",
+  "log_sha256": "b9e66894876ee242c2399f0bc955baf86d2317754775e9fee4166caf86a122fc"
+}

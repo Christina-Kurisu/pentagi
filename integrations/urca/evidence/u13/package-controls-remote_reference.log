@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-fhffgyhg/integrations/urca/authorization/check.py", line 113, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/urca-u13-proof-fhffgyhg/integrations/urca/authorization/check.py", line 82, in main
+    bundled = bundle()
+  File "/tmp/urca-u13-proof-fhffgyhg/integrations/urca/authorization/check.py", line 43, in bundle
+    defs = {name + '_' + k: rewrite(v, name) for name, schema in SCHEMAS.items() for k, v in schema['$defs'].items()}
+                            ~~~~~~~^^^^^^^^^
+  File "/tmp/urca-u13-proof-fhffgyhg/integrations/urca/authorization/check.py", line 41, in rewrite
+    result[key] = rewrite(child, component)
+                  ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/tmp/urca-u13-proof-fhffgyhg/integrations/urca/authorization/check.py", line 41, in rewrite
+    result[key] = rewrite(child, component)
+                  ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/tmp/urca-u13-proof-fhffgyhg/integrations/urca/authorization/check.py", line 38, in rewrite
+    assert owner and fragment.startswith('/$defs/'), 'unapproved authority reference'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unapproved authority reference

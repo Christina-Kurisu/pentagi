@@ -1,0 +1,14 @@
+...F...
+======================================================================
+FAIL: test_contracts_valid_closed_submissions (contracts_test.ContractsTest.test_contracts_valid_closed_submissions) [S079-modules-arguments]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wh4zns0a/integrations/urca/submission/contracts_test.py", line 12, in test_contracts_valid_closed_submissions
+    self.assertEqual(valid('submission', case['definition'], case['value']), case['valid'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.161s
+
+FAILED (failures=1)

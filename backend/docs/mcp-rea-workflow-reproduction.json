@@ -1,0 +1,25 @@
+{
+  "profile": "debugger-lifecycle",
+  "source_tree": {
+    "roots": [
+      "bridge",
+      "native",
+      "scripts",
+      "src",
+      "tests/fixtures/x64dbg"
+    ],
+    "files": 6515,
+    "bytes": 61418988,
+    "sha256": "f4640fef8b38c19e45f30bdf40e2f6e844861d37161ca44bd584d2bba5e375a8"
+  },
+  "compiled_runtime_source_verified": true,
+  "fresh_apply_exit": 0,
+  "repeat_apply_exit": 1,
+  "repeat_refused_without_writes": true,
+  "qualification_setup_fixture_original_sha256": "e660acc39c4e7f822b8050d5d5f8aa27f69cc7a452cf7f3a9a8834947c02df04",
+  "qualification_setup_fixture_isolated_sha256": "e9ee95946546696d18059282518423151049ba71e8a36613e10e23f6b1914986",
+  "qualification_prepare_repeat_exit": 0,
+  "qualification_prepare_drift_exit": 1,
+  "runtime_commitment_unchanged_by_test_preparation": true,
+  "sibling_changed": false
+}

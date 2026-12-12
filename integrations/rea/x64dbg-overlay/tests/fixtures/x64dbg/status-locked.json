@@ -1,0 +1,8 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "isDebugging: true\nisRunning: false\npid: 4242\nstatus: LOCKED\ncurrentAddress: 0x140001000\ncurrentModule: synthetic.exe\nstackPointer: 0x100000"
+    }
+  ]
+}

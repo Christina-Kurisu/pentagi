@@ -1,0 +1,71 @@
+[
+  {
+    "case": "baseline",
+    "exit_code": 0,
+    "baseline_passed": true,
+    "mutation": null
+  },
+  {
+    "case": "audience",
+    "exit_code": 1,
+    "expected_failure_observed": true,
+    "mutation": {
+      "from": "jwt.WithAudience(\"urn:urca:fixture\"), ",
+      "to": ""
+    }
+  },
+  {
+    "case": "current_grant",
+    "exit_code": 1,
+    "expected_failure_observed": true,
+    "mutation": {
+      "from": "c.Grant != p.Grant",
+      "to": "false"
+    }
+  },
+  {
+    "case": "research_session",
+    "exit_code": 1,
+    "expected_failure_observed": true,
+    "mutation": {
+      "from": "a.Session != p.Session || ",
+      "to": ""
+    }
+  },
+  {
+    "case": "record_scope",
+    "exit_code": 1,
+    "expected_failure_observed": true,
+    "mutation": {
+      "from": "r.Subject != c.Subject || r.Project != c.Project || r.Context != c.Context",
+      "to": "false"
+    }
+  },
+  {
+    "case": "effect_grant",
+    "exit_code": 1,
+    "expected_failure_observed": true,
+    "mutation": {
+      "from": "!slices.Contains(c.Effects, \"observe_target\")",
+      "to": "false"
+    }
+  },
+  {
+    "case": "body_authority",
+    "exit_code": 1,
+    "expected_failure_observed": true,
+    "mutation": {
+      "from": "d.DisallowUnknownFields()",
+      "to": ""
+    }
+  },
+  {
+    "case": "session_binding",
+    "exit_code": 1,
+    "expected_failure_observed": true,
+    "mutation": {
+      "from": "c.Issuer + \"|\" + c.Subject + \"|\" + c.Project + \"|\" + c.Context + \"|\" + c.Grant",
+      "to": "\"\""
+    }
+  }
+]

@@ -1,0 +1,56 @@
+.FEE.....
+======================================================================
+ERROR: test_codec_commitment_requires_strict_original_json (codec_test.CodecTest.test_codec_commitment_requires_strict_original_json) [syntax]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-f5wrinni/integrations/urca/submission/codec_test.py", line 46, in test_codec_commitment_requires_strict_original_json
+    commitment(text.encode(), case['origin'])
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/urca-u14-proof-f5wrinni/integrations/urca/submission/codec.py", line 52, in commitment
+    request = __import__('json').loads(raw_request)
+  File "/usr/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 348, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 1 column 507 (char 506)
+
+======================================================================
+ERROR: test_codec_commitment_requires_strict_original_json (codec_test.CodecTest.test_codec_commitment_requires_strict_original_json) [number_lexeme]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-f5wrinni/integrations/urca/submission/codec_test.py", line 46, in test_codec_commitment_requires_strict_original_json
+    commitment(text.encode(), case['origin'])
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/urca-u14-proof-f5wrinni/integrations/urca/submission/codec.py", line 55, in commitment
+    encoded = b'URCA-INTENT\x00v1\x00' + encode_value(document)
+                                         ~~~~~~~~~~~~^^^^^^^^^^
+  File "/tmp/urca-u14-proof-f5wrinni/integrations/urca/submission/codec.py", line 36, in encode_value
+    return b'o' + str(len(keys)).encode('ascii') + b':' + b''.join(encode_value(key) + encode_value(value[key]) for key in keys)
+                                                          ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/urca-u14-proof-f5wrinni/integrations/urca/submission/codec.py", line 36, in <genexpr>
+    return b'o' + str(len(keys)).encode('ascii') + b':' + b''.join(encode_value(key) + encode_value(value[key]) for key in keys)
+                                                                                       ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/tmp/urca-u14-proof-f5wrinni/integrations/urca/submission/codec.py", line 36, in encode_value
+    return b'o' + str(len(keys)).encode('ascii') + b':' + b''.join(encode_value(key) + encode_value(value[key]) for key in keys)
+                                                          ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/urca-u14-proof-f5wrinni/integrations/urca/submission/codec.py", line 36, in <genexpr>
+    return b'o' + str(len(keys)).encode('ascii') + b':' + b''.join(encode_value(key) + encode_value(value[key]) for key in keys)
+                                                                                       ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/tmp/urca-u14-proof-f5wrinni/integrations/urca/submission/codec.py", line 37, in encode_value
+    raise Refused('codec_type')
+codec.Refused: codec_type
+
+======================================================================
+FAIL: test_codec_commitment_requires_strict_original_json (codec_test.CodecTest.test_codec_commitment_requires_strict_original_json) [duplicate_key]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-f5wrinni/integrations/urca/submission/codec_test.py", line 45, in test_codec_commitment_requires_strict_original_json
+    with self.assertRaisesRegex(wire.WireError, '^' + code + '$'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: WireError not raised
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.157s
+
+FAILED (failures=1, errors=2)

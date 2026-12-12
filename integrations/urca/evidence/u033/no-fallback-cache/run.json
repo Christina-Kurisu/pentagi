@@ -1,0 +1,139 @@
+{
+  "milestone": "U0.3.3",
+  "run_id": "urca-u033-480693330480",
+  "started_at_utc": "2026-12-10T03:05:53Z",
+  "gateway_binary_sha256": "b11210c085a4e7a64b7231081d32152ee320c0f1286d3b54fa36c777c2ec9e32",
+  "fixture_client_binary_sha256": "2829bf5d1ccab1d0271a73125d267a049275fca31c2a66a2d3b8929d84c9331d",
+  "runtime_image": "docker.io/library/rust@sha256:1e626a07e55b67d7fe19de7a590519e0cf4b75cf3788b058fa75cf4d599d9b5a",
+  "network": "fixture network=none; gateway shares private namespace; loopback only; no host ports",
+  "config_template_sha256": "2cdb18242a5441fc3a739e8f084cef8cfaece5b5c70c7fd2e34db36f6090f258",
+  "cache_profile": "disabled-fallback",
+  "containers": [
+    {
+      "id": "bcf985d1028b874d875c31efbcbe3a21773a8dc43f42f96411130aee8e8278ef",
+      "image_id": "sha256:1e626a07e55b67d7fe19de7a590519e0cf4b75cf3788b058fa75cf4d599d9b5a",
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/.local/u033/authority-probe",
+          "Destination": "/probe",
+          "Mode": "",
+          "RW": false,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/.local/u033/no-fallback-authority",
+          "Destination": "/work",
+          "Mode": "",
+          "RW": true,
+          "Propagation": "rprivate"
+        }
+      ],
+      "user": "1000:1000",
+      "host_config": {
+        "ReadonlyRootfs": true,
+        "CapDrop": [
+          "ALL"
+        ],
+        "SecurityOpt": [
+          "no-new-privileges"
+        ],
+        "Memory": 536870912,
+        "MemorySwap": 536870912,
+        "NanoCpus": 1000000000,
+        "PidsLimit": 128,
+        "PortBindings": {},
+        "NetworkMode": "none"
+      }
+    },
+    {
+      "id": "2660b0c726d69afb9ad3dfeab22014c98fd47eda8dcf787c27b8d25935c83f37",
+      "image_id": "sha256:1e626a07e55b67d7fe19de7a590519e0cf4b75cf3788b058fa75cf4d599d9b5a",
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/.local/u033/no-fallback-authority/config",
+          "Destination": "/config",
+          "Mode": "",
+          "RW": false,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "/home/awkwardly/Projects/modified_source/pentagi/integrations/urca/.local/u032/work/target/x86_64-unknown-linux-gnu/release/agentgateway",
+          "Destination": "/gateway",
+          "Mode": "",
+          "RW": false,
+          "Propagation": "rprivate"
+        }
+      ],
+      "user": "1000:1000",
+      "host_config": {
+        "ReadonlyRootfs": true,
+        "CapDrop": [
+          "ALL"
+        ],
+        "SecurityOpt": [
+          "no-new-privileges"
+        ],
+        "Memory": 536870912,
+        "MemorySwap": 536870912,
+        "NanoCpus": 1000000000,
+        "PidsLimit": 128,
+        "PortBindings": {},
+        "NetworkMode": "container:bcf985d1028b874d875c31efbcbe3a21773a8dc43f42f96411130aee8e8278ef"
+      }
+    }
+  ],
+  "final_state": {
+    "dispatches": {
+      "evidence.read": 3,
+      "operation.get": 2,
+      "status.observe": 10
+    },
+    "observations": 10,
+    "policies": {
+      "alice": {
+        "Project": "project-a",
+        "Session": "research-a",
+        "Context": "2",
+        "Grant": "2"
+      },
+      "bob": {
+        "Project": "project-b",
+        "Session": "research-b",
+        "Context": "1",
+        "Grant": "1"
+      }
+    },
+    "provisioned_research_contexts": 2,
+    "record_keys": 20,
+    "requests": {
+      "": 14,
+      "initialize": 12,
+      "notifications/initialized": 12,
+      "ping": 1,
+      "tools/call": 35,
+      "tools/list": 13
+    },
+    "server_instances": {
+      "alice": 7,
+      "bob": 5
+    }
+  },
+  "status": "measured",
+  "cleanup": [
+    {
+      "container": "2660b0c726d69afb9ad3dfeab22014c98fd47eda8dcf787c27b8d25935c83f37",
+      "removed": true
+    },
+    {
+      "container": "bcf985d1028b874d875c31efbcbe3a21773a8dc43f42f96411130aee8e8278ef",
+      "removed": true
+    }
+  ],
+  "private_material_removed": true,
+  "session_key": "fresh 32-byte AES key; environment only; value excluded; owned container removed",
+  "finished_at_utc": "2026-12-10T03:06:53Z"
+}

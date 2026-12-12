@@ -1,0 +1,369 @@
+{
+  "milestone": "S4.6",
+  "recorded_at_utc": "2026-12-09T02:26:53.825258+00:00",
+  "status": "qualified_for_controlled_linux_host_real_downstream_mock_slice",
+  "rea": {
+    "commit": "e77c419922491173d9566151d8a949d2f3a12a97",
+    "version": "7.0.0",
+    "protocol": "2025-11-25",
+    "profile": "debugger-lifecycle",
+    "source_tree": {
+      "roots": [
+        "bridge",
+        "native",
+        "scripts",
+        "src",
+        "tests/fixtures/x64dbg"
+      ],
+      "files": 6515,
+      "bytes": 61418988,
+      "sha256": "f4640fef8b38c19e45f30bdf40e2f6e844861d37161ca44bd584d2bba5e375a8"
+    },
+    "source_profile_changed": false,
+    "sibling_changed": false,
+    "toolchains": "backend/docs/mcp-rea-lifecycle-toolchains.json"
+  },
+  "application": {
+    "profile": "rea_mock",
+    "readiness": "rea_mock_ready",
+    "ordinary_automation": "disabled",
+    "native_readiness": "unverified",
+    "native_identity": "unverified",
+    "database": "context-aware-double-for-live-workflow",
+    "subscription_controller": "production",
+    "go_native_evidence_hash_verification": "not_implemented; IDs/structure/source closure checked and originals compared to native ledger"
+  },
+  "source_sha256": {
+    "backend/pkg/controller/mcp.go": "268db2e99829bd549161795522daf0f76fe0da5707f92371b9bffba9711fa44b",
+    "backend/pkg/controller/mcp_live_test.go": "b0c8532a7578bfbb21363c8a351b6650c96ef7919fc94af01b555fd7cd50fb8b",
+    "backend/pkg/controller/mcp_linux_test.go": "eb0babc315925727f628ca1dc167936bf6aa8086f182f8ab4ab316d344f3c167",
+    "backend/pkg/controller/fixtures_test.go": "bf6150c49f238429022dd1a35e6f5ba5ee8a9af0d9c7ce85de9071268f126265",
+    "backend/pkg/mcp/qualification.go": "a7fe011a91cf34b01b49f84a2835aa4625bdb0262d5d001aed677219eee45d4a",
+    "backend/pkg/mcp/deployment.go": "9ab8ef32f549de5805c31b8955d5ebeae2774632e4eb9ee159a5d91ac085fe3f",
+    "backend/pkg/mcp/operator.go": "6a61d96352fe6c0da55ffbc9a98ddb43a794b0702a06e725d661657785a71b9a",
+    "backend/pkg/mcp/invocation.go": "9179ae7c38f00bce643f63c714224faa593b10e75375bcab25c5895323b73762",
+    "backend/pkg/mcp/results.go": "be9477f6d3f2009b8c98474a015184adc963319ff0107e2754cb1ea8659a2d78",
+    "backend/pkg/mcp/results_linux_test.go": "2139ac2d4cc9bf5dc621b136a4adc8e1de64da487e798e610b6d932308c3cd65",
+    "backend/pkg/mcp/disclosure/policy.go": "f7eb20cd28d48f338b54ab9d5f4e994523a3694871ccc0fb22a3052d6e0889a4",
+    "backend/pkg/mcp/disclosure/policy_test.go": "3b17e0135185f456eafc7d4d002d4977ff1e9acc64c2d5205d877a367a80420c",
+    "backend/pkg/providers/mcp_rea.go": "394b1c7aaef2ae981f551f8311931bca34795725d3c83aecba4578dff102c7cc",
+    "backend/pkg/providers/mcp_rea_test.go": "c852fffb94c3b729ed0f06cf2d81f6374050a9c767940dc5705ad0704e2c966a",
+    "backend/pkg/providers/mcp_runtime.go": "54b4af6246d34c7cd6c7328f30582b76630550f5bc59959ddeb1230a7fd9f828",
+    "frontend/src/features/flows/mcp/flow-mcp.tsx": "4eb1138cb4dbe0decadb47a751bcf93f4492ad493fb9c3bc35a915710f0ae38e",
+    "frontend/src/features/flows/mcp/flow-mcp.test.tsx": "053a60cd4efdc8b89ff61107e6225fb0cd036b4f611490863e35b0e402ad6996",
+    "integrations/rea/workflow/pentagiWorkflow.test.ts": "ec0f608e15bc6057141e426315cdcb92940f1e834d992a2b3b0a708de0c42320",
+    "integrations/rea/workflow/prepare.py": "943a5bb9d9b1ef2af638295f8dd6ba5283f49b18fa79e156d2dc9c3c1597fe90",
+    "integrations/rea/apply.py": "18711faa6ee74a4ba61dcff508d1bd3564df00dc048a0de670922efd9341e13c",
+    "backend/internal/reaqual/testdata/lifecycle-profile.json": "b6053db146b88c2e17a9b432c03451130883017af415acae37f0a92ad1820643",
+    "backend/pkg/tools/mcp.go": "0249d5b5d3fb97a3e11088d1dd1e49861b651b20c1fcf0908f0b622cb762c0fe",
+    "backend/pkg/tools/mcp_execution.go": "f2f120d7025f5f328eff58f976d7d2fa896e9d2a4d34178a4d08f93e3add71ad",
+    "backend/pkg/tools/executor.go": "de72b4224c06f99704c278f1ccc807335f96ed8c16e0ab30b2f62cd05279036e",
+    "backend/pkg/providers/performer.go": "a5d194da3431cbe8df3b8fc89d8bb3e330209847e0042955ffb7e2f9961950e4",
+    "backend/pkg/providers/provider/wrapper.go": "a5274038d6a76d2dc24981973c0334e390907d5f764139153edba6033088588e",
+    "backend/pkg/server/services/mcp.go": "5af04979791df7fe25f2e209e606d40f6b6741a598709a8846bc4d5df0c8201b",
+    "frontend/src/providers/mcp-provider.tsx": "a0b01f0247af2c3fdad922bd100a9794b0033a78ad06276ec363a2ff90108548",
+    "backend/docs/mcp-rea-workflow.md": "e3e9570fcd21e67daebf1fa6911ff2ed63353eca5b64fa35917a0c4abfb67b22",
+    "backend/docs/mcp-deployment.md": "d7cffd92fea24dbfc9acaa471e85f0c4dc1500645cd907b2fab8a359f44486fb",
+    "backend/docs/mcp-runtime.md": "0ab883db594d9c3c286e99a4e3f94cb06b20e131d2c0163f93c3d7be595a574e",
+    "backend/docs/mcp-disclosure.md": "6438f0355957151b5220f7a869055d30a0a895c62f530642f72b15bf7213fd86",
+    "INTEGRATION_ARCHITECTURE.md": "6d86781ec9bf488fbcdcf9137feaa85567b206a895864097f5be5cd28bbe48b8",
+    "IMPLEMENTATION_PLAN.md": "f6054004d828f2f1002382fae3738a35dbdbf2d1177b8db114f2989d1b57df51",
+    "PROJECT_GUIDE.md": "53c7a1a46374a9986d6457ef6ec2bcb01052ec59e049cdd5f441471cd1aa211d",
+    "integrations/rea/README.md": "c63a1afb28dfba2490460e11b5b9b2c506cbb1a03dff70248b66dd9a92e8ca57"
+  },
+  "go": [
+    {
+      "path": "backend/docs/mcp-rea-workflow-go-tests.jsonl",
+      "packages": [
+        "pentagi/pkg/mcp/disclosure",
+        "pentagi/pkg/mcp",
+        "pentagi/pkg/providers",
+        "pentagi/pkg/tools",
+        "pentagi/pkg/controller",
+        "pentagi/pkg/server/services"
+      ],
+      "tests": 647,
+      "subtests": 2888,
+      "skipped": [
+        {
+          "package": "pentagi/pkg/tools",
+          "test": "TestTools_Prepare_SyncsTheFilesARealSandboxLacks"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "path": "backend/docs/mcp-rea-workflow-final-go-tests.jsonl",
+      "packages": [
+        "pentagi/internal/reaqual",
+        "pentagi/pkg/providers"
+      ],
+      "tests": 95,
+      "subtests": 645,
+      "skipped": [],
+      "failures": []
+    },
+    {
+      "path": "backend/docs/mcp-rea-workflow-script-tests.jsonl",
+      "packages": [
+        "pentagi/pkg/providers"
+      ],
+      "tests": 1,
+      "subtests": 25,
+      "skipped": [],
+      "failures": []
+    },
+    {
+      "path": "backend/docs/mcp-rea-workflow-result-tests.jsonl",
+      "packages": [
+        "pentagi/pkg/mcp"
+      ],
+      "tests": 2,
+      "subtests": 5,
+      "skipped": [],
+      "failures": []
+    }
+  ],
+  "go_regression_timing": "Broad six-package race run preceded final structural-check/test refinements; final provider/profile, selected result and compiled eight-scenario runs cover those refinements.",
+  "rea_tests": [
+    {
+      "path": "backend/docs/mcp-rea-workflow-native-tests.log",
+      "tests": 100,
+      "files": 7,
+      "status": "passed"
+    },
+    {
+      "path": "backend/docs/mcp-rea-workflow-host-tests.log",
+      "tests": 112,
+      "passed": 111,
+      "failed": 1,
+      "status": "original upstream unconfigured-Ghidra fixture searches installed host launcher directories"
+    },
+    {
+      "path": "backend/docs/mcp-rea-workflow-host-setup-isolated.log",
+      "tests": 1,
+      "status": "original failure reproduced independently"
+    },
+    {
+      "path": "backend/docs/mcp-rea-workflow-host-isolated-tests.log",
+      "tests": 112,
+      "files": 6,
+      "status": "passed with exact-hash-checked isolated setup fixture"
+    },
+    {
+      "path": "backend/docs/mcp-rea-workflow-rea-tests.log",
+      "tests": 8,
+      "files": 1,
+      "status": "passed through actual controller/performer/executor"
+    },
+    {
+      "path": "backend/docs/mcp-rea-workflow-continuity-tests.log",
+      "tests": 2,
+      "files": 2,
+      "status": "passed; compiled fresh-process restore plus approved Go workspace semantic boundary"
+    }
+  ],
+  "build_and_analysis": {
+    "rea_build": "passed, 3 tasks",
+    "rea_check_fast": "passed, architecture guards across 3530 source files",
+    "go_vet": "passed",
+    "frontend_types": "passed",
+    "frontend_lint": "passed for both edited files",
+    "frontend_prettier": "passed for both edited files"
+  },
+  "frontend": {
+    "unit_tests": 10,
+    "browser_tests": 3,
+    "tier": "mock; production frontend build with cassettes",
+    "last_run": "backend/docs/mcp-rea-workflow-browser-last-run.json",
+    "receipts": {
+      "unit": {
+        "path": "backend/docs/mcp-rea-workflow-frontend-tests.log",
+        "sha256": "c30e49d28c129a281327d03ff60712828bb20fc4e7ed621dca3273bc6b6f1ff0"
+      },
+      "types": {
+        "path": "backend/docs/mcp-rea-workflow-frontend-types.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "lint": {
+        "path": "backend/docs/mcp-rea-workflow-frontend-lint.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "format": {
+        "path": "backend/docs/mcp-rea-workflow-frontend-format.log",
+        "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      },
+      "browser": {
+        "path": "backend/docs/mcp-rea-workflow-browser-tests.log",
+        "sha256": "c33fee1a921b10f03508b986966a86d4f99ef93e738c3626d204dae3d387220c"
+      }
+    }
+  },
+  "workflow_scenarios": [
+    {
+      "scenario": "normal",
+      "artifact": "backend/docs/mcp-rea-workflow-normal.json",
+      "downstream_calls": [
+        "GetDebugState",
+        "ListModules",
+        "GetDebugState"
+      ],
+      "report_status": "observed_unverified",
+      "original_records": 4,
+      "native_readiness": "unverified"
+    },
+    {
+      "scenario": "status",
+      "artifact": "backend/docs/mcp-rea-workflow-status.json",
+      "downstream_calls": [
+        "GetDebugState"
+      ],
+      "report_status": "observed_unverified",
+      "original_records": 1,
+      "native_readiness": "unverified"
+    },
+    {
+      "scenario": "partial",
+      "artifact": "backend/docs/mcp-rea-workflow-partial.json",
+      "downstream_calls": [
+        "GetDebugState",
+        "ListModules",
+        "GetDebugState"
+      ],
+      "report_status": "partial_or_changed",
+      "original_records": 4,
+      "native_readiness": "unverified"
+    },
+    {
+      "scenario": "changed",
+      "artifact": "backend/docs/mcp-rea-workflow-changed.json",
+      "downstream_calls": [
+        "GetDebugState",
+        "ListModules",
+        "GetDebugState"
+      ],
+      "report_status": "partial_or_changed",
+      "original_records": 4,
+      "native_readiness": "unverified"
+    },
+    {
+      "scenario": "blocked",
+      "artifact": "backend/docs/mcp-rea-workflow-blocked.json",
+      "downstream_calls": [
+        "GetDebugState"
+      ],
+      "report_status": "partial_or_changed",
+      "original_records": 2,
+      "native_readiness": "unverified"
+    },
+    {
+      "scenario": "tool_error",
+      "artifact": "backend/docs/mcp-rea-workflow-tool_error.json",
+      "downstream_calls": [
+        "GetDebugState",
+        "ListModules"
+      ],
+      "report_status": "tool_error",
+      "original_records": 1,
+      "native_readiness": "unverified"
+    },
+    {
+      "scenario": "disconnected",
+      "artifact": "backend/docs/mcp-rea-workflow-disconnected.json",
+      "downstream_calls": [
+        "GetDebugState"
+      ],
+      "report_status": "tool_error",
+      "original_records": 1,
+      "native_readiness": "unverified"
+    },
+    {
+      "scenario": "cancelled",
+      "artifact": "backend/docs/mcp-rea-workflow-cancelled.json",
+      "downstream_calls": [
+        "GetDebugState",
+        "ListModules",
+        "GetDebugState"
+      ],
+      "report_status": null,
+      "original_records": 0,
+      "native_readiness": "unverified"
+    }
+  ],
+  "mutation": {
+    "selected_faults": 19,
+    "detected": 19,
+    "positive_controls": 8,
+    "sequential": true,
+    "limit_seconds": 60,
+    "limit_family_rss_bytes": 1073741824,
+    "peak_family_rss_bytes": 995454976,
+    "maximum_seconds": 36.853,
+    "source_unchanged": true,
+    "proof": "backend/docs/mcp-rea-workflow-mutations.json",
+    "calibration": {
+      "resource_control": {
+        "group": "initial baseline_native",
+        "result": "stopped by family RSS guard before faults",
+        "peak_family_rss_bytes": 1098661888,
+        "limit": 1073741824,
+        "resolution": "Constrain Go runtime with GOMEMLIMIT=192MiB and bound native workers; all final controls/faults satisfy the limits."
+      },
+      "initial_surviving_probes": [
+        {
+          "probe": "remove only the completed-report guard",
+          "reason": "The separate 64-call paging stop still rejects incomplete reports.",
+          "resolution": "Exercise the false-completion behavior by marking an incomplete paging stop completed."
+        },
+        {
+          "probe": "accept open input objects",
+          "reason": "The initial test fixture also removed reader properties, so the reader shape check still rejected it.",
+          "resolution": "Preserve each real schema and change only additionalProperties; this corrected public-entry case fails under the selected fault."
+        }
+      ]
+    }
+  },
+  "reproduction": "backend/docs/mcp-rea-workflow-reproduction.json",
+  "unqualified": [
+    "real Windows/x64dbg/plugin builds and target identity",
+    "external LLM providers",
+    "live PostgreSQL crash recovery and deployment",
+    "live Docker flow; named dependency-sensitive test skipped",
+    "container-to-host encrypted deployment networking",
+    "IDA correlation, WinDbg/kernel, Hyper-V and bug bounty research"
+  ],
+  "next": "Stage 5 / M05 real Windows/plugin/fixture capability manifest",
+  "artifacts_sha256": {
+    "backend/docs/mcp-rea-workflow-blocked.json": "c9292adda9b17bab9a29089abb00c115ca3aabbadf35d651585604588ec3468f",
+    "backend/docs/mcp-rea-workflow-browser-last-run.json": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903",
+    "backend/docs/mcp-rea-workflow-browser-tests.log": "c33fee1a921b10f03508b986966a86d4f99ef93e738c3626d204dae3d387220c",
+    "backend/docs/mcp-rea-workflow-build.log": "c4d22971dabb6499bf5aebe4887eb83ebbb87198cf10f838b9aa27a7413b371a",
+    "backend/docs/mcp-rea-workflow-cancelled.json": "4ab902b907e30ce895bc6f2d7aa6e13fb5f5180b94ab44cca3cd476917b090b3",
+    "backend/docs/mcp-rea-workflow-changed.json": "427eae58a3e47f1872bd85b9d2ba5e7b8e652c301ca70cccca6632077b5c990e",
+    "backend/docs/mcp-rea-workflow-check-fast.log": "13b79cffd1e0c0d809505eb1d26463a688f3a4ff88a78fb63632a9ddc9cf0867",
+    "backend/docs/mcp-rea-workflow-continuity-tests.log": "c389a061d35805228f374c629a128d22b0079a2fda264d19eaae6bc650d309bd",
+    "backend/docs/mcp-rea-workflow-disconnected.json": "a8ccd6309bd6b6bdd9d4b8c8d7c7259956946479699f23778d62e4c4991ec83c",
+    "backend/docs/mcp-rea-workflow-final-go-tests.jsonl": "568ea9833ad56852ed32b3324d3ebd4007434fb2785ee1815425f4a02e178b48",
+    "backend/docs/mcp-rea-workflow-frontend-format.log": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+    "backend/docs/mcp-rea-workflow-frontend-lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/docs/mcp-rea-workflow-frontend-tests.log": "c30e49d28c129a281327d03ff60712828bb20fc4e7ed621dca3273bc6b6f1ff0",
+    "backend/docs/mcp-rea-workflow-frontend-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/docs/mcp-rea-workflow-go-tests.jsonl": "2edcd4b4262e099c588a76607b1e0d8bed8bb55bf1bddb6bbf506510deaead41",
+    "backend/docs/mcp-rea-workflow-go-vet.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/docs/mcp-rea-workflow-host-isolated-tests.log": "d68c7ce6b94b69156b8c185290912bf4c3e66e39b07230927a476cce048c613b",
+    "backend/docs/mcp-rea-workflow-host-setup-isolated.log": "653383ecb31b6fb932fd08f25b176ce7e03b6be4ad9e8b0f9b7a7d837cb078ad",
+    "backend/docs/mcp-rea-workflow-host-tests.log": "413e9c0c6debe538cf0de9c93ec689e19fe715625f0d54f950bd2aea2b79a345",
+    "backend/docs/mcp-rea-workflow-mutation-runner.py": "3a4f4fb0531b3dfc36a94e6c5198888ea432e83628dd87a986d819b2de66972b",
+    "backend/docs/mcp-rea-workflow-mutation-tests.jsonl": "6444188f8015a390eb630114b867364c0ead9ce151e9768ed5887e8ba0616d1c",
+    "backend/docs/mcp-rea-workflow-mutations.json": "123845dd5f419a8b0a6a3da3dc4a62e3d2e8a8ed074901488cd7f01a4eda4d2c",
+    "backend/docs/mcp-rea-workflow-native-tests.log": "d1c531f253aa75a872949b9489f7f973badd7f0f44fc2c047ead7016c1f81186",
+    "backend/docs/mcp-rea-workflow-normal.json": "aa545f998fd53ec912f09cf971c577e8c73dbfe7e2f388b881fc59ce0eebaf06",
+    "backend/docs/mcp-rea-workflow-partial.json": "4dcab606774b98c5a023cb0161de3bb72e2aad2f38918a003610a4ae0589589e",
+    "backend/docs/mcp-rea-workflow-rea-tests.log": "af20f01a99c141d428956e1e3cf32ec6568d695954226fb917653907d9d13131",
+    "backend/docs/mcp-rea-workflow-reproduction.json": "8fa2088b794bc57b6e1d9d913fc346543ab5c0c80362d5b6844d5c069e4b989e",
+    "backend/docs/mcp-rea-workflow-result-tests.jsonl": "de6d8e5b7d15ef3e9c2437edb1bd262b105570b4c55d58d111d3a3ba7e6f52bc",
+    "backend/docs/mcp-rea-workflow-script-tests.jsonl": "7d1e6dd988420fc3de535f5d2ff640fdbce7b25c2e22b712ca3d4b3ba62455de",
+    "backend/docs/mcp-rea-workflow-status.json": "aa60f03a9120d9ff020f3572d71e53c64e3e043647e956808cdf50e332707620",
+    "backend/docs/mcp-rea-workflow-tool_error.json": "570711c8d390ac229d30e4e76842ac92e49c7e689ac71faaca872d3a7fe8bf45"
+  }
+}

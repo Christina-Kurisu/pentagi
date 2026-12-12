@@ -1,0 +1,6 @@
+--- FAIL: TestOperations_Get_CancellationBeforeAndAfterFence (0.21s)
+    --- FAIL: TestOperations_Get_CancellationBeforeAndAfterFence/true (0.09s)
+        operations_ext_test.go:181: fenced work claimed absent effects map[attempt_ref:bf2c8cde135fbd9ccb7a0ece42197f6d cancel_requested:true capability:map[alias:runtime_status_observe capability_id:urca.runtime.status contract_version:0.1.0 schema_sha256:e770a149f05441a89b2229a019dc85f94513c4fe25081a35c7ca27139b53bdeb] client_operation_key:cancel-key context:map[binding_revision:2 context_revision:3 execution_context_ref:execution-a project_ref:project-a provider_binding_ref:binding-a research_session_ref:session-a target_ref:target-a] coordination_domain_ref:coordination-unknown declared_effects:map[access_provider_transport:true mutate_provider_state_possible:true observe_target:true read_retained_evidence:false write_research_records:true] error:<nil> evidence_ref:<nil> known_effects:none operation_ref:eaf9ab93900dbb095e7cacaa5e0be99b origin:map[issuer:urn:urca:authority:installation-a subject:principal-a] outcomes:map[completeness:unknown delivery:not_confirmed execution:unknown retention:pending semantic:unavailable] phase:fenced project_ref:project-a quarantined:false resource_ref:resource-a result:<nil>]
+FAIL
+FAIL	urca/internal/application	0.211s
+FAIL

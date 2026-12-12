@@ -1,0 +1,705 @@
+EEEEEEEEEEEEEE....FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+======================================================================
+ERROR: test_codec_commitment_literal_normalization_bytes_and_digest (codec_test.CodecTest.test_codec_commitment_literal_normalization_bytes_and_digest) [status-omitted-defaults]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec_test.py", line 33, in test_codec_commitment_literal_normalization_bytes_and_digest
+    result = commitment(json.dumps(case['request'], ensure_ascii=False).encode(), origin)
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec.py", line 54, in commitment
+    require(valid('submission', 'NormalizedIntent', document), 'normalized_intent_invalid')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec.py", line 13, in require
+    raise Refused(code)
+codec.Refused: normalized_intent_invalid
+
+======================================================================
+ERROR: test_codec_commitment_literal_normalization_bytes_and_digest (codec_test.CodecTest.test_codec_commitment_literal_normalization_bytes_and_digest) [modules-omitted-defaults]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec_test.py", line 33, in test_codec_commitment_literal_normalization_bytes_and_digest
+    result = commitment(json.dumps(case['request'], ensure_ascii=False).encode(), origin)
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec.py", line 54, in commitment
+    require(valid('submission', 'NormalizedIntent', document), 'normalized_intent_invalid')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec.py", line 13, in require
+    raise Refused(code)
+codec.Refused: normalized_intent_invalid
+
+======================================================================
+ERROR: test_codec_commitment_literal_normalization_bytes_and_digest (codec_test.CodecTest.test_codec_commitment_literal_normalization_bytes_and_digest) [status-explicit-defaults-wait]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec_test.py", line 33, in test_codec_commitment_literal_normalization_bytes_and_digest
+    result = commitment(json.dumps(case['request'], ensure_ascii=False).encode(), origin)
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec.py", line 54, in commitment
+    require(valid('submission', 'NormalizedIntent', document), 'normalized_intent_invalid')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec.py", line 13, in require
+    raise Refused(code)
+codec.Refused: normalized_intent_invalid
+
+======================================================================
+ERROR: test_codec_commitment_literal_normalization_bytes_and_digest (codec_test.CodecTest.test_codec_commitment_literal_normalization_bytes_and_digest) [modules-explicit-default]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec_test.py", line 33, in test_codec_commitment_literal_normalization_bytes_and_digest
+    result = commitment(json.dumps(case['request'], ensure_ascii=False).encode(), origin)
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec.py", line 54, in commitment
+    require(valid('submission', 'NormalizedIntent', document), 'normalized_intent_invalid')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec.py", line 13, in require
+    raise Refused(code)
+codec.Refused: normalized_intent_invalid
+
+======================================================================
+ERROR: test_codec_commitment_literal_normalization_bytes_and_digest (codec_test.CodecTest.test_codec_commitment_literal_normalization_bytes_and_digest) [modules-1]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec_test.py", line 33, in test_codec_commitment_literal_normalization_bytes_and_digest
+    result = commitment(json.dumps(case['request'], ensure_ascii=False).encode(), origin)
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec.py", line 54, in commitment
+    require(valid('submission', 'NormalizedIntent', document), 'normalized_intent_invalid')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec.py", line 13, in require
+    raise Refused(code)
+codec.Refused: normalized_intent_invalid
+
+======================================================================
+ERROR: test_codec_commitment_literal_normalization_bytes_and_digest (codec_test.CodecTest.test_codec_commitment_literal_normalization_bytes_and_digest) [modules-256]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec_test.py", line 33, in test_codec_commitment_literal_normalization_bytes_and_digest
+    result = commitment(json.dumps(case['request'], ensure_ascii=False).encode(), origin)
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec.py", line 54, in commitment
+    require(valid('submission', 'NormalizedIntent', document), 'normalized_intent_invalid')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec.py", line 13, in require
+    raise Refused(code)
+codec.Refused: normalized_intent_invalid
+
+======================================================================
+ERROR: test_codec_commitment_literal_normalization_bytes_and_digest (codec_test.CodecTest.test_codec_commitment_literal_normalization_bytes_and_digest) [minimum-bounds]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec_test.py", line 33, in test_codec_commitment_literal_normalization_bytes_and_digest
+    result = commitment(json.dumps(case['request'], ensure_ascii=False).encode(), origin)
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec.py", line 54, in commitment
+    require(valid('submission', 'NormalizedIntent', document), 'normalized_intent_invalid')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec.py", line 13, in require
+    raise Refused(code)
+codec.Refused: normalized_intent_invalid
+
+======================================================================
+ERROR: test_codec_commitment_literal_normalization_bytes_and_digest (codec_test.CodecTest.test_codec_commitment_literal_normalization_bytes_and_digest) [u64-revision]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec_test.py", line 33, in test_codec_commitment_literal_normalization_bytes_and_digest
+    result = commitment(json.dumps(case['request'], ensure_ascii=False).encode(), origin)
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec.py", line 54, in commitment
+    require(valid('submission', 'NormalizedIntent', document), 'normalized_intent_invalid')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec.py", line 13, in require
+    raise Refused(code)
+codec.Refused: normalized_intent_invalid
+
+======================================================================
+ERROR: test_codec_commitment_literal_normalization_bytes_and_digest (codec_test.CodecTest.test_codec_commitment_literal_normalization_bytes_and_digest) [changed-binding]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec_test.py", line 33, in test_codec_commitment_literal_normalization_bytes_and_digest
+    result = commitment(json.dumps(case['request'], ensure_ascii=False).encode(), origin)
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec.py", line 54, in commitment
+    require(valid('submission', 'NormalizedIntent', document), 'normalized_intent_invalid')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec.py", line 13, in require
+    raise Refused(code)
+codec.Refused: normalized_intent_invalid
+
+======================================================================
+ERROR: test_codec_commitment_literal_normalization_bytes_and_digest (codec_test.CodecTest.test_codec_commitment_literal_normalization_bytes_and_digest) [changed-schema-identity]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec_test.py", line 33, in test_codec_commitment_literal_normalization_bytes_and_digest
+    result = commitment(json.dumps(case['request'], ensure_ascii=False).encode(), origin)
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec.py", line 54, in commitment
+    require(valid('submission', 'NormalizedIntent', document), 'normalized_intent_invalid')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec.py", line 13, in require
+    raise Refused(code)
+codec.Refused: normalized_intent_invalid
+
+======================================================================
+ERROR: test_codec_commitment_literal_normalization_bytes_and_digest (codec_test.CodecTest.test_codec_commitment_literal_normalization_bytes_and_digest) [changed-subject]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec_test.py", line 33, in test_codec_commitment_literal_normalization_bytes_and_digest
+    result = commitment(json.dumps(case['request'], ensure_ascii=False).encode(), origin)
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec.py", line 54, in commitment
+    require(valid('submission', 'NormalizedIntent', document), 'normalized_intent_invalid')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec.py", line 13, in require
+    raise Refused(code)
+codec.Refused: normalized_intent_invalid
+
+======================================================================
+ERROR: test_codec_commitment_literal_normalization_bytes_and_digest (codec_test.CodecTest.test_codec_commitment_literal_normalization_bytes_and_digest) [key-excluded]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec_test.py", line 33, in test_codec_commitment_literal_normalization_bytes_and_digest
+    result = commitment(json.dumps(case['request'], ensure_ascii=False).encode(), origin)
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec.py", line 54, in commitment
+    require(valid('submission', 'NormalizedIntent', document), 'normalized_intent_invalid')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec.py", line 13, in require
+    raise Refused(code)
+codec.Refused: normalized_intent_invalid
+
+======================================================================
+ERROR: test_codec_commitment_literal_normalization_bytes_and_digest (codec_test.CodecTest.test_codec_commitment_literal_normalization_bytes_and_digest) [wait-zero]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec_test.py", line 33, in test_codec_commitment_literal_normalization_bytes_and_digest
+    result = commitment(json.dumps(case['request'], ensure_ascii=False).encode(), origin)
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec.py", line 54, in commitment
+    require(valid('submission', 'NormalizedIntent', document), 'normalized_intent_invalid')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec.py", line 13, in require
+    raise Refused(code)
+codec.Refused: normalized_intent_invalid
+
+======================================================================
+ERROR: test_codec_commitment_literal_normalization_bytes_and_digest (codec_test.CodecTest.test_codec_commitment_literal_normalization_bytes_and_digest) [all-member-orders-reversed]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec_test.py", line 33, in test_codec_commitment_literal_normalization_bytes_and_digest
+    result = commitment(json.dumps(case['request'], ensure_ascii=False).encode(), origin)
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec.py", line 54, in commitment
+    require(valid('submission', 'NormalizedIntent', document), 'normalized_intent_invalid')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/codec.py", line 13, in require
+    raise Refused(code)
+codec.Refused: normalized_intent_invalid
+
+======================================================================
+FAIL: test_reference_evaluate_compares_bytes_when_hashes_collide (reference_test.ReferenceTest.test_reference_evaluate_compares_bytes_when_hashes_collide)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 24, in test_reference_evaluate_compares_bytes_when_hashes_collide
+    self.assertEqual(evaluate(value), {'decision':'intent_conflict', 'intent_slots_delta':0, 'provider_calls':0, 'lookups':['issuer_subject_project_key']})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots[70 chars]ey']} != {'decision': 'intent_conflict', 'intent_slots_delta': 0[60 chars]ey']}
+- {'decision': 'normalized_intent_invalid',
++ {'decision': 'intent_conflict',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R001-new-status]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots_[69 chars]ey']} != {'decision': 'new_intent_candidate', 'intent_slots_delta[149 chars]731'}
+- {'decision': 'normalized_intent_invalid',
+?                ------- ^        ^ ^^^
+
++ {'decision': 'new_intent_candidate',
+?                 ^        ^^ ^  +++
+
++  'intent_sha256': '3f72225c81c52331eb8dd08d27a5ede8b3cfbeef90ac9c8177e24614eaedb731',
+-  'intent_slots_delta': 0,
+?                        ^
+
++  'intent_slots_delta': 1,
+?                        ^
+
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R002-identical-existing]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots[70 chars]ey']} != {'decision': 'existing_operation', 'intent_slots_delta'[95 chars]n-a'}
+- {'decision': 'normalized_intent_invalid',
++ {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
++  'operation_ref': 'operation-a',
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R003-existing-at-capacity]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots[70 chars]ey']} != {'decision': 'existing_operation', 'intent_slots_delta'[95 chars]n-a'}
+- {'decision': 'normalized_intent_invalid',
++ {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
++  'operation_ref': 'operation-a',
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R004-new-at-capacity]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots[70 chars]ey']} != {'decision': 'intent_capacity_exhausted', 'intent_slots[70 chars]ey']}
+- {'decision': 'normalized_intent_invalid',
++ {'decision': 'intent_capacity_exhausted',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R005-old-live-unavailable-read-current]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots[70 chars]ey']} != {'decision': 'existing_operation', 'intent_slots_delta'[95 chars]n-a'}
+- {'decision': 'normalized_intent_invalid',
++ {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
++  'operation_ref': 'operation-a',
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R006-new-live-admission-denied]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots_[69 chars]ey']} != {'decision': 'new_admission_denied', 'intent_slots_delta[64 chars]ey']}
+- {'decision': 'normalized_intent_invalid',
++ {'decision': 'new_admission_denied',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R009-wait-change]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots[70 chars]ey']} != {'decision': 'existing_operation', 'intent_slots_delta'[95 chars]n-a'}
+- {'decision': 'normalized_intent_invalid',
++ {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
++  'operation_ref': 'operation-a',
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R010-transport-and-credential-rotation]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots[70 chars]ey']} != {'decision': 'existing_operation', 'intent_slots_delta'[95 chars]n-a'}
+- {'decision': 'normalized_intent_invalid',
++ {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
++  'operation_ref': 'operation-a',
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R011-explicit-defaults-match]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots[70 chars]ey']} != {'decision': 'existing_operation', 'intent_slots_delta'[95 chars]n-a'}
+- {'decision': 'normalized_intent_invalid',
++ {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
++  'operation_ref': 'operation-a',
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R012-conflict-request.context.context_revision]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots[70 chars]ey']} != {'decision': 'intent_conflict', 'intent_slots_delta': 0[60 chars]ey']}
+- {'decision': 'normalized_intent_invalid',
++ {'decision': 'intent_conflict',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R013-conflict-request.context.binding_revision]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots[70 chars]ey']} != {'decision': 'intent_conflict', 'intent_slots_delta': 0[60 chars]ey']}
+- {'decision': 'normalized_intent_invalid',
++ {'decision': 'intent_conflict',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R014-conflict-request.context.provider_binding_ref]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots[70 chars]ey']} != {'decision': 'intent_conflict', 'intent_slots_delta': 0[60 chars]ey']}
+- {'decision': 'normalized_intent_invalid',
++ {'decision': 'intent_conflict',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R015-conflict-request.context.target_ref]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots[70 chars]ey']} != {'decision': 'intent_conflict', 'intent_slots_delta': 0[60 chars]ey']}
+- {'decision': 'normalized_intent_invalid',
++ {'decision': 'intent_conflict',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R016-conflict-request.context.execution_context_ref]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots[70 chars]ey']} != {'decision': 'intent_conflict', 'intent_slots_delta': 0[60 chars]ey']}
+- {'decision': 'normalized_intent_invalid',
++ {'decision': 'intent_conflict',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R017-conflict-request.context.research_session_ref]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots[70 chars]ey']} != {'decision': 'intent_conflict', 'intent_slots_delta': 0[60 chars]ey']}
+- {'decision': 'normalized_intent_invalid',
++ {'decision': 'intent_conflict',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R018-conflict-request.bounds]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots[70 chars]ey']} != {'decision': 'intent_conflict', 'intent_slots_delta': 0[60 chars]ey']}
+- {'decision': 'normalized_intent_invalid',
++ {'decision': 'intent_conflict',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R019-conflict-request.bounds]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots[70 chars]ey']} != {'decision': 'intent_conflict', 'intent_slots_delta': 0[60 chars]ey']}
+- {'decision': 'normalized_intent_invalid',
++ {'decision': 'intent_conflict',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R020-conflict-request.capability.schema_sha256]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots[70 chars]ey']} != {'decision': 'intent_conflict', 'intent_slots_delta': 0[60 chars]ey']}
+- {'decision': 'normalized_intent_invalid',
++ {'decision': 'intent_conflict',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R022-conflict-request]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots[70 chars]ey']} != {'decision': 'intent_conflict', 'intent_slots_delta': 0[60 chars]ey']}
+- {'decision': 'normalized_intent_invalid',
++ {'decision': 'intent_conflict',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R030-retired-capability-still-readable]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots[70 chars]ey']} != {'decision': 'existing_operation', 'intent_slots_delta'[95 chars]n-a'}
+- {'decision': 'normalized_intent_invalid',
++ {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
++  'operation_ref': 'operation-a',
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R031-retired-capability-no-new]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots[70 chars]ey']} != {'decision': 'capability_not_approved', 'intent_slots_d[68 chars]ey']}
+- {'decision': 'normalized_intent_invalid',
++ {'decision': 'capability_not_approved',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R042-separate-origin-issuer]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots_[69 chars]ey']} != {'decision': 'new_admission_denied', 'intent_slots_delta[64 chars]ey']}
+- {'decision': 'normalized_intent_invalid',
++ {'decision': 'new_admission_denied',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R043-separate-origin-subject]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots_[69 chars]ey']} != {'decision': 'new_admission_denied', 'intent_slots_delta[64 chars]ey']}
+- {'decision': 'normalized_intent_invalid',
++ {'decision': 'new_admission_denied',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R044-separate-project]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots_[69 chars]ey']} != {'decision': 'new_admission_denied', 'intent_slots_delta[64 chars]ey']}
+- {'decision': 'normalized_intent_invalid',
++ {'decision': 'new_admission_denied',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R045-separate-client-key]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots_[69 chars]ey']} != {'decision': 'new_intent_candidate', 'intent_slots_delta[149 chars]731'}
+- {'decision': 'normalized_intent_invalid',
+?                ------- ^        ^ ^^^
+
++ {'decision': 'new_intent_candidate',
+?                 ^        ^^ ^  +++
+
++  'intent_sha256': '3f72225c81c52331eb8dd08d27a5ede8b3cfbeef90ac9c8177e24614eaedb731',
+-  'intent_slots_delta': 0,
+?                        ^
+
++  'intent_slots_delta': 1,
+?                        ^
+
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R050-exact-body-bound]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots[70 chars]ey']} != {'decision': 'existing_operation', 'intent_slots_delta'[95 chars]n-a'}
+- {'decision': 'normalized_intent_invalid',
++ {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
++  'operation_ref': 'operation-a',
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R052-all-64-reservations-full]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots[70 chars]ey']} != {'decision': 'intent_capacity_exhausted', 'intent_slots[70 chars]ey']}
+- {'decision': 'normalized_intent_invalid',
++ {'decision': 'intent_capacity_exhausted',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R053-known-key-at-all-64-reservations]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots[70 chars]ey']} != {'decision': 'existing_operation', 'intent_slots_delta'[95 chars]n-a'}
+- {'decision': 'normalized_intent_invalid',
++ {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
++  'operation_ref': 'operation-a',
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R054-escaped-key-same-value]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots[70 chars]ey']} != {'decision': 'existing_operation', 'intent_slots_delta'[95 chars]n-a'}
+- {'decision': 'normalized_intent_invalid',
++ {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
++  'operation_ref': 'operation-a',
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R056-new-modules]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots_[69 chars]ey']} != {'decision': 'new_intent_candidate', 'intent_slots_delta[149 chars]98b'}
+- {'decision': 'normalized_intent_invalid',
+?                ------- ^        ^ ^^^
+
++ {'decision': 'new_intent_candidate',
+?                 ^        ^^ ^  +++
+
++  'intent_sha256': 'eee67e7863ac5a0a41e6ba8260624f1e0956a388b86f2c2670329ee01bec798b',
+-  'intent_slots_delta': 0,
+?                        ^
+
++  'intent_slots_delta': 1,
+?                        ^
+
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R057-known-modules-default]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots[70 chars]ey']} != {'decision': 'existing_operation', 'intent_slots_delta'[95 chars]n-a'}
+- {'decision': 'normalized_intent_invalid',
++ {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
++  'operation_ref': 'operation-a',
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R058-known-modules-explicit-default]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots[70 chars]ey']} != {'decision': 'existing_operation', 'intent_slots_delta'[95 chars]n-a'}
+- {'decision': 'normalized_intent_invalid',
++ {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
++  'operation_ref': 'operation-a',
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R059-known-modules-max-items-conflict]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-wtfawauc/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'normalized_intent_invalid', 'intent_slots[70 chars]ey']} != {'decision': 'intent_conflict', 'intent_slots_delta': 0[60 chars]ey']}
+- {'decision': 'normalized_intent_invalid',
++ {'decision': 'intent_conflict',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.186s
+
+FAILED (failures=34, errors=14)

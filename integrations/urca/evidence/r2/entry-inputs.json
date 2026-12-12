@@ -1,0 +1,8 @@
+{
+  "files": {
+    "URCA_R1_COMPLETION_VALIDATION.json": "12d8097d271178c0a6633279072cc3f6f9dbbe837f9e31b13d14da3c57bb5f14",
+    "URCA_CURRENT.md": "8e77447bba245fd5daf6b53855bd41b00d382e38da02f56af1653d8f0584aacc",
+    "URCA_REMOTE_PROVIDER_IMPLEMENTATION_PLAN.md": "e8ff45632815d146cb2b01ec66e84bde66ff6e608f9368beb74a692d4b1ca325"
+  },
+  "scope": "R2 additive static-file domain profile; predecessor documents preserved"
+}

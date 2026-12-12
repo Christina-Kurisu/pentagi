@@ -1,0 +1,117 @@
+{
+  "scope": "disposable source copy, bounded isolated process groups",
+  "faults": [
+    {
+      "fault": "live_authority",
+      "source": "pkg/urca/runtime.go",
+      "test": "TestRuntime_Submit_RechecksDiscovery",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "fault": "offline_history",
+      "source": "pkg/controller/urca_assistant.go",
+      "test": "TestURCAAssistant_",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "fault": "revision",
+      "source": "pkg/urca/runtime.go",
+      "test": "TestRuntime_Submit_Denies",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "fault": "intent",
+      "source": "pkg/urca/runtime.go",
+      "test": "TestRuntime_Submit_Continues",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "fault": "binding",
+      "source": "pkg/urca/runtime.go",
+      "test": "TestRuntime_Submit_Denies",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "fault": "lookup_replays",
+      "source": "pkg/urca/runtime.go",
+      "test": "TestRuntime_Submit_KeepsUncertain",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "fault": "known_completion",
+      "source": "pkg/urca/runtime.go",
+      "test": "TestRuntime_Submit_RetainsCompletion",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "fault": "cancel",
+      "source": "pkg/urca/runtime.go",
+      "test": "TestRuntime_Cancel_",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "fault": "truncated",
+      "source": "pkg/urca/runtime.go",
+      "test": "TestRuntime_Submit_Rejects",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "fault": "arguments",
+      "source": "pkg/urca/runtime.go",
+      "test": "TestRuntime_Submit_Rejects",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "fault": "recovery",
+      "source": "pkg/urca/store.go",
+      "test": "TestStore_OpenStore_Recovers",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "fault": "catalog",
+      "source": "pkg/urca/client.go",
+      "test": "TestClient_Observe_",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "fault": "unicode",
+      "source": "pkg/urca/json.go",
+      "test": "TestJSON_",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "fault": "model_identity",
+      "source": "pkg/providers/localmodel/conversation.go",
+      "test": "TestConversation_GeneratePrivate_",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "fault": "disclosure",
+      "source": "pkg/providers/custom/private.go",
+      "test": "TestConversation_GeneratePrivate_",
+      "assertion_failure": true,
+      "exit_code": 1
+    },
+    {
+      "fault": "body",
+      "source": "pkg/server/services/urca.go",
+      "test": "TestURCA_Submit_",
+      "assertion_failure": true,
+      "exit_code": 1
+    }
+  ]
+}

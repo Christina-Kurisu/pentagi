@@ -1,0 +1,46 @@
+PentAGI
+ce
+Dashboard
+Flows
+Templates
+Resources
+Knowledges
+Recent Flows
+95002
+U5 isolated Docker compatibility
+95001
+U5 isolated real research assistant
+Settings
+admin
+admin@pentagi.com
+Toggle Sidebar
+U5 isolated real research assistant
+2/2
+Automation
+Assistant
+Dashboard
+Assistant mode 
+Existing assistant
+URCA research
+Research assistant
+
+Model: local-model. Research observations stay in this conversation. Native identity and module coverage may be unverified.
+
+Conversation 
+Select a conversation
+55c52343 · local-model
+New research conversation
+Refresh research history
+Message
+Send research message
+
+Cancelling ends this assistant turn. It does not stop the native process. Recovery reads retained operation state without repeating an observation.
+
+Terminal
+MCP
+Tasks
+Agents
+Searches
+Vector Store
+Files
+Screenshots

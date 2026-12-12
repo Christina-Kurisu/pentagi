@@ -1,0 +1,11 @@
+--- FAIL: TestJson_Strict_FrozenWireProfile (0.00s)
+    --- FAIL: TestJson_Strict_FrozenWireProfile/duplicate-key (0.00s)
+        json_test.go:35: wire decision for wire: <nil>
+    --- FAIL: TestJson_Strict_FrozenWireProfile/escaped-duplicate (0.00s)
+        json_test.go:35: wire decision for wire: <nil>
+    --- FAIL: TestJson_Strict_FrozenWireProfile/nested-duplicate (0.00s)
+        json_test.go:35: wire decision for wire: <nil>
+    json_test.go:42: expected duplicate_key, got <nil>
+FAIL
+FAIL	urca/internal/domain	0.002s
+FAIL

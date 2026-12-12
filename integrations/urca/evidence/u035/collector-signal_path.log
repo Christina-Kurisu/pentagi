@@ -1,0 +1,5 @@
+--- FAIL: TestMain_ServeHTTP_RecordsBoundedSignals (0.00s)
+    main_test.go:41: record: map[body_base64:c2VsZWN0ZWQtbmF0aXZlLW1hcmtlcg== content_type:application/x-protobuf path:/v1/unknown] selected-native-marker
+FAIL
+FAIL	pentagi-urca-sink-collector	0.007s
+FAIL

@@ -1,0 +1,17 @@
+{
+  "scope": "Only two user-message literals changed; all assertions and other browser-harness bytes are unchanged",
+  "source": "frontend/e2e/tools/urca-u7-live.mjs",
+  "fixture_harness_sha256": "e269536354d52a46bc5a8dcef77f365e2a1698d150c35eadbbd4806bc840a747",
+  "real_harness_sha256": "8e99554b2e9ea8647f1098eaffbc6abcc8539bfd73a401419e46a34dc827ec83",
+  "changes": [
+    {
+      "before": "Observe the current debugger status and loaded modules, then explain the process ID, state, module names and evidence. Clearly state native identity and inventory coverage limitations.",
+      "after": "Observe the current debugger status and loaded modules. Answer in at most 180 words: process ID, state, module names, and native identity and inventory coverage limitations. Cite each operation and evidence reference once. Do not reproduce raw records or addresses."
+    },
+    {
+      "before": "Using only the preceding retained results, explain why the process identity and module inventory are not fully verified. Do not perform any new observations. Cite the earlier evidence.",
+      "after": "Using only the preceding retained results, explain in at most 120 words why the process identity and module inventory are not fully verified. Do not perform any new observations. Cite the earlier evidence."
+    }
+  ],
+  "assertions_unchanged": true
+}

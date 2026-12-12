@@ -1,0 +1,92 @@
+
+ RUN  v4.1.9 /tmp/pentagi-u5-ui-faults-mj7jjp22/frontend
+
+ ❯ src/features/flows/urca/flow-urca-assistant.test.tsx (4 tests | 1 failed) 5190ms
+     × keeps the existing assistant available and selects research explicitly 5046ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/flows/urca/flow-urca-assistant.test.tsx > FlowURCAAssistant > keeps the existing assistant available and selects research explicitly
+TestingLibraryElementError: Unable to find role="region" and name "URCA research conversation"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex h-full flex-col gap-3"[39m
+    [36m>[39m
+      [36m<label>[39m
+        [0mAssistant mode[0m
+        [0m [0m
+        [36m<select[39m
+          [33maria-label[39m=[32m"Assistant mode"[39m
+          [33mclass[39m=[32m"bg-background rounded border p-2"[39m
+        [36m>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"existing"[39m
+          [36m>[39m
+            [0mExisting assistant[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"urca"[39m
+          [36m>[39m
+            [0mURCA research[0m
+          [36m</option>[39m
+        [36m</select>[39m
+      [36m</label>[39m
+      [36m<p>[39m
+        [0mExisting Docker assistant[0m
+      [36m</p>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex h-full flex-col gap-3"[39m
+    [36m>[39m
+      [36m<label>[39m
+        [0mAssistant mode[0m
+        [0m [0m
+        [36m<select[39m
+          [33maria-label[39m=[32m"Assistant mode"[39m
+          [33mclass[39m=[32m"bg-background rounded border p-2"[39m
+        [36m>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"existing"[39m
+          [36m>[39m
+            [0mExisting assistant[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"urca"[39m
+          [36m>[39m
+            [0mURCA research[0m
+          [36m</option>[39m
+        [36m</select>[39m
+      [36m</label>[39m
+      [36m<p>[39m
+        [0mExisting Docker assistant[0m
+      [36m</p>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../../home/awkwardly/Projects/modified_source/pentagi/frontend/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../../home/awkwardly/Projects/modified_source/pentagi/frontend/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/features/flows/urca/flow-urca-assistant.test.tsx:51:29
+     49|         expect(screen.getByText('Existing Docker assistant')).toBeInTh…
+     50|         fireEvent.change(screen.getByLabelText('Assistant mode'), { ta…
+     51|         expect(await screen.findByRole('region', { name: 'URCA researc…
+       |                             ^
+     52|         expect(screen.queryByText('Existing Docker assistant')).not.to…
+     53|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  00:17:18
+   Duration  5.97s (transform 58ms, setup 89ms, import 130ms, tests 5.19s, environment 413ms)
+

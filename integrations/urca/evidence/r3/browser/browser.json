@@ -1,0 +1,22 @@
+{
+  "actual_browser_model_gateway_domain_vm_ida_answer": true,
+  "artifact_sha256": "623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1",
+  "browser_errors": [],
+  "caller_endpoint_refused": 400,
+  "cleanup": "confirmed",
+  "conversation": "81dd8ee99828137802dc931c65d05d78",
+  "cross_flow_refused": 403,
+  "evidence_ref": "fe-fbfbab46b5ca1c75b48f949a30a6c895f89d918bd6124c8c18064a71b4687f34",
+  "model": "Qwen_Qwen3.5-4B-Q8_0.gguf",
+  "no_private_reasoning_returned": true,
+  "operation_ref": "fo-0f53e6e60a54376fd34102f8406901b3",
+  "ordinary_docker_selector_preserved": true,
+  "passed": true,
+  "profile_id": "urca-file-analysis-v1",
+  "refresh_preserves_evidence": true,
+  "refreshed_during_active_turn": true,
+  "retained_follow_up_without_analysis": true,
+  "source_evidence_id": "ev_7a345b0a211cc61dce897531439e683e05f2f8e62c44c4e426ed1bd7745f3534",
+  "stale_revision_refused": 409,
+  "verified_fact": "32-bit argument XOR 0x51a1"
+}

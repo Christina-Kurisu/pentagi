@@ -1,0 +1,20 @@
+{
+  "profile": "debugger-lab",
+  "fresh_apply_exit": 0,
+  "compiled_source_verified": true,
+  "source_drift_refused": true,
+  "repeat_refused": true,
+  "source_tree": {
+    "roots": [
+      "bridge",
+      "native",
+      "scripts",
+      "src",
+      "tests/fixtures/x64dbg"
+    ],
+    "files": 6518,
+    "bytes": 61432712,
+    "sha256": "7ac6f886301f91a77bcd7861afb65f85e7b44ece7456894b67f1990739839557"
+  },
+  "previous_profiles_preserved": true
+}

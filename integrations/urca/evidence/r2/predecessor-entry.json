@@ -1,0 +1,11 @@
+{
+  "status": "complete_for_selected_local_vm_provider_baseline",
+  "milestones": 5,
+  "actual_vm_file_analysis": true,
+  "verified_fact": "32-bit argument XOR 0x51a1",
+  "owned_cleanup_confirmed_by_provider": true,
+  "source_faults_detected": 15,
+  "encrypted_remote_transport_qualified": false,
+  "domain_static_analysis_implemented": false,
+  "scope": "saved evidence only; no network, VM control or new analysis"
+}

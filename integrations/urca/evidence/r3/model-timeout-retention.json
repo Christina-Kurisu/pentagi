@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "scope": "actual earlier host turn deadline; canonical analysis completed and remained retained, not automatically replayed",
+  "cases": [
+    {
+      "turn_state": "failed",
+      "host_error": "Model request failed; known operations were retained and were not replayed.",
+      "started_at": "2026-12-11T08:04:31.077716872Z",
+      "finished_at": "2026-12-11T08:07:31.07841656Z",
+      "operation_ref": "fo-58498342c2ca71387460bcaf62fc07b2",
+      "evidence_ref": "fe-680d15f8e7d0e26b99d659479ea91561de980661f3fc465dae23f9112ff3c0a4",
+      "execution": "completed",
+      "retention": "saved",
+      "cleanup": "confirmed",
+      "step_key_retained": true,
+      "step_state": "known",
+      "private_messages_exported": false
+    }
+  ]
+}

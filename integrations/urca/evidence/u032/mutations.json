@@ -1,0 +1,62 @@
+[
+  {
+    "case": "baseline",
+    "exit_code": 0,
+    "baseline_passed": true,
+    "production_mutation": null
+  },
+  {
+    "case": "paused_state",
+    "exit_code": 1,
+    "expected_failure_observed": true,
+    "production_mutation": {
+      "from": "state = \"paused\"",
+      "to": "state = \"running\""
+    }
+  },
+  {
+    "case": "decimal_address",
+    "exit_code": 1,
+    "expected_failure_observed": true,
+    "production_mutation": {
+      "from": "pc = fmt.Sprintf(\"0x%x\", v)",
+      "to": "pc = fmt.Sprintf(\"0x%x\", v+1)"
+    }
+  },
+  {
+    "case": "coverage",
+    "exit_code": 1,
+    "expected_failure_observed": true,
+    "production_mutation": {
+      "from": "\"inventory_coverage\": \"unknown\"",
+      "to": "\"inventory_coverage\": \"complete\""
+    }
+  },
+  {
+    "case": "numeric_result",
+    "exit_code": 1,
+    "expected_failure_observed": true,
+    "production_mutation": {
+      "from": "r := result(json.RawMessage(req.Params.Arguments))",
+      "to": "r := result(map[string]any{\"integers\": []any{0, 0, 0, 0, \"rounded\"}})"
+    }
+  },
+  {
+    "case": "evidence_bytes",
+    "exit_code": 1,
+    "expected_failure_observed": true,
+    "production_mutation": {
+      "from": "base64.StdEncoding.EncodeToString(f.evidence[offset:end])",
+      "to": "base64.StdEncoding.EncodeToString(bytes.Repeat([]byte{0}, end-offset))"
+    }
+  },
+  {
+    "case": "paging_observation",
+    "exit_code": 1,
+    "expected_failure_observed": true,
+    "production_mutation": {
+      "from": "f.count(name, false)",
+      "to": "f.count(name, name == \"evidence.read\")"
+    }
+  }
+]

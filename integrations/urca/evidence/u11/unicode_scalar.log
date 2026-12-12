@@ -1,0 +1,41 @@
+..FFFF
+======================================================================
+FAIL: test_load_vocabulary_vectors (wire_test.WireTest.test_load_vocabulary_vectors) [lone-high]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u11-mutant-ufreqyax/wire_test.py", line 28, in test_load_vocabulary_vectors
+    with self.assertRaisesRegex(wire.WireError, "^" + c["code"] + "$"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: WireError not raised
+
+======================================================================
+FAIL: test_load_vocabulary_vectors (wire_test.WireTest.test_load_vocabulary_vectors) [lone-low]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u11-mutant-ufreqyax/wire_test.py", line 28, in test_load_vocabulary_vectors
+    with self.assertRaisesRegex(wire.WireError, "^" + c["code"] + "$"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: WireError not raised
+
+======================================================================
+FAIL: test_load_vocabulary_vectors (wire_test.WireTest.test_load_vocabulary_vectors) [swapped-surrogates]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u11-mutant-ufreqyax/wire_test.py", line 28, in test_load_vocabulary_vectors
+    with self.assertRaisesRegex(wire.WireError, "^" + c["code"] + "$"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: WireError not raised
+
+======================================================================
+FAIL: test_load_vocabulary_vectors (wire_test.WireTest.test_load_vocabulary_vectors) [surrogate-key]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u11-mutant-ufreqyax/wire_test.py", line 28, in test_load_vocabulary_vectors
+    with self.assertRaisesRegex(wire.WireError, "^" + c["code"] + "$"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: WireError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.059s
+
+FAILED (failures=4)

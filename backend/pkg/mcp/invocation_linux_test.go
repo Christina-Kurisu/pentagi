@@ -202,3 +202,43 @@ func TestInvocation_OpenDurableWorkspaceRegistry_RejectsCorruptInvocationMetadat
 		})
 	}
 }
+
+func TestInvocation_InvokeMockTool_RechecksREAProfileBeforeDurableLinkAndDispatch(t *testing.T) {
+	for _, fault := range []string{"normal", "schema", "identity", "budget"} {
+		t.Run(fault, func(t *testing.T) {
+			d, _, caller, peer, tool, revision := newREAQualificationRig(t, fault)
+			linked := false
+			out, err := d.InvokeMockTool(context.Background(), "fixture", caller, InvocationRequest{CallID: "call-rea-profile", ModelName: tool.ModelName, ContractSHA256: tool.ContractSHA256, CatalogRevision: revision, Arguments: json.RawMessage(`{}`)}, func(ctx context.Context) (int64, error) { linked = true; return 37, ctx.Err() })
+			calls := 0
+			for _, request := range peer.snapshot() {
+				if request.Method == "tools/call" {
+					calls++
+				}
+			}
+			if fault == "normal" {
+				if err != nil || out.Outcome != ReplyReceived || !linked || calls != 1 {
+					t.Fatalf("valid invocation: %+v %v linked=%t calls=%d", out, err, linked, calls)
+				}
+			} else if !errors.Is(err, ErrInvocation) || out.Outcome != NotDispatched || linked || calls != 0 {
+				t.Fatalf("invalid invocation %s: %+v %v linked=%t calls=%d", fault, out, err, linked, calls)
+			}
+		})
+	}
+}
+
+func TestInvocation_InvokeMockTool_DeniesRealLabBeforeIntentOrLink(t *testing.T) {
+	d, _, caller, peer, tool, revision := newREAQualificationRig(t, "normal")
+	d.entries["fixture"].binding.mu.Lock()
+	d.entries["fixture"].binding.disclosure = REALabProfile
+	d.entries["fixture"].binding.mu.Unlock()
+	linked := false
+	result, err := d.InvokeMockTool(context.Background(), "fixture", caller, InvocationRequest{CallID: "call_real_lab_denied", ModelName: tool.ModelName, ContractSHA256: tool.ContractSHA256, CatalogRevision: revision, Arguments: json.RawMessage(`{}`)}, func(ctx context.Context) (int64, error) { linked = true; return 1, ctx.Err() })
+	if !errors.Is(err, ErrInvocation) || result.Outcome != NotDispatched || linked {
+		t.Fatalf("mock entry admitted lab: %+v %v linked=%v", result, err, linked)
+	}
+	for _, request := range peer.snapshot() {
+		if request.Method == "tools/call" {
+			t.Fatal("mock entry dispatched real lab")
+		}
+	}
+}

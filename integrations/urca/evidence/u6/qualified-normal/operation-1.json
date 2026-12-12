@@ -1,0 +1,94 @@
+{
+  "attempt_ref": "ebd22e663f4a8a1cc0fb0f92e31860e5",
+  "cancel_requested": false,
+  "capability": {
+    "alias": "runtime_modules_observe",
+    "capability_id": "urca.runtime.modules",
+    "contract_version": "0.1.0",
+    "schema_sha256": "fe19972ac074d53d974ec2c2455887ee93c2c3b32c834bde3f8e742dec687267"
+  },
+  "client_operation_key": "mixed-runtime_modules_observe",
+  "context": {
+    "binding_revision": "2",
+    "context_revision": "3",
+    "execution_context_ref": "execution-a",
+    "project_ref": "project-a",
+    "provider_binding_ref": "binding-a",
+    "research_session_ref": "session-a",
+    "target_ref": "target-a"
+  },
+  "coordination_domain_ref": "coordination-unknown",
+  "declared_effects": {
+    "access_provider_transport": true,
+    "mutate_provider_state_possible": true,
+    "observe_target": true,
+    "read_retained_evidence": true,
+    "write_research_records": true
+  },
+  "error": null,
+  "evidence_ref": "d72dc39f91c9e6cc99d2b93fce85cb07",
+  "known_effects": "occurred",
+  "operation_ref": "8c3e208890932843581242cfbdab05a3",
+  "origin": {
+    "issuer": "urn:urca:authority:installation-a",
+    "subject": "pentagi:u5lab:user:1"
+  },
+  "outcomes": {
+    "completeness": "partial",
+    "delivery": "not_confirmed",
+    "execution": "completed",
+    "retention": "retained",
+    "semantic": "available"
+  },
+  "phase": "terminal",
+  "project_ref": "project-a",
+  "quarantined": false,
+  "resource_ref": "resource-a",
+  "result": {
+    "context": {
+      "binding_revision": "2",
+      "context_revision": "3",
+      "execution_context_ref": "execution-a",
+      "project_ref": "project-a",
+      "provider_binding_ref": "binding-a",
+      "research_session_ref": "session-a",
+      "target_ref": "target-a"
+    },
+    "context_validity": "unchanged",
+    "coverage": {
+      "completeness": "unknown",
+      "omitted_count": null,
+      "scope": "selected_process"
+    },
+    "modules": [
+      {
+        "address_space_ref": "space-a",
+        "base_address": "0x140000000",
+        "name": "C:\\fixture\\synthetic.exe",
+        "size_bytes": "8192"
+      },
+      {
+        "address_space_ref": "space-a",
+        "base_address": "0x180000000",
+        "name": "C:\\fixture\\synthetic.dll",
+        "size_bytes": "12288"
+      }
+    ],
+    "native_identity": {
+      "address_space_ref": "space-a",
+      "artifact_sha256": null,
+      "debugger_generation": null,
+      "process_generation": null,
+      "process_id": "4242",
+      "verification": "unverified",
+      "verification_basis_ref": null
+    },
+    "source": {
+      "adapter_version": "1.0.0",
+      "capture_kind": "normalized_json",
+      "provider_ref": "rea-internal-external-composition",
+      "provider_version": "1.0.0",
+      "realization_ref": "mixed-a"
+    }
+  }
+}

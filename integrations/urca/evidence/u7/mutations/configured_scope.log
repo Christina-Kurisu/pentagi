@@ -1,0 +1,16 @@
+test_load_refuses_scope_ports_telemetry_images_and_credential_exposure (configuration_test.TestConfiguration.test_load_refuses_scope_ports_telemetry_images_and_credential_exposure) ... 
+  test_load_refuses_scope_ports_telemetry_images_and_credential_exposure (configuration_test.TestConfiguration.test_load_refuses_scope_ports_telemetry_images_and_credential_exposure) (mode='scope') ... FAIL
+
+======================================================================
+FAIL: test_load_refuses_scope_ports_telemetry_images_and_credential_exposure (configuration_test.TestConfiguration.test_load_refuses_scope_ports_telemetry_images_and_credential_exposure) (mode='scope')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u7-faults-v_s6_yhn/pentagi/integrations/urca/adoption/configuration_test.py", line 42, in test_load_refuses_scope_ports_telemetry_images_and_credential_exposure
+    with self.assertRaises(AssertionError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.051s
+
+FAILED (failures=1)

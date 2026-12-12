@@ -3,6 +3,7 @@ package custom
 import (
 	"context"
 	"fmt"
+	"net/http"
 	"os"
 	"strings"
 
@@ -110,8 +111,6 @@ func New(
 	enrich func(pconfig.ModelsConfig) pconfig.ModelsConfig,
 ) (provider.Provider, error) {
 	baseKey := cfg.LLMServerKey
-	baseURL := cfg.LLMServerURL
-	baseModel := cfg.LLMServerModel
 	if baseKey == "" {
 		return nil, fmt.Errorf("missing API key for provider %q, set it in the LLM_SERVER_KEY environment variable",
 			provider.ProviderCustom)
@@ -122,6 +121,18 @@ func New(
 		return nil, err
 	}
 
+	return NewWithHTTPClient(cfg, providerName, providerConfig, enrich, httpClient)
+}
+
+// NewWithHTTPClient retains caller-owned destination and response limits; the caller closes idle connections.
+func NewWithHTTPClient(cfg *config.Config, providerName provider.ProviderName, providerConfig *pconfig.ProviderConfig, enrich func(pconfig.ModelsConfig) pconfig.ModelsConfig, httpClient *http.Client) (provider.Provider, error) {
+	if httpClient == nil {
+		return nil, fmt.Errorf("custom provider requires an HTTP client")
+	}
+	baseKey, baseURL, baseModel := cfg.LLMServerKey, cfg.LLMServerURL, cfg.LLMServerModel
+	if baseKey == "" {
+		return nil, fmt.Errorf("missing API key for provider %q, set it in the LLM_SERVER_KEY environment variable", provider.ProviderCustom)
+	}
 	opts := []openai.Option{
 		openai.WithToken(baseKey),
 		openai.WithModel(baseModel),

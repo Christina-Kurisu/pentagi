@@ -1,0 +1,22 @@
+{
+  "before_real_acceptance": {
+    "expected_real_adoption_refusal": true,
+    "exit_code": 1,
+    "reason": "real adoption is not qualified",
+    "observation_calls": 0,
+    "latest_native_initialization": {
+      "error": "TimeoutError",
+      "responded": false,
+      "elapsed_seconds": 5.01
+    }
+  },
+  "after_real_acceptance": {
+    "require_adoption_passed": true,
+    "exit_code": 0,
+    "status": "complete_for_selected_local_adoption_profile",
+    "real_run": "adoption-real-v1b",
+    "real_audit": "audit-real-v1b.json",
+    "source_evidence_commitments": 399
+  },
+  "computer_shutdown": "canceled by user; no shutdown issued"
+}

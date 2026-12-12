@@ -1,0 +1,62 @@
+Debugger status
+
+
+
+Operation: 739cb341bb1a9e05fe34670b2d3f5633 · Evidence: 81f83ab3227ed1b2a58a3fab8f7e83c4
+
+
+
+
+
+Process ID: 4242
+
+
+State: paused — the target is present (target_present: true) and halted at instruction pointer 0x140001000. This is a paused debugger state, not a stopped/terminated process.
+
+
+Execution outcome: completed with completeness: complete, retention: retained, semantic: available; delivery is not_confirmed. Phase is terminal, meaning the observation itself finished normally.
+
+
+
+
+Loaded modules
+
+
+
+Operation: d276a8e6c664a0b414fa4f6393f0de7f · Evidence: 7e4449c60ac77a201754da54cffda62d
+
+
+
+
+Two modules were reported in address space space-a:
+
+
+
+Module	Base address	Size
+C:\fixture\synthetic.exe	0x140000000	8192 bytes
+C:\fixture\synthetic.dll	0x180000000	12288 bytes
+
+
+
+The executable's base (0x140000000) is consistent with the observed instruction pointer (0x140001000) falling inside it.
+
+
+
+Native identity limitation
+
+
+
+Both observations report the same native identity block: process_id: 4242, but verification: "unverified" with artifact_sha256: null, debugger_generation: null, process_generation: null, and verification_basis_ref: null. So the PID is what the provider reported, but native identity is not independently verified — there is no artifact hash, no generation counter, and no verification basis to confirm the process is the one we expect.
+
+
+
+Inventory coverage limitation
+
+
+
+The modules observation reports coverage.completeness: "unknown", omitted_count: null, and scope: "selected_process", with outcome completeness: partial. Therefore the two-module list is not a complete inventory: modules may have been omitted (we don't know how many), and the scope is limited to the selected process rather than the whole system.
+
+
+
+
+Summary: PID 4242 is paused at 0x140001000 inside synthetic.exe, with synthetic.dll also loaded — but identity is unverified and the module list may be incomplete.

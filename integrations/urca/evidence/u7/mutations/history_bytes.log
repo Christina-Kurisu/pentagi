@@ -1,0 +1,15 @@
+test_inspect_refuses_active_unknown_and_quarantined_work_without_changing_bytes (history_test.TestHistory.test_inspect_refuses_active_unknown_and_quarantined_work_without_changing_bytes) ... FAIL
+
+======================================================================
+FAIL: test_inspect_refuses_active_unknown_and_quarantined_work_without_changing_bytes (history_test.TestHistory.test_inspect_refuses_active_unknown_and_quarantined_work_without_changing_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u7-faults-v_s6_yhn/pentagi/integrations/urca/adoption/history_test.py", line 29, in test_inspect_refuses_active_unknown_and_quarantined_work_without_changing_bytes
+    self.assertNotEqual(inspect(f.instance)['sha256'], first['sha256'])
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '96f6549c6b97a641e4d1099e39ebf966e649de64f5bf8274d27afad33541e702' == '96f6549c6b97a641e4d1099e39ebf966e649de64f5bf8274d27afad33541e702'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.108s
+
+FAILED (failures=1)

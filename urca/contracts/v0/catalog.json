@@ -1,0 +1,46 @@
+{
+  "contract_version": "0.1.0",
+  "schema_profile": "urca-schema-v1-bounded-arrays",
+  "capabilities": [
+    {
+      "capability_id": "urca.runtime.status",
+      "alias": "runtime_status_observe",
+      "contract_version": "0.1.0",
+      "schema_file": "runtime-status.schema.json",
+      "schema_sha256": "e770a149f05441a89b2229a019dc85f94513c4fe25081a35c7ca27139b53bdeb",
+      "input_definition": "Request"
+    },
+    {
+      "capability_id": "urca.runtime.modules",
+      "alias": "runtime_modules_observe",
+      "contract_version": "0.1.0",
+      "schema_file": "runtime-modules.schema.json",
+      "schema_sha256": "fe19972ac074d53d974ec2c2455887ee93c2c3b32c834bde3f8e742dec687267",
+      "input_definition": "Request"
+    },
+    {
+      "capability_id": "urca.evidence.read",
+      "alias": "evidence_read",
+      "contract_version": "0.1.0",
+      "schema_file": "evidence-read.schema.json",
+      "schema_sha256": "9185dd8a8d23acd17d9b1bc23a01eadc8ccd56b27719b8bfd0d1204f74450192",
+      "input_definition": "Request"
+    },
+    {
+      "capability_id": "urca.operation.get",
+      "alias": "operation_get",
+      "contract_version": "0.1.0",
+      "schema_file": "operation.schema.json",
+      "schema_sha256": "9128ccaeef41271dedacae48c2d2a3e1b4857da30da7acc5ced251ec62a12765",
+      "input_definition": "GetRequest"
+    },
+    {
+      "capability_id": "urca.operation.cancel",
+      "alias": "operation_cancel",
+      "contract_version": "0.1.0",
+      "schema_file": "operation.schema.json",
+      "schema_sha256": "9128ccaeef41271dedacae48c2d2a3e1b4857da30da7acc5ced251ec62a12765",
+      "input_definition": "CancelRequest"
+    }
+  ]
+}

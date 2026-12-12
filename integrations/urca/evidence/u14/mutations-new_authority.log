@@ -1,0 +1,85 @@
+......FFFF
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R006-new-live-admission-denied]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-mxz0ddx6/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'new_intent_candidate', 'intent_sha256': '3f72[146 chars]ey']} != {'decision': 'new_admission_denied', 'intent_slots_delta': [61 chars]ey']}
++ {'decision': 'new_admission_denied',
+- {'decision': 'new_intent_candidate',
+-  'intent_sha256': '3f72225c81c52331eb8dd08d27a5ede8b3cfbeef90ac9c8177e24614eaedb731',
+-  'intent_slots_delta': 1,
+?                        ^
+
++  'intent_slots_delta': 0,
+?                        ^
+
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R042-separate-origin-issuer]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-mxz0ddx6/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'new_intent_candidate', 'intent_sha256': '14c8[146 chars]ey']} != {'decision': 'new_admission_denied', 'intent_slots_delta': [61 chars]ey']}
++ {'decision': 'new_admission_denied',
+- {'decision': 'new_intent_candidate',
+-  'intent_sha256': '14c826cbf697818ffdd98444a9b41dc32115e23a9262f382dd53f36ca91cce06',
+-  'intent_slots_delta': 1,
+?                        ^
+
++  'intent_slots_delta': 0,
+?                        ^
+
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R043-separate-origin-subject]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-mxz0ddx6/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'new_intent_candidate', 'intent_sha256': 'e7d4[146 chars]ey']} != {'decision': 'new_admission_denied', 'intent_slots_delta': [61 chars]ey']}
++ {'decision': 'new_admission_denied',
+- {'decision': 'new_intent_candidate',
+-  'intent_sha256': 'e7d448dc2caf92e3e8bfa9bf79f7016b4e39003bf1d8a9415ca291ee3733baf3',
+-  'intent_slots_delta': 1,
+?                        ^
+
++  'intent_slots_delta': 0,
+?                        ^
+
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R044-separate-project]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-mxz0ddx6/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'new_intent_candidate', 'intent_sha256': '65d5[146 chars]ey']} != {'decision': 'new_admission_denied', 'intent_slots_delta': [61 chars]ey']}
++ {'decision': 'new_admission_denied',
+- {'decision': 'new_intent_candidate',
+-  'intent_sha256': '65d5c47bb038ea37d4c68e098a9af01cae199c85ce8c0b5b3d52bbb8d6c5e43e',
+-  'intent_slots_delta': 1,
+?                        ^
+
++  'intent_slots_delta': 0,
+?                        ^
+
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.155s
+
+FAILED (failures=4)

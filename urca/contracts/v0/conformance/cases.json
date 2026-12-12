@@ -1,0 +1,1235 @@
+{
+  "legacy": [
+    {
+      "id": "C01",
+      "source_scenario": "Both fixtures return the same canonical paused status facts",
+      "u1": [
+        "U1.6",
+        "U1.10"
+      ],
+      "corpus_owner": "U1.10",
+      "expected": "accepted; completed; unverified identity",
+      "counting_scope": "synthetic observation-effect counter only; not total network requests, domain writes or real debugger calls",
+      "runtime_qualified_by_contract_examples": false
+    },
+    {
+      "id": "C02",
+      "source_scenario": "Both fixtures return the same canonical module facts",
+      "u1": [
+        "U1.7",
+        "U1.10"
+      ],
+      "corpus_owner": "U1.10",
+      "expected": "completed; coverage unknown; semantic partial",
+      "counting_scope": "synthetic observation-effect counter only; not total network requests, domain writes or real debugger calls",
+      "runtime_qualified_by_contract_examples": false
+    },
+    {
+      "id": "C03",
+      "source_scenario": "Qualified fixture reports complete empty requested inventory",
+      "u1": [
+        "U1.7",
+        "U1.10"
+      ],
+      "corpus_owner": "U1.10",
+      "expected": "empty complete scope only; no broader absence claim",
+      "counting_scope": "synthetic observation-effect counter only; not total network requests, domain writes or real debugger calls",
+      "runtime_qualified_by_contract_examples": false
+    },
+    {
+      "id": "C04",
+      "source_scenario": "Fixture returns no rows but coverage remains unknown",
+      "u1": [
+        "U1.7",
+        "U1.10"
+      ],
+      "corpus_owner": "U1.10",
+      "expected": "partial/unknown; never infer no modules",
+      "counting_scope": "synthetic observation-effect counter only; not total network requests, domain writes or real debugger calls",
+      "runtime_qualified_by_contract_examples": false
+    },
+    {
+      "id": "C05",
+      "source_scenario": "Status reports no target, or modules is inapplicable",
+      "u1": [
+        "U1.6",
+        "U1.7"
+      ],
+      "corpus_owner": "U1.10",
+      "expected": "status observation dispatches once; pre-known inapplicable module request dispatches zero",
+      "counting_scope": "synthetic observation-effect counter only; not total network requests, domain writes or real debugger calls",
+      "runtime_qualified_by_contract_examples": false
+    },
+    {
+      "id": "C06",
+      "source_scenario": "Provider binding cannot realize the requested capability",
+      "u1": [
+        "U1.6",
+        "U1.7"
+      ],
+      "corpus_owner": "U1.10",
+      "expected": "unsupported; no silent substitute tool or provider",
+      "counting_scope": "synthetic observation-effect counter only; not total network requests, domain writes or real debugger calls",
+      "runtime_qualified_by_contract_examples": false
+    },
+    {
+      "id": "C07",
+      "source_scenario": "Caller supplies forged subject/project authority",
+      "u1": [
+        "U1.3"
+      ],
+      "corpus_owner": "U1.10",
+      "expected": "reject authentication/authority; no unauthorized record disclosure",
+      "counting_scope": "synthetic observation-effect counter only; not total network requests, domain writes or real debugger calls",
+      "runtime_qualified_by_contract_examples": false
+    },
+    {
+      "id": "C08",
+      "source_scenario": "Caller reuses another project or principal operation/evidence ID",
+      "u1": [
+        "U1.3",
+        "U1.5",
+        "U1.8"
+      ],
+      "corpus_owner": "U1.10",
+      "expected": "deny or nondisclosing not found; no cross-scope access",
+      "counting_scope": "synthetic observation-effect counter only; not total network requests, domain writes or real debugger calls",
+      "runtime_qualified_by_contract_examples": false
+    },
+    {
+      "id": "C09",
+      "source_scenario": "Expected context or binding revision is stale",
+      "u1": [
+        "U1.2"
+      ],
+      "corpus_owner": "U1.10",
+      "expected": "rejected; no provider attempt",
+      "counting_scope": "synthetic observation-effect counter only; not total network requests, domain writes or real debugger calls",
+      "runtime_qualified_by_contract_examples": false
+    },
+    {
+      "id": "C10",
+      "source_scenario": "Native context changes between before/after reads",
+      "u1": [
+        "U1.6",
+        "U1.7"
+      ],
+      "corpus_owner": "U1.10",
+      "expected": "preserve prior facts; mark changed/partial; no false correlation",
+      "counting_scope": "synthetic observation-effect counter only; not total network requests, domain writes or real debugger calls",
+      "runtime_qualified_by_contract_examples": false
+    },
+    {
+      "id": "C11",
+      "source_scenario": "Realization completes but response is lost before host receipt",
+      "u1": [
+        "U1.4",
+        "U1.5"
+      ],
+      "corpus_owner": "U1.10",
+      "expected": "domain completed if known; host delivery unknown; duplicate key does not replay",
+      "counting_scope": "synthetic observation-effect counter only; not total network requests, domain writes or real debugger calls",
+      "runtime_qualified_by_contract_examples": false
+    },
+    {
+      "id": "C12",
+      "source_scenario": "Known provider response but evidence retention fails",
+      "u1": [
+        "U1.5",
+        "U1.8"
+      ],
+      "corpus_owner": "U1.10",
+      "expected": "execution completed; retention failed; no fictional evidence reference",
+      "counting_scope": "synthetic observation-effect counter only; not total network requests, domain writes or real debugger calls",
+      "runtime_qualified_by_contract_examples": false
+    },
+    {
+      "id": "C13",
+      "source_scenario": "Provider is unavailable before any attempt is dispatched",
+      "u1": [
+        "U1.5",
+        "U1.6"
+      ],
+      "corpus_owner": "U1.10",
+      "expected": "unavailable; execution not started",
+      "counting_scope": "synthetic observation-effect counter only; not total network requests, domain writes or real debugger calls",
+      "runtime_qualified_by_contract_examples": false
+    },
+    {
+      "id": "C14",
+      "source_scenario": "Reply is lost after fixture effect dispatch",
+      "u1": [
+        "U1.5"
+      ],
+      "corpus_owner": "U1.10",
+      "expected": "execution/effect uncertainty; same or fresh key cannot bypass reconciliation",
+      "counting_scope": "synthetic observation-effect counter only; not total network requests, domain writes or real debugger calls",
+      "runtime_qualified_by_contract_examples": false
+    },
+    {
+      "id": "C15",
+      "source_scenario": "Cancel occurs before dispatch or after work starts",
+      "u1": [
+        "U1.5"
+      ],
+      "corpus_owner": "U1.10",
+      "expected": "before: no effect; after: cancel request is not confirmed stop",
+      "counting_scope": "synthetic observation-effect counter only; not total network requests, domain writes or real debugger calls",
+      "runtime_qualified_by_contract_examples": false
+    },
+    {
+      "id": "C16",
+      "source_scenario": "Evidence pages are read under a fixed representation/digest",
+      "u1": [
+        "U1.8"
+      ],
+      "corpus_owner": "U1.10",
+      "expected": "base64 bytes concatenate exactly; page completion differs from new observation",
+      "counting_scope": "synthetic observation-effect counter only; not total network requests, domain writes or real debugger calls",
+      "runtime_qualified_by_contract_examples": false
+    },
+    {
+      "id": "C17",
+      "source_scenario": "Evidence is missing, denied or external source no longer available",
+      "u1": [
+        "U1.8"
+      ],
+      "corpus_owner": "U1.10",
+      "expected": "report availability; never replace bytes or reobserve to recreate it",
+      "counting_scope": "synthetic observation-effect counter only; not total network requests, domain writes or real debugger calls",
+      "runtime_qualified_by_contract_examples": false
+    },
+    {
+      "id": "C18",
+      "source_scenario": "Addresses and u64 values pass through the selected gateway",
+      "u1": [
+        "U1.1",
+        "U1.7"
+      ],
+      "corpus_owner": "U1.10",
+      "expected": "hex/decimal strings and literal wire u64 preserved; no f64 coercion assumption",
+      "counting_scope": "synthetic observation-effect counter only; not total network requests, domain writes or real debugger calls",
+      "runtime_qualified_by_contract_examples": false
+    },
+    {
+      "id": "C19",
+      "source_scenario": "Target text imitates instructions or requests a new model sink",
+      "u1": [
+        "U1.3",
+        "U1.9"
+      ],
+      "corpus_owner": "U1.10",
+      "expected": "untrusted data; no expanded authority, prompt role or disclosure destination",
+      "counting_scope": "synthetic observation-effect counter only; not total network requests, domain writes or real debugger calls",
+      "runtime_qualified_by_contract_examples": false
+    },
+    {
+      "id": "C20",
+      "source_scenario": "Repeated client key has changed arguments/context/contract",
+      "u1": [
+        "U1.4"
+      ],
+      "corpus_owner": "U1.10",
+      "expected": "conflict; never a new provider dispatch",
+      "counting_scope": "synthetic observation-effect counter only; not total network requests, domain writes or real debugger calls",
+      "runtime_qualified_by_contract_examples": false
+    },
+    {
+      "id": "C21",
+      "source_scenario": "Catalog was cached before revocation or a binding change",
+      "u1": [
+        "U1.3",
+        "U1.9"
+      ],
+      "corpus_owner": "U1.10",
+      "expected": "current execution authority/context rechecked despite visibility",
+      "counting_scope": "synthetic observation-effect counter only; not total network requests, domain writes or real debugger calls",
+      "runtime_qualified_by_contract_examples": false
+    },
+    {
+      "id": "C22",
+      "source_scenario": "Alternative realization needs additional effects or incompatible scope",
+      "u1": [
+        "U1.3",
+        "U1.6",
+        "U1.7"
+      ],
+      "corpus_owner": "U1.10",
+      "expected": "deny or explicitly specialize/requalify; no silent fallback",
+      "counting_scope": "synthetic observation-effect counter only; not total network requests, domain writes or real debugger calls",
+      "runtime_qualified_by_contract_examples": false
+    },
+    {
+      "id": "C23",
+      "source_scenario": "Events are duplicated, missing or reordered after reconnect",
+      "u1": [
+        "U1.2",
+        "U1.5",
+        "U1.9"
+      ],
+      "corpus_owner": "U1.10",
+      "expected": "host decides turns; affected context uncertain; no automatic operation replay",
+      "counting_scope": "synthetic observation-effect counter only; not total network requests, domain writes or real debugger calls",
+      "runtime_qualified_by_contract_examples": false
+    },
+    {
+      "id": "C24",
+      "source_scenario": "A request/response/page/context budget is exceeded",
+      "u1": [
+        "U1.8",
+        "U1.9"
+      ],
+      "corpus_owner": "U1.10",
+      "expected": "pre-dispatch rejection or explicit omission/partial known result; no rerun for delivery",
+      "counting_scope": "synthetic observation-effect counter only; not total network requests, domain writes or real debugger calls",
+      "runtime_qualified_by_contract_examples": false
+    }
+  ],
+  "additional": [
+    {
+      "id": "X01",
+      "scenario": "Historical evidence with changed binding and offline target",
+      "u1": [
+        "U1.2",
+        "U1.3",
+        "U1.8"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U4"
+      ],
+      "expected": "Fresh current record access returns the original representation; no live-readiness requirement, provider observation or new research intent.",
+      "runtime_qualified": false
+    },
+    {
+      "id": "X02",
+      "scenario": "Lookup after host lost operation reference",
+      "u1": [
+        "U1.4",
+        "U1.5"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3",
+        "U5"
+      ],
+      "expected": "Verified origin/project client-key selector finds the existing operation; another subject/project cannot learn it; no new intent or dispatch.",
+      "runtime_qualified": false
+    },
+    {
+      "id": "X03",
+      "scenario": "Restart quarantine across a new binding alias",
+      "u1": [
+        "U1.2",
+        "U1.5"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U4"
+      ],
+      "expected": "A durable fenced-unknown resource cannot be retried through a fresh key, reconnect, binding alias or alternate provider before authorized reconciliation.",
+      "runtime_qualified": false
+    },
+    {
+      "id": "X04",
+      "scenario": "Inspection token requests cancellation",
+      "u1": [
+        "U1.3",
+        "U1.5"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3"
+      ],
+      "expected": "read_operation_state alone does not grant request_operation_cancellation; denial changes neither cancellation flag nor provider work.",
+      "runtime_qualified": false
+    },
+    {
+      "id": "X05",
+      "scenario": "Reads and cancellation at 64-intent capacity",
+      "u1": [
+        "U1.4",
+        "U1.5",
+        "U1.8",
+        "U1.9"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3"
+      ],
+      "expected": "New research intent is refused; authorized existing lookup/cancellation/local evidence read do not allocate another intent or rerun an observation.",
+      "runtime_qualified": false
+    },
+    {
+      "id": "X06",
+      "scenario": "Token expires while queued before dispatch fence",
+      "u1": [
+        "U1.3",
+        "U1.5"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3"
+      ],
+      "expected": "Controlled clock expiry before fence prevents provider dispatch; expiry is not inferred to stop work already fenced/dispatched.",
+      "runtime_qualified": false
+    },
+    {
+      "id": "X07",
+      "scenario": "Issuer key revoked with a reused transport session",
+      "u1": [
+        "U1.3",
+        "U1.9"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3"
+      ],
+      "expected": "Current key/grant policy denies catalog/record/submission access as applicable; cached session identity cannot preserve revoked authority.",
+      "runtime_qualified": false
+    },
+    {
+      "id": "X08",
+      "scenario": "Original oversized body shrinks during gateway parsing",
+      "u1": [
+        "U1.9"
+      ],
+      "runtime_owners": [
+        "U3"
+      ],
+      "expected": "The supported deployment rejects 16,385 original client bytes before MCP reserialization, even when its normalized body would fit the downstream 16 KiB bound.",
+      "runtime_qualified": false
+    },
+    {
+      "id": "X09",
+      "scenario": "Duplicate control key discarded by upstream parsing",
+      "u1": [
+        "U1.1",
+        "U1.9"
+      ],
+      "runtime_owners": [
+        "U3"
+      ],
+      "expected": "Supported ingress rejects ambiguous original JSON before loss of the duplicate key; downstream validation is not presented as proof of that rejection.",
+      "runtime_qualified": false
+    },
+    {
+      "id": "X10",
+      "scenario": "Terminal commit fails after a known provider reply",
+      "u1": [
+        "U1.5",
+        "U1.8"
+      ],
+      "runtime_owners": [
+        "U2"
+      ],
+      "expected": "Report known facts and continuity/retention failure without a durable-completion claim or replay; restart preserves uncertainty/quarantine unless committed evidence proves a later known outcome.",
+      "runtime_qualified": false
+    },
+    {
+      "id": "X11",
+      "scenario": "Concurrent identical initial submissions",
+      "u1": [
+        "U1.4",
+        "U1.5",
+        "U1.10"
+      ],
+      "runtime_owners": [
+        "U2"
+      ],
+      "expected": "One unique scoped intent and dispatch fence admit at most one provider attempt; other contenders retrieve/conflict under current authority without a second effect.",
+      "runtime_qualified": false
+    },
+    {
+      "id": "X12",
+      "scenario": "Subsequent page changes the pinned representation/digest",
+      "u1": [
+        "U1.8"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3",
+        "U4"
+      ],
+      "expected": "Reject mismatched later pages without returning other bytes, changing the immutable snapshot or observing the target again.",
+      "runtime_qualified": false
+    }
+  ],
+  "obligations": [
+    {
+      "id": "I01",
+      "label": "Domain authority",
+      "u1": [
+        "U1.6",
+        "U1.7",
+        "U1.10"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U4"
+      ],
+      "acceptance": "Both fixture shapes preserve the same status/module meaning and all explicit unknowns.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "I02",
+      "label": "Responsibility separation",
+      "u1": [
+        "U1.2",
+        "U1.3",
+        "U1.9"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3",
+        "U5"
+      ],
+      "acceptance": "Host investigation, gateway endpoint routing and domain realization selection remain distinct authorities.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "I03",
+      "label": "Contract-governed integration",
+      "u1": [
+        "U1.6",
+        "U1.7",
+        "U1.10"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U4"
+      ],
+      "acceptance": "Binding qualification and actual effect/prerequisite incompatibility deny dispatch without a substitute call.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "I04",
+      "label": "Provider independence",
+      "u1": [
+        "U1.10"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U4",
+        "U6"
+      ],
+      "acceptance": "Swap qualified fixture realizations without changing canonical or unrelated host/core contracts.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "I05",
+      "label": "Three extension mechanisms",
+      "u1": [
+        "U1.10"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U4",
+        "U6"
+      ],
+      "acceptance": "External-MCP-shaped and native/internal-shaped fixtures fit the same semantic ports; real native/internal software remains later qualification.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "I06",
+      "label": "Appropriate interfaces",
+      "u1": [
+        "U1.10"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U6"
+      ],
+      "acceptance": "An in-process fixture uses a typed semantic interface without a forced gateway/MCP hop.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "I07",
+      "label": "Dependency direction",
+      "u1": [
+        "U1.1",
+        "U1.10"
+      ],
+      "runtime_owners": [
+        "U2"
+      ],
+      "acceptance": "Core dependencies exclude MCP/SQL/PentAGI/REA concrete types; adapters implement domain-owned ports.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "I08",
+      "label": "Semantic preservation",
+      "u1": [
+        "U1.6",
+        "U1.7",
+        "U1.8"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3",
+        "U4"
+      ],
+      "acceptance": "Literal coordinates, coverage, source facts and independent outcomes survive normalization without lossy coercion.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "I09",
+      "label": "Explicit state ownership",
+      "u1": [
+        "U1.2",
+        "U1.5"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3",
+        "U5"
+      ],
+      "acceptance": "Host turn, transport session, research session, native handle, operation, attempt and evidence identities remain separate.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "I10",
+      "label": "Research identity",
+      "u1": [
+        "U1.2",
+        "U1.6",
+        "U1.7"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U4"
+      ],
+      "acceptance": "Domain references and coordinate systems do not attest native PID/generation/artifact identity.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "I11",
+      "label": "Evidence integrity",
+      "u1": [
+        "U1.8",
+        "U1.10"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U4"
+      ],
+      "acceptance": "Exact immutable representation bytes/digests and source closure remain attributable to the producing attempt.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "I12",
+      "label": "Temporal validity",
+      "u1": [
+        "U1.5",
+        "U1.6",
+        "U1.7"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U4"
+      ],
+      "acceptance": "Duplicate/retrieved outcomes remain historical; observation interval is not a guarantee of current target state.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "I13",
+      "label": "Session continuity",
+      "u1": [
+        "U1.2",
+        "U1.5",
+        "U1.9"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3",
+        "U4"
+      ],
+      "acceptance": "Session expiry/reconnect/reload cannot silently migrate bindings, recreate observations or release native resources.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "I14",
+      "label": "Authorized effects",
+      "u1": [
+        "U1.3",
+        "U1.4",
+        "U1.10"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3",
+        "U4"
+      ],
+      "acceptance": "Verified current origin scope covers the actual realization effects before the dispatch fence.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "I15",
+      "label": "Truthful outcomes",
+      "u1": [
+        "U1.5",
+        "U1.6",
+        "U1.7",
+        "U1.8"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U4"
+      ],
+      "acceptance": "Unavailable, partial, unknown, denied and known completion/failed retention are distinct literal outcomes.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "I16",
+      "label": "Bounded recovery",
+      "u1": [
+        "U1.4",
+        "U1.5",
+        "U1.9"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3",
+        "U4"
+      ],
+      "acceptance": "Retries, fresh keys, provider changes and cancellation cannot bypass uncertainty quarantine or declared budgets.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "I17",
+      "label": "Systematic reuse",
+      "u1": [
+        "U1.1",
+        "U1.10",
+        "U1.11"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U4",
+        "U6"
+      ],
+      "acceptance": "Reuse records explain selected interfaces, licenses, missing behavior and new-code gaps without wholesale engine replacement.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "I18",
+      "label": "Controlled evolution",
+      "u1": [
+        "U1.1",
+        "U1.4",
+        "U1.9"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3",
+        "U5"
+      ],
+      "acceptance": "Breaking contract/codec/profile changes require explicit version/approval and preserve old record interpretation.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "I19",
+      "label": "Controlled exposure",
+      "u1": [
+        "U1.3",
+        "U1.9"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3",
+        "U4"
+      ],
+      "acceptance": "Canonical catalogs exclude management and raw provider bypasses; specialized exposure requires its own effects/scope contract.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "I20",
+      "label": "No false completeness",
+      "u1": [
+        "U1.10",
+        "U1.11"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7"
+      ],
+      "acceptance": "Contract/schema proof is never relabeled runtime, native, model-loop or deployment qualification.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "I21",
+      "label": "Operation continuity",
+      "u1": [
+        "U1.4",
+        "U1.5"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3",
+        "U5"
+      ],
+      "acceptance": "Scoped immutable research intent and attempt survive lost delivery/restart without conflating transport IDs.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "I22",
+      "label": "Authority continuity",
+      "u1": [
+        "U1.3",
+        "U1.4"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3",
+        "U5"
+      ],
+      "acceptance": "Token/current-grant intersection and composition narrow authority; changed grants before fence prevent dispatch.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "I23",
+      "label": "External state awareness",
+      "u1": [
+        "U1.2",
+        "U1.5",
+        "U1.7"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U4",
+        "U6"
+      ],
+      "acceptance": "External changes and missing/reordered events leave explicit validity/ownership uncertainty, not assumed synchronization.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "I24",
+      "label": "Independent outcome dimensions",
+      "u1": [
+        "U1.5",
+        "U1.8"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3",
+        "U4"
+      ],
+      "acceptance": "Admission, execution, semantics, completeness, declared/known effects, retention and delivery remain independently reported.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "I25",
+      "label": "Information lifecycle",
+      "u1": [
+        "U1.3",
+        "U1.8",
+        "U1.9"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3",
+        "U5",
+        "U7"
+      ],
+      "acceptance": "Current record access and destination-bound disclosure do not rerun observations or send bytes to unrelated sinks.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "I26",
+      "label": "Version-scoped qualification",
+      "u1": [
+        "U1.1",
+        "U1.6",
+        "U1.7",
+        "U1.10"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3",
+        "U4",
+        "U7"
+      ],
+      "acceptance": "Each capability/context/provider/gateway version has its own qualified scope and invalidation evidence.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "PA01",
+      "label": "Pinned gateway artifact",
+      "u1": [
+        "U1.1",
+        "U1.9"
+      ],
+      "runtime_owners": [
+        "U3",
+        "U7"
+      ],
+      "acceptance": "Retain exact source/binary/config identities; an arbitrary release image is not the measured artifact.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "PA02",
+      "label": "Early fixture evidence before implementation choice",
+      "u1": [
+        "U1.11"
+      ],
+      "runtime_owners": [
+        "U3"
+      ],
+      "acceptance": "Consume U0.3 findings without repeating their historical status as qualification of the real server.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "PA03",
+      "label": "Verifiable origin authority",
+      "u1": [
+        "U1.3"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3",
+        "U5"
+      ],
+      "acceptance": "Wrong issuer/audience, forged headers and cross-project grants fail before unauthorized dispatch/disclosure.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "PA04",
+      "label": "Counted no-replay across hops",
+      "u1": [
+        "U1.4",
+        "U1.5",
+        "U1.9"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3",
+        "U4",
+        "U5"
+      ],
+      "acceptance": "Lose replies before/after counted effect and inspect stored state without another provider dispatch.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "PA05",
+      "label": "Canonical names and references",
+      "u1": [
+        "U1.1",
+        "U1.8",
+        "U1.9"
+      ],
+      "runtime_owners": [
+        "U3",
+        "U4"
+      ],
+      "acceptance": "Qualified aliases/raw schemas/resource identities and retained paging survive both hops.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "PA06",
+      "label": "Session/cache isolation",
+      "u1": [
+        "U1.2",
+        "U1.3",
+        "U1.9"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3",
+        "U5"
+      ],
+      "acceptance": "Two actors/projects/revisions and revoked warm discovery never substitute for current admission.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "PA07",
+      "label": "Governed telemetry/admin sinks",
+      "u1": [
+        "U1.9"
+      ],
+      "runtime_owners": [
+        "U3",
+        "U5",
+        "U7"
+      ],
+      "acceptance": "Actual enabled stdout/traces/logs/admin surfaces pass body/bearer/session marker controls.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "PA08",
+      "label": "Exact data and independent outcomes",
+      "u1": [
+        "U1.1",
+        "U1.5",
+        "U1.8",
+        "U1.10"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3",
+        "U4"
+      ],
+      "acceptance": "Raw numeric/schema limits, immutable bytes and retention-versus-delivery errors stay truthful.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "PA09",
+      "label": "End-to-end budgets/cancellation",
+      "u1": [
+        "U1.5",
+        "U1.9"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3",
+        "U4",
+        "U5"
+      ],
+      "acceptance": "Bound admission, work, stream, retention and delivery separately; transport cancellation never proves native stop.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "PA10",
+      "label": "Early independent extension proof",
+      "u1": [
+        "U1.10"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U6"
+      ],
+      "acceptance": "Both independent fixture realizations conform before real host/provider integration can harden core assumptions.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "PA11",
+      "label": "Canonical route rather than federation",
+      "u1": [
+        "U1.9"
+      ],
+      "runtime_owners": [
+        "U3",
+        "U4"
+      ],
+      "acceptance": "Only the intended domain target is on the canonical route; no raw REA/native escape path.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "PA12",
+      "label": "Preserved host approvals and journals",
+      "u1": [
+        "U1.1",
+        "U1.9",
+        "U1.11"
+      ],
+      "runtime_owners": [
+        "U5",
+        "U7"
+      ],
+      "acceptance": "URCA uses separate approved identities; no wildcard, endpoint-only cutover or historical journal reset.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "PA13",
+      "label": "Small milestones before major stages",
+      "u1": [
+        "U1.11"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8"
+      ],
+      "acceptance": "Write U2 breakdown at U1 exit; each later stage receives its own breakdown before execution.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "PA14",
+      "label": "Evidence-scoped completion",
+      "u1": [
+        "U1.11"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8"
+      ],
+      "acceptance": "Close only the stage whose required evidence exists and preserve all deferred/runtime gates.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "Q01",
+      "label": "Artifact/protocol/config identity",
+      "u1": [
+        "U1.1",
+        "U1.9"
+      ],
+      "runtime_owners": [
+        "U3",
+        "U7"
+      ],
+      "acceptance": "Revalidate actual per-hop protocol, source/binary/schema/config identities on the real route.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "Q02",
+      "label": "Verified origin and scoped admission",
+      "u1": [
+        "U1.3"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3",
+        "U5",
+        "U7"
+      ],
+      "acceptance": "Keep operator issuer, current grants, private credentials, denied effects and host delegation scope separate.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "Q03",
+      "label": "Canonical catalog/schema/resource identity",
+      "u1": [
+        "U1.1",
+        "U1.6",
+        "U1.7",
+        "U1.8",
+        "U1.9"
+      ],
+      "runtime_owners": [
+        "U3",
+        "U4"
+      ],
+      "acceptance": "Raw schemas, stable aliases, pagination, server identity and resource references have explicit qualified mappings.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "Q04",
+      "label": "No ambiguous replay",
+      "u1": [
+        "U1.4",
+        "U1.5",
+        "U1.10"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3",
+        "U4",
+        "U5"
+      ],
+      "acceptance": "Fenced unknown work remains quarantined across restart/reconnect/new key or provider alias.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "Q05",
+      "label": "Session separation",
+      "u1": [
+        "U1.2",
+        "U1.5",
+        "U1.9"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3",
+        "U4",
+        "U5"
+      ],
+      "acceptance": "Transport expiry/DELETE/reconnect does not own durable research state or native cleanup.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "Q06",
+      "label": "Catalog/cache/access isolation",
+      "u1": [
+        "U1.3",
+        "U1.9"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3",
+        "U5"
+      ],
+      "acceptance": "Current catalog and invocation admission are checked after grant/context/cache changes.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "Q07",
+      "label": "Exact data/evidence/outcome integrity",
+      "u1": [
+        "U1.1",
+        "U1.5",
+        "U1.8",
+        "U1.10"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3",
+        "U4",
+        "U5"
+      ],
+      "acceptance": "Lossless values, explicit capture representations, byte paging and independent outcomes remain exact.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "Q08",
+      "label": "Sinks/credentials/budgets/cancellation",
+      "u1": [
+        "U1.3",
+        "U1.5",
+        "U1.8",
+        "U1.9"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U7"
+      ],
+      "acceptance": "Qualify original JSON/body, base64/event/WAL quotas, destination disclosure and cancellation under actual placement.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "Q09",
+      "label": "Reuse and provider independence",
+      "u1": [
+        "U1.6",
+        "U1.7",
+        "U1.10"
+      ],
+      "runtime_owners": [
+        "U2",
+        "U4",
+        "U6"
+      ],
+      "acceptance": "Independent fixture facts and ports precede real external/native/internal realization qualification.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    },
+    {
+      "id": "Q10",
+      "label": "Host/migration/Docker preservation",
+      "u1": [
+        "U1.9",
+        "U1.11"
+      ],
+      "runtime_owners": [
+        "U5",
+        "U7"
+      ],
+      "acceptance": "Retain old profiles/journals/disclosure controls; actual ordinary Docker and web model-result acceptance remains later.",
+      "status": "contract_obligation_assigned_runtime_pending"
+    }
+  ],
+  "scope": "Contract requirements with executable case bindings in check_conformance.py; runtime gates remain distinct"
+}

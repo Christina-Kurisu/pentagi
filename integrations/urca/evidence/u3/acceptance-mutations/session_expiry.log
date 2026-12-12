@@ -1,0 +1,5 @@
+--- FAIL: TestIngress_ServeHTTP_OriginalWireAuthorityAndCommittedCatalog (0.15s)
+    ingress_test.go:195: expired session 200
+FAIL
+FAIL	urca/internal/adapters/gateway	0.289s
+FAIL

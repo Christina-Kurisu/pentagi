@@ -1,0 +1,12 @@
+{
+  "status": "complete_for_selected_local_file_assistant_profile",
+  "milestones": 4,
+  "actual_browser_model_gateway_domain_vm_analysis": true,
+  "retained_follow_up_without_analysis": true,
+  "source_faults_detected": 16,
+  "preserved_predecessor_commitments": 2261,
+  "known_fact": "32-bit argument XOR 0x51a1",
+  "owned_services_stopped": true,
+  "encrypted_remote_transport_qualified": false,
+  "scope": "saved evidence and archived predecessor identities; no provider/model calls or current deployment attestation"
+}

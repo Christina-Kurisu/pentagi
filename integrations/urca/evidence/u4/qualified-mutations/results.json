@@ -1,0 +1,12 @@
+[
+  {
+    "case": "baseline",
+    "exit_code": 0,
+    "expected_assertion_failure": false
+  },
+  {
+    "case": "server_identity",
+    "exit_code": 1,
+    "expected_assertion_failure": true
+  }
+]

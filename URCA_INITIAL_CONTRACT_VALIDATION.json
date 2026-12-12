@@ -1,0 +1,83 @@
+{
+  "recorded_at_utc": "2026-12-09T16:44:32.641977+00:00",
+  "milestone": "U0.2",
+  "status": "complete for provisional contract drafting",
+  "draft_version": "0.1-draft",
+  "major_stage_status": "U0 in progress",
+  "next_unit": "U0.3.1 reuse and artifact assessment",
+  "repositories": {
+    "pentagi": {
+      "head": "e8e7444c05c550fabdf44345ece2b612c4662c47",
+      "clean": false
+    },
+    "agentgateway": {
+      "head": "51882729b20d7b99d4197551457bce75c2ba89dc",
+      "clean": true
+    },
+    "rea": {
+      "head": "e77c419922491173d9566151d8a949d2f3a12a97",
+      "clean": true
+    }
+  },
+  "sources": {
+    "architecture_sha256": "4681f2379617e45887da803a0f2c0c4b28c2dd61d0523a5ee8324fa3c179f8d7",
+    "inventory_manifest_sha256": "87dd647943f8c8c6ef56cb91fb103d384cb8af98bd0fd3ae3996b60476f78af5",
+    "draft_sha256": "e6c4c520a0f9adea04c744a1f6820ad3da93ff3e89495fe8078a24dde7b92fc4",
+    "examples_sha256": "bc652c2324201d973a72a26cdde0918f8178672c9ffaf9cec08ef00e48458286"
+  },
+  "static_validation": {
+    "capabilities": 3,
+    "representative_responses": 9,
+    "acceptance_scenarios": 24,
+    "synthetic_provider_shapes": 2,
+    "invariant_mappings": 26,
+    "qualification_gate_mappings": 10,
+    "example_consistency": "passed",
+    "exact_fixture_address_and_size_mapping": "passed",
+    "original_fixture_record_and_paged_bytes_sha256": "passed",
+    "literal_u64_preserved_in_json_examples": "passed",
+    "unicode_bytes_distinguished_from_character_count": "passed",
+    "host_unknown_delivery_distinguished_from_domain_completion": "passed",
+    "consistency_fault_checks": [
+      {
+        "fault": "rounded native address",
+        "detected": true
+      },
+      {
+        "fault": "fabricated inventory completeness",
+        "detected": true
+      },
+      {
+        "fault": "false native verification",
+        "detected": true
+      },
+      {
+        "fault": "corrupt evidence digest",
+        "detected": true
+      },
+      {
+        "fault": "wrong page offset",
+        "detected": true
+      },
+      {
+        "fault": "retention failure claiming reference",
+        "detected": true
+      },
+      {
+        "fault": "duplicate claiming fresh observation",
+        "detected": true
+      }
+    ],
+    "original_selected_source_files_unchanged": 127,
+    "clean_sibling_repositories_unchanged": true
+  },
+  "unperformed": [
+    "adapter implementation or conformance tests",
+    "gateway build/configuration/probe",
+    "authentication enforcement tests",
+    "durable operation/recovery implementation",
+    "native debugger or model calls",
+    "final SDK/language/persistence/identity-carrier decisions"
+  ],
+  "interpretation": "Static consistency validates the draft examples and their bookkeeping, not runtime execution, security, provider conformance or gateway transparency."
+}

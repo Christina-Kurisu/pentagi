@@ -1,0 +1,98 @@
+{
+  "config": {
+    "adminAddr": "off",
+    "statsAddr": "off",
+    "readinessAddr": "off",
+    "enableIpv6": false,
+    "workerThreads": 2,
+    "mcp": {
+      "sessionTtl": "60s"
+    },
+    "logging": {
+      "level": "warn",
+      "database": {
+        "enabled": false
+      }
+    }
+  },
+  "frontendPolicies": {
+    "accessLog": {
+      "filter": "false"
+    }
+  },
+  "gateways": {
+    "urca": {
+      "port": 18742,
+      "bindAddress": "127.0.0.1"
+    }
+  },
+  "routes": [
+    {
+      "name": "urca-canonical-v1",
+      "matches": [
+        {
+          "path": {
+            "exact": "/mcp"
+          }
+        }
+      ],
+      "policies": {
+        "timeout": {
+          "requestTimeout": "10s",
+          "backendRequestTimeout": "10s",
+          "responseIdleTimeout": "10s"
+        },
+        "retry": {
+          "attempts": 0
+        },
+        "jwtAuth": {
+          "mode": "strict",
+          "issuer": "urn:urca:authority:installation-a",
+          "audiences": [
+            "urn:urca:research-domain:installation-a"
+          ],
+          "jwks": {
+            "file": "/tmp/urca-u3-route-5p8b7cuc/jwks.json"
+          },
+          "preserveToken": true,
+          "jwtValidationOptions": {
+            "requiredClaims": [
+              "exp",
+              "nbf",
+              "iat",
+              "aud",
+              "iss",
+              "sub",
+              "jti"
+            ]
+          }
+        },
+        "backendAuth": {
+          "passthrough": {}
+        }
+      },
+      "backends": [
+        {
+          "mcp": {
+            "statefulMode": "stateful",
+            "prefixMode": "conditional",
+            "failureMode": "failClosed",
+            "targets": [
+              {
+                "name": "urca-domain",
+                "mcp": {
+                  "host": "127.0.0.1",
+                  "port": 18741,
+                  "path": "/mcp"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "gateways": [
+        "urca"
+      ]
+    }
+  ]
+}

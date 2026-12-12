@@ -1,0 +1,15 @@
+test_stage_and_check_refuse_generated_metadata_and_source_drift (configuration_test.TestConfiguration.test_stage_and_check_refuse_generated_metadata_and_source_drift) ... FAIL
+
+======================================================================
+FAIL: test_stage_and_check_refuse_generated_metadata_and_source_drift (configuration_test.TestConfiguration.test_stage_and_check_refuse_generated_metadata_and_source_drift)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u7-faults-v_s6_yhn/pentagi/integrations/urca/adoption/configuration_test.py", line 50, in test_stage_and_check_refuse_generated_metadata_and_source_drift
+    with self.assertRaisesRegex(AssertionError, 'generated configuration changed'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.188s
+
+FAILED (failures=1)

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-ege4796u/integrations/urca/submission/check.py", line 125, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/urca-u14-proof-ege4796u/integrations/urca/submission/check.py", line 82, in main
+    verify_package()
+    ~~~~~~~~~~~~~~^^
+  File "/tmp/urca-u14-proof-ege4796u/integrations/urca/submission/check.py", line 62, in verify_package
+    vocabulary.package(BASE)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/tmp/urca-u14-proof-ege4796u/integrations/urca/vocabulary/check.py", line 76, in package
+    assert sha(raw) == entry["sha256"] and len(raw) == entry["bytes"], "raw artifact digest: " + name
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: raw artifact digest: common.schema.json

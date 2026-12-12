@@ -1,0 +1,6 @@
+--- FAIL: TestComposition_Observe_KeepsPartialInventoryAndUnknownExecutionSeparate (0.04s)
+    --- FAIL: TestComposition_Observe_KeepsPartialInventoryAndUnknownExecutionSeparate/unknown_effects (0.01s)
+        composition_test.go:105: failure accepted: <nil>
+FAIL
+FAIL	urca/internal/adapters/composition	0.047s
+FAIL

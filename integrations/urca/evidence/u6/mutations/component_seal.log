@@ -1,0 +1,16 @@
+--- FAIL: TestComponent_Observe_SealsUnknownAndRetainsKnownFailure (0.02s)
+    --- FAIL: TestComponent_Observe_SealsUnknownAndRetainsKnownFailure/unknown (0.00s)
+        component_test.go:77: uncertain worker reused: component_diagnostic_retention_failed
+    --- FAIL: TestComponent_Observe_SealsUnknownAndRetainsKnownFailure/bad_id (0.00s)
+        component_test.go:77: uncertain worker reused: component_diagnostic_retention_failed
+    --- FAIL: TestComponent_Observe_SealsUnknownAndRetainsKnownFailure/bad_parent (0.00s)
+        component_test.go:77: uncertain worker reused: component_diagnostic_retention_failed
+    --- FAIL: TestComponent_Observe_SealsUnknownAndRetainsKnownFailure/missing_source (0.00s)
+        component_test.go:77: uncertain worker reused: component_diagnostic_retention_failed
+    --- FAIL: TestComponent_Observe_SealsUnknownAndRetainsKnownFailure/native_mismatch (0.00s)
+        component_test.go:77: uncertain worker reused: component_diagnostic_retention_failed
+    --- FAIL: TestComponent_Observe_SealsUnknownAndRetainsKnownFailure/bad_original (0.00s)
+        component_test.go:77: uncertain worker reused: component_diagnostic_retention_failed
+FAIL
+FAIL	urca/internal/adapters/component	0.020s
+FAIL

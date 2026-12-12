@@ -1,0 +1,50 @@
+..FFF
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R114-header_bytes]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-uvvxvy_m/integrations/urca/authorization/reference_test.py", line 14, in test_reference_evaluate_authority_and_management
+    self.assertEqual(evaluate(case['kind'], value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': True, 'code': 'management_eligible'} != {'eligible': False, 'code': 'management_wire_invalid'}
+- {'code': 'management_eligible', 'eligible': True}
+?                         ^^^^^               ^^^
+
++ {'code': 'management_wire_invalid', 'eligible': False}
+?                      +++ +++++  ^               ^^^^
+
+
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R115-chunked]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-uvvxvy_m/integrations/urca/authorization/reference_test.py", line 14, in test_reference_evaluate_authority_and_management
+    self.assertEqual(evaluate(case['kind'], value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': True, 'code': 'management_eligible'} != {'eligible': False, 'code': 'management_wire_invalid'}
+- {'code': 'management_eligible', 'eligible': True}
+?                         ^^^^^               ^^^
+
++ {'code': 'management_wire_invalid', 'eligible': False}
+?                      +++ +++++  ^               ^^^^
+
+
+======================================================================
+FAIL: test_reference_evaluate_authority_and_management (reference_test.ReferenceTest.test_reference_evaluate_authority_and_management) [R116-content_encoding]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u13-proof-uvvxvy_m/integrations/urca/authorization/reference_test.py", line 14, in test_reference_evaluate_authority_and_management
+    self.assertEqual(evaluate(case['kind'], value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eligible': True, 'code': 'management_eligible'} != {'eligible': False, 'code': 'management_wire_invalid'}
+- {'code': 'management_eligible', 'eligible': True}
+?                         ^^^^^               ^^^
+
++ {'code': 'management_wire_invalid', 'eligible': False}
+?                      +++ +++++  ^               ^^^^
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.310s
+
+FAILED (failures=3)

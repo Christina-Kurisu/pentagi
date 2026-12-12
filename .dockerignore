@@ -19,3 +19,7 @@ frontend/ssl
 backend/ctester
 backend/etester
 backend/ftester
+
+# Private MCP lab credentials, journals, captures and build artifacts
+integrations/**/.local/
+.web-mcp-work/

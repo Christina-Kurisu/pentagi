@@ -1,0 +1,507 @@
+{
+  "date": "2026-12-08",
+  "scope": "S4.1 real REA qualification baseline",
+  "mutation_limits": {
+    "seconds": 60,
+    "family_rss_bytes": 1073741824,
+    "sequential": true,
+    "throwaway_tree": "/tmp/pentagi-s41-mutants-4z9oq5bs",
+    "note": "RSS includes the Go process group and recursively discovered descendants, including separately owned REA process groups."
+  },
+  "source_sha256": {
+    "backend/internal/reaqual/qualifier_linux.go": "983e6c3067182e9088d9c907a6497b1084a1159b4ed03a6ef38d81f173d63150",
+    "backend/internal/reaqual/qualifier_linux_test.go": "d31d64485e79862d8584c77be90307243c9a23ae1ac91f5a9ba369213293fa98",
+    "backend/internal/reaqual/host_linux.go": "90ed204485924f1c5eba900164284059a46e2fa9a2e63267d72e156053827c04",
+    "backend/internal/reaqual/profile_linux_test.go": "8f8a6a915ff29f5897f747588c2c1b44f70a0bb20143d672cf4ff4df3cff9b5d",
+    "backend/internal/reaqual/profile.go": "b5278c2319b005098255bc90440ccd6237dc0b6051f4efb11a2b3e4bc7a8064a",
+    "backend/internal/reaqual/qualifier_live_test.go": "317d5ab697f4f6ae7b58aa7841a27ded81274008e9b5319218596a6570770de9",
+    "backend/internal/reaqual/host_linux_test.go": "15de7ee40bc218991e3cdd56eaf6afb99824ff4b0b403e214d6a34b4befcec7a",
+    "backend/internal/reaqual/testdata/profile.json": "dd179ffd0d43f6bdc6d4ae19c8812b9e702b31e4e8e17b6f98e8a3ddb257c0ec",
+    "backend/internal/reaqual/testdata/artifact.txt": "7d26a531a66b8af9dd1e3b30caa2612608410c0e0c0b6c6b158b281ac739f2a6",
+    "backend/pkg/mcp/binding_test.go": "1f8746ab00d5beb57b0b6a814e995de3afbb04f7a922a89eb89a0d0893c2d5d1",
+    "backend/pkg/mcp/errors.go": "e9388abaeeb07d1f301eb493bfd3e69054c71f232acf47b31bf0a7df7da0f1b6",
+    "backend/pkg/mcp/catalog.go": "f22fa9234615a4509431abbb28c3817db139cf2146d08d7bd1c459ed468216f2",
+    "backend/pkg/mcp/http_test.go": "b776bfa4996463e427eb90b5b8453659e0f4451180778d00cb5b3ed4b3414a0f",
+    "backend/pkg/mcp/authorization_test.go": "e36c5359f3139b04f5e02a4e13964ffb657907431eec04c50968975a27058da7",
+    "backend/pkg/mcp/invocation_linux_test.go": "127af75af011c55fac985f23399cad7638c8aa527a408c0e76716ad6e23b4563",
+    "backend/pkg/mcp/authorization.go": "3170cb1b1ceb996515136fe7edee42c9891eaf94322ab7c2b4fb3eafb7623e46",
+    "backend/pkg/mcp/results.go": "b80c283b361e3d15feb2453f3145f97bc940f26d6419f65d6115e8793fef8c4d",
+    "backend/pkg/mcp/client_test.go": "63dd5b7aeac3591d4933d496dff924a8125a8beb9a15419e9e4ac6cb3a9734e3",
+    "backend/pkg/mcp/fixtures_test.go": "a466304190fec5963533f677b1926be8def01b7c14a243a075cc185933fe031d",
+    "backend/pkg/mcp/journal_linux.go": "e34374a613706c722759b63004f5c56e110d880e88d808a72c63bda21be3c662",
+    "backend/pkg/mcp/journal.go": "3d9bc7c162ab54ab6036769c1a2e3d7183251eafbe0952a98f47029283983782",
+    "backend/pkg/mcp/policy.go": "cc611de88406978ffcd6828bc11c5cbc81fd93f2a332965f4576582e082e4cee",
+    "backend/pkg/mcp/journal_linux_test.go": "c2889354a036a2f5561543a3b825227b4de5ca4d1a88734970c97cae3341ed3a",
+    "backend/pkg/mcp/deployment_linux_test.go": "7d64c685ad90a299151e3d84d1e48eba9ef69357ad6fa6a17918cab9efe3c2ba",
+    "backend/pkg/mcp/client.go": "ff30048d2f78605cbb2ed337228fa0b57a0e43ad7ee252e63dc9f4a9242b4589",
+    "backend/pkg/mcp/http.go": "53cb57cf6636ae382afdbf26cc794d1c0f832e64d20bb158058afe09abcd0342",
+    "backend/pkg/mcp/binding.go": "26f1c973a2692ba13f3eaff57c34e973223c309c79785a6e594e6e71ad70ec51",
+    "backend/pkg/mcp/main_test.go": "ac8e4ad9bf5de8e8a44b9207615f23bbef2e31c3b330101102faa5ddc9c88e80",
+    "backend/pkg/mcp/catalog_test.go": "2edcece0dfa9f6b6c17a0760511c7c2e3de153345ead46e3d491c23e5ddb0089",
+    "backend/pkg/mcp/policy_test.go": "e9f2c4cfaa8d88d932017f4cdf7ff2cbb78a3097161b80732df45f7f71465584",
+    "backend/pkg/mcp/invocation.go": "07dc8bfc1fb3455b32fa5ca1568b4c405aa66dbe2201f936f138a5a151b3ee37",
+    "backend/pkg/mcp/results_linux_test.go": "c22f13e908e940223243cf5a89f02692d567bf86b75541a0db556fb2305e9c07",
+    "backend/pkg/mcp/config.go": "2c50ba36264bea67bffe4a31102078932dab64a4a4ed773e5eccab5767ceb05a",
+    "backend/pkg/mcp/journal_unsupported.go": "980d0fe511eb089f78592983ddfb93ffefe086d902e5059920ad1907d256ba86",
+    "backend/pkg/mcp/schema.go": "2907546f1ff501c85d181e23e8ac3a08da89a757bb37efe1c59b5cc860c45d4c",
+    "backend/pkg/mcp/deployment.go": "01798478f0ee5fabf7bc3dfc9af5a717bda89b065d713af6c430d9baed9387ed",
+    "backend/pkg/mcp/inventory.go": "4a79a0c6e2dee24f7445359618c8e1a9493666f9f3d2700eed5f01a6dcc42bd2",
+    "backend/pkg/mcp/config_test.go": "774da846381d996be664efa78d37c099b09b4762743c8ae1d8c0755a4161c06b",
+    "backend/pkg/mcp/operator_linux_test.go": "6a11aa7aaff8d0d75cbb773a9fb5a797231f76029b99cd655488e9f658240d84",
+    "backend/pkg/mcp/schema_test.go": "ee07c43dd28215dd59f88888a146130fcd99f09cf0189b86466bc929025e337c",
+    "backend/pkg/mcp/inventory_linux_test.go": "ff0576250b028b7164a835902a124676fd114c3d42f15eb077365a8371e1bfed",
+    "backend/pkg/mcp/recovery.go": "7c908d2bbe111912bf75270c8e48c5205e36b19269520f3fcd1fe839af54e676",
+    "backend/pkg/mcp/operator.go": "9b406ed4772f33ae6993283d6593df27b8b4670982e8e411d46d319650d93244",
+    "backend/pkg/mcp/recovery_linux_test.go": "6af824616cf71133f8ec534d6e5898b6f6d53d7dccf9836963c4e292934daee7",
+    "backend/pkg/mcp/disclosure/policy.go": "26205791556c41e0c92c9a19c53fb4e587c6a4c6a4c30f6c722552716795484d",
+    "backend/pkg/mcp/disclosure/policy_test.go": "ca2b80f1b0bcc3633a9f7392eddffbd38ba330e26aaf16c3d4014b02ee5655eb",
+    "backend/internal/mcptest/server.go": "82b430c3d034ec381285457b241218c8acdfb54657d5f1a196e9c0fafb3ed2ff",
+    "backend/internal/mcptest/server_test.go": "dabe6ceced637acb881695473c23dcd4fba4aeec9022680ce1c724029fdace1f",
+    "backend/internal/mcptest/access_test.go": "6b2d55ebfc090b1e86e21127017d0946867945da1e094c73d5eff24d04600822",
+    "backend/internal/mcptest/fixtures_test.go": "666718066cf2ea07a166c6f987ae29956f09ed5f527b760b7e17de50b58ff7f2",
+    "backend/internal/mcptest/corpus.go": "474b5db9e6f4e5c9cc204a44023320a459568792dd1fd71c21b1cf73876404aa",
+    "backend/internal/mcptest/gate.go": "32d472eeaab3da0aa5adc2ea525f41f5906d9a2530c986810ccf3fb524709e94",
+    "backend/internal/mcptest/access.go": "672c198accd7d1359906fb991e150338fa404dad0134534eecb48f89f5e5d05e",
+    "backend/internal/mcptest/corpus_test.go": "b64f9982fcbb9435e2d86c70abcd88a419cb28d9796817f98512082835c0ffc2",
+    "backend/internal/mcptest/gate_test.go": "6bca9f7a4a446a5910faeb35c9112a66b4cf2f02d650de2ee663305d51a70236",
+    "backend/internal/mcptest/testdata/manifest.json": "7fbccdc70194c86e5548df90d89fd6717923ef498ae1e7c8073304e8b9097199",
+    "backend/internal/mcptest/testdata/artifact.txt": "7d26a531a66b8af9dd1e3b30caa2612608410c0e0c0b6c6b158b281ac739f2a6",
+    "backend/internal/mcptest/testdata/x64dbg/modules-partial.json": "4c09bb0771160b82451abf497436bfd18de1b9b3ef0dde649ffb65c0f92204eb",
+    "backend/internal/mcptest/testdata/x64dbg/modules-events-state.json": "76778bf0c9c31098a4de4b8a2c044adb5ba3649352481071c1101b80595b2f5a",
+    "backend/internal/mcptest/testdata/x64dbg/status-paused.json": "3831e48007530e1c895e0c467f3f204a2b0e8c83426bf7de6caf603fb4550d18",
+    "backend/internal/mcptest/testdata/x64dbg/status-locked.json": "15f508045be4d7d23d82e1ca943073871b18cbf1624e71a79dbeaa4314e6eb5a",
+    "backend/internal/mcptest/testdata/x64dbg/status-no-target.json": "dd5170a41627f57b717304337f4dd1076c7d216d24a3a18d4914a4b5a10d859f",
+    "backend/internal/mcptest/testdata/x64dbg/malformed-json.json": "6ef6b9252675b41929b24f4f39620026583c05530858c784aa2d2093daa13e57",
+    "backend/internal/mcptest/testdata/x64dbg/modules-no-target.json": "7fb0c8233f01c1df7529542b7c4527efd43840949c444fe0899902e599ac7515",
+    "backend/internal/mcptest/testdata/x64dbg/malformed-content.json": "cc20ccba70af3f58391e984244185989a57304532e80514eea9246f800c69642",
+    "backend/internal/mcptest/testdata/x64dbg/status-running.json": "c34eb82fed86385222b40b954e1a44112919fc209a460f165f0f069dd83ef2df",
+    "backend/internal/mcptest/testdata/northbound/tool-error.json": "ad9e03a3b85e4a33e39b618169e6c4f78036c45547c55fce48dbea0f4acb2ecd",
+    "backend/internal/mcptest/testdata/northbound/page-one.json": "cfff771e726053b1c559b9041f26cd3c90aaabac47f0d35f2e91e8a5a4bdb597",
+    "backend/internal/mcptest/testdata/northbound/duplicate.json": "b75dc282dfdad133eb8258702d304238587b8071d33682c3f2cebe16bf76e40d",
+    "backend/internal/mcptest/testdata/northbound/disclosure.json": "c5219c900e905df98e1d4ccdd6bcd842fbfcbc05b5a3c62c88cb575a21f7184d",
+    "backend/internal/mcptest/testdata/northbound/summary.json": "b7ecd982ee79363c01e671be7221b6485caa3f4b0d9a3d82ee901affd684cfd4",
+    "backend/internal/mcptest/testdata/northbound/catalog.json": "8c9edf4e330c2d8046a936aa24515e681ab90bb2c4038a5f1e6f18a029002431",
+    "backend/internal/mcptest/testdata/northbound/invalid-schema.json": "75752e1679cf5b97f0e1e50888724bfd449596378a50939aba435ad932c3d51d",
+    "backend/internal/mcptest/testdata/northbound/page-two.json": "6c152a8250c5139554e0e52d40b3f4468e45041680ad2e401ce09e51ae9e093d",
+    "backend/internal/mcptest/testdata/northbound/metadata.json": "f4a66ee74c90fbf36ff70fc7990e707831168a6e206202c34c0d212b802dd084",
+    "backend/internal/mcptest/testdata/northbound/cycle.json": "fdd8da9a3aac7ff821413acbd0ca03161cba032879d9b18bc5486707dc68f51d"
+  },
+  "mutations": [
+    {
+      "name": "source_digest_ignored",
+      "command": [
+        "/tmp/pentagi-go-toolchain/go/bin/go",
+        "test",
+        "-p",
+        "1",
+        "-race",
+        "-tags",
+        "rea",
+        "-json",
+        "-count=1",
+        "-timeout=40s",
+        "-run",
+        "TestProfile_|TestHost_|TestQualifier_|TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay",
+        "./internal/reaqual"
+      ],
+      "returncode": 1,
+      "seconds": 3.312,
+      "peak_family_rss_bytes": 534093824,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "TestProfile_VerifyInputs_RefusesDriftAndCancellation/changed",
+        "TestProfile_VerifyInputs_RefusesDriftAndCancellation"
+      ],
+      "output_sha256": "1de1d1177dfa5dac7be1aadd2f548557246a753b3e8ce8afc9e098582a1af8fb",
+      "mutated_source": "internal/reaqual/profile.go",
+      "sites": 1,
+      "edit": {
+        "old": "hex.EncodeToString(digest.Sum(nil)) != pin.SHA256",
+        "new": "false && hex.EncodeToString(digest.Sum(nil)) != pin.SHA256"
+      }
+    },
+    {
+      "name": "tree_digest_ignored",
+      "command": [
+        "/tmp/pentagi-go-toolchain/go/bin/go",
+        "test",
+        "-p",
+        "1",
+        "-race",
+        "-tags",
+        "rea",
+        "-json",
+        "-count=1",
+        "-timeout=40s",
+        "-run",
+        "TestProfile_|TestHost_|TestQualifier_|TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay",
+        "./internal/reaqual"
+      ],
+      "returncode": 1,
+      "seconds": 3.428,
+      "peak_family_rss_bytes": 546078720,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "TestProfile_VerifyInputs_RefusesDriftAndCancellation/tree_changed",
+        "TestProfile_VerifyInputs_RefusesDriftAndCancellation"
+      ],
+      "output_sha256": "e5bfc187f09e398cb37f3731cae8f55b9922e7dba7aa52acc9d779bbf2f0ff30",
+      "mutated_source": "internal/reaqual/profile.go",
+      "sites": 1,
+      "edit": {
+        "old": "hex.EncodeToString(sum[:]) != pin.SHA256",
+        "new": "false && hex.EncodeToString(sum[:]) != pin.SHA256"
+      }
+    },
+    {
+      "name": "source_gate_ignored",
+      "command": [
+        "/tmp/pentagi-go-toolchain/go/bin/go",
+        "test",
+        "-p",
+        "1",
+        "-race",
+        "-tags",
+        "rea",
+        "-json",
+        "-count=1",
+        "-timeout=40s",
+        "-run",
+        "TestProfile_|TestHost_|TestQualifier_|TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay",
+        "./internal/reaqual"
+      ],
+      "returncode": 1,
+      "seconds": 3.315,
+      "peak_family_rss_bytes": 551186432,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "TestQualifier_Qualify_RefusesUnpinnedSourceBeforeExecuting"
+      ],
+      "output_sha256": "ed4edb9a43e49eb59f668050806aa66ee7782ad1a75ab712c862a739cf46da37",
+      "mutated_source": "internal/reaqual/qualifier_linux.go",
+      "sites": 1,
+      "edit": {
+        "old": "if err := p.VerifyInputs(ctx, root); err != nil {",
+        "new": "if err := p.VerifyInputs(ctx, root); false && err != nil {"
+      }
+    },
+    {
+      "name": "foreign_endpoint_accepted",
+      "command": [
+        "/tmp/pentagi-go-toolchain/go/bin/go",
+        "test",
+        "-p",
+        "1",
+        "-race",
+        "-tags",
+        "rea",
+        "-json",
+        "-count=1",
+        "-timeout=40s",
+        "-run",
+        "TestProfile_|TestHost_|TestQualifier_|TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay",
+        "./internal/reaqual"
+      ],
+      "returncode": 1,
+      "seconds": 3.444,
+      "peak_family_rss_bytes": 536432640,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "TestHost_StartHost_RejectsInvalidStartupAndClosesOwnedProcess/foreign_endpoint",
+        "TestHost_StartHost_RejectsInvalidStartupAndClosesOwnedProcess"
+      ],
+      "output_sha256": "33d4163b9a103d809e364b4d77d20f7976fec4140145a5e640a5d71ae6c7a4bc",
+      "mutated_source": "internal/reaqual/host_linux.go",
+      "sites": 1,
+      "edit": {
+        "old": "ip.IsLoopback()",
+        "new": "ip.IsValid()"
+      }
+    },
+    {
+      "name": "reaping_omitted",
+      "command": [
+        "/tmp/pentagi-go-toolchain/go/bin/go",
+        "test",
+        "-p",
+        "1",
+        "-race",
+        "-tags",
+        "rea",
+        "-json",
+        "-count=1",
+        "-timeout=40s",
+        "-run",
+        "TestProfile_|TestHost_|TestQualifier_|TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay",
+        "./internal/reaqual"
+      ],
+      "returncode": 1,
+      "seconds": 3.344,
+      "peak_family_rss_bytes": 543997952,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "TestHost_StartHost_RejectsInvalidStartupAndClosesOwnedProcess/ready",
+        "TestHost_StartHost_RejectsInvalidStartupAndClosesOwnedProcess",
+        "TestQualifier_Qualify_RecordsRealHostContractsWithoutActivation"
+      ],
+      "output_sha256": "53e314c3c23eb4a5d4ca6f62914e4a52c97038a83ffa04ad9595a148463a4002",
+      "mutated_source": "internal/reaqual/host_linux.go",
+      "sites": 1,
+      "edit": {
+        "old": "_ = h.command.Wait()",
+        "new": "_ = error(nil)"
+      }
+    },
+    {
+      "name": "activation_claimed",
+      "command": [
+        "/tmp/pentagi-go-toolchain/go/bin/go",
+        "test",
+        "-p",
+        "1",
+        "-race",
+        "-tags",
+        "rea",
+        "-json",
+        "-count=1",
+        "-timeout=40s",
+        "-run",
+        "TestProfile_|TestHost_|TestQualifier_|TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay",
+        "./internal/reaqual"
+      ],
+      "returncode": 1,
+      "seconds": 3.25,
+      "peak_family_rss_bytes": 547483648,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "TestQualifier_Qualify_RefusesUnpinnedSourceBeforeExecuting",
+        "TestQualifier_Qualify_RecordsRealHostContractsWithoutActivation"
+      ],
+      "output_sha256": "cfd4d4efffcb4f446047b8b7e51e56e8e8c2e8345ceeb79bad6b9e7e4d8bfcd4",
+      "mutated_source": "internal/reaqual/qualifier_linux.go",
+      "sites": 1,
+      "edit": {
+        "old": "report.Activation = \"disabled\"",
+        "new": "report.Activation = \"enabled\""
+      }
+    },
+    {
+      "name": "wrong_fixture_size",
+      "command": [
+        "/tmp/pentagi-go-toolchain/go/bin/go",
+        "test",
+        "-p",
+        "1",
+        "-race",
+        "-tags",
+        "rea",
+        "-json",
+        "-count=1",
+        "-timeout=40s",
+        "-run",
+        "TestProfile_|TestHost_|TestQualifier_|TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay",
+        "./internal/reaqual"
+      ],
+      "returncode": 1,
+      "seconds": 3.133,
+      "peak_family_rss_bytes": 535621632,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "TestQualifier_Qualify_RecordsRealHostContractsWithoutActivation"
+      ],
+      "output_sha256": "26116c7fe7e6e6b2f015ecf8c267c2b25bd5819ff123f7164b1b15aed5af5b6f",
+      "mutated_source": "internal/reaqual/qualifier_linux.go",
+      "sites": 1,
+      "edit": {
+        "old": "node.Size == 61",
+        "new": "node.Size == 62"
+      }
+    },
+    {
+      "name": "catalog_failure_admitted",
+      "command": [
+        "/tmp/pentagi-go-toolchain/go/bin/go",
+        "test",
+        "-p",
+        "1",
+        "-race",
+        "-tags",
+        "rea",
+        "-json",
+        "-count=1",
+        "-timeout=40s",
+        "-run",
+        "TestProfile_|TestHost_|TestQualifier_|TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay",
+        "./internal/reaqual"
+      ],
+      "returncode": 1,
+      "seconds": 3.329,
+      "peak_family_rss_bytes": 550797312,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "TestQualifier_Qualify_RecordsRealHostContractsWithoutActivation"
+      ],
+      "output_sha256": "69954e2d9489ce6c539a5ae7c6ea76e42b67bb55adcad2caa4dab0b39d58f792",
+      "mutated_source": "internal/reaqual/qualifier_linux.go",
+      "sites": 1,
+      "edit": {
+        "old": "if _, err := client.RefreshCatalog(ctx, mcp.CatalogOptions{Profile: mcp.PortableObjectV1}); err != nil {",
+        "new": "if _, err := client.RefreshCatalog(ctx, mcp.CatalogOptions{Profile: mcp.PortableObjectV1}); false && err != nil {"
+      }
+    },
+    {
+      "name": "anonymous_auth_granted",
+      "command": [
+        "/tmp/pentagi-go-toolchain/go/bin/go",
+        "test",
+        "-p",
+        "1",
+        "-race",
+        "-tags",
+        "rea",
+        "-json",
+        "-count=1",
+        "-timeout=40s",
+        "-run",
+        "TestProfile_|TestHost_|TestQualifier_|TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay",
+        "./internal/reaqual"
+      ],
+      "returncode": 1,
+      "seconds": 3.453,
+      "peak_family_rss_bytes": 541900800,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "TestQualifier_Qualify_RecordsRealHostContractsWithoutActivation"
+      ],
+      "output_sha256": "a8b6d589908461e2e13970075d009d3880cf877f7247ad1875960d917020ed96",
+      "mutated_source": "internal/reaqual/qualifier_linux.go",
+      "sites": 1,
+      "edit": {
+        "old": "Gate{Reason: \"anonymous_initialize_accepted\"}",
+        "new": "Gate{Qualified: true, Reason: \"anonymous_initialize_accepted\"}"
+      }
+    },
+    {
+      "name": "profile_revision_corrupted",
+      "command": [
+        "/tmp/pentagi-go-toolchain/go/bin/go",
+        "test",
+        "-p",
+        "1",
+        "-race",
+        "-tags",
+        "rea",
+        "-json",
+        "-count=1",
+        "-timeout=40s",
+        "-run",
+        "TestProfile_|TestHost_|TestQualifier_|TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay",
+        "./internal/reaqual"
+      ],
+      "returncode": 1,
+      "seconds": 3.6,
+      "peak_family_rss_bytes": 537894912,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "TestProfile_PinnedProfile_PreservesIndependentInputsAndCopies"
+      ],
+      "output_sha256": "e421c74837ff52a1c6e6af7fbcaea5ca70c88cd78a62fad86a31b2f9726fbd86",
+      "mutated_source": "internal/reaqual/testdata/profile.json",
+      "sites": 1,
+      "edit": {
+        "old": "e77c419922491173d9566151d8a949d2f3a12a97",
+        "new": "e77c419922491173d9566151d8a949d2f3a12a90"
+      }
+    },
+    {
+      "name": "operation_replayed",
+      "command": [
+        "/tmp/pentagi-go-toolchain/go/bin/go",
+        "test",
+        "-p",
+        "1",
+        "-race",
+        "-tags",
+        "rea",
+        "-json",
+        "-count=1",
+        "-timeout=40s",
+        "-run",
+        "TestProfile_|TestHost_|TestQualifier_|TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay",
+        "./pkg/mcp"
+      ],
+      "returncode": 1,
+      "seconds": 2.013,
+      "peak_family_rss_bytes": 262578176,
+      "limit_exceeded": null,
+      "failing_tests": [
+        "TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay/unauthorized",
+        "TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay/forbidden",
+        "TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay/expired_session",
+        "TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay/unavailable",
+        "TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay/malformed",
+        "TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay/disconnect",
+        "TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay/missing_content",
+        "TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay"
+      ],
+      "output_sha256": "a707212638e52dbede0425c8b900547f974c529ec2c0c7187993548c4477077b",
+      "mutated_source": "pkg/mcp/http.go",
+      "sites": 1,
+      "edit": {
+        "old": "response, err := t.base.RoundTrip(clone)",
+        "new": "if sent.Method == \"tools/call\" {\n extra := clone.Clone(ctx); extra.Body, _ = request.GetBody(); reply, _ := t.base.RoundTrip(extra); if reply != nil { reply.Body.Close() }\n}\nresponse, err := t.base.RoundTrip(clone)"
+      }
+    }
+  ],
+  "baseline": {
+    "name": "baseline",
+    "command": [
+      "/tmp/pentagi-go-toolchain/go/bin/go",
+      "test",
+      "-p",
+      "1",
+      "-race",
+      "-tags",
+      "rea",
+      "-json",
+      "-count=1",
+      "-timeout=40s",
+      "-run",
+      "TestProfile_|TestHost_|TestQualifier_|TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay",
+      "./internal/reaqual",
+      "./pkg/mcp"
+    ],
+    "returncode": 0,
+    "seconds": 7.948,
+    "peak_family_rss_bytes": 541462528,
+    "limit_exceeded": null,
+    "failing_tests": [],
+    "output_sha256": "f75a0c79d5731481c99f6f840eadae5ccc9df5eb4ec235eea501a53a7b87349b"
+  },
+  "restored": {
+    "name": "restored",
+    "command": [
+      "/tmp/pentagi-go-toolchain/go/bin/go",
+      "test",
+      "-p",
+      "1",
+      "-race",
+      "-tags",
+      "rea",
+      "-json",
+      "-count=1",
+      "-timeout=40s",
+      "-run",
+      "TestProfile_|TestHost_|TestQualifier_|TestHTTP_CallTool_ContainsTransportFailuresWithoutReplay",
+      "./internal/reaqual",
+      "./pkg/mcp"
+    ],
+    "returncode": 0,
+    "seconds": 5.613,
+    "peak_family_rss_bytes": 550756352,
+    "limit_exceeded": null,
+    "failing_tests": [],
+    "output_sha256": "4d32274c5bb1036cf5fb14c1fa1ca095d7ab6c98916d25c3c0144fb3079347f3"
+  },
+  "sources_unchanged": true
+}

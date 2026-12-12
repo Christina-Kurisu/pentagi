@@ -21,6 +21,8 @@ import (
 )
 
 type mcpRuntime interface {
+	WebTools(context.Context, int64, int64) ([]controller.MCPWebTool, error)
+	WebRequest(context.Context, int64, int64, controller.MCPWebRequest) (controller.MCPWebResponse, error)
 	State(context.Context, int64, int64) (controller.MCPState, error)
 	Prepare(context.Context, int64, int64, controller.MCPAction) error
 	Run(context.Context, int64, int64, controller.MCPAction) error
@@ -282,6 +284,8 @@ func (s *MCPService) Result(c *gin.Context) {
 func RegisterMCPRoutes(parent *gin.RouterGroup, svc *MCPService) {
 	group := parent.Group("/flows/:flowID/mcp")
 	group.GET("", auth.PrivilegesRequired("flows.view"), svc.GetState)
+	group.GET("/tools", auth.PrivilegesRequired("flows.view"), svc.WebTools)
+	group.POST("/requests", auth.PrivilegesRequired("flows.edit"), svc.WebRequest)
 	group.GET("/results/:callID", auth.PrivilegesRequired("flows.view"), svc.Result)
 	group.POST("/prepare", auth.PrivilegesRequired("flows.edit"), svc.Prepare)
 	group.POST("/investigate", auth.PrivilegesRequired("flows.edit"), svc.Investigate)

@@ -1,0 +1,15 @@
+test_strict_and_write_keep_duplicate_rejection_and_private_durability (private_test.TestPrivate.test_strict_and_write_keep_duplicate_rejection_and_private_durability) ... FAIL
+
+======================================================================
+FAIL: test_strict_and_write_keep_duplicate_rejection_and_private_durability (private_test.TestPrivate.test_strict_and_write_keep_duplicate_rejection_and_private_durability)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u7-faults-v_s6_yhn/pentagi/integrations/urca/adoption/private_test.py", line 41, in test_strict_and_write_keep_duplicate_rejection_and_private_durability
+    with self.assertRaisesRegex(AssertionError, 'duplicate configuration field'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

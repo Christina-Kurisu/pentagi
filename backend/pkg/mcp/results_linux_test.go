@@ -27,13 +27,17 @@ func TestResults_StoreOperatorResult_RetainsOwnedImmutableResultsAcrossRestart(t
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, field := range []string{"raw_name", "catalog_revision", "canonical_result_sha256", "result"} {
+	for _, field := range []string{"raw_name", "rea raw_name", "catalog_revision", "canonical_result_sha256", "result"} {
 		t.Run("refuse altered "+field, func(t *testing.T) {
 			var frame map[string]json.RawMessage
 			if err := json.Unmarshal(raw, &frame); err != nil {
 				t.Fatal(err)
 			}
-			if field == "raw_name" {
+			if field == "rea raw_name" {
+				deployment.entries["fixture"].binding.disclosure = REAMockProfile
+				defer func() { deployment.entries["fixture"].binding.disclosure = "" }()
+				frame["raw_name"] = json.RawMessage(`"observe_debugger_modules"`)
+			} else if field == "raw_name" {
 				frame[field] = json.RawMessage(`"other_tool"`)
 			} else if field == "result" {
 				var result map[string]json.RawMessage

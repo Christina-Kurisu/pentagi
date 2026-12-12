@@ -1,0 +1,22 @@
+{
+  "artifact": "pentagi-rea-observe-x64.exe",
+  "bytes": 2560,
+  "sha256": "623e69b1e4a992cc164b93352ecf6a746785954b0312255c9bc101acd52411f1",
+  "source_sha256": {
+    "observe.c": "5e99fdf39da16dd579d87ea13322af1345a610c6b1619628239c332da3300495",
+    "kernel32.def": "955decb3944c6cd6aca7071bc38deff9abcea100d6a6059c2a6ce92a46fa8495"
+  },
+  "toolchains": {
+    "clang": {
+      "version": "clang version 23.1.5",
+      "sha256": "ff89ab5fa1c49c203cd4eb4fd61acab7672fd34cd8d33762542c1e1218b4f298"
+    },
+    "lld_link": {
+      "version": "LLD 23.1.5",
+      "sha256": "fa81f80e617ec6a031ae4d8967915520fcce524320735bbe5a867e6f48c0164e"
+    }
+  },
+  "execution": "not_run",
+  "purpose": "owned benign Windows x64 observation fixture",
+  "behavior": "Sets an in-process marker, sleeps 30 seconds, exits its own process. No file or network operations."
+}

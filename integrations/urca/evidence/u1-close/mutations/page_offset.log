@@ -1,0 +1,20 @@
+F.
+======================================================================
+FAIL: test_reference_page_exact_original_bytes_and_digest (reference_test.ReferenceTest.test_reference_page_exact_original_bytes_and_digest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-close-mutant-1hzwmz0d/integrations/urca/contracts/reference_test.py", line 45, in test_reference_page_exact_original_bytes_and_digest
+    self.assertEqual(result,{'data_base64':expected['data_base64'],'next_offset_bytes':expected['next_offset_bytes'],'eof':expected['next_offset_bytes'] is None})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'data_base64': 'eyJjYXB0dXJlIjoic291cmNlLWZpeHR1cmUtYSIsI[61 chars]alse} != {'data_base64': 'cmUtYSIsImRhdGEiOnsic3RhdGUiOiJQ', 'next_[29 chars]alse}
+- {'data_base64': 'eyJjYXB0dXJlIjoic291cmNlLWZpeHR1cmUtYSIsImRhdGEiOnsic3RhdGUiOiJQ',
+?                  --------------------------------
+
++ {'data_base64': 'cmUtYSIsImRhdGEiOnsic3RhdGUiOiJQ',
+   'eof': False,
+   'next_offset_bytes': '48'}
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (failures=1)

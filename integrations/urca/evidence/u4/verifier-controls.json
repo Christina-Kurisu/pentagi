@@ -1,0 +1,27 @@
+[
+  {
+    "case": "baseline",
+    "exit_code": 0,
+    "expected_result_observed": true
+  },
+  {
+    "case": "changed_source",
+    "exit_code": 1,
+    "expected_result_observed": true
+  },
+  {
+    "case": "false_completion",
+    "exit_code": 1,
+    "expected_result_observed": true
+  },
+  {
+    "case": "false_test_count",
+    "exit_code": 1,
+    "expected_result_observed": true
+  },
+  {
+    "case": "false_native_identity",
+    "exit_code": 1,
+    "expected_result_observed": true
+  }
+]

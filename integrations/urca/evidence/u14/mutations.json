@@ -1,0 +1,212 @@
+[
+  {
+    "case": "baseline",
+    "exit_code": 0,
+    "baseline_passed": true
+  },
+  {
+    "case": "null_tag",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "bool_tag",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "integer_range",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "integer_frame",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "utf8_length",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "object_order",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "object_count",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "domain_separator",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "modules_default",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "timeout_default",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "inline_default",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "origin_subject",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "delivery_in_intent",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "key_in_intent",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "strict_codec_json",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "origin_valid",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "project_access",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "unique_index",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "current_read",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "stored_codec",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "stored_contract",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "stored_digest",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "request_codec",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "request_contract",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "approved_capability",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "new_authority",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "capacity",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "issuer_namespace",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "subject_namespace",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "project_namespace",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "key_namespace",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "exact_bytes",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "lookup_before_live",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "lookup_before_capacity",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "state_preservation",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "unknown_submission_control",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "required_key",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "bounds_maximum",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "modules_maximum",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "delivery_control",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "library_root",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  }
+]

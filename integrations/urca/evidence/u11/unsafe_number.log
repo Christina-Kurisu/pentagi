@@ -1,0 +1,23 @@
+..FF
+======================================================================
+FAIL: test_load_vocabulary_vectors (wire_test.WireTest.test_load_vocabulary_vectors) [unsafe-integer]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u11-mutant-uh_8j0pm/wire_test.py", line 28, in test_load_vocabulary_vectors
+    with self.assertRaisesRegex(wire.WireError, "^" + c["code"] + "$"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: WireError not raised
+
+======================================================================
+FAIL: test_load_vocabulary_vectors (wire_test.WireTest.test_load_vocabulary_vectors) [unsafe-integer-negative]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u11-mutant-uh_8j0pm/wire_test.py", line 28, in test_load_vocabulary_vectors
+    with self.assertRaisesRegex(wire.WireError, "^" + c["code"] + "$"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: WireError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.058s
+
+FAILED (failures=2)

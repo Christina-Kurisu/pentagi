@@ -1,0 +1,2456 @@
+{
+  "recorded_at_utc": "2026-12-09T16:25:07.943934+00:00",
+  "repositories": {
+    "pentagi": {
+      "checkout": "/home/awkwardly/Projects/modified_source/pentagi",
+      "head": "e8e7444c05c550fabdf44345ece2b612c4662c47",
+      "working_tree_clean": false,
+      "change_counts": {
+        " M": 44,
+        "??": 308
+      },
+      "changes": [
+        {
+          "status": " M",
+          "path": ".dockerignore"
+        },
+        {
+          "status": " M",
+          "path": ".env.example"
+        },
+        {
+          "status": " M",
+          "path": "IMPLEMENTATION_PLAN.md"
+        },
+        {
+          "status": " M",
+          "path": "INTEGRATION_ARCHITECTURE.md"
+        },
+        {
+          "status": " M",
+          "path": "PROJECT_GUIDE.md"
+        },
+        {
+          "status": " M",
+          "path": "backend/cmd/pentagi/main.go"
+        },
+        {
+          "status": " M",
+          "path": "backend/docs/mcp-deployment.md"
+        },
+        {
+          "status": " M",
+          "path": "backend/docs/mcp-disclosure.md"
+        },
+        {
+          "status": " M",
+          "path": "backend/docs/mcp-runtime.md"
+        },
+        {
+          "status": " M",
+          "path": "backend/pkg/config/config.go"
+        },
+        {
+          "status": " M",
+          "path": "backend/pkg/config/config_test.go"
+        },
+        {
+          "status": " M",
+          "path": "backend/pkg/controller/fixtures_test.go"
+        },
+        {
+          "status": " M",
+          "path": "backend/pkg/controller/mcp.go"
+        },
+        {
+          "status": " M",
+          "path": "backend/pkg/controller/mcp_linux_test.go"
+        },
+        {
+          "status": " M",
+          "path": "backend/pkg/mcp/deployment.go"
+        },
+        {
+          "status": " M",
+          "path": "backend/pkg/mcp/deployment_linux_test.go"
+        },
+        {
+          "status": " M",
+          "path": "backend/pkg/mcp/disclosure/policy.go"
+        },
+        {
+          "status": " M",
+          "path": "backend/pkg/mcp/disclosure/policy_test.go"
+        },
+        {
+          "status": " M",
+          "path": "backend/pkg/mcp/fixtures_test.go"
+        },
+        {
+          "status": " M",
+          "path": "backend/pkg/mcp/http_test.go"
+        },
+        {
+          "status": " M",
+          "path": "backend/pkg/mcp/invocation.go"
+        },
+        {
+          "status": " M",
+          "path": "backend/pkg/mcp/invocation_linux_test.go"
+        },
+        {
+          "status": " M",
+          "path": "backend/pkg/mcp/operator.go"
+        },
+        {
+          "status": " M",
+          "path": "backend/pkg/mcp/operator_linux_test.go"
+        },
+        {
+          "status": " M",
+          "path": "backend/pkg/mcp/results.go"
+        },
+        {
+          "status": " M",
+          "path": "backend/pkg/mcp/results_linux_test.go"
+        },
+        {
+          "status": " M",
+          "path": "backend/pkg/providers/custom/custom.go"
+        },
+        {
+          "status": " M",
+          "path": "backend/pkg/providers/custom/custom_test.go"
+        },
+        {
+          "status": " M",
+          "path": "backend/pkg/providers/mcp_runtime.go"
+        },
+        {
+          "status": " M",
+          "path": "backend/pkg/server/docs/docs.go"
+        },
+        {
+          "status": " M",
+          "path": "backend/pkg/server/docs/swagger.json"
+        },
+        {
+          "status": " M",
+          "path": "backend/pkg/server/docs/swagger.yaml"
+        },
+        {
+          "status": " M",
+          "path": "backend/pkg/server/services/fixtures_test.go"
+        },
+        {
+          "status": " M",
+          "path": "backend/pkg/server/services/mcp.go"
+        },
+        {
+          "status": " M",
+          "path": "backend/pkg/server/services/mcp_test.go"
+        },
+        {
+          "status": " M",
+          "path": "backend/pkg/tools/executor.go"
+        },
+        {
+          "status": " M",
+          "path": "backend/pkg/tools/mcp.go"
+        },
+        {
+          "status": " M",
+          "path": "backend/pkg/tools/mcp_execution.go"
+        },
+        {
+          "status": " M",
+          "path": "backend/pkg/tools/mcp_linux_test.go"
+        },
+        {
+          "status": " M",
+          "path": "docker-compose.yml"
+        },
+        {
+          "status": " M",
+          "path": "frontend/src/features/flows/mcp/flow-mcp.test.tsx"
+        },
+        {
+          "status": " M",
+          "path": "frontend/src/features/flows/mcp/flow-mcp.tsx"
+        },
+        {
+          "status": " M",
+          "path": "frontend/src/features/flows/messages/flow-assistant-messages.tsx"
+        },
+        {
+          "status": " M",
+          "path": "frontend/src/providers/mcp-provider.tsx"
+        },
+        {
+          "status": "??",
+          "path": "URCA_IMPLEMENTATION_PLAN.md"
+        },
+        {
+          "status": "??",
+          "path": "URCA_PLAN_AUDIT.md"
+        },
+        {
+          "status": "??",
+          "path": "URCA_PLAN_AUDIT_MANIFEST.json"
+        },
+        {
+          "status": "??",
+          "path": "URCA_U0_MILESTONES.md"
+        },
+        {
+          "status": "??",
+          "path": "URCA_v0.4_Architecture_and_Workflows.md"
+        },
+        {
+          "status": "??",
+          "path": "URCA_v0.4_REVIEW_NOTES.md"
+        },
+        {
+          "status": "??",
+          "path": "backend/.swaggo"
+        },
+        {
+          "status": "??",
+          "path": "backend/cmd/localmodelqual/main_linux.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/cmd/localmodelqual/main_linux_test.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/cmd/mcpstate/main.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/cmd/mcpstate/main_test.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/cmd/x64dbgqual/main.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/cmd/x64dbgqual/main_test.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/cmd/x64dbgqual/read_linux.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/cmd/x64dbgqual/read_other.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-local-assistant-plan.md"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-local-model-a1-mutations.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-local-model-a1-validation.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-local-model-a1.md"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-local-model-binding-mutation-runner.py"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-local-model-binding-mutations.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-local-model-binding-validation.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-local-model-binding.md"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-admission-build.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-admission-check-fast.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-admission-default-tests.jsonl"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-admission-mutation-runner.py"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-admission-mutation-tests.jsonl"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-admission-mutations.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-admission-observation.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-admission-rea-tests.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-admission-reproduction.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-admission-tests.jsonl"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-admission-validation.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-admission.md"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-baseline-default-tests.jsonl"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-baseline-http-tests.jsonl"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-baseline-mutation-runner.py"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-baseline-mutation-tests.jsonl"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-baseline-mutations.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-baseline-observation.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-baseline-tests.jsonl"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-baseline-validation.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-baseline.md"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-lifecycle-build.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-lifecycle-check-fast.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-lifecycle-go-tests.jsonl"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-lifecycle-go-vet.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-lifecycle-mutation-runner.py"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-lifecycle-mutation-tests.jsonl"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-lifecycle-mutations.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-lifecycle-observation.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-lifecycle-rea-tests.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-lifecycle-reproduction.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-lifecycle-toolchains.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-lifecycle-validation.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-lifecycle.md"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-semantic-build.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-semantic-check-fast.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-semantic-go-observation.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-semantic-go-tests.jsonl"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-semantic-go-vet.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-semantic-mutation-runner.py"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-semantic-mutation-tests.jsonl"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-semantic-mutations.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-semantic-observation.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-semantic-rea-tests.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-semantic-reproduction.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-semantic-validation.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-semantic.md"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow-blocked.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow-browser-last-run.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow-browser-tests.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow-build.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow-cancelled.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow-changed.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow-check-fast.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow-continuity-tests.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow-disconnected.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow-final-go-tests.jsonl"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow-frontend-format.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow-frontend-lint.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow-frontend-tests.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow-frontend-types.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow-go-tests.jsonl"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow-go-vet.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow-host-isolated-tests.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow-host-setup-isolated.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow-host-tests.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow-mutation-runner.py"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow-mutation-tests.jsonl"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow-mutations.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow-native-tests.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow-normal.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow-partial.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow-rea-tests.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow-reproduction.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow-result-tests.jsonl"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow-script-tests.jsonl"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow-status.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow-tool_error.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow-validation.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-workflow.md"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-x64dbg-build.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-x64dbg-check-fast.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-x64dbg-go-tests.jsonl"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-x64dbg-mutation-runner.py"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-x64dbg-mutation-tests.jsonl"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-x64dbg-mutations.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-x64dbg-observation.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-x64dbg-rea-tests.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-x64dbg-reproduction.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-x64dbg-source-format.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-x64dbg-validation.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-rea-x64dbg.md"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-stage4-audit-blocked.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-stage4-audit-build.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-stage4-audit-cancelled.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-stage4-audit-changed.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-stage4-audit-check-fast.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-stage4-audit-compiled-tests.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-stage4-audit-disconnected.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-stage4-audit-final-go-tests.jsonl"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-stage4-audit-go-tests.jsonl"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-stage4-audit-go-vet.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-stage4-audit-json-tests.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-stage4-audit-mutation-runner.py"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-stage4-audit-mutation-tests.jsonl"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-stage4-audit-mutations.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-stage4-audit-native-tests.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-stage4-audit-normal.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-stage4-audit-partial.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-stage4-audit-reproduction.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-stage4-audit-rest-tests.jsonl"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-stage4-audit-script-tests.jsonl"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-stage4-audit-status.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-stage4-audit-tool_error.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-stage4-audit-validation.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-stage4-audit.md"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-web-frontend-mutations.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-web-mutations.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-web-validation.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-web.md"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-authenticated-preflight.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-baseline-mutation-runner.py"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-baseline-mutation-tests.jsonl"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-baseline-mutations.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-baseline-tests.jsonl"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-baseline-validation.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-baseline-vet.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-baseline.md"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-endpoint-preflight.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-endpoint-preflight.md"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-fixture-checks.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-lab-pending.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-native-smoke.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-native-smoke.md"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-nonrunning-observation.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-offline-control.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-real-lab-boundary.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-real-lab-compose.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-real-lab-controller-fault-runner.py"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-real-lab-controller-fault.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-real-lab-frontend-build.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-real-lab-frontend-lint.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-real-lab-frontend-tests.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-real-lab-frontend-typescript.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-real-lab-go-tests.jsonl"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-real-lab-go-vet.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-real-lab-live-module-test.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-real-lab-live-no-target-status.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-real-lab-live-paused-status.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-real-lab-live.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-real-lab-mutation-runner.py"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-real-lab-mutations.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-real-lab-offline-tests.jsonl"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-real-lab-prepare-tests.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-real-lab-rea-build.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-real-lab-rea-check-fast.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-real-lab-rea-tests.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-real-lab-rea-typecheck.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-real-lab-repeatable-test.log"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-real-lab-reproduction.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-real-lab-validation.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/docs/mcp-x64dbg-real-lab.md"
+        },
+        {
+          "status": "??",
+          "path": "backend/internal/reaqual/host_linux.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/internal/reaqual/host_linux_test.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/internal/reaqual/integrated_linux.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/internal/reaqual/integrated_linux_test.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/internal/reaqual/integrated_live_test.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/internal/reaqual/profile.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/internal/reaqual/profile_linux_test.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/internal/reaqual/qualifier_linux.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/internal/reaqual/qualifier_linux_test.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/internal/reaqual/qualifier_live_test.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/internal/reaqual/semantic_linux.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/internal/reaqual/semantic_live_test.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/internal/reaqual/testdata/artifact.txt"
+        },
+        {
+          "status": "??",
+          "path": "backend/internal/reaqual/testdata/audit-profile.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/internal/reaqual/testdata/integrated-profile.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/internal/reaqual/testdata/lab-profile.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/internal/reaqual/testdata/lifecycle-profile.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/internal/reaqual/testdata/profile.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/internal/reaqual/testdata/semantic-profile.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/internal/reaqual/testdata/x64dbg-profile.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/internal/x64dbgqual/artifacts.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/internal/x64dbgqual/artifacts_linux_test.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/internal/x64dbgqual/baseline.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/internal/x64dbgqual/baseline_linux_test.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/internal/x64dbgqual/baseline_test.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/internal/x64dbgqual/files_linux.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/internal/x64dbgqual/files_other.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/internal/x64dbgqual/fixtures_test.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/internal/x64dbgqual/manifest.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/internal/x64dbgqual/manifest_test.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/internal/x64dbgqual/testdata/baseline.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/pkg/controller/mcp_live_test.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/pkg/controller/mcp_model.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/pkg/controller/mcp_model_test.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/pkg/controller/mcp_web.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/pkg/controller/mcp_web_test.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/pkg/mcp/qualification.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/pkg/mcp/web.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/pkg/mcp/web_test.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/pkg/providers/localmodel/binding.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/pkg/providers/localmodel/binding_test.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/pkg/providers/localmodel/connection.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/pkg/providers/localmodel/connection_test.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/pkg/providers/localmodel/fixtures_test.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/pkg/providers/localmodel/private_linux.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/pkg/providers/localmodel/private_linux_test.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/pkg/providers/localmodel/private_other.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/pkg/providers/localmodel/probe.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/pkg/providers/localmodel/probe_test.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/pkg/providers/mcp_plan.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/pkg/providers/mcp_plan_test.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/pkg/providers/mcp_rea.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/pkg/providers/mcp_rea_test.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/pkg/providers/testdata/mcp_rea.json"
+        },
+        {
+          "status": "??",
+          "path": "backend/pkg/server/services/mcp_web.go"
+        },
+        {
+          "status": "??",
+          "path": "backend/pkg/server/services/mcp_web_test.go"
+        },
+        {
+          "status": "??",
+          "path": "docker-compose-x64dbg-lab.yml"
+        },
+        {
+          "status": "??",
+          "path": "frontend/e2e/tools/mcp-web-live.mjs"
+        },
+        {
+          "status": "??",
+          "path": "frontend/src/features/flows/mcp/flow-mcp-requests.test.tsx"
+        },
+        {
+          "status": "??",
+          "path": "frontend/src/features/flows/mcp/flow-mcp-requests.tsx"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/README.md"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/apply.py"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/audit-v1.patch"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/fixed-owner-v1.patch"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/lifecycle-overlay/src/application/DebuggerCheckpoint.test.ts"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/lifecycle-overlay/src/application/DebuggerCheckpoint.ts"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/lifecycle-overlay/src/main/DebuggerObservationRuntime.test.ts"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/lifecycle-overlay/src/main/DebuggerObservationRuntime.ts"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/lifecycle-overlay/src/server/retainedEvidenceResource.test.ts"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/lifecycle-overlay/tests/boundary/mcp/debuggerLifecycle.test.ts"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/lifecycle-overlay/tests/fixtures/debuggerCheckpointProcess.mjs"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/lifecycle-overlay/tests/fixtures/debuggerLifecycle.ts"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/lifecycle-v1.patch"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/overlay/src/server/http/integratedAdmission.test.ts"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/overlay/src/server/http/integratedAdmission.ts"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/real-lab-overlay/scripts/rea-x64dbg-lab.mjs"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/real-lab-overlay/src/main/X64dbgLabRuntime.test.ts"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/real-lab-overlay/src/main/X64dbgLabRuntime.ts"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/real-lab-v1.patch"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/semantic-overlay/src/application/DebuggerObservationService.test.ts"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/semantic-overlay/src/application/DebuggerObservationService.ts"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/semantic-overlay/src/contracts/debuggerObservationContracts.ts"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/semantic-overlay/src/server/contractToolBindings.test.ts"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/semantic-overlay/src/server/createDebuggerObservationServer.test.ts"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/semantic-overlay/src/server/createDebuggerObservationServer.ts"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/semantic-overlay/tests/boundary/mcp/debuggerSemantic.test.ts"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/semantic-overlay/tests/fixtures/debuggerSemantic.ts"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/semantic-v1.patch"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/workflow/pentagiWorkflow.test.ts"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/workflow/prepare.py"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/x64dbg-overlay/src/domain/debuggerObservation.ts"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/x64dbg-overlay/src/ports/DebuggerObservationPort.ts"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/x64dbg-overlay/src/providers/x64dbg/X64dbgMcpConnection.test.ts"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/x64dbg-overlay/src/providers/x64dbg/X64dbgMcpConnection.ts"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/x64dbg-overlay/src/providers/x64dbg/X64dbgObservationAdapter.test.ts"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/x64dbg-overlay/src/providers/x64dbg/X64dbgObservationAdapter.ts"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/x64dbg-overlay/src/providers/x64dbg/parseX64dbgObservation.test.ts"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/x64dbg-overlay/src/providers/x64dbg/parseX64dbgObservation.ts"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/x64dbg-overlay/tests/boundary/mcp/x64dbgObservationAdapter.test.ts"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/malformed-content.json"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/malformed-json.json"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/modules-events-state.json"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/modules-no-target.json"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/modules-partial.json"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/status-locked.json"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/status-no-target.json"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/status-paused.json"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/status-running.json"
+        },
+        {
+          "status": "??",
+          "path": "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbgMcp.ts"
+        },
+        {
+          "status": "??",
+          "path": "integrations/x64dbg/.gitignore"
+        },
+        {
+          "status": "??",
+          "path": "integrations/x64dbg/README.md"
+        },
+        {
+          "status": "??",
+          "path": "integrations/x64dbg/REAL_WORKFLOW_TEST.md"
+        },
+        {
+          "status": "??",
+          "path": "integrations/x64dbg/catalog-approvals.json"
+        },
+        {
+          "status": "??",
+          "path": "integrations/x64dbg/docker_metadata_fixture.py"
+        },
+        {
+          "status": "??",
+          "path": "integrations/x64dbg/fixture/build.json"
+        },
+        {
+          "status": "??",
+          "path": "integrations/x64dbg/fixture/build.py"
+        },
+        {
+          "status": "??",
+          "path": "integrations/x64dbg/fixture/kernel32.def"
+        },
+        {
+          "status": "??",
+          "path": "integrations/x64dbg/fixture/observe.c"
+        },
+        {
+          "status": "??",
+          "path": "integrations/x64dbg/lab.pending.json"
+        },
+        {
+          "status": "??",
+          "path": "integrations/x64dbg/prepare_lab.py"
+        },
+        {
+          "status": "??",
+          "path": "integrations/x64dbg/prepare_lab_test.py"
+        },
+        {
+          "status": "??",
+          "path": "integrations/x64dbg/test_workflow.py"
+        },
+        {
+          "status": "??",
+          "path": "integrations/x64dbg/web_planner_mock.py"
+        }
+      ]
+    },
+    "agentgateway": {
+      "checkout": "/home/awkwardly/Projects/modified_source/agentgateway",
+      "head": "51882729b20d7b99d4197551457bce75c2ba89dc",
+      "working_tree_clean": true,
+      "change_counts": {},
+      "changes": []
+    },
+    "rea": {
+      "checkout": "/home/awkwardly/Projects/modified_source/rea",
+      "head": "e77c419922491173d9566151d8a949d2f3a12a97",
+      "working_tree_clean": true,
+      "change_counts": {},
+      "changes": []
+    }
+  },
+  "assets": [
+    {
+      "id": "P01",
+      "disposition": "keep",
+      "intended_owner": "PentAGI agent host",
+      "paths": [
+        "backend/pkg/controller/assistant.go",
+        "backend/pkg/providers/assistant.go",
+        "backend/pkg/providers/performer.go",
+        "backend/pkg/graph/subscriptions/controller.go"
+      ]
+    },
+    {
+      "id": "P02",
+      "disposition": "keep",
+      "intended_owner": "PentAGI model connection",
+      "paths": [
+        "backend/pkg/providers/localmodel/connection.go",
+        "backend/pkg/providers/localmodel/probe.go",
+        "backend/pkg/providers/localmodel/binding.go",
+        "backend/pkg/providers/custom/custom.go",
+        "backend/cmd/localmodelqual/main_linux.go"
+      ]
+    },
+    {
+      "id": "P03",
+      "disposition": "evaluate for reuse",
+      "intended_owner": "MCP transport library; owner depends on reuse",
+      "paths": [
+        "backend/pkg/mcp/client.go",
+        "backend/pkg/mcp/http.go",
+        "backend/pkg/mcp/config.go",
+        "backend/pkg/mcp/errors.go",
+        "backend/go.mod",
+        "backend/go.sum",
+        "licenses/modelcontextprotocol-go-sdk-v1.9.0.LICENSE"
+      ]
+    },
+    {
+      "id": "P04",
+      "disposition": "adapt",
+      "intended_owner": "PentAGI catalog and admission",
+      "paths": [
+        "backend/pkg/mcp/catalog.go",
+        "backend/pkg/mcp/schema.go",
+        "backend/pkg/mcp/policy.go",
+        "backend/pkg/mcp/authorization.go",
+        "backend/pkg/mcp/qualification.go"
+      ]
+    },
+    {
+      "id": "P05",
+      "disposition": "adapt",
+      "intended_owner": "PentAGI host bindings; separate URCA authority",
+      "paths": [
+        "backend/pkg/mcp/binding.go",
+        "backend/pkg/mcp/deployment.go",
+        "backend/pkg/mcp/recovery.go"
+      ]
+    },
+    {
+      "id": "P06",
+      "disposition": "keep and adapt references",
+      "intended_owner": "PentAGI invocation/delivery evidence",
+      "paths": [
+        "backend/pkg/mcp/invocation.go",
+        "backend/pkg/mcp/journal.go",
+        "backend/pkg/mcp/journal_linux.go",
+        "backend/pkg/mcp/results.go",
+        "backend/pkg/mcp/operator.go"
+      ]
+    },
+    {
+      "id": "P07",
+      "disposition": "adapt",
+      "intended_owner": "PentAGI runtime/API",
+      "paths": [
+        "backend/pkg/controller/mcp.go",
+        "backend/pkg/controller/mcp_model.go",
+        "backend/pkg/controller/mcp_web.go",
+        "backend/pkg/server/services/mcp.go",
+        "backend/pkg/server/services/mcp_web.go"
+      ]
+    },
+    {
+      "id": "P08",
+      "disposition": "adapt",
+      "intended_owner": "PentAGI executor and sink controls",
+      "paths": [
+        "backend/pkg/tools/mcp.go",
+        "backend/pkg/tools/mcp_execution.go",
+        "backend/pkg/mcp/disclosure/policy.go",
+        "backend/pkg/providers/provider/wrapper.go",
+        "backend/pkg/providers/mcp_runtime.go",
+        "backend/pkg/providers/mcp_rea.go"
+      ]
+    },
+    {
+      "id": "P09",
+      "disposition": "retire only after replacement",
+      "intended_owner": "PentAGI preview application path",
+      "paths": [
+        "backend/pkg/providers/mcp_plan.go",
+        "frontend/src/features/flows/mcp/flow-mcp-requests.tsx"
+      ]
+    },
+    {
+      "id": "P10",
+      "disposition": "adapt",
+      "intended_owner": "PentAGI web client",
+      "paths": [
+        "frontend/src/providers/mcp-provider.tsx",
+        "frontend/src/features/flows/mcp/flow-mcp.tsx",
+        "frontend/src/features/flows/messages/flow-assistant-messages.tsx",
+        "frontend/package.json",
+        "frontend/.nvmrc"
+      ]
+    },
+    {
+      "id": "P11",
+      "disposition": "adapt",
+      "intended_owner": "PentAGI startup/deployment",
+      "paths": [
+        "backend/cmd/pentagi/main.go",
+        "backend/pkg/config/config.go",
+        "docker-compose.yml",
+        "docker-compose-mcp.yml",
+        "docker-compose-x64dbg-lab.yml",
+        ".env.example"
+      ]
+    },
+    {
+      "id": "P12",
+      "disposition": "keep and evaluate for reuse",
+      "intended_owner": "Behavioral fixtures and tests",
+      "paths": [
+        "backend/internal/mcptest/server.go",
+        "backend/internal/mcptest/corpus.go",
+        "backend/internal/mcptest/corpus_test.go",
+        "backend/pkg/mcp/http_test.go",
+        "backend/pkg/mcp/invocation_linux_test.go",
+        "backend/pkg/controller/mcp_model_test.go",
+        "frontend/src/features/flows/mcp/flow-mcp-requests.test.tsx",
+        "frontend/e2e/tools/mcp-web-live.mjs"
+      ]
+    },
+    {
+      "id": "G01",
+      "disposition": "keep as external foundation",
+      "intended_owner": "agentgateway routing/configuration",
+      "paths": [
+        "../agentgateway/Cargo.toml",
+        "../agentgateway/Cargo.lock",
+        "../agentgateway/LICENSE",
+        "../agentgateway/architecture/configuration.md",
+        "../agentgateway/crates/agentgateway/src/types/local.rs",
+        "../agentgateway/crates/agentgateway/src/config_store.rs"
+      ]
+    },
+    {
+      "id": "G02",
+      "disposition": "keep and qualify configuration",
+      "intended_owner": "agentgateway MCP transport/session/names",
+      "paths": [
+        "../agentgateway/crates/agentgateway/src/mcp/README.md",
+        "../agentgateway/crates/agentgateway/src/mcp/router.rs",
+        "../agentgateway/crates/agentgateway/src/mcp/handler.rs",
+        "../agentgateway/crates/agentgateway/src/mcp/session.rs",
+        "../agentgateway/crates/agentgateway/src/mcp/upstream/streamablehttp.rs"
+      ]
+    },
+    {
+      "id": "G03",
+      "disposition": "keep and qualify configuration",
+      "intended_owner": "agentgateway access enforcement",
+      "paths": [
+        "../agentgateway/crates/agentgateway/src/mcp/auth.rs",
+        "../agentgateway/crates/agentgateway/src/mcp/rbac.rs",
+        "../agentgateway/crates/agentgateway/src/mcp/listcache.rs",
+        "../agentgateway/examples/mcp-authorization/config.yaml"
+      ]
+    },
+    {
+      "id": "G04",
+      "disposition": "keep and qualify configuration",
+      "intended_owner": "agentgateway retry/timeout/telemetry",
+      "paths": [
+        "../agentgateway/crates/agentgateway/src/http/retry/mod.rs",
+        "../agentgateway/crates/agentgateway/src/http/timeout.rs",
+        "../agentgateway/crates/agentgateway/src/mcp/mod.rs",
+        "../agentgateway/examples/mcp-telemetry/config.yaml"
+      ]
+    },
+    {
+      "id": "G05",
+      "disposition": "evaluate for reuse",
+      "intended_owner": "Gateway fixture/build evidence",
+      "paths": [
+        "../agentgateway/crates/agentgateway/src/mcp/mcp_tests.rs",
+        "../agentgateway/crates/agentgateway/Cargo.toml",
+        "../agentgateway/Dockerfile",
+        "../agentgateway/rust-toolchain.toml"
+      ]
+    },
+    {
+      "id": "R01",
+      "disposition": "keep as external provider",
+      "intended_owner": "REA service and composition",
+      "paths": [
+        "../rea/package.json",
+        "../rea/package-lock.json",
+        "../rea/LICENSE",
+        "../rea/THIRD_PARTY_NOTICES.md",
+        "../rea/.nvmrc",
+        "../rea/src/server/createServer.ts",
+        "../rea/src/composition/capabilityServices.ts"
+      ]
+    },
+    {
+      "id": "R02",
+      "disposition": "evaluate for reuse",
+      "intended_owner": "Canonical evidence implementation candidate",
+      "paths": [
+        "../rea/src/domain/evidence.ts",
+        "../rea/src/domain/targetIdentity.ts",
+        "../rea/src/application/investigation/EvidenceLedger.ts",
+        "../rea/src/server/retainedEvidenceResource.ts"
+      ]
+    },
+    {
+      "id": "R03",
+      "disposition": "evaluate for reuse",
+      "intended_owner": "Data/effect/contract utilities candidate",
+      "paths": [
+        "../rea/src/domain/canonicalDigest.ts",
+        "../rea/src/domain/jsonSerialization.ts",
+        "../rea/src/domain/budget.ts",
+        "../rea/src/domain/result.ts",
+        "../rea/src/contracts/toolEffects.ts",
+        "../rea/src/contracts/toolContracts.ts"
+      ]
+    },
+    {
+      "id": "R04",
+      "disposition": "evaluate for reuse",
+      "intended_owner": "Provider session architecture candidate",
+      "paths": [
+        "../rea/src/ports/AnalysisProvider.ts",
+        "../rea/src/application/binary/BinarySession.ts",
+        "../rea/src/application/binary/SessionProviderRouter.ts",
+        "../rea/src/composition/debuggerSessions.ts"
+      ]
+    },
+    {
+      "id": "R05",
+      "disposition": "evaluate for reuse",
+      "intended_owner": "Native resource ownership candidate",
+      "paths": [
+        "../rea/src/process/ProcessOwnership.ts",
+        "../rea/src/process/ProcessOwnershipIdentity.ts",
+        "../rea/src/process/ProcessOwnership.test.ts"
+      ]
+    },
+    {
+      "id": "L01",
+      "disposition": "keep historical profile; adapt external boundary",
+      "intended_owner": "Pinned REA integration lane",
+      "paths": [
+        "integrations/rea/README.md",
+        "integrations/rea/apply.py",
+        "integrations/rea/overlay/src/server/http/integratedAdmission.ts",
+        "backend/internal/reaqual/testdata/lab-profile.json"
+      ]
+    },
+    {
+      "id": "L02",
+      "disposition": "evaluate for reuse",
+      "intended_owner": "External REA x64dbg realization",
+      "paths": [
+        "integrations/rea/x64dbg-overlay/src/ports/DebuggerObservationPort.ts",
+        "integrations/rea/x64dbg-overlay/src/providers/x64dbg/X64dbgObservationAdapter.ts",
+        "integrations/rea/x64dbg-overlay/src/providers/x64dbg/X64dbgMcpConnection.ts",
+        "integrations/rea/semantic-overlay/src/contracts/debuggerObservationContracts.ts",
+        "integrations/rea/semantic-overlay/src/application/DebuggerObservationService.ts"
+      ]
+    },
+    {
+      "id": "L03",
+      "disposition": "keep historical records; evaluate components",
+      "intended_owner": "External REA checkpoint/lifecycle",
+      "paths": [
+        "integrations/rea/lifecycle-overlay/src/application/DebuggerCheckpoint.ts",
+        "integrations/rea/lifecycle-overlay/src/main/DebuggerObservationRuntime.ts",
+        "integrations/rea/real-lab-overlay/src/main/X64dbgLabRuntime.ts"
+      ]
+    },
+    {
+      "id": "L04",
+      "disposition": "keep historical test/provisioning lane",
+      "intended_owner": "Local-lab provisioning and references",
+      "paths": [
+        "integrations/x64dbg/prepare_lab.py",
+        "integrations/x64dbg/catalog-approvals.json",
+        "integrations/x64dbg/REAL_WORKFLOW_TEST.md",
+        "integrations/x64dbg/fixture/observe.c",
+        "integrations/x64dbg/docker_metadata_fixture.py",
+        "backend/docs/mcp-local-model-a1-validation.json",
+        "backend/docs/mcp-local-model-binding-validation.json"
+      ]
+    }
+  ],
+  "selected_source_sha256": {
+    "../agentgateway/Cargo.lock": "7097d7aa5e4b2a41c6353be9bcc39de59fa996611beb2b6c5a61fa00dc3e8886",
+    "../agentgateway/Cargo.toml": "99452195578083edea2fc62b388f9cee3ae5334e784bc9632237e10017621e23",
+    "../agentgateway/Dockerfile": "583d9a9686e14c9c28d6fb985a7bec6206166d0b2ca838196a49bd5c24dcaa24",
+    "../agentgateway/LICENSE": "3b1ee5b1e14fda40515c18ec2f0796d632e65a20b2aca8f017c654bc26ca77bd",
+    "../agentgateway/architecture/configuration.md": "cc6973a209c5f18c13df56b8b2d5b3c938ec25a9c8f652ceedec036a4c9ec976",
+    "../agentgateway/crates/agentgateway/Cargo.toml": "8484be803290eb350555f33ce2c96d421c9eeb836cdb0122f4392ba78e3eff86",
+    "../agentgateway/crates/agentgateway/src/config_store.rs": "0d58cb1bae7e1ca473169b6643431cdf8dba136f654a57582dfdfb1dd6b8d291",
+    "../agentgateway/crates/agentgateway/src/http/retry/mod.rs": "54c99600db4278a26d7930e3bb18ef083e2aebfe7eceeaff99c6f83339b2c85b",
+    "../agentgateway/crates/agentgateway/src/http/timeout.rs": "47e210aa0f0eae9d538fe3fc8b5741dd3659b695782cd1f0c04c5e67be9f23bf",
+    "../agentgateway/crates/agentgateway/src/mcp/README.md": "11d6e826355b09808a29b448cf5bf884667da310d1b752cc29869d17f2056076",
+    "../agentgateway/crates/agentgateway/src/mcp/auth.rs": "1346b595fe2892fb6e9bc1f1c6d82dce6ae6a3e16f93c363b4f7b25e56080eb4",
+    "../agentgateway/crates/agentgateway/src/mcp/handler.rs": "0f2b416184d0bbc67b57139ceeefa873b14bc94ba62c9027e7449ca11c8e9e6b",
+    "../agentgateway/crates/agentgateway/src/mcp/listcache.rs": "ab46206477ffdac19e9583696a98555e9275f6c048396ce59fa66e0226976570",
+    "../agentgateway/crates/agentgateway/src/mcp/mcp_tests.rs": "ff24a7f10e6eee130d61819caef96a566dd9e023e2fed608a34f30ff7f6babef",
+    "../agentgateway/crates/agentgateway/src/mcp/mod.rs": "5c23f316ec9d2b437e5885f79ecd644dba2ac8504f3ff9747e4d285bfa77b6d7",
+    "../agentgateway/crates/agentgateway/src/mcp/rbac.rs": "5685b8539f186d8392fc7ec97b7a3f069ae2ba119f9d50bf47079e543a08060b",
+    "../agentgateway/crates/agentgateway/src/mcp/router.rs": "776df5c0418e7ac17f229a921f34d908469addb7416d26807f89143b82efc3e2",
+    "../agentgateway/crates/agentgateway/src/mcp/session.rs": "ec36857fd21a2f9a687cc3f63ef52138c44be472e9a2091195bed7eb699d0414",
+    "../agentgateway/crates/agentgateway/src/mcp/upstream/streamablehttp.rs": "a0a862bc51ef6d5d711f82597fc67de6a86783c6178061e8bf939804ab5e71e8",
+    "../agentgateway/crates/agentgateway/src/types/local.rs": "f93d643a82467a0560097720807355b263957efd11e84b2c8cb098b2c61aeb36",
+    "../agentgateway/examples/mcp-authorization/config.yaml": "2b9ebf2e3475de95d29a27f8066246dcbf750ae0471682055e686e4fe88e4c36",
+    "../agentgateway/examples/mcp-telemetry/config.yaml": "c1d5500de6e6b20cfa86793bac5ebe7f8d316168dd3bbe0a9a05d3812575db46",
+    "../agentgateway/rust-toolchain.toml": "edbf40cb5c5a1fe7b376214833bc3225d939d795498acc989d3f3165073d1dc1",
+    "../rea/.nvmrc": "d9f318747a126ce2247661af67852b185def7789492eabfad7bba322be087c33",
+    "../rea/LICENSE": "798f9e4d18e49b30bf2f12696c8ced73dc4e1413da375a333d01281543a1ea8b",
+    "../rea/THIRD_PARTY_NOTICES.md": "f1490a305e703cb06a9911fef3402db18385f4e74f252d994b986d9d5209217e",
+    "../rea/package-lock.json": "3fd8461a852b3f973f765680be567ca42c7cdb972f0bb3e8184f3c5653f07358",
+    "../rea/package.json": "1ba164a008b05a65b0cbc40bd4096cb79f1d539fbcee19b7e048abb19c1745f9",
+    "../rea/src/application/binary/BinarySession.ts": "49ec305c383c3d09f70c1970c7f5589ab412318e3a381400fa3f7806f304a071",
+    "../rea/src/application/binary/SessionProviderRouter.ts": "b22c36c6b1df522aaa5346fc1ac3031040ecce37c459437feffb50ba40ef1b56",
+    "../rea/src/application/investigation/EvidenceLedger.ts": "3fc5cc8380ba5d1126b0cb7432cf35a34c5818d20fcad2950631398668ee3643",
+    "../rea/src/composition/capabilityServices.ts": "e599c07632d015c9ffbfd8a559ccccc38f2e76338f0a666e7836389e908828ce",
+    "../rea/src/composition/debuggerSessions.ts": "2b48f80b5bdc1f53b647bc24cd349f70a857429dc5b4dbcd3b701b89c01dbc7d",
+    "../rea/src/contracts/toolContracts.ts": "91fb861057a3126149cf50192912e7a50faff57b096005b95ff1d29c72a72ae7",
+    "../rea/src/contracts/toolEffects.ts": "c9cb8cdfc0dee17f91415385181f3d11fa3028c109d3d34e5f2cb41e511bbb94",
+    "../rea/src/domain/budget.ts": "be1f62440cb85254f342b55e2fd423a3f25a2ec5b19787e8b6cbd87e5f7dc91d",
+    "../rea/src/domain/canonicalDigest.ts": "7aa2147daaeb78475a57aa8ae6ce465f977a8c69b849bb06a3366ea2b78c3f41",
+    "../rea/src/domain/evidence.ts": "8b99fa4b9fccf61478a340488e0eb269463a16a297f6bfc089efc896f629f7e3",
+    "../rea/src/domain/jsonSerialization.ts": "aa8b27417a14670726ca4982a5267409472b36257d45adf6174f7906a3e3900e",
+    "../rea/src/domain/result.ts": "46d1417aa94e5093269858c11449369b278c8de44d7c4258b7443abae0c426a2",
+    "../rea/src/domain/targetIdentity.ts": "8ce5ab6a88a4c8dd9c3a17f9c51bfdf3b011b19c7caace4eff71ceb2196e20e6",
+    "../rea/src/ports/AnalysisProvider.ts": "a92019cdc85c5902e9d05bb92f41448bc4ea4c9d08f7e1fbff71381a767ca32d",
+    "../rea/src/process/ProcessOwnership.test.ts": "bad5c831b320dabedd9063295c14c14fca0a43d7116f99acc5d446f11ae3ff07",
+    "../rea/src/process/ProcessOwnership.ts": "9ea8dadb44b560a856abbdb4a23b4459c59d5f3d2c0368b7ba033b5e4cdba850",
+    "../rea/src/process/ProcessOwnershipIdentity.ts": "825c508a3978bd9fc4c306d752d6afd17c742edc0baa32f45a94bf50cba5c1a1",
+    "../rea/src/server/createServer.ts": "f402ddd6c65199a7d2dc27075395d12804184e76a61e6941491910f4c45fc265",
+    "../rea/src/server/retainedEvidenceResource.ts": "d39e7a78cd54ea58d1c882510d16a07ec2c906c01a23ecc74f0e17afcbf3181a",
+    ".env.example": "b1bf1a5aabe5f803dd43934ac87ea0b8b0fa97b8a21b44b95c0f70663566f453",
+    "backend/cmd/localmodelqual/main_linux.go": "28be97c95920585e565fffce473dc1ce905e5e6f98bbe34c7c7a88f920ea9961",
+    "backend/cmd/pentagi/main.go": "408d56a511829d58bc18630ff4a70d5bd3bbfd3e291be090aeb28c5ac9b1268b",
+    "backend/docs/mcp-local-model-a1-validation.json": "c27dd7e739e09bbcded3fe8d2a0635851cc2e9162f4cbb2c08e1640c05625c8d",
+    "backend/docs/mcp-local-model-binding-validation.json": "c3e928757bd4829c5497dbf045735c7801a1b35e11e1141fdc03aafe3fd3b4c5",
+    "backend/go.mod": "2444891be199e234a13f530f6498cc4b929fd5e65ae72293c27b29623e7ce220",
+    "backend/go.sum": "bf16630f0e99cd173f38518ae707c8804b18ab60423471784155520b709ca02b",
+    "backend/internal/mcptest/corpus.go": "474b5db9e6f4e5c9cc204a44023320a459568792dd1fd71c21b1cf73876404aa",
+    "backend/internal/mcptest/corpus_test.go": "b64f9982fcbb9435e2d86c70abcd88a419cb28d9796817f98512082835c0ffc2",
+    "backend/internal/mcptest/server.go": "82b430c3d034ec381285457b241218c8acdfb54657d5f1a196e9c0fafb3ed2ff",
+    "backend/internal/reaqual/testdata/lab-profile.json": "a2e4f7454b7577f5252a4351587d5b30daa761efcebca4febbf5471a7b390d0b",
+    "backend/pkg/config/config.go": "b7341ee5de408a5543ccaf6e90ce1067ba8eb72a8df72e03674317af73759ee7",
+    "backend/pkg/controller/assistant.go": "e45315ee00d359683c20f185981346758bea49ce6675a0ce190416b133936aa2",
+    "backend/pkg/controller/mcp.go": "42949fc986967a3e04386e2c6da838dce37d924cfe960ec8a8bce177b8d5cdda",
+    "backend/pkg/controller/mcp_model.go": "c6df8ac9234a6d8be10e25d8e2af4bdc35a67514ed54490febf509fda541803f",
+    "backend/pkg/controller/mcp_model_test.go": "da8ec81c9a788f70b55bcb059daa96cfa26dffbc2006df22b12be8101a761f11",
+    "backend/pkg/controller/mcp_web.go": "e2742663a4f252fc009347ff79693d8d81d2bb43658e222c7796a610d39813a4",
+    "backend/pkg/graph/subscriptions/controller.go": "72e474b3f739779c190d19bb061b1a065ebc29db844e183e92ad9493761e016c",
+    "backend/pkg/mcp/authorization.go": "3170cb1b1ceb996515136fe7edee42c9891eaf94322ab7c2b4fb3eafb7623e46",
+    "backend/pkg/mcp/binding.go": "26f1c973a2692ba13f3eaff57c34e973223c309c79785a6e594e6e71ad70ec51",
+    "backend/pkg/mcp/catalog.go": "f22fa9234615a4509431abbb28c3817db139cf2146d08d7bd1c459ed468216f2",
+    "backend/pkg/mcp/client.go": "ff30048d2f78605cbb2ed337228fa0b57a0e43ad7ee252e63dc9f4a9242b4589",
+    "backend/pkg/mcp/config.go": "2c50ba36264bea67bffe4a31102078932dab64a4a4ed773e5eccab5767ceb05a",
+    "backend/pkg/mcp/deployment.go": "5de9b46cc11c02c6108ec9663067aba3e8eb0a129a390a491a098d7aafe842b5",
+    "backend/pkg/mcp/disclosure/policy.go": "12d1fcc619f4d0fe00ceb9afe497c1bab2d015765e359e584e6501286fa383f6",
+    "backend/pkg/mcp/errors.go": "e9388abaeeb07d1f301eb493bfd3e69054c71f232acf47b31bf0a7df7da0f1b6",
+    "backend/pkg/mcp/http.go": "53cb57cf6636ae382afdbf26cc794d1c0f832e64d20bb158058afe09abcd0342",
+    "backend/pkg/mcp/http_test.go": "b776bfa4996463e427eb90b5b8453659e0f4451180778d00cb5b3ed4b3414a0f",
+    "backend/pkg/mcp/invocation.go": "d467842d5f2dee412ea96681550e4f31acef362713913e4d0cfca08c8b49e6e4",
+    "backend/pkg/mcp/invocation_linux_test.go": "f0afe6a17870f1af768a638783da09a3eb1880abe5839252d010265fbbe1dbbb",
+    "backend/pkg/mcp/journal.go": "3d9bc7c162ab54ab6036769c1a2e3d7183251eafbe0952a98f47029283983782",
+    "backend/pkg/mcp/journal_linux.go": "e34374a613706c722759b63004f5c56e110d880e88d808a72c63bda21be3c662",
+    "backend/pkg/mcp/operator.go": "7a8f8876b74876f553869f2df14ebb2e0aa381f48e737640675badcfdfa07adf",
+    "backend/pkg/mcp/policy.go": "cc611de88406978ffcd6828bc11c5cbc81fd93f2a332965f4576582e082e4cee",
+    "backend/pkg/mcp/qualification.go": "31f574cdc1af38dfebe7cef07c646a7a3086655011b5c7ffeb4f621b27bf6054",
+    "backend/pkg/mcp/recovery.go": "7c908d2bbe111912bf75270c8e48c5205e36b19269520f3fcd1fe839af54e676",
+    "backend/pkg/mcp/results.go": "be9477f6d3f2009b8c98474a015184adc963319ff0107e2754cb1ea8659a2d78",
+    "backend/pkg/mcp/schema.go": "2907546f1ff501c85d181e23e8ac3a08da89a757bb37efe1c59b5cc860c45d4c",
+    "backend/pkg/providers/assistant.go": "42b12cdb6351522b681a8082231df1f33eb850624b41f265b7ee1a0a31359762",
+    "backend/pkg/providers/custom/custom.go": "196005c792de6c87ac1c082c934212f3b9a9c198ae56640fc2fbb26f47968b64",
+    "backend/pkg/providers/localmodel/binding.go": "5522164860459bee6b136a5e4ef8fb29326a52b92e226334edf2b5715f1d5b08",
+    "backend/pkg/providers/localmodel/connection.go": "4e5644b59e6e43a685ec71f24436c97b96a815185372238d2519d7280ddcca51",
+    "backend/pkg/providers/localmodel/probe.go": "649f740e7baa4d8b5f84ee95b38a4a275102b4aedbebdf84fcbe1c58bc5dfd4e",
+    "backend/pkg/providers/mcp_plan.go": "d8ac12fba09111427101cd5cf17c9f5de3366080375f7c80816066d043f3ef40",
+    "backend/pkg/providers/mcp_rea.go": "22bdd6d81531c1339af116f30a9f20177edf2c3288c773706e35f055a9501d88",
+    "backend/pkg/providers/mcp_runtime.go": "54b4af6246d34c7cd6c7328f30582b76630550f5bc59959ddeb1230a7fd9f828",
+    "backend/pkg/providers/performer.go": "a5d194da3431cbe8df3b8fc89d8bb3e330209847e0042955ffb7e2f9961950e4",
+    "backend/pkg/providers/provider/wrapper.go": "a5274038d6a76d2dc24981973c0334e390907d5f764139153edba6033088588e",
+    "backend/pkg/server/services/mcp.go": "85e14faac41898b970d402f316a73ee44cb7849f9ad03cc09e954e203b3abfd8",
+    "backend/pkg/server/services/mcp_web.go": "6a73f28460215bc3c91fed2f8aec0a17301b180fe11aa37a192cfed4fd372151",
+    "backend/pkg/tools/mcp.go": "2a49a961995c43a9e18a3c68b0181a4fdcbf0785c384f20356769af8b0780149",
+    "backend/pkg/tools/mcp_execution.go": "50ce87cc515b85728af175a97a554d71dbe671769ef84d64314d63b736b4a2c7",
+    "docker-compose-mcp.yml": "9f55bd652ef4b9d430ee86f4bbd724ecfbdb491e57e04b0cab2d130d20eab08c",
+    "docker-compose-x64dbg-lab.yml": "b73782c783e7a93b275b8f0aa19ace60a30a15a04859b09ad60df554c5d81f7e",
+    "docker-compose.yml": "a28a6e12f5018f9c4838ab410579a8da0c67488f46c3e9eb8d9c10183a33b82e",
+    "frontend/.nvmrc": "98182b41c9ce3357797985cf12dc3b0124490ef88bc918a905373e7688e6aec9",
+    "frontend/e2e/tools/mcp-web-live.mjs": "913c7e2d3e32307c3157b30da4b05108e21f69f8e8ecf2ecd3003489d9d74f0f",
+    "frontend/package.json": "f869b32bc0c4a0403a9adc83f798de695eafc08143df02f4bde8004b4125df50",
+    "frontend/src/features/flows/mcp/flow-mcp-requests.test.tsx": "79fab9c92eba0fb5d6f8ae73f5ea1dc11493dd7803221d5716985e0fa6451f24",
+    "frontend/src/features/flows/mcp/flow-mcp-requests.tsx": "7a7dc0e6e9d988d9200904bd1e3a65fd3734ba659efc8b9ddf6eba3c349cade9",
+    "frontend/src/features/flows/mcp/flow-mcp.tsx": "9d90aff421b029603535f22cac6194a21a906e41325c02b5a5f6678cb0a2b7f2",
+    "frontend/src/features/flows/messages/flow-assistant-messages.tsx": "323832dec1c40d98dad18d9fb7bc0922dd613a26994c825f434545ce6c22da20",
+    "frontend/src/providers/mcp-provider.tsx": "1c8c26bfa94f796c2442799fdd87a48640bab160af5bbb1861ee5a884ece08f8",
+    "integrations/rea/README.md": "85f0c9ad50076dd207b02433d5857408605d85810cd99c9166cf7247fbe69d30",
+    "integrations/rea/apply.py": "baad41877db9f86d9292b5d883889e1c537a6401531451e49ad630416d47f072",
+    "integrations/rea/lifecycle-overlay/src/application/DebuggerCheckpoint.ts": "d1915f61c8d703ea9a7f0844d7386365f3bf08e5dfed63ebdff4def10ab22b53",
+    "integrations/rea/lifecycle-overlay/src/main/DebuggerObservationRuntime.ts": "e92e72cb35a64039708ebaa7ab118efd6c981fdd307048540631e962fea8ce73",
+    "integrations/rea/overlay/src/server/http/integratedAdmission.ts": "0256d8f1e89351315a17a20eff4f7d576273479d5d02ddedd9a1244327350e08",
+    "integrations/rea/real-lab-overlay/src/main/X64dbgLabRuntime.ts": "755eac188b539a96b20f33a50128cf07fda0bc1a817514eb4a40196446d3852d",
+    "integrations/rea/semantic-overlay/src/application/DebuggerObservationService.ts": "e1161e07d5e9ec35602222cd19ac1ed068abab3d7bc3cb0f36ecf135b393313f",
+    "integrations/rea/semantic-overlay/src/contracts/debuggerObservationContracts.ts": "56045fac2c9b60cddcb60c1500684204b59d57e32bd770eae428416e8df9e689",
+    "integrations/rea/x64dbg-overlay/src/ports/DebuggerObservationPort.ts": "8398c7a5403a117c1ca2fcccc19abf64b281b5bd5f203ae883934a8fd4921f5d",
+    "integrations/rea/x64dbg-overlay/src/providers/x64dbg/X64dbgMcpConnection.ts": "0a0e178e97e981b29c8245db92366d0a77586ad5ac774daff5b12c720a61c5f7",
+    "integrations/rea/x64dbg-overlay/src/providers/x64dbg/X64dbgObservationAdapter.ts": "8015aaa27ab50097f464d3a430fc4b45c70d3d21a49d14ffb69239f1067c8b1f",
+    "integrations/x64dbg/REAL_WORKFLOW_TEST.md": "a13f9bb4096767c9adeab26ae7e97094b7c1cbe3553665e6c69e7c2607db98b4",
+    "integrations/x64dbg/catalog-approvals.json": "dccf82ee15c2f4dc028bf3616c173e3abc580c9c501d5c6ea506b1754020256f",
+    "integrations/x64dbg/docker_metadata_fixture.py": "a15662cfdf2cd08e9029350b10a6ac559fa3f712de1c3b0c0d84a77caed825d3",
+    "integrations/x64dbg/fixture/observe.c": "5e99fdf39da16dd579d87ea13322af1345a610c6b1619628239c332da3300495",
+    "integrations/x64dbg/prepare_lab.py": "1ec83ce01613783701d95844066515587916c05258d44320fe356671625e5821",
+    "licenses/modelcontextprotocol-go-sdk-v1.9.0.LICENSE": "af679003d933f045393a6a029f43da113f9ae364eac651d9ae268392985580f5"
+  },
+  "selected_source_relation_to_head": {
+    "../agentgateway/Cargo.lock": "matches HEAD",
+    "../agentgateway/Cargo.toml": "matches HEAD",
+    "../agentgateway/Dockerfile": "matches HEAD",
+    "../agentgateway/LICENSE": "matches HEAD",
+    "../agentgateway/architecture/configuration.md": "matches HEAD",
+    "../agentgateway/crates/agentgateway/Cargo.toml": "matches HEAD",
+    "../agentgateway/crates/agentgateway/src/config_store.rs": "matches HEAD",
+    "../agentgateway/crates/agentgateway/src/http/retry/mod.rs": "matches HEAD",
+    "../agentgateway/crates/agentgateway/src/http/timeout.rs": "matches HEAD",
+    "../agentgateway/crates/agentgateway/src/mcp/README.md": "matches HEAD",
+    "../agentgateway/crates/agentgateway/src/mcp/auth.rs": "matches HEAD",
+    "../agentgateway/crates/agentgateway/src/mcp/handler.rs": "matches HEAD",
+    "../agentgateway/crates/agentgateway/src/mcp/listcache.rs": "matches HEAD",
+    "../agentgateway/crates/agentgateway/src/mcp/mcp_tests.rs": "matches HEAD",
+    "../agentgateway/crates/agentgateway/src/mcp/mod.rs": "matches HEAD",
+    "../agentgateway/crates/agentgateway/src/mcp/rbac.rs": "matches HEAD",
+    "../agentgateway/crates/agentgateway/src/mcp/router.rs": "matches HEAD",
+    "../agentgateway/crates/agentgateway/src/mcp/session.rs": "matches HEAD",
+    "../agentgateway/crates/agentgateway/src/mcp/upstream/streamablehttp.rs": "matches HEAD",
+    "../agentgateway/crates/agentgateway/src/types/local.rs": "matches HEAD",
+    "../agentgateway/examples/mcp-authorization/config.yaml": "matches HEAD",
+    "../agentgateway/examples/mcp-telemetry/config.yaml": "matches HEAD",
+    "../agentgateway/rust-toolchain.toml": "matches HEAD",
+    "../rea/.nvmrc": "matches HEAD",
+    "../rea/LICENSE": "matches HEAD",
+    "../rea/THIRD_PARTY_NOTICES.md": "matches HEAD",
+    "../rea/package-lock.json": "matches HEAD",
+    "../rea/package.json": "matches HEAD",
+    "../rea/src/application/binary/BinarySession.ts": "matches HEAD",
+    "../rea/src/application/binary/SessionProviderRouter.ts": "matches HEAD",
+    "../rea/src/application/investigation/EvidenceLedger.ts": "matches HEAD",
+    "../rea/src/composition/capabilityServices.ts": "matches HEAD",
+    "../rea/src/composition/debuggerSessions.ts": "matches HEAD",
+    "../rea/src/contracts/toolContracts.ts": "matches HEAD",
+    "../rea/src/contracts/toolEffects.ts": "matches HEAD",
+    "../rea/src/domain/budget.ts": "matches HEAD",
+    "../rea/src/domain/canonicalDigest.ts": "matches HEAD",
+    "../rea/src/domain/evidence.ts": "matches HEAD",
+    "../rea/src/domain/jsonSerialization.ts": "matches HEAD",
+    "../rea/src/domain/result.ts": "matches HEAD",
+    "../rea/src/domain/targetIdentity.ts": "matches HEAD",
+    "../rea/src/ports/AnalysisProvider.ts": "matches HEAD",
+    "../rea/src/process/ProcessOwnership.test.ts": "matches HEAD",
+    "../rea/src/process/ProcessOwnership.ts": "matches HEAD",
+    "../rea/src/process/ProcessOwnershipIdentity.ts": "matches HEAD",
+    "../rea/src/server/createServer.ts": "matches HEAD",
+    "../rea/src/server/retainedEvidenceResource.ts": "matches HEAD",
+    ".env.example": "differs from HEAD",
+    "backend/cmd/localmodelqual/main_linux.go": "not in HEAD",
+    "backend/cmd/pentagi/main.go": "differs from HEAD",
+    "backend/docs/mcp-local-model-a1-validation.json": "not in HEAD",
+    "backend/docs/mcp-local-model-binding-validation.json": "not in HEAD",
+    "backend/go.mod": "matches HEAD",
+    "backend/go.sum": "matches HEAD",
+    "backend/internal/mcptest/corpus.go": "matches HEAD",
+    "backend/internal/mcptest/corpus_test.go": "matches HEAD",
+    "backend/internal/mcptest/server.go": "matches HEAD",
+    "backend/internal/reaqual/testdata/lab-profile.json": "not in HEAD",
+    "backend/pkg/config/config.go": "differs from HEAD",
+    "backend/pkg/controller/assistant.go": "matches HEAD",
+    "backend/pkg/controller/mcp.go": "differs from HEAD",
+    "backend/pkg/controller/mcp_model.go": "not in HEAD",
+    "backend/pkg/controller/mcp_model_test.go": "not in HEAD",
+    "backend/pkg/controller/mcp_web.go": "not in HEAD",
+    "backend/pkg/graph/subscriptions/controller.go": "matches HEAD",
+    "backend/pkg/mcp/authorization.go": "matches HEAD",
+    "backend/pkg/mcp/binding.go": "matches HEAD",
+    "backend/pkg/mcp/catalog.go": "matches HEAD",
+    "backend/pkg/mcp/client.go": "matches HEAD",
+    "backend/pkg/mcp/config.go": "matches HEAD",
+    "backend/pkg/mcp/deployment.go": "differs from HEAD",
+    "backend/pkg/mcp/disclosure/policy.go": "differs from HEAD",
+    "backend/pkg/mcp/errors.go": "matches HEAD",
+    "backend/pkg/mcp/http.go": "matches HEAD",
+    "backend/pkg/mcp/http_test.go": "differs from HEAD",
+    "backend/pkg/mcp/invocation.go": "differs from HEAD",
+    "backend/pkg/mcp/invocation_linux_test.go": "differs from HEAD",
+    "backend/pkg/mcp/journal.go": "matches HEAD",
+    "backend/pkg/mcp/journal_linux.go": "matches HEAD",
+    "backend/pkg/mcp/operator.go": "differs from HEAD",
+    "backend/pkg/mcp/policy.go": "matches HEAD",
+    "backend/pkg/mcp/qualification.go": "not in HEAD",
+    "backend/pkg/mcp/recovery.go": "matches HEAD",
+    "backend/pkg/mcp/results.go": "differs from HEAD",
+    "backend/pkg/mcp/schema.go": "matches HEAD",
+    "backend/pkg/providers/assistant.go": "matches HEAD",
+    "backend/pkg/providers/custom/custom.go": "differs from HEAD",
+    "backend/pkg/providers/localmodel/binding.go": "not in HEAD",
+    "backend/pkg/providers/localmodel/connection.go": "not in HEAD",
+    "backend/pkg/providers/localmodel/probe.go": "not in HEAD",
+    "backend/pkg/providers/mcp_plan.go": "not in HEAD",
+    "backend/pkg/providers/mcp_rea.go": "not in HEAD",
+    "backend/pkg/providers/mcp_runtime.go": "differs from HEAD",
+    "backend/pkg/providers/performer.go": "matches HEAD",
+    "backend/pkg/providers/provider/wrapper.go": "matches HEAD",
+    "backend/pkg/server/services/mcp.go": "differs from HEAD",
+    "backend/pkg/server/services/mcp_web.go": "not in HEAD",
+    "backend/pkg/tools/mcp.go": "differs from HEAD",
+    "backend/pkg/tools/mcp_execution.go": "differs from HEAD",
+    "docker-compose-mcp.yml": "matches HEAD",
+    "docker-compose-x64dbg-lab.yml": "not in HEAD",
+    "docker-compose.yml": "differs from HEAD",
+    "frontend/.nvmrc": "matches HEAD",
+    "frontend/e2e/tools/mcp-web-live.mjs": "not in HEAD",
+    "frontend/package.json": "matches HEAD",
+    "frontend/src/features/flows/mcp/flow-mcp-requests.test.tsx": "not in HEAD",
+    "frontend/src/features/flows/mcp/flow-mcp-requests.tsx": "not in HEAD",
+    "frontend/src/features/flows/mcp/flow-mcp.tsx": "differs from HEAD",
+    "frontend/src/features/flows/messages/flow-assistant-messages.tsx": "differs from HEAD",
+    "frontend/src/providers/mcp-provider.tsx": "differs from HEAD",
+    "integrations/rea/README.md": "not in HEAD",
+    "integrations/rea/apply.py": "not in HEAD",
+    "integrations/rea/lifecycle-overlay/src/application/DebuggerCheckpoint.ts": "not in HEAD",
+    "integrations/rea/lifecycle-overlay/src/main/DebuggerObservationRuntime.ts": "not in HEAD",
+    "integrations/rea/overlay/src/server/http/integratedAdmission.ts": "not in HEAD",
+    "integrations/rea/real-lab-overlay/src/main/X64dbgLabRuntime.ts": "not in HEAD",
+    "integrations/rea/semantic-overlay/src/application/DebuggerObservationService.ts": "not in HEAD",
+    "integrations/rea/semantic-overlay/src/contracts/debuggerObservationContracts.ts": "not in HEAD",
+    "integrations/rea/x64dbg-overlay/src/ports/DebuggerObservationPort.ts": "not in HEAD",
+    "integrations/rea/x64dbg-overlay/src/providers/x64dbg/X64dbgMcpConnection.ts": "not in HEAD",
+    "integrations/rea/x64dbg-overlay/src/providers/x64dbg/X64dbgObservationAdapter.ts": "not in HEAD",
+    "integrations/x64dbg/REAL_WORKFLOW_TEST.md": "not in HEAD",
+    "integrations/x64dbg/catalog-approvals.json": "not in HEAD",
+    "integrations/x64dbg/docker_metadata_fixture.py": "not in HEAD",
+    "integrations/x64dbg/fixture/observe.c": "not in HEAD",
+    "integrations/x64dbg/prepare_lab.py": "not in HEAD",
+    "licenses/modelcontextprotocol-go-sdk-v1.9.0.LICENSE": "matches HEAD"
+  },
+  "existing_public_change_sha256": {
+    ".dockerignore": "23d40a72e3c912834295fa05f1f49ba2b9c12172bfeb07f730ed8ed12f1e1efe",
+    ".env.example": "b1bf1a5aabe5f803dd43934ac87ea0b8b0fa97b8a21b44b95c0f70663566f453",
+    "IMPLEMENTATION_PLAN.md": "21162295fb2e20edf88bdb0ce3dab79f85bd030051811b639209d3dc0db53978",
+    "INTEGRATION_ARCHITECTURE.md": "c5d6f46ba6011d729b5f8c5049188052b80176cb1340d7357a25010ae0381c45",
+    "PROJECT_GUIDE.md": "97685eccccf4b23004e0b0e527f3f6eed23db6807b2facbe289a51450a866c3d",
+    "URCA_IMPLEMENTATION_PLAN.md": "bbd2700246b45f656f6d39db7b02129aebab33ad36b844f31454e5203038c402",
+    "URCA_PLAN_AUDIT.md": "916d1f2d801de804cc5e1c96b6209b0bad1b1cb145332cad9ad3ffd29828b181",
+    "URCA_PLAN_AUDIT_MANIFEST.json": "a9317eb52fb398476d821cf0269f9d367853f805cafe3513983acfd58191eb55",
+    "URCA_U0_MILESTONES.md": "1c9d95b2ab01e3e05dddaf7d9baa5459d23a6b5cd9ebf239ff9e1d996dd19da3",
+    "URCA_v0.4_Architecture_and_Workflows.md": "4681f2379617e45887da803a0f2c0c4b28c2dd61d0523a5ee8324fa3c179f8d7",
+    "URCA_v0.4_REVIEW_NOTES.md": "20fa242d363598b996b2c52429f97f4dcb53549e4ed9daba308373f776bbdbb8",
+    "backend/.swaggo": "38a8a1aa93126df4ae6b582ea24dc8399b2bf343e31beb871b1d4e92b8898a04",
+    "backend/cmd/localmodelqual/main_linux.go": "28be97c95920585e565fffce473dc1ce905e5e6f98bbe34c7c7a88f920ea9961",
+    "backend/cmd/localmodelqual/main_linux_test.go": "75fe52804e4045185ab64198761e11f3d68ece1f754556a621b1b82fb987efb1",
+    "backend/cmd/mcpstate/main.go": "fe138242a32ac92be4fee369504bce21b2f9190c52034983d1f9fb6e2dbea7b2",
+    "backend/cmd/mcpstate/main_test.go": "39beb0b4e05a862f387e6045a765a1145de7573228ba89957ca7f0a0f138a9a3",
+    "backend/cmd/pentagi/main.go": "408d56a511829d58bc18630ff4a70d5bd3bbfd3e291be090aeb28c5ac9b1268b",
+    "backend/cmd/x64dbgqual/main.go": "ca5f22e2172c0b30c85522ac86d4170e34dc31561cac8bbe4d0191a3c2054e69",
+    "backend/cmd/x64dbgqual/main_test.go": "607936814091fa6099e43e0e9e1520c81b8857a784e2bbd458224243eb2f62c1",
+    "backend/cmd/x64dbgqual/read_linux.go": "d401b2ae8c014503b9d48c5e4a4f499dfa5e275b2e6d0e38eb08e0e9f1bb470d",
+    "backend/cmd/x64dbgqual/read_other.go": "56282fa112d1a04846babb851e418d3484525a3ef033558143939108b063ec38",
+    "backend/docs/mcp-deployment.md": "d7cffd92fea24dbfc9acaa471e85f0c4dc1500645cd907b2fab8a359f44486fb",
+    "backend/docs/mcp-disclosure.md": "6438f0355957151b5220f7a869055d30a0a895c62f530642f72b15bf7213fd86",
+    "backend/docs/mcp-local-assistant-plan.md": "6bb7d0ab1b7626c3148fbb4063218b91bbd81fd42741cfcfd88f8d34199d83bb",
+    "backend/docs/mcp-local-model-a1-mutations.json": "954436ffbbea1587bb01351a4555c287895a7240339a1fa5c60c97199f600ea4",
+    "backend/docs/mcp-local-model-a1-validation.json": "c27dd7e739e09bbcded3fe8d2a0635851cc2e9162f4cbb2c08e1640c05625c8d",
+    "backend/docs/mcp-local-model-a1.md": "66640f936cc775a04cbc2696e582474c6e2acfecd5823656de7896a5f7da6337",
+    "backend/docs/mcp-local-model-binding-mutation-runner.py": "0c760e87e8e51375c6662b3a20f19bd6b65c3e38d55890f50b0ab10a762db40c",
+    "backend/docs/mcp-local-model-binding-mutations.json": "e0755d206a7dd97cd8d5d4250ec544f098184c6367e49a7dfdd70eacdbef06ee",
+    "backend/docs/mcp-local-model-binding-validation.json": "c3e928757bd4829c5497dbf045735c7801a1b35e11e1141fdc03aafe3fd3b4c5",
+    "backend/docs/mcp-local-model-binding.md": "8db0c279586744cc86ea7f98f044337d2a850a1fc04459f7841981ec3b5c659c",
+    "backend/docs/mcp-rea-admission-build.log": "3c17d98410a2a2b5fc6b78c3020eb8d5a491f72a6a94850ddc8beee699644d99",
+    "backend/docs/mcp-rea-admission-check-fast.log": "105d28c28532756a35f733aa913530c69645be0757e7da244e048ed7f2f76703",
+    "backend/docs/mcp-rea-admission-default-tests.jsonl": "3739749f56ecf05d862108a8e1d099ebb565fcfbdb0af04f24797a2f130761e1",
+    "backend/docs/mcp-rea-admission-mutation-runner.py": "a2cf7dd8d6d159d9fb8720a79ddcfaf54867bdd25088db15c596b1297506c6fb",
+    "backend/docs/mcp-rea-admission-mutation-tests.jsonl": "f3cece6662901c7807e9e62106220f822f3a053a1900cda8dbd0a2ef64047570",
+    "backend/docs/mcp-rea-admission-mutations.json": "6ed236eed8f4d3f9014fe476ee6578f58f4ec7f2fbeac7022020fc7e00224a3f",
+    "backend/docs/mcp-rea-admission-observation.json": "6d87ec404790670c5a8abb4ef75bec2fbb41f6bccf10b94ca64c7fda0248650b",
+    "backend/docs/mcp-rea-admission-rea-tests.log": "31741ef4993e8297c6910e7257d1ab7efb8c218e8bf3b72b1538444a590b7940",
+    "backend/docs/mcp-rea-admission-reproduction.json": "bf2a99b704c8b90a4d801b7f05bd72df63902787fd164dc38e72715d15e4eb98",
+    "backend/docs/mcp-rea-admission-tests.jsonl": "051833b6c593cba3eaf74ceb389d8b76412682350d4c3d2f94b758e9973ff39f",
+    "backend/docs/mcp-rea-admission-validation.json": "641d75d3a636df170024bfd6fbe0d9daeee10d9950cb949f580e1f9b380ac35d",
+    "backend/docs/mcp-rea-admission.md": "72f0cb280ba879bcfed533e6ca35af9afc13eb91e4fcf39e64c14f7dcb9509d5",
+    "backend/docs/mcp-rea-baseline-default-tests.jsonl": "dcb1d7b7e8c11fb84c3abf2471dcab1b830019f562e6facbcbe7fd8dcdae516d",
+    "backend/docs/mcp-rea-baseline-http-tests.jsonl": "1b1583c3e025d4cf1e67008873ab047b52b4879d2bf41e418afc9c635777ceaf",
+    "backend/docs/mcp-rea-baseline-mutation-runner.py": "14e404e04546a6f41a94c74fd1cd3d9b24efa969c1cca4d8bc4662e78273f1b7",
+    "backend/docs/mcp-rea-baseline-mutation-tests.jsonl": "2e96df51436e378c691b57ac4420976830c031b1757ca39eb94729000c240a22",
+    "backend/docs/mcp-rea-baseline-mutations.json": "5a13d3fc8e86efed37107f9c84c529bb4efd143ccd58492d49aadf3bb72752f0",
+    "backend/docs/mcp-rea-baseline-observation.json": "4f2babb133ea834ab6e417107cbc5d1028ccd6d6475e97370eff3fa2e707119b",
+    "backend/docs/mcp-rea-baseline-tests.jsonl": "96262eb696bf9e9554fdd3529ee7cd321c27df4803cc2797ace4c71d1e17d282",
+    "backend/docs/mcp-rea-baseline-validation.json": "9bdf2939f4793528fb93fa74d3b7b7bfeb5b25ee58b9a5b4ca4f3237189a18b4",
+    "backend/docs/mcp-rea-baseline.md": "da720b4e8e68a04a022c935324911eae6afc24f5c32975700375a354bab6befe",
+    "backend/docs/mcp-rea-lifecycle-build.log": "8e96c89d7d151e3b3b2b95675cefc153780ac97383586f88f10c13b4d57f11da",
+    "backend/docs/mcp-rea-lifecycle-check-fast.log": "d1064f5b70f0dd305bf6a6a9e2f395532d3ec0c21e72cf3654c6d97c4428be0f",
+    "backend/docs/mcp-rea-lifecycle-go-tests.jsonl": "1c17e788c5a8af54c9896bdaf48c3c7f8a34092f8f8885da14163fe3c9d87c98",
+    "backend/docs/mcp-rea-lifecycle-go-vet.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/docs/mcp-rea-lifecycle-mutation-runner.py": "6dd6c595b3b4e9fa384c7dd275d004d67427920ce2f46b5c54f1a55c0b1c6e2f",
+    "backend/docs/mcp-rea-lifecycle-mutation-tests.jsonl": "864a33d6b6dac362c0a33c501d9fca66649792ba8d78088f36599c451842574a",
+    "backend/docs/mcp-rea-lifecycle-mutations.json": "3d2b65496033991763276f1cd5d64d354c8139f6621797b1bae5534c30edbce6",
+    "backend/docs/mcp-rea-lifecycle-observation.json": "90d3b9d42c3cf15b08f879685420c62e3d5889f04f877c0aec80d73cd02286ae",
+    "backend/docs/mcp-rea-lifecycle-rea-tests.log": "ced157135c59e10b0b945eef73ec6e608ee3ba7a09b5568cdef5a303205e2a99",
+    "backend/docs/mcp-rea-lifecycle-reproduction.json": "260937571539d5b0e5321afecf0899619034f6ba537952e2aa5d30c67de0006e",
+    "backend/docs/mcp-rea-lifecycle-toolchains.json": "55beade25bb8b8f873aae5e9c52cf9c6d9308538e6068ccbb26b275c3acc6f94",
+    "backend/docs/mcp-rea-lifecycle-validation.json": "690d59640ea02eb47eb1fb0495f0b3fb7e378227a8db616b8c22c9498d8adbdd",
+    "backend/docs/mcp-rea-lifecycle.md": "5faa87d8893509858c9e28d31559cb36ddbaace219b34832f9e505562ad43174",
+    "backend/docs/mcp-rea-semantic-build.log": "50eaa85caf4912facc8e6fae7589f0f324d6b91cf12f14273a68c0a82bb15686",
+    "backend/docs/mcp-rea-semantic-check-fast.log": "ad4bae7363d32c49832d7682a5bf2ee4fac179b1a45729d76b958e4ded9818fd",
+    "backend/docs/mcp-rea-semantic-go-observation.json": "0eb388fdd057ca737d898ad7606eee64c9a9405e4471c302d313c2defd689860",
+    "backend/docs/mcp-rea-semantic-go-tests.jsonl": "aef3842512a2df6b782a719d4491e97149cdeacd35bfb8157c976525958bd9ed",
+    "backend/docs/mcp-rea-semantic-go-vet.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/docs/mcp-rea-semantic-mutation-runner.py": "c591613dcaee9d5a0683a3325b82ff9baedce9501b164542a1767e740fa5b11c",
+    "backend/docs/mcp-rea-semantic-mutation-tests.jsonl": "3c4b08a77a4709a0a69e02be293b4dfe6be0f5b8063d76c35e1be6e3f048bfc2",
+    "backend/docs/mcp-rea-semantic-mutations.json": "4e181b9c7a8be128929469deca1240d98212d6a9ab043b3d543113ccfadf011d",
+    "backend/docs/mcp-rea-semantic-observation.json": "47e422ef876963088f7773e1320edb587a5740596bf956b52af02e37b103517b",
+    "backend/docs/mcp-rea-semantic-rea-tests.log": "7ee8154427bd4b056d3d53b7bfce1c1753fb049629bfb8ba6dec0a2241cc0963",
+    "backend/docs/mcp-rea-semantic-reproduction.json": "9b066b19d551f96149c890526cc70f50317bece5292ebcaff3fef9001a7dea76",
+    "backend/docs/mcp-rea-semantic-validation.json": "a623b14fa6c3e3a30142c452f3e24b2066f7c4ffb8e303ea39f8b25b87bbe189",
+    "backend/docs/mcp-rea-semantic.md": "40de3d42e44551a7ce9ee5307e8168beda67da4fbd5f4707f582a93e8a762802",
+    "backend/docs/mcp-rea-workflow-blocked.json": "c9292adda9b17bab9a29089abb00c115ca3aabbadf35d651585604588ec3468f",
+    "backend/docs/mcp-rea-workflow-browser-last-run.json": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903",
+    "backend/docs/mcp-rea-workflow-browser-tests.log": "c33fee1a921b10f03508b986966a86d4f99ef93e738c3626d204dae3d387220c",
+    "backend/docs/mcp-rea-workflow-build.log": "c4d22971dabb6499bf5aebe4887eb83ebbb87198cf10f838b9aa27a7413b371a",
+    "backend/docs/mcp-rea-workflow-cancelled.json": "4ab902b907e30ce895bc6f2d7aa6e13fb5f5180b94ab44cca3cd476917b090b3",
+    "backend/docs/mcp-rea-workflow-changed.json": "427eae58a3e47f1872bd85b9d2ba5e7b8e652c301ca70cccca6632077b5c990e",
+    "backend/docs/mcp-rea-workflow-check-fast.log": "13b79cffd1e0c0d809505eb1d26463a688f3a4ff88a78fb63632a9ddc9cf0867",
+    "backend/docs/mcp-rea-workflow-continuity-tests.log": "c389a061d35805228f374c629a128d22b0079a2fda264d19eaae6bc650d309bd",
+    "backend/docs/mcp-rea-workflow-disconnected.json": "a8ccd6309bd6b6bdd9d4b8c8d7c7259956946479699f23778d62e4c4991ec83c",
+    "backend/docs/mcp-rea-workflow-final-go-tests.jsonl": "568ea9833ad56852ed32b3324d3ebd4007434fb2785ee1815425f4a02e178b48",
+    "backend/docs/mcp-rea-workflow-frontend-format.log": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+    "backend/docs/mcp-rea-workflow-frontend-lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/docs/mcp-rea-workflow-frontend-tests.log": "c30e49d28c129a281327d03ff60712828bb20fc4e7ed621dca3273bc6b6f1ff0",
+    "backend/docs/mcp-rea-workflow-frontend-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/docs/mcp-rea-workflow-go-tests.jsonl": "2edcd4b4262e099c588a76607b1e0d8bed8bb55bf1bddb6bbf506510deaead41",
+    "backend/docs/mcp-rea-workflow-go-vet.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/docs/mcp-rea-workflow-host-isolated-tests.log": "d68c7ce6b94b69156b8c185290912bf4c3e66e39b07230927a476cce048c613b",
+    "backend/docs/mcp-rea-workflow-host-setup-isolated.log": "653383ecb31b6fb932fd08f25b176ce7e03b6be4ad9e8b0f9b7a7d837cb078ad",
+    "backend/docs/mcp-rea-workflow-host-tests.log": "413e9c0c6debe538cf0de9c93ec689e19fe715625f0d54f950bd2aea2b79a345",
+    "backend/docs/mcp-rea-workflow-mutation-runner.py": "3a4f4fb0531b3dfc36a94e6c5198888ea432e83628dd87a986d819b2de66972b",
+    "backend/docs/mcp-rea-workflow-mutation-tests.jsonl": "6444188f8015a390eb630114b867364c0ead9ce151e9768ed5887e8ba0616d1c",
+    "backend/docs/mcp-rea-workflow-mutations.json": "123845dd5f419a8b0a6a3da3dc4a62e3d2e8a8ed074901488cd7f01a4eda4d2c",
+    "backend/docs/mcp-rea-workflow-native-tests.log": "d1c531f253aa75a872949b9489f7f973badd7f0f44fc2c047ead7016c1f81186",
+    "backend/docs/mcp-rea-workflow-normal.json": "aa545f998fd53ec912f09cf971c577e8c73dbfe7e2f388b881fc59ce0eebaf06",
+    "backend/docs/mcp-rea-workflow-partial.json": "4dcab606774b98c5a023cb0161de3bb72e2aad2f38918a003610a4ae0589589e",
+    "backend/docs/mcp-rea-workflow-rea-tests.log": "af20f01a99c141d428956e1e3cf32ec6568d695954226fb917653907d9d13131",
+    "backend/docs/mcp-rea-workflow-reproduction.json": "8fa2088b794bc57b6e1d9d913fc346543ab5c0c80362d5b6844d5c069e4b989e",
+    "backend/docs/mcp-rea-workflow-result-tests.jsonl": "de6d8e5b7d15ef3e9c2437edb1bd262b105570b4c55d58d111d3a3ba7e6f52bc",
+    "backend/docs/mcp-rea-workflow-script-tests.jsonl": "7d1e6dd988420fc3de535f5d2ff640fdbce7b25c2e22b712ca3d4b3ba62455de",
+    "backend/docs/mcp-rea-workflow-status.json": "aa60f03a9120d9ff020f3572d71e53c64e3e043647e956808cdf50e332707620",
+    "backend/docs/mcp-rea-workflow-tool_error.json": "570711c8d390ac229d30e4e76842ac92e49c7e689ac71faaca872d3a7fe8bf45",
+    "backend/docs/mcp-rea-workflow-validation.json": "fcee39d216b950f997f06c889adf3b4aa09826f56ad1547686f74044e8b238d9",
+    "backend/docs/mcp-rea-workflow.md": "7559ca49898852a6035703d3c054ff59052143b2ce3ea2a318cbd308e3c31121",
+    "backend/docs/mcp-rea-x64dbg-build.log": "ee821767a37af32c6316006a61ded6e19723046c0e0516aa25bca82436f387c3",
+    "backend/docs/mcp-rea-x64dbg-check-fast.log": "37f204aa8cc5ea11081d772f4b0d2188d6b0ce95eb214871999af9ebe2695ea2",
+    "backend/docs/mcp-rea-x64dbg-go-tests.jsonl": "47a1b062701d3fcd3c2d42ac85336023825127beed04091c9938fe08a959454d",
+    "backend/docs/mcp-rea-x64dbg-mutation-runner.py": "69b47b1f42675c3836420084d682fb05aa66331bd9a2531abc1cdb4612c11b21",
+    "backend/docs/mcp-rea-x64dbg-mutation-tests.jsonl": "add3dfcf1e2c4bed85313fdab84c8345002905afb449ff0dcdfb72a6d7757c8c",
+    "backend/docs/mcp-rea-x64dbg-mutations.json": "b2feddce31ef08c479ec03717204952aab818ff7fff124991dfebc1869c442cf",
+    "backend/docs/mcp-rea-x64dbg-observation.json": "9dd7e77d6b2dfc43b17a306234727e125446c8a3f0a0274feb16ba8e380489a9",
+    "backend/docs/mcp-rea-x64dbg-rea-tests.log": "8c037af452f415878408997956efc251e339dc30cc2b8d103be39e64b821f649",
+    "backend/docs/mcp-rea-x64dbg-reproduction.json": "ca4f3de8b6c1354224e53898dcdb3f3db6d9b193b3057703bcbb5d858b604a62",
+    "backend/docs/mcp-rea-x64dbg-source-format.json": "d885f666c1029cec933a36ad81dcd342136b4dc12091cf2601800aad8c8fa7cb",
+    "backend/docs/mcp-rea-x64dbg-validation.json": "a12c29b4718d2da10110f2775f4195344b1793ca7ddc82fee7bd6ef15860ae10",
+    "backend/docs/mcp-rea-x64dbg.md": "ee9b508ac8a58a0c6298c1a61f2ef448f7e92edcc86c8e63885ff36e5cc4f8a6",
+    "backend/docs/mcp-runtime.md": "0ab883db594d9c3c286e99a4e3f94cb06b20e131d2c0163f93c3d7be595a574e",
+    "backend/docs/mcp-stage4-audit-blocked.json": "a88219ccbc4dd688aa9dde8cb486e515e80ea859c468013a3c735dc01d2a3561",
+    "backend/docs/mcp-stage4-audit-build.log": "de3f8a6bdd9971e13119db90b08b8a39f0c419348a2e30afa34aa3677b3ce839",
+    "backend/docs/mcp-stage4-audit-cancelled.json": "d58ffba1a0e10812eaa5f28d6e2153ba18128dd0cad979c210b97b182f108754",
+    "backend/docs/mcp-stage4-audit-changed.json": "cb1b4dfbb1a9cdb3e174113437707e320dc1d556a8805fa75f022fe538143932",
+    "backend/docs/mcp-stage4-audit-check-fast.log": "158d057322d06d5bb44e717b27b794d2a39fbc47cde504e05e58a5699ee33cb6",
+    "backend/docs/mcp-stage4-audit-compiled-tests.log": "cb32ac77b8ec52283267baf9309350a71fbbb7cb5678f8d76d46effbb7cbf818",
+    "backend/docs/mcp-stage4-audit-disconnected.json": "b5b8360ca8851e2f78816904605cae7acdecd0a8ac098292012de68e2f7f6a45",
+    "backend/docs/mcp-stage4-audit-final-go-tests.jsonl": "d81c74ee307025346a529c7282866d40852cbb5eb2ed759f41ae62a4498894ea",
+    "backend/docs/mcp-stage4-audit-go-tests.jsonl": "ff05edc44db8fe8115dc3929e13f49b43f509badbf962a7d56adcb406627ff90",
+    "backend/docs/mcp-stage4-audit-go-vet.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/docs/mcp-stage4-audit-json-tests.log": "d0d8eef6f2cb8d7fb2296ec0f956dcf8e1400e3b1bfcc2923f96a26615c21402",
+    "backend/docs/mcp-stage4-audit-mutation-runner.py": "77fa46e388ee9c22c39c2d732d549eb3c5d4b9a27f865b88077d6aec7ddf8d76",
+    "backend/docs/mcp-stage4-audit-mutation-tests.jsonl": "eb33bab6faf139ede3346ef3fe31f55bd3401ce50a38a745caccb51437d216b5",
+    "backend/docs/mcp-stage4-audit-mutations.json": "abe8d24a23df404b4633a4646ddf3dc17c5e75d301170a67cb6057230ed38489",
+    "backend/docs/mcp-stage4-audit-native-tests.log": "fc0ec4ff9550cc4294c0984c10ab5255320e636960eb2b4a9b0c75b338f3cec0",
+    "backend/docs/mcp-stage4-audit-normal.json": "fda5d3e1165a2c0734cb8ee847bc4736ad602a9801f4a744f153f0170d22f9c0",
+    "backend/docs/mcp-stage4-audit-partial.json": "2aaf805ac9e3dad15378777f6958ce69e8062380d399363843982eb9ca0efadc",
+    "backend/docs/mcp-stage4-audit-reproduction.json": "33061af540ad41e5ea08185fd13349f95fc338101c0b995ab75fa5802e5d5c9b",
+    "backend/docs/mcp-stage4-audit-rest-tests.jsonl": "68b4b16854c935e477d0f6a55a176ba0d65635debf719264948be2a09e9fc3b5",
+    "backend/docs/mcp-stage4-audit-script-tests.jsonl": "fd586983291d162d1dec33721b5293e08854963fa83f1c5f1399cccdd7ad1040",
+    "backend/docs/mcp-stage4-audit-status.json": "f3bf32f7806d6897e7baae5ca012b4f93391ea6fd8cb4bb6741dc6293da6d45a",
+    "backend/docs/mcp-stage4-audit-tool_error.json": "3cf2b271ec10507786374f24fd5016e4bc416baeac13fccfd8f4df6c89cc16bb",
+    "backend/docs/mcp-stage4-audit-validation.json": "b13532243d346ab4b321513005df224a7f05b5b282c930d8e44b8da5af501d3e",
+    "backend/docs/mcp-stage4-audit.md": "df164e3f80a18689a0953f534fe76c7f82a79cbb7aa7524beeb87bf587e90516",
+    "backend/docs/mcp-web-frontend-mutations.json": "ebd00a5ae8571bd8bd656f73a85bb224cd0ad44498925ebc827936bd7677e9a7",
+    "backend/docs/mcp-web-mutations.json": "94ea9cf69d2c01fe2ed4d0aaba150332ec639622894ff79a5d5fb6ce60c45ba8",
+    "backend/docs/mcp-web-validation.json": "2489aa3e198028364d4b9b20cb98de2533d34b56f0b09547f63f9f0ac9dc896a",
+    "backend/docs/mcp-web.md": "d2691a1e6e35eb65eeb27c76925827bd341126afd483e405f770727a04608d6c",
+    "backend/docs/mcp-x64dbg-authenticated-preflight.json": "59f4a5dacaed29fa9402acc7326d790c5901126b96cba9f02cbd88c603606bec",
+    "backend/docs/mcp-x64dbg-baseline-mutation-runner.py": "8eec6ef54a828aa5ef9593f1e68e0fe9468b74e6055eba8aa4b1e460065e9ac2",
+    "backend/docs/mcp-x64dbg-baseline-mutation-tests.jsonl": "ebd72315050be8cd19f7d212b52f34dd443d695d0e3023e1af100957b250b17f",
+    "backend/docs/mcp-x64dbg-baseline-mutations.json": "694a9da0468933bc924b38d4b73c34a0e1b946ff66aec4908b6fbbd13ab50c01",
+    "backend/docs/mcp-x64dbg-baseline-tests.jsonl": "4c5bc0d1ca461fb47590f1a04e83828a1f192240e78118a60cb5d889a5e944b2",
+    "backend/docs/mcp-x64dbg-baseline-validation.json": "6866a45f143aea14107b55553c3d24a89fede1a2226f8e2a5097088096fe39d5",
+    "backend/docs/mcp-x64dbg-baseline-vet.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/docs/mcp-x64dbg-baseline.md": "94d1f74d6b70858ca95ec1fd39cbd22a8704f16b512997993bb0b1b3a35af140",
+    "backend/docs/mcp-x64dbg-endpoint-preflight.json": "7771acac178b918b1ac4420cf541992cfc8d8696e4f9f86816608bf02e8b894f",
+    "backend/docs/mcp-x64dbg-endpoint-preflight.md": "d0718607ccd367af216df5f39de7d4e8592136591337b266a70694e19ec071d9",
+    "backend/docs/mcp-x64dbg-fixture-checks.json": "7ad641e6ec35fe23bd09e119ed6799ce59f81fac09b335707dd2af7967afe388",
+    "backend/docs/mcp-x64dbg-lab-pending.json": "712c73498fc0a0938f39f79448d45d18ab16228d29499fd78823b991f0457412",
+    "backend/docs/mcp-x64dbg-native-smoke.json": "b658df4cce0b5da5671291b885df4b1d5df69120cf1a5fc5172cf2a79c98fdaf",
+    "backend/docs/mcp-x64dbg-native-smoke.md": "ea898d11e419f528f13f58e21be2a8871f7bbc4dabde57274e5dfe449d1ce258",
+    "backend/docs/mcp-x64dbg-nonrunning-observation.json": "ae9fa7f2a94e2c270c033e7809d918ee911fe49c4172a88408c7573b08ec1b28",
+    "backend/docs/mcp-x64dbg-offline-control.json": "ebbf1da75a25e9e19032041b3a3ac4aae609b12a8fcada01844b8c27732d1b58",
+    "backend/docs/mcp-x64dbg-real-lab-boundary.json": "cfab6e1f4bc51a53691a83205aac49076375c1c34d935cdb6b6c8e2f4c730d20",
+    "backend/docs/mcp-x64dbg-real-lab-compose.json": "e9530cd3a81081d6f962c1af3a73d44003fd6ee9315bd80620352bb2a6bcc080",
+    "backend/docs/mcp-x64dbg-real-lab-controller-fault-runner.py": "8875a9c74e0590e50c218e3cdaff3a2669e8ccfb6ff3aa89f92e5d69e9679c52",
+    "backend/docs/mcp-x64dbg-real-lab-controller-fault.json": "4fb526b7bcafe72c1b2a070e6543b444926bf01d8e72ffaccff82cecee50b520",
+    "backend/docs/mcp-x64dbg-real-lab-frontend-build.log": "bf548437b46bb4e54815346401ea36395894d7228e5e036090a5e8f54f89c868",
+    "backend/docs/mcp-x64dbg-real-lab-frontend-lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/docs/mcp-x64dbg-real-lab-frontend-tests.json": "b28a9dfb9d4a0f4535fcd731e5003cca88e13a0675acbaebdd20057470360804",
+    "backend/docs/mcp-x64dbg-real-lab-frontend-typescript.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/docs/mcp-x64dbg-real-lab-go-tests.jsonl": "f0e34ec0575cbcb0bc7309aec29aad0c60d636c4d69d54f8dded6a10b3a4597f",
+    "backend/docs/mcp-x64dbg-real-lab-go-vet.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/docs/mcp-x64dbg-real-lab-live-module-test.log": "77edd894a01d4797a3ffe45cfea8f6c0f11febb639c6db35a3f752be5e3027be",
+    "backend/docs/mcp-x64dbg-real-lab-live-no-target-status.log": "2d76aca19596ce7996c93d36f683656039ae69056ea09c94e3e75a87b8175b01",
+    "backend/docs/mcp-x64dbg-real-lab-live-paused-status.log": "26e420a484a6a38b390e1eb659e7218a791c35c90800137384b58395576e8b2a",
+    "backend/docs/mcp-x64dbg-real-lab-live.json": "c916b49be5b60ba37a5121ac1895f879e46c4c9ad3a8c55324697403cb3dc44d",
+    "backend/docs/mcp-x64dbg-real-lab-mutation-runner.py": "c7b2e0ca98db5dfe1684bafd9725963c99d887e637e4677a489d6ccc649d30c0",
+    "backend/docs/mcp-x64dbg-real-lab-mutations.json": "098edba4880b14bab983e6ae7546e525864ffe87782587d30caf92981cd8be9a",
+    "backend/docs/mcp-x64dbg-real-lab-offline-tests.jsonl": "2033d43c851a031f93955491d72612783164ed503b6ab6e0ab752d7202db8116",
+    "backend/docs/mcp-x64dbg-real-lab-prepare-tests.log": "3314fe5cca5d96edac0a3db6e3dd0962226d591f3f65ec3a0c738f33e20d62a2",
+    "backend/docs/mcp-x64dbg-real-lab-rea-build.log": "3dcd36fb27148466e0470dfdb33f22d654f748258738505c2bcdad3246f0759f",
+    "backend/docs/mcp-x64dbg-real-lab-rea-check-fast.log": "0eda49d18d445338cb304a063cb2b7ceeb11bc9c6c86b8747647968b43be586e",
+    "backend/docs/mcp-x64dbg-real-lab-rea-tests.json": "b74bf6410fbc995afe7761fbc3709e9d30cf9ad76b6f0f338c89ae8797d0e723",
+    "backend/docs/mcp-x64dbg-real-lab-rea-typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/docs/mcp-x64dbg-real-lab-repeatable-test.log": "f09fdd68dc64de5e07a78c0ad9ad985b98dce88b06b7ea7171281eff1642898d",
+    "backend/docs/mcp-x64dbg-real-lab-reproduction.json": "44c7c7dff74ad39714c56b7b71226a108b101278311f2b3e52c94f88962c8f64",
+    "backend/docs/mcp-x64dbg-real-lab-validation.json": "5a0598f193cdf4251c87c33bbefa22f3eee8cdf2dbf9addb90e9bab938f11b57",
+    "backend/docs/mcp-x64dbg-real-lab.md": "bccac3d77f1b611142da23149260def333ee9066ef359682511691c015efccff",
+    "backend/internal/reaqual/host_linux.go": "887bc9501eab127a592907e4f4ac8e6523b4467200ededf9e7968edf3025ce67",
+    "backend/internal/reaqual/host_linux_test.go": "3b3156468bfc3fe2b057e75ff19c9ba917d15235287fbbbed756604af01225bd",
+    "backend/internal/reaqual/integrated_linux.go": "c6302d12e941cc2ba2f9842f30eb586d587395e83cac167dd183cbdbac201baf",
+    "backend/internal/reaqual/integrated_linux_test.go": "7819b36411bf3de4a07f9db1d0e9fb16129b31954985e1216da27bce6025095c",
+    "backend/internal/reaqual/integrated_live_test.go": "5eb514bdb295f710843d9a43f6e10078cfdabc7c5422b1a510cf36a77fb25b0b",
+    "backend/internal/reaqual/profile.go": "d98231049826725bf1dd490d1bd2517eacdd9aefcf2dc5eb913d2205f8c1fcb2",
+    "backend/internal/reaqual/profile_linux_test.go": "fbebfad35f41c7437679c2fc38e0642bc8fe3a456ea9ab5a6eccbcf4ab3d34f4",
+    "backend/internal/reaqual/qualifier_linux.go": "0895efb7d1d52d08debe5e5bb0aaf01660aeca60d454520b4daeae6afbf652e6",
+    "backend/internal/reaqual/qualifier_linux_test.go": "d31d64485e79862d8584c77be90307243c9a23ae1ac91f5a9ba369213293fa98",
+    "backend/internal/reaqual/qualifier_live_test.go": "317d5ab697f4f6ae7b58aa7841a27ded81274008e9b5319218596a6570770de9",
+    "backend/internal/reaqual/semantic_linux.go": "0ad849fee9a8d0cea2b69a02be6dcff638e94f785e5a71e4469886b9ecd0aa7f",
+    "backend/internal/reaqual/semantic_live_test.go": "5b0896949f4154ce60b94ec926a99c13eea9ea51bd4fb33d4c14850dd9a7d748",
+    "backend/internal/reaqual/testdata/artifact.txt": "7d26a531a66b8af9dd1e3b30caa2612608410c0e0c0b6c6b158b281ac739f2a6",
+    "backend/internal/reaqual/testdata/audit-profile.json": "e2e07cf6b1cb554dcf18b5d6e1ca5d880d73b8dea060d8d47593fe582ab3a930",
+    "backend/internal/reaqual/testdata/integrated-profile.json": "f5349f5d6feadf439ba41b0f9872537f1099766f2b7743017c04af19508a6a35",
+    "backend/internal/reaqual/testdata/lab-profile.json": "a2e4f7454b7577f5252a4351587d5b30daa761efcebca4febbf5471a7b390d0b",
+    "backend/internal/reaqual/testdata/lifecycle-profile.json": "b6053db146b88c2e17a9b432c03451130883017af415acae37f0a92ad1820643",
+    "backend/internal/reaqual/testdata/profile.json": "dd179ffd0d43f6bdc6d4ae19c8812b9e702b31e4e8e17b6f98e8a3ddb257c0ec",
+    "backend/internal/reaqual/testdata/semantic-profile.json": "9f6feb74f564a3813f432256e0a50b929c00a67efc2893e0b2cf2f2e388f3722",
+    "backend/internal/reaqual/testdata/x64dbg-profile.json": "9dc1a6edeb4dcbac17ffa263f26480ceaf18366209954f1812a6b35094b7ee46",
+    "backend/internal/x64dbgqual/artifacts.go": "5e112b7e542f297378676c0dd95348a2f1634252a9afd4846d453758d0df2605",
+    "backend/internal/x64dbgqual/artifacts_linux_test.go": "4f75a9ce8e2ba2131b87bfb1f94fbd0d64c697aa64dcfd7955a540544a6d0788",
+    "backend/internal/x64dbgqual/baseline.go": "5ad6d2b6f4e0a95ba3e930ee4bddf8017e35457e8446f2824bbe04f42553dd96",
+    "backend/internal/x64dbgqual/baseline_linux_test.go": "1904a9bd9d8f6790e746662ca833a31e2e8dd4cad84e0040a722823f5cb86a60",
+    "backend/internal/x64dbgqual/baseline_test.go": "1ea94d40d019da9b017116282f292c5d39db354660559dd7e7d2efee62e2a071",
+    "backend/internal/x64dbgqual/files_linux.go": "aaafc8e2fb3c50372a996fbace12d194ad850c542bf382960ec4b679f3c189d8",
+    "backend/internal/x64dbgqual/files_other.go": "851e2e05f2eca7fa535bf15489e052bdb39e40b15821b8d2dc28c4cc31f586d1",
+    "backend/internal/x64dbgqual/fixtures_test.go": "634a35d23d5c11fcdf3b473349fd4863368a92506fbd524a4c3e821161a63d93",
+    "backend/internal/x64dbgqual/manifest.go": "b15b893b0fc56728c5d17f393efe1d9afa142739301964397ebeea9b0dd72135",
+    "backend/internal/x64dbgqual/manifest_test.go": "c0a479d70aeb6419b9f65a95d5bef5b2aca10458e39b8bafd79de0e7681ceb81",
+    "backend/internal/x64dbgqual/testdata/baseline.json": "b2f4e97a7fb57d715942568ae3899eecdb9184cb7123959c0afd6ff376020228",
+    "backend/pkg/config/config.go": "b7341ee5de408a5543ccaf6e90ce1067ba8eb72a8df72e03674317af73759ee7",
+    "backend/pkg/config/config_test.go": "4788e00cd213d64101a3fcdad0b078fb57041166696ed10a63f827781370bef9",
+    "backend/pkg/controller/fixtures_test.go": "71a32052434fbcc94a01b9c0bc30ab756566b09d4faa096244341a8bf56b389b",
+    "backend/pkg/controller/mcp.go": "42949fc986967a3e04386e2c6da838dce37d924cfe960ec8a8bce177b8d5cdda",
+    "backend/pkg/controller/mcp_linux_test.go": "07faad9439f9d109bfb5e3d04fdc3d1ca6f1c51b69340389721885443f739a62",
+    "backend/pkg/controller/mcp_live_test.go": "bedc67ae81e16dbdf3dc6299cbbd4b69b8d9727202c942d615f5b4cd52952e5b",
+    "backend/pkg/controller/mcp_model.go": "c6df8ac9234a6d8be10e25d8e2af4bdc35a67514ed54490febf509fda541803f",
+    "backend/pkg/controller/mcp_model_test.go": "da8ec81c9a788f70b55bcb059daa96cfa26dffbc2006df22b12be8101a761f11",
+    "backend/pkg/controller/mcp_web.go": "e2742663a4f252fc009347ff79693d8d81d2bb43658e222c7796a610d39813a4",
+    "backend/pkg/controller/mcp_web_test.go": "779058a2e5dc63dc83139a30e786bc9ea8fba8419f6b209c695c81fea8e4acf5",
+    "backend/pkg/mcp/deployment.go": "5de9b46cc11c02c6108ec9663067aba3e8eb0a129a390a491a098d7aafe842b5",
+    "backend/pkg/mcp/deployment_linux_test.go": "ecc2048193077449d744c59ef9ddd3d0e16dcb1f91ca4f58d747c6f5334f7573",
+    "backend/pkg/mcp/disclosure/policy.go": "12d1fcc619f4d0fe00ceb9afe497c1bab2d015765e359e584e6501286fa383f6",
+    "backend/pkg/mcp/disclosure/policy_test.go": "d34a20f08790f9354bdcfd6483b62c5e8944322004b77bd6a7294f9bd4bc36a0",
+    "backend/pkg/mcp/fixtures_test.go": "7abb7a7e48f9f1ebcd1a707db533147c49da8610d9256ef28470a5626b848842",
+    "backend/pkg/mcp/http_test.go": "b776bfa4996463e427eb90b5b8453659e0f4451180778d00cb5b3ed4b3414a0f",
+    "backend/pkg/mcp/invocation.go": "d467842d5f2dee412ea96681550e4f31acef362713913e4d0cfca08c8b49e6e4",
+    "backend/pkg/mcp/invocation_linux_test.go": "f0afe6a17870f1af768a638783da09a3eb1880abe5839252d010265fbbe1dbbb",
+    "backend/pkg/mcp/operator.go": "7a8f8876b74876f553869f2df14ebb2e0aa381f48e737640675badcfdfa07adf",
+    "backend/pkg/mcp/operator_linux_test.go": "7b27ea1a0816d550bc66a9ae3fb5b450b96ecee4523470d680559e11f9644bb7",
+    "backend/pkg/mcp/qualification.go": "31f574cdc1af38dfebe7cef07c646a7a3086655011b5c7ffeb4f621b27bf6054",
+    "backend/pkg/mcp/results.go": "be9477f6d3f2009b8c98474a015184adc963319ff0107e2754cb1ea8659a2d78",
+    "backend/pkg/mcp/results_linux_test.go": "2139ac2d4cc9bf5dc621b136a4adc8e1de64da487e798e610b6d932308c3cd65",
+    "backend/pkg/mcp/web.go": "23cb5cbd0199a7e13a9fadaeb30cad99827fc5be3676b0a81a23fbbd5e7bd898",
+    "backend/pkg/mcp/web_test.go": "8f3333c24451b7fde54020d4a0ecac37c8e01c43539a7466e853c608fbc8fc17",
+    "backend/pkg/providers/custom/custom.go": "196005c792de6c87ac1c082c934212f3b9a9c198ae56640fc2fbb26f47968b64",
+    "backend/pkg/providers/custom/custom_test.go": "a2110d56b0988177aa2e6c2d30156c077d34e0dfeda3aafff34f400884be5fd1",
+    "backend/pkg/providers/localmodel/binding.go": "5522164860459bee6b136a5e4ef8fb29326a52b92e226334edf2b5715f1d5b08",
+    "backend/pkg/providers/localmodel/binding_test.go": "c852d01e56ee20d1a3d1c9e471ae3638e920a02969bb6eb7a696be97330698ac",
+    "backend/pkg/providers/localmodel/connection.go": "4e5644b59e6e43a685ec71f24436c97b96a815185372238d2519d7280ddcca51",
+    "backend/pkg/providers/localmodel/connection_test.go": "13ff616279d10844b6b6f5289c291c04ec2de8e4eb3730d67ef7cdaabeb25192",
+    "backend/pkg/providers/localmodel/fixtures_test.go": "2ecdd8e0a607c958b86d7cc69eaea474004703deb81a20e77e2734739f3d74a3",
+    "backend/pkg/providers/localmodel/private_linux.go": "8b077364ae67795f93a95f9ca68cdfb5e15d778d722f5572259964bb62430eab",
+    "backend/pkg/providers/localmodel/private_linux_test.go": "45eb391b3811efca705e1697d2dc729f2448b85949ebc8f5b6ba96083118d5dd",
+    "backend/pkg/providers/localmodel/private_other.go": "fea0b919270fad0eae524b4337f394df55d9870614c52d6fa72b85d818619fed",
+    "backend/pkg/providers/localmodel/probe.go": "649f740e7baa4d8b5f84ee95b38a4a275102b4aedbebdf84fcbe1c58bc5dfd4e",
+    "backend/pkg/providers/localmodel/probe_test.go": "8d76765227e1c3b4af88c1a2d21428741e1030f24a0d4b934255a05a6e1d16d4",
+    "backend/pkg/providers/mcp_plan.go": "d8ac12fba09111427101cd5cf17c9f5de3366080375f7c80816066d043f3ef40",
+    "backend/pkg/providers/mcp_plan_test.go": "83757f8508df6052aeab65e1398ef3c9f575db5b96aafdda210491b9b3eb1c8d",
+    "backend/pkg/providers/mcp_rea.go": "22bdd6d81531c1339af116f30a9f20177edf2c3288c773706e35f055a9501d88",
+    "backend/pkg/providers/mcp_rea_test.go": "50a863355fad64063ed59e91fbfe28242e343b144525482a8acaa7a42691ca60",
+    "backend/pkg/providers/mcp_runtime.go": "54b4af6246d34c7cd6c7328f30582b76630550f5bc59959ddeb1230a7fd9f828",
+    "backend/pkg/providers/testdata/mcp_rea.json": "8fde51ba39f9eedeab890186b5fee09c34d61ee45f10df6dbdb664117fecbe1b",
+    "backend/pkg/server/docs/docs.go": "904802a2e36fb626d156b01139e7333b8e6ed5d8d7944eb5d4b425a9127ecbe4",
+    "backend/pkg/server/docs/swagger.json": "f392d91eb7e3fe86b844a9be8c791bb2bda7be1761e862ee1313ae4a0b63f79e",
+    "backend/pkg/server/docs/swagger.yaml": "08ad173cf91d5c4d19b7cecd5e576e9513e3ff6dce13d431274305e0457d516e",
+    "backend/pkg/server/services/fixtures_test.go": "c0d877efe342587e4ef96e4b399d4c9c673180f29c651d7a999bf6d587a18ea0",
+    "backend/pkg/server/services/mcp.go": "85e14faac41898b970d402f316a73ee44cb7849f9ad03cc09e954e203b3abfd8",
+    "backend/pkg/server/services/mcp_test.go": "e16aadaffc1aafe9ddeb5d40777c5d18f6dac9d32d4061abf9f2b27d8baf392c",
+    "backend/pkg/server/services/mcp_web.go": "6a73f28460215bc3c91fed2f8aec0a17301b180fe11aa37a192cfed4fd372151",
+    "backend/pkg/server/services/mcp_web_test.go": "abf969d69cf3aea67591f87ded931d828efbc054d3cc81a93e871d279527b774",
+    "backend/pkg/tools/executor.go": "ac8b617b22659d07f7aadb66a87c05e7c1f7b9474f699c766896dfd44734d298",
+    "backend/pkg/tools/mcp.go": "2a49a961995c43a9e18a3c68b0181a4fdcbf0785c384f20356769af8b0780149",
+    "backend/pkg/tools/mcp_execution.go": "50ce87cc515b85728af175a97a554d71dbe671769ef84d64314d63b736b4a2c7",
+    "backend/pkg/tools/mcp_linux_test.go": "98e44a760a8d3a5d4e4a628125c4ef859e0e0ecbec4a49ddf576356c01175b84",
+    "docker-compose-x64dbg-lab.yml": "b73782c783e7a93b275b8f0aa19ace60a30a15a04859b09ad60df554c5d81f7e",
+    "docker-compose.yml": "a28a6e12f5018f9c4838ab410579a8da0c67488f46c3e9eb8d9c10183a33b82e",
+    "frontend/e2e/tools/mcp-web-live.mjs": "913c7e2d3e32307c3157b30da4b05108e21f69f8e8ecf2ecd3003489d9d74f0f",
+    "frontend/src/features/flows/mcp/flow-mcp-requests.test.tsx": "79fab9c92eba0fb5d6f8ae73f5ea1dc11493dd7803221d5716985e0fa6451f24",
+    "frontend/src/features/flows/mcp/flow-mcp-requests.tsx": "7a7dc0e6e9d988d9200904bd1e3a65fd3734ba659efc8b9ddf6eba3c349cade9",
+    "frontend/src/features/flows/mcp/flow-mcp.test.tsx": "492a38c054ad7347e280aa384ee1d4a5506afe2682702170575fa4829c82a086",
+    "frontend/src/features/flows/mcp/flow-mcp.tsx": "9d90aff421b029603535f22cac6194a21a906e41325c02b5a5f6678cb0a2b7f2",
+    "frontend/src/features/flows/messages/flow-assistant-messages.tsx": "323832dec1c40d98dad18d9fb7bc0922dd613a26994c825f434545ce6c22da20",
+    "frontend/src/providers/mcp-provider.tsx": "1c8c26bfa94f796c2442799fdd87a48640bab160af5bbb1861ee5a884ece08f8",
+    "integrations/rea/README.md": "85f0c9ad50076dd207b02433d5857408605d85810cd99c9166cf7247fbe69d30",
+    "integrations/rea/apply.py": "baad41877db9f86d9292b5d883889e1c537a6401531451e49ad630416d47f072",
+    "integrations/rea/audit-v1.patch": "5022ca758f4c4d19b49ad0cc1e470c6d679723c26cb64728315a211d28c680d1",
+    "integrations/rea/fixed-owner-v1.patch": "fe1d7944b88e98c477fc01fbb7de8e52868001ac220116e757fb8dfa189a83d7",
+    "integrations/rea/lifecycle-overlay/src/application/DebuggerCheckpoint.test.ts": "fd994ef44c87cefed716caa707772645b0d3a2518867e7d01aecbd8b6fa385a8",
+    "integrations/rea/lifecycle-overlay/src/application/DebuggerCheckpoint.ts": "d1915f61c8d703ea9a7f0844d7386365f3bf08e5dfed63ebdff4def10ab22b53",
+    "integrations/rea/lifecycle-overlay/src/main/DebuggerObservationRuntime.test.ts": "2f86147f960fb648705af154a898698b1198f0526c399d59657b658aac122047",
+    "integrations/rea/lifecycle-overlay/src/main/DebuggerObservationRuntime.ts": "e92e72cb35a64039708ebaa7ab118efd6c981fdd307048540631e962fea8ce73",
+    "integrations/rea/lifecycle-overlay/src/server/retainedEvidenceResource.test.ts": "90a0fdcf289afcae1a12df80a237cccaab298ec5b9d602e6c6719695b7d2b6f0",
+    "integrations/rea/lifecycle-overlay/tests/boundary/mcp/debuggerLifecycle.test.ts": "f0cb21edd7bd9bcaebe89bb4d311b69cedb91330eb463ac163c7b2c790a7e420",
+    "integrations/rea/lifecycle-overlay/tests/fixtures/debuggerCheckpointProcess.mjs": "dd37757b7c12b691b9165dfe157c9075098caf138003ece799b64af63331f173",
+    "integrations/rea/lifecycle-overlay/tests/fixtures/debuggerLifecycle.ts": "9d4ec2978ff688467007a19f979607c5f7b9a36100ffd7e62b4565c5c187ac65",
+    "integrations/rea/lifecycle-v1.patch": "8a7f84271f081803a89a91071c3064c15a71d830f06efaf3de44b3ae95bf7773",
+    "integrations/rea/overlay/src/server/http/integratedAdmission.test.ts": "176708e81248d0b5db8787b2e7fa1bfe687845eb4e600ba96a7c1f9c7f34e38f",
+    "integrations/rea/overlay/src/server/http/integratedAdmission.ts": "0256d8f1e89351315a17a20eff4f7d576273479d5d02ddedd9a1244327350e08",
+    "integrations/rea/real-lab-overlay/scripts/rea-x64dbg-lab.mjs": "f51060e0401a35f5d31b382fed8941575ff92291275b07e4dc457bdabdd94fed",
+    "integrations/rea/real-lab-overlay/src/main/X64dbgLabRuntime.test.ts": "afb3c8d6308110262053cc04e538ee35b707e5ab8ab42f0c93844d8f70cfb3e2",
+    "integrations/rea/real-lab-overlay/src/main/X64dbgLabRuntime.ts": "755eac188b539a96b20f33a50128cf07fda0bc1a817514eb4a40196446d3852d",
+    "integrations/rea/real-lab-v1.patch": "ec27e0748a1f610be39a4b200c0bec66f98b2a58e18ebb744901f0067e4ea4cb",
+    "integrations/rea/semantic-overlay/src/application/DebuggerObservationService.test.ts": "68d523466119b539b3f337b47db8a92c7fbf3e2294e463f93e5344feef8bc9d3",
+    "integrations/rea/semantic-overlay/src/application/DebuggerObservationService.ts": "e1161e07d5e9ec35602222cd19ac1ed068abab3d7bc3cb0f36ecf135b393313f",
+    "integrations/rea/semantic-overlay/src/contracts/debuggerObservationContracts.ts": "56045fac2c9b60cddcb60c1500684204b59d57e32bd770eae428416e8df9e689",
+    "integrations/rea/semantic-overlay/src/server/contractToolBindings.test.ts": "f3b1ee424f7790474114db95aa4ca3c572a5370464db078f588da13ab7755394",
+    "integrations/rea/semantic-overlay/src/server/createDebuggerObservationServer.test.ts": "5c64751432b22cc2421172c7b1182931759bb0792cb764cf17156518b7097fd1",
+    "integrations/rea/semantic-overlay/src/server/createDebuggerObservationServer.ts": "cf419729fb5f5bb2230158c36394311bc4f576dd773167c37254ef3c24c4fd81",
+    "integrations/rea/semantic-overlay/tests/boundary/mcp/debuggerSemantic.test.ts": "9fff7842a5780e02348ef82d0d695521d0a1f3d5c10163ca3a05101ed7d8602f",
+    "integrations/rea/semantic-overlay/tests/fixtures/debuggerSemantic.ts": "7b5828ed4e0ce94c76163be0a06555dd9fe539d3b02fffac800bd195f42d8fc4",
+    "integrations/rea/semantic-v1.patch": "1cf53db34c77c0e86ecb708f6054e1771a58a3e1ef12c08d414589feff8caaa8",
+    "integrations/rea/workflow/pentagiWorkflow.test.ts": "ec0f608e15bc6057141e426315cdcb92940f1e834d992a2b3b0a708de0c42320",
+    "integrations/rea/workflow/prepare.py": "943a5bb9d9b1ef2af638295f8dd6ba5283f49b18fa79e156d2dc9c3c1597fe90",
+    "integrations/rea/x64dbg-overlay/src/domain/debuggerObservation.ts": "f0bdfa9e54a2ebc75c6be14342fc2fff1c90976ff53b36bced00150339cb49cb",
+    "integrations/rea/x64dbg-overlay/src/ports/DebuggerObservationPort.ts": "8398c7a5403a117c1ca2fcccc19abf64b281b5bd5f203ae883934a8fd4921f5d",
+    "integrations/rea/x64dbg-overlay/src/providers/x64dbg/X64dbgMcpConnection.test.ts": "8f597bce7f9203f202fd6ac6ee312119ec47777e2f02612c8dc84e5463a8deb8",
+    "integrations/rea/x64dbg-overlay/src/providers/x64dbg/X64dbgMcpConnection.ts": "0a0e178e97e981b29c8245db92366d0a77586ad5ac774daff5b12c720a61c5f7",
+    "integrations/rea/x64dbg-overlay/src/providers/x64dbg/X64dbgObservationAdapter.test.ts": "cca13edc749daeba38a7ad367d0b7cd28701762aa686504c7b4be06d8a46dc0e",
+    "integrations/rea/x64dbg-overlay/src/providers/x64dbg/X64dbgObservationAdapter.ts": "8015aaa27ab50097f464d3a430fc4b45c70d3d21a49d14ffb69239f1067c8b1f",
+    "integrations/rea/x64dbg-overlay/src/providers/x64dbg/parseX64dbgObservation.test.ts": "80ebb39877587f78e92cdd1d38c68aafd4a155e0a56d7e0a09f4331cd0510963",
+    "integrations/rea/x64dbg-overlay/src/providers/x64dbg/parseX64dbgObservation.ts": "ac2654fd4d17d29714dee574b5769a86be854c1806776f7114feb24ff6f27817",
+    "integrations/rea/x64dbg-overlay/tests/boundary/mcp/x64dbgObservationAdapter.test.ts": "da71a236bbe66b4ac0f94ef3d7f359acdf39ab10ec62002e2f2c3d6f210bbcaa",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/malformed-content.json": "cc20ccba70af3f58391e984244185989a57304532e80514eea9246f800c69642",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/malformed-json.json": "6ef6b9252675b41929b24f4f39620026583c05530858c784aa2d2093daa13e57",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/modules-events-state.json": "76778bf0c9c31098a4de4b8a2c044adb5ba3649352481071c1101b80595b2f5a",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/modules-no-target.json": "7fb0c8233f01c1df7529542b7c4527efd43840949c444fe0899902e599ac7515",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/modules-partial.json": "4c09bb0771160b82451abf497436bfd18de1b9b3ef0dde649ffb65c0f92204eb",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/status-locked.json": "15f508045be4d7d23d82e1ca943073871b18cbf1624e71a79dbeaa4314e6eb5a",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/status-no-target.json": "dd5170a41627f57b717304337f4dd1076c7d216d24a3a18d4914a4b5a10d859f",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/status-paused.json": "3831e48007530e1c895e0c467f3f204a2b0e8c83426bf7de6caf603fb4550d18",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbg/status-running.json": "c34eb82fed86385222b40b954e1a44112919fc209a460f165f0f069dd83ef2df",
+    "integrations/rea/x64dbg-overlay/tests/fixtures/x64dbgMcp.ts": "9fb99b3db4146589627c01f67863007057368aaef0c8e356481a79ed026038ec",
+    "integrations/x64dbg/.gitignore": "3cc0a0c622293c9ae41d04d6b66be375dfbe82ca1a00ffda5ddcabc53b49de48",
+    "integrations/x64dbg/README.md": "b38f66ea02137503b68a26192057012e88791e78cc2c8318dafe5c419980f1b7",
+    "integrations/x64dbg/REAL_WORKFLOW_TEST.md": "a13f9bb4096767c9adeab26ae7e97094b7c1cbe3553665e6c69e7c2607db98b4",
+    "integrations/x64dbg/catalog-approvals.json": "dccf82ee15c2f4dc028bf3616c173e3abc580c9c501d5c6ea506b1754020256f",
+    "integrations/x64dbg/docker_metadata_fixture.py": "a15662cfdf2cd08e9029350b10a6ac559fa3f712de1c3b0c0d84a77caed825d3",
+    "integrations/x64dbg/fixture/build.json": "929c529390a6a0582b8d5cb2ec4ed5256924adbc1361b66450c8003b0c1af0b6",
+    "integrations/x64dbg/fixture/build.py": "2ea4dd6a35241b61771445c8a2183e5296638be5479f5e4442196e06f11c3b9c",
+    "integrations/x64dbg/fixture/kernel32.def": "955decb3944c6cd6aca7071bc38deff9abcea100d6a6059c2a6ce92a46fa8495",
+    "integrations/x64dbg/fixture/observe.c": "5e99fdf39da16dd579d87ea13322af1345a610c6b1619628239c332da3300495",
+    "integrations/x64dbg/lab.pending.json": "be3821b7957655b5c19fbd6f9de18c1394921dc6a3d34476c0bcd840a85fe8e5",
+    "integrations/x64dbg/prepare_lab.py": "1ec83ce01613783701d95844066515587916c05258d44320fe356671625e5821",
+    "integrations/x64dbg/prepare_lab_test.py": "0f6c1614e6953052aa0dd97ef899c15552c30d28fb5ed470dfd41e96f1ca6a0f",
+    "integrations/x64dbg/test_workflow.py": "3d806a52ad4ff38c57ebe6bdf99e03a49abfe1f8a7cc0287ca6bec3d325c8485",
+    "integrations/x64dbg/web_planner_mock.py": "b544e8a11c98e63402ef710d95843c85287f3e68b9ae86fd0148e4e1d21a4c06"
+  },
+  "completed_at_utc": "2026-12-09T16:29:59.903714+00:00",
+  "milestone": "U0.1",
+  "status": "complete for source/document inventory",
+  "major_stage_status": "U0 in progress",
+  "next_milestone": "U0.2",
+  "scope": {
+    "asset_groups": 26,
+    "selected_source_files": 127,
+    "source_relation_counts": {
+      "matches HEAD": 73,
+      "differs from HEAD": 20,
+      "not in HEAD": 34
+    },
+    "pre_output_change_groups": {
+      "root/deployment/planning": 13,
+      "backend source/configuration": 96,
+      "backend documentation/evidence": 173,
+      "frontend": 7,
+      "integration profiles/scripts/fixtures": 63
+    },
+    "raw_credentials_or_private_journal_contents_read": false,
+    "gateway_build_or_tests_run": false,
+    "provider_or_model_requests": 0,
+    "runtime_qualification": false
+  },
+  "recorded_package_metadata": {
+    "pentagi": {
+      "root_license": "MIT; separate EULA and NOTICE present; not legal compatibility qualification",
+      "go_directive": "1.26.5",
+      "mcp_go_sdk": "v1.9.0; preserve retained upstream license text"
+    },
+    "frontend": {
+      "version": "0.2.0",
+      "package_manager": "pnpm@11.8.0",
+      "node_file": "24.17.0"
+    },
+    "agentgateway": {
+      "root_license": "Apache-2.0",
+      "workspace_package_version": "0.0.0; manifest says unused",
+      "rust_toolchain": "1.100.0",
+      "rust_edition": "2024",
+      "rmcp_declared": "3.9.0",
+      "selected_image_or_build": null
+    },
+    "rea": {
+      "name": "rea-agents",
+      "version": "7.0.0",
+      "root_license": "MIT; third-party notices apply",
+      "package_manager": "npm@11.21.3",
+      "node_file": "24.22.1",
+      "mcp_client": "2.4.0",
+      "mcp_server": "2.4.0"
+    }
+  },
+  "historical_lane_references": {
+    "profile_manifest": "backend/internal/reaqual/testdata/lab-profile.json",
+    "model_protocol_manifest": "backend/docs/mcp-local-model-a1-validation.json",
+    "model_binding_manifest": "backend/docs/mcp-local-model-binding-validation.json",
+    "private_journal_paths_referenced_only": [
+      "integrations/x64dbg/.local/a13/lab/state/",
+      "integrations/x64dbg/.local/a13/lab-final/state/"
+    ],
+    "compiled_lab_runtime_reverified": false
+  },
+  "validation": {
+    "selected_sources_unchanged": true,
+    "all_preexisting_public_changed_files_outside_document_outputs_unchanged": true,
+    "sibling_heads_and_clean_state_unchanged": true,
+    "original_architecture_input_unchanged": true,
+    "source_pointer_and_hash_counts": "passed",
+    "asset_dispositions_and_ownership_documented": true,
+    "links": "checked after manifest creation",
+    "application_tests": "not run; documentation-only milestone",
+    "prior_audit_manifest": "preserved as historical snapshot"
+  },
+  "modified_preexisting_document_outputs": [
+    "PROJECT_GUIDE.md",
+    "URCA_IMPLEMENTATION_PLAN.md",
+    "URCA_U0_MILESTONES.md",
+    "URCA_v0.4_REVIEW_NOTES.md"
+  ],
+  "documentation_output_sha256": {
+    "PROJECT_GUIDE.md": "e784ce9bf265f3f902886d20cee58768bea67e68d90722660d4a605b3830f6db",
+    "URCA_IMPLEMENTATION_PLAN.md": "05125af22cb8a3570f7acac6dc3bb6f018173c9401afd71afeeecafea80f2404",
+    "URCA_SOURCE_REUSE_INVENTORY.md": "6e3e427b52e4a66ac926a52bfcd9c416345c9812b7f8ba790d975095aad81f46",
+    "URCA_U0_MILESTONES.md": "e1c10376c564429d7205b3ea1c5e16d1306b77ec9845c2410034789e59136435",
+    "URCA_v0.4_REVIEW_NOTES.md": "fb76fc7ece2bf0d777daf96b3dfe4263fbab1e99c92cddb20e19c3ba3de5a94c"
+  },
+  "deferred": [
+    "canonical contract/context/authority schemas: U0.2",
+    "dependency/license/semantic-fit qualification and gateway runtime probes: U0.3",
+    "server language/SDK/persistence/process/trust selection: U0.4",
+    "U1 breakdown and stage U0 closure: U0.5",
+    "native identity and real new-route acceptance: later provider stages"
+  ]
+}

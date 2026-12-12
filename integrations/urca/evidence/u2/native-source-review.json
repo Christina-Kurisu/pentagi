@@ -1,0 +1,34 @@
+{
+  "driver": "github.com/mattn/go-sqlite3 v1.14.24",
+  "build_mode": "CGO_ENABLED=1; default amalgamation, no libsqlite3 build tag",
+  "observed_native": {
+    "number": 3046001,
+    "source_id": "2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69a1e33",
+    "version": "3.46.1"
+  },
+  "source_artifacts": {
+    "LICENSE": "afa48e5e64dc610298d80b010ae7a3450f61a79500a9f1d1697ff6dcbbfa1f72",
+    "sqlite3-binding.c": "955d1499fc1ca2b5419065a7be5a7f0f8e05291e9f04296796e9ab788129ef09",
+    "sqlite3-binding.h": "ae1e3c0b7832b7ce4fdf5b688c9cb94b719156b807cfca3a83db93330af8bd88",
+    "sqlite3.go": "9d224ad7a308fac13e98328823c80ea35c4d30d6d222a808141a978fe40d9e55"
+  },
+  "effective_pragmas_qualified": [
+    "journal_mode=wal",
+    "synchronous=FULL (2)",
+    "foreign_keys=1",
+    "integrity_check=ok",
+    "user_version=1"
+  ],
+  "source_review_scope": [
+    "Pinned source/module checksum integrity",
+    "MIT wrapper license and SQLite amalgamation public-domain notices",
+    "No externally supplied SQLite shared-library tag",
+    "Real CGO build, transactions/BLOB atomicity, deferred commit failure and query-only failure",
+    "Private directory/file ownership, single-writer lock and process-kill recovery"
+  ],
+  "not_claimed": [
+    "Hardware/power-loss qualification",
+    "Network filesystems, replicas or remote deployments",
+    "Backup/adoption/release packaging or a vulnerability audit of every dependency"
+  ]
+}

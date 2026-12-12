@@ -1,0 +1,21 @@
+{
+  "owned_children_stopped": true,
+  "owned_stack": {
+    "generation_id": "f5b01bfa81b7debbbca4c7a591f4f5f9c0af9ba8db7a422c3024d555bd3eeed0",
+    "native_control_attempted": false,
+    "owned_processes_stopped": true,
+    "processes": {},
+    "qualification_only": true,
+    "reason": "owned_service_failed_or_configuration_refused",
+    "state": "failed",
+    "supervisor": {
+      "pid": 404327,
+      "start_ticks": "2289611",
+      "uid": 1000
+    },
+    "version": 1
+  },
+  "native_control_attempted": false,
+  "user_u5_untouched": true,
+  "private_state_archived": false
+}

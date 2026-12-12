@@ -1,0 +1,137 @@
+[
+  {
+    "case": "baseline",
+    "exit_code": 0,
+    "baseline_passed": true
+  },
+  {
+    "case": "current_access",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "context_revision",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "binding_revision",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "descriptor_dependencies",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "binding_scope",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "historical_live_lookup",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "historical_scope",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "historical_assertion",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "native_attestation",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "native_currentness",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "unverified_permission",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "resource_quarantine",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "resource_busy",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "unknown_partition",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "partition_basis",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "correspondence_currentness",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "native_exclusivity",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "known_artifact_mismatch",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "registry_shape",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "ownership_mutation",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "live_unknown_control",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "historical_required_project",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "verified_nullable_generation",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "native_coordination_claim",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "library_root",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  },
+  {
+    "case": "revision_vocabulary",
+    "exit_code": 1,
+    "expected_failure_observed": true
+  }
+]

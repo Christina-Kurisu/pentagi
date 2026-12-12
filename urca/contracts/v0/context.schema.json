@@ -1,0 +1,597 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:urca:contracts:0.1.0:context:1",
+  "$defs": {
+    "LiveContext": {
+      "type": "object",
+      "properties": {
+        "project_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "target_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "execution_context_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "research_session_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "provider_binding_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "context_revision": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/Revision"
+        },
+        "binding_revision": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/Revision"
+        }
+      },
+      "required": [
+        "project_ref",
+        "target_ref",
+        "execution_context_ref",
+        "research_session_ref",
+        "provider_binding_ref",
+        "context_revision",
+        "binding_revision"
+      ],
+      "additionalProperties": false
+    },
+    "HistoricalAccessContext": {
+      "type": "object",
+      "properties": {
+        "project_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "asserted_context": {
+          "$ref": "#/$defs/LiveContext"
+        }
+      },
+      "required": [
+        "project_ref"
+      ],
+      "additionalProperties": false
+    },
+    "ProjectRecord": {
+      "type": "object",
+      "properties": {
+        "installation_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "project_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "project_revision": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/Revision"
+        },
+        "state": {
+          "enum": [
+            "active",
+            "closed"
+          ]
+        }
+      },
+      "required": [
+        "installation_ref",
+        "project_ref",
+        "project_revision",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "ArtifactDescriptor": {
+      "type": "object",
+      "properties": {
+        "project_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "artifact_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "artifact_sha256": {
+          "anyOf": [
+            {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DigestSha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "availability": {
+          "enum": [
+            "local_reference",
+            "external_reference",
+            "unavailable"
+          ]
+        }
+      },
+      "required": [
+        "project_ref",
+        "artifact_ref",
+        "artifact_sha256",
+        "availability"
+      ],
+      "additionalProperties": false
+    },
+    "TargetRecord": {
+      "type": "object",
+      "properties": {
+        "project_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "target_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "target_revision": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/Revision"
+        },
+        "artifact_ref": {
+          "anyOf": [
+            {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "project_ref",
+        "target_ref",
+        "target_revision",
+        "artifact_ref",
+        "enabled"
+      ],
+      "additionalProperties": false
+    },
+    "ExecutionContextRecord": {
+      "type": "object",
+      "properties": {
+        "project_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "target_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "execution_context_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "environment_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "execution_revision": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/Revision"
+        },
+        "address_space_ref": {
+          "anyOf": [
+            {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "project_ref",
+        "target_ref",
+        "execution_context_ref",
+        "environment_ref",
+        "execution_revision",
+        "address_space_ref"
+      ],
+      "additionalProperties": false
+    },
+    "ResearchSessionRecord": {
+      "type": "object",
+      "properties": {
+        "project_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "target_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "execution_context_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "research_session_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "context_revision": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/Revision"
+        },
+        "target_revision_snapshot": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/Revision"
+        },
+        "execution_revision_snapshot": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/Revision"
+        },
+        "state": {
+          "enum": [
+            "active",
+            "suspended",
+            "closed"
+          ]
+        }
+      },
+      "required": [
+        "project_ref",
+        "target_ref",
+        "execution_context_ref",
+        "research_session_ref",
+        "context_revision",
+        "target_revision_snapshot",
+        "execution_revision_snapshot",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "ProviderBindingRecord": {
+      "type": "object",
+      "properties": {
+        "project_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "target_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "execution_context_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "research_session_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "provider_binding_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "resource_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "realization_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "qualification_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "binding_revision": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/Revision"
+        },
+        "state": {
+          "enum": [
+            "active",
+            "unavailable",
+            "retired"
+          ]
+        }
+      },
+      "required": [
+        "project_ref",
+        "target_ref",
+        "execution_context_ref",
+        "research_session_ref",
+        "provider_binding_ref",
+        "resource_ref",
+        "realization_ref",
+        "qualification_ref",
+        "binding_revision",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "CoordinationPolicy": {
+      "type": "object",
+      "properties": {
+        "installation_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "unverified_coordination_domain_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        }
+      },
+      "required": [
+        "installation_ref",
+        "unverified_coordination_domain_ref"
+      ],
+      "additionalProperties": false
+    },
+    "ResourceRecord": {
+      "type": "object",
+      "properties": {
+        "installation_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "resource_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "coordination_domain_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "owner_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "resource_revision": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/Revision"
+        },
+        "owner_kind": {
+          "enum": [
+            "operator",
+            "external_provider",
+            "domain"
+          ]
+        },
+        "cleanup_authority": {
+          "enum": [
+            "none",
+            "explicit_owner_only"
+          ]
+        },
+        "coordination_scope": {
+          "const": "domain_requests_only"
+        },
+        "native_correspondence": {
+          "enum": [
+            "unverified",
+            "verified"
+          ]
+        },
+        "correspondence_basis_ref": {
+          "anyOf": [
+            {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reconciliation_state": {
+          "enum": [
+            "clear",
+            "required"
+          ]
+        },
+        "active_operation_ref": {
+          "anyOf": [
+            {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "partition_basis_ref": {
+          "anyOf": [
+            {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "installation_ref",
+        "resource_ref",
+        "coordination_domain_ref",
+        "owner_ref",
+        "resource_revision",
+        "owner_kind",
+        "cleanup_authority",
+        "coordination_scope",
+        "native_correspondence",
+        "correspondence_basis_ref",
+        "reconciliation_state",
+        "active_operation_ref",
+        "partition_basis_ref"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "native_correspondence": {
+              "const": "unverified"
+            }
+          }
+        },
+        {
+          "properties": {
+            "native_correspondence": {
+              "const": "verified"
+            },
+            "correspondence_basis_ref": {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+            }
+          }
+        }
+      ]
+    },
+    "UnverifiedNativeIdentity": {
+      "type": "object",
+      "properties": {
+        "verification": {
+          "const": "unverified"
+        },
+        "process_id": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DecimalU64"
+                },
+                {
+                  "not": {
+                    "const": "0"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "process_generation": {
+          "anyOf": [
+            {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "debugger_generation": {
+          "anyOf": [
+            {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "artifact_sha256": {
+          "anyOf": [
+            {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DigestSha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "address_space_ref": {
+          "anyOf": [
+            {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verification_basis_ref": {
+          "anyOf": [
+            {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "verification",
+        "process_id",
+        "process_generation",
+        "debugger_generation",
+        "artifact_sha256",
+        "address_space_ref",
+        "verification_basis_ref"
+      ],
+      "additionalProperties": false
+    },
+    "VerifiedNativeIdentity": {
+      "type": "object",
+      "properties": {
+        "verification": {
+          "const": "verified"
+        },
+        "process_id": {
+          "allOf": [
+            {
+              "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DecimalU64"
+            },
+            {
+              "not": {
+                "const": "0"
+              }
+            }
+          ]
+        },
+        "process_generation": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "debugger_generation": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "artifact_sha256": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DigestSha256"
+        },
+        "address_space_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "verification_basis_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        }
+      },
+      "required": [
+        "verification",
+        "process_id",
+        "process_generation",
+        "debugger_generation",
+        "artifact_sha256",
+        "address_space_ref",
+        "verification_basis_ref"
+      ],
+      "additionalProperties": false
+    },
+    "NativeIdentity": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/UnverifiedNativeIdentity"
+        },
+        {
+          "$ref": "#/$defs/VerifiedNativeIdentity"
+        }
+      ]
+    },
+    "RetainedRecordContext": {
+      "type": "object",
+      "properties": {
+        "project_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "record_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "producing_operation_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "producing_attempt_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "producing_resource_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        },
+        "captured_context": {
+          "$ref": "#/$defs/LiveContext"
+        },
+        "native_identity": {
+          "$ref": "#/$defs/NativeIdentity"
+        }
+      },
+      "required": [
+        "project_ref",
+        "record_ref",
+        "producing_operation_ref",
+        "producing_attempt_ref",
+        "producing_resource_ref",
+        "captured_context",
+        "native_identity"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "not": {}
+}

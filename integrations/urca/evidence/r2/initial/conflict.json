@@ -1,0 +1,9 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"code\":\"intent_conflict\",\"retryable\":false}"
+    }
+  ],
+  "isError": true
+}

@@ -1,0 +1,5 @@
+--- FAIL: TestFixture_Handle_PreservesPendingAndCancellationOutcomes (0.33s)
+    fixture_test.go:302: authority before dispatch: map[admitted_grant_revision:1 attempt_ref:op-0003-attempt-1 cancellation_requested:false client_key:grant-race context_revision:1 deadline_utc:2026-12-10T04:04:47.184053922Z duplicate:false effects:confirmed evidence_ref:evidence-op-0003 evidence_sha256:c1a257c853b2811a892fea6948acfad46b339a5d59ba9b7929b0ff37add88ab5 execution:completed intent_sha256:6283ffe7acd15e4e996eb843f78c514778807e560a7049affe790dcfc8d8f9e2 native_stop:unverified operation_ref:op-0003 principal:alice project_ref:project-a provider_counter:1 research_session_ref:research-a response_delivery:prepared retention:retained semantic:success state:terminal]
+FAIL
+FAIL	pentagi-urca-continuity-probe	0.574s
+FAIL

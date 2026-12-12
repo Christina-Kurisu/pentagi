@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "restart",
+      "release_id": "995762b3679403d80715169a4e5a4e6da5b2b32a603877eaf32819e436c8242d",
+      "retained_operation_evidence_and_conversations_unchanged": true,
+      "new_analysis_submitted": false
+    },
+    {
+      "case": "upgrade",
+      "release_id": "787b3ec0dc27fca666f942fef0baff10a66a0e31acbeea2c1afef8657610a4f9",
+      "retained_operation_evidence_and_conversations_unchanged": true,
+      "new_analysis_submitted": false
+    },
+    {
+      "case": "rollback",
+      "release_id": "995762b3679403d80715169a4e5a4e6da5b2b32a603877eaf32819e436c8242d",
+      "retained_operation_evidence_and_conversations_unchanged": true,
+      "new_analysis_submitted": false
+    },
+    {
+      "case": "selected-final",
+      "release_id": "787b3ec0dc27fca666f942fef0baff10a66a0e31acbeea2c1afef8657610a4f9",
+      "retained_operation_evidence_and_conversations_unchanged": true,
+      "new_analysis_submitted": false
+    }
+  ],
+  "retained_state": {
+    "operations": {
+      "fo-13821450638ed386374c8a36fa134c6b": "f11268e885e863b0e7becb0f191f79eede89fc1a4f3fbc2e1cb5a1f6d73fc296"
+    },
+    "evidence": {
+      "fe-d0b0ad811a1ad45c5bed6845056efa9b71cce99b8ad8cb2c8b5e58b2908808c9": "d0b0ad811a1ad45c5bed6845056efa9b71cce99b8ad8cb2c8b5e58b2908808c9"
+    },
+    "conversations": {
+      "a57b8bcdd8945355d2e013eefb530557": "4ef620ca016ad63d96096d77bbbbe540161fb95f42c0295a95bdcc07929325ae"
+    }
+  },
+  "owned_services_stopped": true,
+  "vm_or_provider_stopped": false,
+  "rollback_scope": "two selected releases sharing the same canonical storage schema; arbitrary downgrade not qualified"
+}

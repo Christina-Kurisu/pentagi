@@ -1,0 +1,6 @@
+--- FAIL: TestMain_ServeHTTP_RecordsBoundedSignals (0.05s)
+    --- FAIL: TestMain_ServeHTTP_RecordsBoundedSignals/write_failure (0.00s)
+        main_test.go:69: response 200, expected 500: 
+FAIL
+FAIL	pentagi-urca-sink-collector	0.060s
+FAIL

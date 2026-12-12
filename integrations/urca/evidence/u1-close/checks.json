@@ -1,0 +1,12 @@
+{
+  "status": "passed_for_contract_closure_only",
+  "schema_cases": 29,
+  "cross_engine_decisions": 29,
+  "legacy_cases": 24,
+  "additional_cases": 12,
+  "obligations": 50,
+  "provider_shapes": 2,
+  "preserved_evidence_bytes": 258,
+  "runtime_qualified": false,
+  "gateway_native_host_gates_still_pending": true
+}

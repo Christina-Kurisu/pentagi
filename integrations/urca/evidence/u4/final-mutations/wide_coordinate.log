@@ -1,0 +1,8 @@
+--- FAIL: TestMapping_Observe_ExactFactsOriginalClosureAndBounds (0.03s)
+    --- FAIL: TestMapping_Observe_ExactFactsOriginalClosureAndBounds/status (0.02s)
+        mapping_test.go:36: invalid_request
+    --- FAIL: TestMapping_Observe_ExactFactsOriginalClosureAndBounds/modules (0.02s)
+        mapping_test.go:36: invalid_request
+FAIL
+FAIL	urca/internal/adapters/rea	0.151s
+FAIL

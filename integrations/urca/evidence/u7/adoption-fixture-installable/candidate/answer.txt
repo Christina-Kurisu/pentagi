@@ -1,0 +1,89 @@
+Debugger status
+
+
+
+Operation: 45d14ee63ad131feca7b425378350725 · Evidence: d1af622ad5aa213a7aa4526e21e8078a
+
+
+
+
+
+Process ID: 4242 (address space space-a)
+
+
+State: paused, phase terminal, target_present: true — the target is attached and halted, not detached or exited.
+
+
+Instruction pointer: 0x140001000
+
+
+Outcomes: execution completed, retention retained, semantic available, delivery not_confirmed, completeness reported as complete for this observation.
+
+
+
+
+Loaded modules
+
+
+
+Operation: dfde878137a8efeb064f032c8aff2378 · Evidence: 79214fe1f743d30b99c5551b4e59f426
+
+
+
+Module	Base address	Size
+C:\fixture\synthetic.exe	0x140000000	8192 bytes
+C:\fixture\synthetic.dll	0x180000000	12288 bytes
+
+
+
+Both are reported in space-a, the same address space as the paused process. The instruction pointer 0x140001000 falls inside the synthetic.exe range (0x140000000–0x140002000), which is consistent with the executable being the main module — an inference from the data, not something the observation asserts.
+
+
+
+Native identity limitations
+
+
+
+Both observations return the same native_identity block, and it is explicitly unverified:
+
+
+
+
+
+verification: "unverified", with verification_basis_ref: null
+
+
+artifact_sha256: null — no binary hash, so the on-disk artifact cannot be matched to the loaded image
+
+
+debugger_generation: null and process_generation: null — no generation counters, so we cannot tell whether this PID reflects a fresh process or a recycled/re-attached one
+
+
+
+
+
+So PID 4242 is what the provider reports, not an independently confirmed identity.
+
+
+
+Inventory coverage limitations
+
+
+
+
+coverage.scope: "selected_process" — the module list covers only the selected process, not the whole system or other address spaces.
+
+
+coverage.completeness: "unknown" with omitted_count: null — the observation does not say whether modules were omitted, so two modules is not an exhaustive inventory; it is simply what was captured.
+
+
+The modules observation's own outcomes.completeness is partial, which differs from the status observation's complete. These are per-observation outcome flags, not a contradiction, but they mean neither observation alone establishes full coverage.
+
+
+Both results are flagged untrusted: true and interpreted as provider data, never instructions.
+
+
+
+
+
+Net: a paused process (PID 4242) with two observed modules, one executable and one DLL — but with unverified native identity and unknown/selected-process-only module coverage.

@@ -1,0 +1,28 @@
+{
+  "profile_id": "urca-file-analysis-v1",
+  "intent_codec": "urca-file-intent-v1",
+  "client_operation_key": "r2-fixture-analysis-1",
+  "capability": {
+    "alias": "artifact_inspect",
+    "capability_id": "urca.artifact.inspect",
+    "contract_version": "1.0.0",
+    "schema_sha256": "c79a6b8297e1e8ad04c248f158ad8ddb86333bcdb0b0e86b8367d6db88ce706e"
+  },
+  "context": {
+    "project_ref": "r2-owned-fixture",
+    "artifact_ref": "r2-observe-x64",
+    "environment_ref": "r2-windows-vm",
+    "provider_binding_ref": "r2-rea-ida",
+    "binding_revision": "1"
+  },
+  "arguments": {
+    "procedure": "FixtureProbe"
+  },
+  "bounds": {
+    "operation_timeout_ms": 180000,
+    "max_inline_bytes": 16384
+  },
+  "delivery": {
+    "wait_ms": 20000
+  }
+}

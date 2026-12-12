@@ -1,0 +1,6 @@
+--- FAIL: TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims (0.08s)
+    --- FAIL: TestAuthority_Authenticate_RejectsSignedWrongAndRevokedClaims/grant_revision (0.00s)
+        authority_ext_test.go:38: <nil>
+FAIL
+FAIL	urca/internal/application	0.087s
+FAIL

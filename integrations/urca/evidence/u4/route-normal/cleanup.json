@@ -1,0 +1,10 @@
+{
+  "owned_processes_stopped": true,
+  "process_count": 4,
+  "rea_exit_code": 0,
+  "checkpoint_published": true,
+  "native_debuggee_ownership": "operator",
+  "native_stop": "not_attempted",
+  "marker_hits": 0,
+  "private_state_removed_on_exit": true
+}

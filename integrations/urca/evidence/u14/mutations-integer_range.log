@@ -1,0 +1,23 @@
+..FF....
+======================================================================
+FAIL: test_codec_encode_value_literal_grammar (codec_test.CodecTest.test_codec_encode_value_literal_grammar) [too-large]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-lyhf_qrc/integrations/urca/submission/codec_test.py", line 16, in test_codec_encode_value_literal_grammar
+    with self.assertRaisesRegex(Refused, '^' + case['error'] + '$'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refused not raised
+
+======================================================================
+FAIL: test_codec_encode_value_literal_grammar (codec_test.CodecTest.test_codec_encode_value_literal_grammar) [too-negative]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-lyhf_qrc/integrations/urca/submission/codec_test.py", line 16, in test_codec_encode_value_literal_grammar
+    with self.assertRaisesRegex(Refused, '^' + case['error'] + '$'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refused not raised
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.155s
+
+FAILED (failures=2)

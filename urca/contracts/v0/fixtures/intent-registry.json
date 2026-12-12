@@ -1,0 +1,68 @@
+{
+  "scope": "Synthetic verified-origin/current-access/store snapshots; no authority, persistence, capacity or provider runtime is measured",
+  "origin": {
+    "issuer": "urn:urca:authority:installation-a",
+    "subject": "principal-a"
+  },
+  "request": {
+    "capability": {
+      "capability_id": "urca.runtime.status",
+      "alias": "runtime_status_observe",
+      "contract_version": "0.1.0",
+      "schema_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "client_operation_key": "intent-a",
+    "intent_codec": "urca-intent-v1",
+    "context": {
+      "project_ref": "project-a",
+      "target_ref": "target-a",
+      "execution_context_ref": "execution-a",
+      "research_session_ref": "session-a",
+      "provider_binding_ref": "binding-a",
+      "context_revision": "3",
+      "binding_revision": "2"
+    }
+  },
+  "project_access": true,
+  "can_read_existing": true,
+  "new_admission_eligible": true,
+  "approved_capabilities": {
+    "urca.runtime.status": {
+      "capability_id": "urca.runtime.status",
+      "alias": "runtime_status_observe",
+      "contract_version": "0.1.0",
+      "schema_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "urca.runtime.modules": {
+      "capability_id": "urca.runtime.modules",
+      "alias": "runtime_modules_observe",
+      "contract_version": "0.1.0",
+      "schema_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  "intent_capacity": 64,
+  "intent_rows": [],
+  "transport": {
+    "request_id": "transport-a",
+    "bearer_label": "synthetic-not-a-token",
+    "wait_ms": 0
+  },
+  "existing_row": {
+    "key_scope": {
+      "issuer": "urn:urca:authority:installation-a",
+      "subject": "principal-a",
+      "project_ref": "project-a",
+      "client_operation_key": "intent-a"
+    },
+    "operation_ref": "operation-a",
+    "intent_codec": "urca-intent-v1",
+    "capability": {
+      "capability_id": "urca.runtime.status",
+      "alias": "runtime_status_observe",
+      "contract_version": "0.1.0",
+      "schema_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "intent_bytes_base64": "VVJDQS1JTlRFTlQAdjEAbzY6czk6YXJndW1lbnRzbzA6czY6Ym91bmRzbzI6czE2Om1heF9pbmxpbmVfYnl0ZXNpMTYzODQ7czIwOm9wZXJhdGlvbl90aW1lb3V0X21zaTUwMDA7czEwOmNhcGFiaWxpdHlvNDpzNTphbGlhc3MyMjpydW50aW1lX3N0YXR1c19vYnNlcnZlczEzOmNhcGFiaWxpdHlfaWRzMTk6dXJjYS5ydW50aW1lLnN0YXR1c3MxNjpjb250cmFjdF92ZXJzaW9uczU6MC4xLjBzMTM6c2NoZW1hX3NoYTI1NnM2NDphYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhczU6Y29kZWNzMTQ6dXJjYS1pbnRlbnQtdjFzNzpjb250ZXh0bzc6czE2OmJpbmRpbmdfcmV2aXNpb25zMToyczE2OmNvbnRleHRfcmV2aXNpb25zMTozczIxOmV4ZWN1dGlvbl9jb250ZXh0X3JlZnMxMTpleGVjdXRpb24tYXMxMTpwcm9qZWN0X3JlZnM5OnByb2plY3QtYXMyMDpwcm92aWRlcl9iaW5kaW5nX3JlZnM5OmJpbmRpbmctYXMyMDpyZXNlYXJjaF9zZXNzaW9uX3JlZnM5OnNlc3Npb24tYXMxMDp0YXJnZXRfcmVmczg6dGFyZ2V0LWFzNjpvcmlnaW5vMjpzNjppc3N1ZXJzMzM6dXJuOnVyY2E6YXV0aG9yaXR5Omluc3RhbGxhdGlvbi1hczc6c3ViamVjdHMxMTpwcmluY2lwYWwtYQ==",
+    "intent_sha256": "3f72225c81c52331eb8dd08d27a5ede8b3cfbeef90ac9c8177e24614eaedb731"
+  }
+}

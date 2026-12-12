@@ -44,7 +44,7 @@ func (ce *customExecutor) executeMCP(ctx context.Context, id, name string, args 
 	start := time.Now()
 	cfg := ce.mcpConfig
 	var captured json.RawMessage
-	outcome, _ := cfg.Deployment.InvokeMockTool(ctx, cfg.Server, cfg.Caller, mcp.InvocationRequest{CallID: id, ModelName: name, Arguments: args, ContractSHA256: metadata.ContractSHA256, CatalogRevision: metadata.CatalogRevision, Capture: func(raw json.RawMessage) { captured = append(json.RawMessage(nil), raw...) }}, func(linkCtx context.Context) (int64, error) {
+	outcome, _ := cfg.Deployment.InvokeQualificationTool(ctx, cfg.Server, cfg.Caller, mcp.InvocationRequest{CallID: id, ModelName: name, Arguments: args, ContractSHA256: metadata.ContractSHA256, CatalogRevision: metadata.CatalogRevision, Capture: func(raw json.RawMessage) { captured = append(json.RawMessage(nil), raw...) }}, func(linkCtx context.Context) (int64, error) {
 		if ce.tclp == nil {
 			return 0, mcp.ErrInvocation
 		}

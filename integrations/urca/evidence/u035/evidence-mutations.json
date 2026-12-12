@@ -1,0 +1,45 @@
+{
+  "baseline_profiles_passed": 3,
+  "mutations": [
+    {
+      "case": "missing_body_capture",
+      "expected_failure_observed": true,
+      "reason": "sink marker mismatch gateway-stdout"
+    },
+    {
+      "case": "unexpected_metadata_body",
+      "expected_failure_observed": true,
+      "reason": "sink marker mismatch gateway-stdout"
+    },
+    {
+      "case": "concealed_bearer_capture",
+      "expected_failure_observed": true,
+      "reason": "bearer capture mismatch gateway-stdout"
+    },
+    {
+      "case": "body_bound_claim",
+      "expected_failure_observed": true,
+      "reason": "body boundary outcome"
+    },
+    {
+      "case": "extra_provider_effect",
+      "expected_failure_observed": true,
+      "reason": "provider ledger"
+    },
+    {
+      "case": "unfinished_cleanup",
+      "expected_failure_observed": true,
+      "reason": "owned containers remain"
+    },
+    {
+      "case": "cross_scope_disclosure",
+      "expected_failure_observed": true,
+      "reason": "cross-scope disclosure"
+    },
+    {
+      "case": "private_material_export",
+      "expected_failure_observed": true,
+      "reason": "private export /tmp/urca-u035-evidence-mz9fopn2/case/private.json"
+    }
+  ]
+}

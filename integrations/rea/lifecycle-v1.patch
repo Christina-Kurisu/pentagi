@@ -1,0 +1,284 @@
+--- a/src/application/DebuggerObservationService.ts
++++ b/src/application/DebuggerObservationService.ts
+@@ -1,3 +1,8 @@
++import {
++  createDebuggerCheckpoint,
++  restoreDebuggerCheckpoint,
++  type DebuggerCheckpointBinding,
++} from "./DebuggerCheckpoint.js";
+ import { randomUUID } from "node:crypto";
+ import {
+   createEvidence,
+@@ -22,13 +27,62 @@
+ /** Owns native investigation records independently of file-based analysis sessions. */
+ export class DebuggerObservationService {
+   readonly #ledger = new EvidenceLedger();
++  #used = false;
++  #active = 0;
+   constructor(
+     private readonly debuggerPort: DebuggerObservationPort,
+     private readonly provider: EvidenceProvider,
+   ) {}
+ 
+   recordEvidence(evidence: Evidence) {
++    this.#used = true;
+     return this.#ledger.record(evidence);
++  }
++
++  checkpoint(binding: DebuggerCheckpointBinding) {
++    if (this.#active !== 0)
++      throw new AnalysisInputError(
++        "Drain debugger observations before checkpointing",
++      );
++    return createDebuggerCheckpoint(this.#ledger.recordsForAnalysis(), binding);
++  }
++
++  restoreCheckpoint(
++    input: unknown,
++    binding: DebuggerCheckpointBinding,
++  ): Result<void, AnalysisError> {
++    if (this.#used || this.#active !== 0)
++      return err(
++        new AnalysisInputError(
++          "Restore only into a fresh debugger investigation",
++        ),
++      );
++    const restored = restoreDebuggerCheckpoint(input, binding);
++    if (!restored.ok) return restored;
++    const imported = this.#ledger.import(restored.value);
++    if (!imported.ok) return imported;
++    this.#used = true;
++    return ok(undefined);
++  }
++
++  status(signal?: AbortSignal): Promise<Result<Evidence, AnalysisError>> {
++    return this.#observe(() => this.#status(signal));
++  }
++
++  modules(signal?: AbortSignal): Promise<Result<Evidence, AnalysisError>> {
++    return this.#observe(() => this.#modules(signal));
++  }
++
++  async #observe(
++    run: () => Promise<Result<Evidence, AnalysisError>>,
++  ): Promise<Result<Evidence, AnalysisError>> {
++    this.#used = true;
++    this.#active++;
++    try {
++      return await run();
++    } finally {
++      this.#active--;
++    }
+   }
+ 
+   evidence(id: string): Evidence | undefined {
+@@ -74,7 +128,9 @@
+     });
+   }
+ 
+-  async status(signal?: AbortSignal): Promise<Result<Evidence, AnalysisError>> {
++  async #status(
++    signal?: AbortSignal,
++  ): Promise<Result<Evidence, AnalysisError>> {
+     const capture = randomUUID();
+     const result = await this.debuggerPort.status(signal);
+     if (!result.ok)
+@@ -92,7 +148,7 @@
+     );
+   }
+ 
+-  async modules(
++  async #modules(
+     signal?: AbortSignal,
+   ): Promise<Result<Evidence, AnalysisError>> {
+     const capture = randomUUID();
+--- a/src/server/EvidenceMcpServerCore.ts
++++ b/src/server/EvidenceMcpServerCore.ts
+@@ -60,7 +60,10 @@
+ import { isRecord } from "../kernel/isRecord.js";
+ import { RETAINED_SUMMARY_VIEW_TOOL } from "./retainedSummaryDelivery.js";
+ import type { EvidenceLookup } from "../application/EvidenceInputResolver.js";
+-import { registerRetainedEvidenceResource } from "./retainedEvidenceResource.js";
++import {
++  type RetainedEvidenceResourceRecovery,
++  registerRetainedEvidenceResource,
++} from "./retainedEvidenceResource.js";
+ 
+ /** Capture caller selections and issues at the canonical SDK validation boundary. */
+ const captureInputValidation = <Schema extends StandardSchemaWithJSON>(
+@@ -292,19 +295,28 @@
+   private evidenceLookup: EvidenceLookup | undefined;
+   private servesRetainedEvidence = false;
+ 
++  private evidenceResourceRecovery:
++    | RetainedEvidenceResourceRecovery
++    | undefined;
++
+   /**
+    * Serve `rea://evidence/{evidence_id}` from the session ledger. The
+    * template is registered once, before connecting, so the resource
+    * capability is advertised; a deferred server registers it before its
+    * runtime, and its ledger lookup attaches with the runtime.
+    */
+-  serveRetainedEvidence(lookup: EvidenceLookup | undefined): void {
++  serveRetainedEvidence(
++    lookup: EvidenceLookup | undefined,
++    recovery?: RetainedEvidenceResourceRecovery,
++  ): void {
++    if (recovery !== undefined) this.evidenceResourceRecovery = recovery;
+     if (lookup !== undefined) this.evidenceLookup = lookup;
+     if (this.servesRetainedEvidence) return;
+     this.servesRetainedEvidence = true;
+     registerRetainedEvidenceResource(this, () => ({
+       lookup: this.evidenceLookup,
+       budgetBytes: this.delivery.resultBudgetBytes,
++      recovery: this.evidenceResourceRecovery,
+     }));
+   }
+ 
+--- a/src/server/createDebuggerObservationServer.ts
++++ b/src/server/createDebuggerObservationServer.ts
+@@ -13,8 +13,14 @@
+   debuggerPort: DebuggerObservationPort,
+   provider: EvidenceProvider,
+ ): EvidenceMcpServerCore => {
+-  const service = new DebuggerObservationService(debuggerPort, provider);
+-  const delivery = new ToolResultDelivery(
++  return createDebuggerObservationServerForService(
++    new DebuggerObservationService(debuggerPort, provider),
++  );
++};
++
++export const createDebuggerObservationServerForService = (
++  service: DebuggerObservationService,
++  delivery = new ToolResultDelivery(
+     STDIO_DEFAULT_MAX_BUFFER_SIZE,
+     (evidence) => ({
+       continuation: {
+@@ -26,7 +32,8 @@
+         },
+       },
+     }),
+-  );
++  ),
++): EvidenceMcpServerCore => {
+   const server = new EvidenceMcpServerCore(
+     {
+       name: PRODUCT_IDENTITY.mcpServerKey,
+@@ -40,7 +47,20 @@
+     undefined,
+     delivery,
+   );
+-  server.serveRetainedEvidence((id) => service.evidence(id));
++  const pageLimit = Math.max(
++    1,
++    Math.min(16384, Math.floor((delivery.resultBudgetBytes - 1024) / 24)),
++  );
++  server.serveRetainedEvidence((id) => service.evidence(id), {
++    page: (id) => ({
++      operation: READ_DEBUGGER_EVIDENCE.name,
++      arguments: { evidence_id: id, offset: 0, limit: pageLimit },
++    }),
++    description:
++      "Exact retained debugger Evidence JSON. read_debugger_evidence pages the complete record without another debugger read.",
++    missing:
++      "Evidence is unavailable in this fixed workspace owner. Restore its matching checkpoint; unavailable references cannot establish current native readiness.",
++  });
+   registerDebuggerObservationTools(server, service);
+   return server;
+ };
+--- a/src/server/http/integratedAdmission.ts
++++ b/src/server/http/integratedAdmission.ts
+@@ -125,6 +125,10 @@
+     }
+   }
+ 
++  identity(): Readonly<Record<string, string>> {
++    return this.headers;
++  }
++
+   refuse(request: Request): Response | undefined {
+     const received = createHash("sha256")
+       .update(request.headers.get("authorization") ?? "")
+--- a/src/server/retainedEvidenceResource.ts
++++ b/src/server/retainedEvidenceResource.ts
+@@ -1,3 +1,4 @@
++import type { JsonValue } from "../domain/jsonValue.js";
+ import {
+   ProtocolError,
+   ProtocolErrorCode,
+@@ -17,6 +18,12 @@
+ 
+ /** Resource template name, as `resources/templates/list` reports it. */
+ export const RETAINED_EVIDENCE_RESOURCE = "retained-evidence";
++
++export interface RetainedEvidenceResourceRecovery {
++  readonly page: (evidenceId: string) => Readonly<Record<string, JsonValue>>;
++  readonly description: string;
++  readonly missing: string;
++}
+ 
+ const URI_PREFIX = "rea://evidence/";
+ const MIME_TYPE = "application/json";
+@@ -83,12 +90,14 @@
+   evidenceId: string,
+   lookup: EvidenceLookup | undefined,
+   budgetBytes: number,
++  recovery?: RetainedEvidenceResourceRecovery,
+ ): ReadResourceResult => {
+   const evidence = lookup?.(evidenceId);
+   if (evidence === undefined)
+     throw new ResourceNotFoundError(
+       uri.href,
+-      `Evidence ${evidenceId} is not retained in this MCP session. Only Evidence retained by this session can be read, and a session reset clears it; call get_evidence_bundle with detail summary to list what is retained.`,
++      recovery?.missing ??
++        `Evidence ${evidenceId} is not retained in this MCP session. Only Evidence retained by this session can be read, and a session reset clears it; call get_evidence_bundle with detail summary to list what is retained.`,
+     );
+   const parts: string[] = [];
+   if (
+@@ -101,12 +110,14 @@
+   )
+     throw new ProtocolError(
+       ProtocolErrorCode.InvalidRequest,
+-      `Evidence ${evidenceId} is larger than one MCP response on this connection (${String(budgetBytes)} bytes). Page its exact JSON with next, an inspect_analysis_view evidence-json cursor, following coverage.next_offset.`,
++      recovery === undefined
++        ? `Evidence ${evidenceId} is larger than one MCP response on this connection (${String(budgetBytes)} bytes). Page its exact JSON with next, an inspect_analysis_view evidence-json cursor, following coverage.next_offset.`
++        : `Evidence ${evidenceId} is larger than one MCP response on this connection (${String(budgetBytes)} bytes). Follow next to page its exact retained JSON.`,
+       {
+         uri: uri.href,
+         reason: "response-budget",
+         result_budget_bytes: budgetBytes,
+-        next: pagingCall(evidenceId),
++        next: recovery?.page(evidenceId) ?? pagingCall(evidenceId),
+       },
+     );
+   const text = parts.join("");
+@@ -123,6 +134,7 @@
+   read: () => {
+     readonly lookup: EvidenceLookup | undefined;
+     readonly budgetBytes: number;
++    readonly recovery?: RetainedEvidenceResourceRecovery | undefined;
+   },
+ ): void => {
+   server.registerResource(
+@@ -131,17 +143,19 @@
+     {
+       title: "Retained Evidence",
+       description:
++        read().recovery?.description ??
+         "The exact JSON of one Evidence record this session retains. Tool results link the complete record they summarized; inspect_analysis_view pages the same record.",
+       mimeType: MIME_TYPE,
+     },
+     (uri, variables) => {
+-      const { lookup, budgetBytes } = read();
++      const { lookup, budgetBytes, recovery } = read();
+       const id = variables.evidence_id;
+       return readRetainedEvidenceResource(
+         uri,
+         typeof id === "string" ? decodeURIComponent(id) : "",
+         lookup,
+         budgetBytes,
++        recovery,
+       );
+     },
+   );

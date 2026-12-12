@@ -1,0 +1,32 @@
+[
+  {
+    "case": "raw_schema_whitespace",
+    "expected_failure_observed": true,
+    "reason": "raw artifact digest"
+  },
+  {
+    "case": "unknown_keyword",
+    "expected_failure_observed": true,
+    "reason": "unapproved schema keyword"
+  },
+  {
+    "case": "remote_reference",
+    "expected_failure_observed": true,
+    "reason": "unapproved schema reference"
+  },
+  {
+    "case": "reference_cycle",
+    "expected_failure_observed": true,
+    "reason": "cyclic common reference"
+  },
+  {
+    "case": "regex_extension",
+    "expected_failure_observed": true,
+    "reason": "unapproved regex subset"
+  },
+  {
+    "case": "unsafe_schema_number",
+    "expected_failure_observed": true,
+    "reason": "unsafe_integer"
+  }
+]

@@ -1,0 +1,5 @@
+--- FAIL: TestComposition_Observe_UnionsEffectsAndPreservesContributors (0.00s)
+    composition_test.go:22: external effect not declared before dispatch
+FAIL
+FAIL	urca/internal/adapters/composition	0.006s
+FAIL

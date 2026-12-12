@@ -1,0 +1,9 @@
+--- FAIL: TestFixture_Handle_RejectsAuthorityAndContext (0.08s)
+    --- FAIL: TestFixture_Handle_RejectsAuthorityAndContext/cross_evidence (0.00s)
+        fixture_test.go:96: denial: &{map[] [0xc00031f580] map[context_revision:1 data_base64:c3ludGhldGljOmFsaWNlOjE6MQ== evidence_ref:evidence-alice-1 principal:alice] false map[]   <nil>}
+    --- FAIL: TestFixture_Handle_RejectsAuthorityAndContext/cross_operation (0.00s)
+        fixture_test.go:96: denial: &{map[] [0xc0002dca80] map[context_revision:1 execution:completed operation_ref:op-alice-1 principal:alice retention:retained] false map[]   <nil>}
+    fixture_test.go:136: old context evidence: &{map[] [0xc0003c8560] map[context_revision:1 data_base64:c3ludGhldGljOmFsaWNlOjE6MQ== evidence_ref:evidence-alice-1 principal:alice] false map[]   <nil>}
+FAIL
+FAIL	pentagi-urca-authority-probe	0.082s
+FAIL

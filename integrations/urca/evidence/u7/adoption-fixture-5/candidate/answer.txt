@@ -1,0 +1,70 @@
+Debugger status
+
+
+
+Operation: cd4c1698319eb82b5e87f2134e991a12 · Evidence: 3c8dc5e2f9535ac832b7b6ca4dd94641
+
+
+
+
+
+Process ID: 4242 (address space space-a)
+
+
+State: paused — the target is present (target_present: true) and the observation phase is terminal with execution completed, but delivery is not_confirmed.
+
+
+Instruction pointer: 0x140001000, which falls inside the base range of the main module below — consistent, though not independently confirmed.
+
+
+
+
+Loaded modules
+
+
+
+Operation: 323516d20550f89faf12d6f2492d6e97 · Evidence: 5a04e8cd141b1d551189d387d775c183
+
+
+
+Module	Base address	Size
+C:\fixture\synthetic.exe	0x140000000	8192 bytes
+C:\fixture\synthetic.dll	0x180000000	12288 bytes
+
+
+
+Both are reported in address space space-a, matching the status observation's address space.
+
+
+
+Native identity limitation
+
+
+
+Both observations report the same native identity block: process_id: 4242 with verification: "unverified", artifact_sha256: null, debugger_generation: null, process_generation: null, and no verification_basis_ref. So the process ID is reported but not verified — the provider data does not establish that PID 4242 is the true native process identity, and no artifact hash or generation counters back it up.
+
+
+
+Inventory coverage limitation
+
+
+
+The module observation's outcomes mark completeness as partial, and the coverage block states completeness: "unknown", omitted_count: null, with scope selected_process. This means:
+
+
+
+
+
+The two modules above are what was observed for the selected process only — not necessarily the whole system or address space.
+
+
+Because omitted_count is null, we cannot say whether any modules were omitted; the inventory may be incomplete.
+
+
+Delivery is not_confirmed in both observations, so the captures were retained but not confirmed as delivered downstream.
+
+
+
+
+
+Summary: The target is a paused process (PID 4242, unverified identity) with two observed modules — synthetic.exe and synthetic.dll — but both the identity claim and the module inventory carry explicit uncertainty and should not be treated as fully verified or complete.

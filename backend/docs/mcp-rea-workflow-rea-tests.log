@@ -1,0 +1,18 @@
+
+ RUN  v5.1.2 /home/awkwardly/Projects/modified_source/pentagi/.s46-work/rea
+
+ ✓ |mcp-boundary| tests/boundary/mcp/pentagiWorkflow.test.ts (8 tests) 29706ms
+   ✓ qualifies PentAGI controller through compiled REA with normal downstream 3987ms
+   ✓ qualifies PentAGI controller through compiled REA with status downstream 3792ms
+   ✓ qualifies PentAGI controller through compiled REA with partial downstream 3781ms
+   ✓ qualifies PentAGI controller through compiled REA with changed downstream 3867ms
+   ✓ qualifies PentAGI controller through compiled REA with blocked downstream 3668ms
+   ✓ qualifies PentAGI controller through compiled REA with tool_error downstream 3567ms
+   ✓ qualifies PentAGI controller through compiled REA with disconnected downstream 3508ms
+   ✓ qualifies PentAGI controller through compiled REA with cancelled downstream 3534ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  09:10:39
+   Duration  33.19s (tests 90%, import 5%, transform 5%)
+

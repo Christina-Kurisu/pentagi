@@ -1,0 +1,18 @@
+--- FAIL: TestDiagnostics_Observe_RetainsUncertainSourceWithoutSuccessReference (0.01s)
+    diagnostics_test.go:19: {map[] [] unknown unknown} rea_returned_failure
+--- FAIL: TestMapping_Observe_UnknownAndPartialFactsNeverBecomeAbsentOrComplete (0.08s)
+    --- FAIL: TestMapping_Observe_UnknownAndPartialFactsNeverBecomeAbsentOrComplete/bad-coordinate (0.00s)
+        mapping_test.go:153: {map[] [] unknown unknown} rea_coordinate_invalid
+    --- FAIL: TestMapping_Observe_UnknownAndPartialFactsNeverBecomeAbsentOrComplete/conflicting-original (0.01s)
+        mapping_test.go:153: {map[] [] unknown unknown} rea_original_conflict
+    --- FAIL: TestMapping_Observe_UnknownAndPartialFactsNeverBecomeAbsentOrComplete/missing-source (0.01s)
+        mapping_test.go:153: {map[] [] unknown unknown} rea_returned_failure
+    --- FAIL: TestMapping_Observe_UnknownAndPartialFactsNeverBecomeAbsentOrComplete/missing-link (0.01s)
+        mapping_test.go:153: {map[] [] unknown unknown} rea_source_closure_incomplete
+    --- FAIL: TestMapping_Observe_UnknownAndPartialFactsNeverBecomeAbsentOrComplete/wrong-source (0.01s)
+        mapping_test.go:153: {map[] [] unknown unknown} rea_source_link_mismatch
+    --- FAIL: TestMapping_Observe_UnknownAndPartialFactsNeverBecomeAbsentOrComplete/page-offset (0.01s)
+        mapping_test.go:153: {map[] [] unknown unknown} rea_page_invalid
+FAIL
+FAIL	urca/internal/adapters/rea	0.227s
+FAIL

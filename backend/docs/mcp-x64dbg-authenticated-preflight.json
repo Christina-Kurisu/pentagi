@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "scope": "Authenticated direct downstream MCP metadata preflight",
+  "endpoint": "http://127.0.0.1:9094/",
+  "recorded_at": "2026-12-09T03:54:25.337980+00:00",
+  "topology": {
+    "operator_report": "Direct QEMU TCP port forwarding",
+    "encrypted_tunnel_configured": false,
+    "encrypted_channel_gate": "not_satisfied"
+  },
+  "activation": "disabled",
+  "native_tools_dispatched": false,
+  "probes": [
+    {
+      "probe": "initialize_authenticated",
+      "rpc_method": "initialize",
+      "http_status": 200,
+      "content_type": "application/json",
+      "response_bytes": 2158,
+      "response_sha256": "ac7fb44b963109b023ec7f77e572336883d16dc131100f3e7c705da407f32909",
+      "result": "valid_rpc_result"
+    },
+    {
+      "probe": "initialized_notification",
+      "rpc_method": "notifications/initialized",
+      "http_status": 202,
+      "content_type": "",
+      "response_bytes": 0,
+      "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result": "notification_http_acknowledged"
+    },
+    {
+      "probe": "tools_list_page_1",
+      "rpc_method": "tools/list",
+      "http_status": 200,
+      "content_type": "application/json",
+      "response_bytes": 29494,
+      "response_sha256": "33133742bafc89f3e4b2d2877f87df4894f792b01cd2fb9c978ba28fdd50b8e5",
+      "result": "valid_rpc_result"
+    }
+  ],
+  "credential_file": {
+    "regular": true,
+    "owner_matches_process": true,
+    "group_or_other_permissions_present": false
+  },
+  "credential_loaded": true,
+  "identity_matches_candidate": true,
+  "announced_identity": {
+    "name": "x64dbg-MCP Server",
+    "version": "1.9",
+    "protocol": "2024-11-05"
+  },
+  "tools_capability_announced": true,
+  "catalog": {
+    "complete": true,
+    "tool_count": 80,
+    "selected_tools": {
+      "GetDebugState": {
+        "input_schema_is_object": true,
+        "required_fields": 0,
+        "properties_count": 0,
+        "schema_sha256": "c8a1ac469a826ea3547ac220c7bbfdcd6b58080d4ec596ff2a0149c5ccb9b699"
+      },
+      "ListModules": {
+        "input_schema_is_object": true,
+        "required_fields": 0,
+        "properties_count": 0,
+        "schema_sha256": "c8a1ac469a826ea3547ac220c7bbfdcd6b58080d4ec596ff2a0149c5ccb9b699"
+      }
+    },
+    "native_tool_calls_made": 0
+  },
+  "outcome": "authenticated_metadata_verified",
+  "stage_status": "S5.2 partial: direct downstream metadata verified; protected channel, northbound hop and complete inventory pending",
+  "installed_plugin_binary_digest_verified": false,
+  "native_identity": "unverified",
+  "northbound_hop_probed": false,
+  "documentation_sha256": {
+    "IMPLEMENTATION_PLAN.md": "1276986d59df2eb93fb1310a71ba79b6a9dd9e7ec7bc6d232da04d26264f9c62",
+    "PROJECT_GUIDE.md": "749ad2252d86c01aff4942fb2535d140a96ae22dad5108d4bcef2202acec7fea",
+    "backend/docs/mcp-x64dbg-endpoint-preflight.md": "d0718607ccd367af216df5f39de7d4e8592136591337b266a70694e19ec071d9"
+  }
+}

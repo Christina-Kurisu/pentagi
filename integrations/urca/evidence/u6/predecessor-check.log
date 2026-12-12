@@ -1,0 +1,13 @@
+{
+  "status": "complete_for_selected_local_host_model_profile",
+  "milestones": 8,
+  "source_and_evidence_commitments": 137,
+  "inherited_commitments": 1152,
+  "protected_files": 43,
+  "backend_source_faults": 16,
+  "ui_source_faults": 4,
+  "live_host_faults": 9,
+  "real_native_model_answer": true,
+  "real_docker_assistant": true,
+  "scope": "recorded selected local qualification; verifier performs no observations"
+}

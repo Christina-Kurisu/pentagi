@@ -1,0 +1,141 @@
+
+ ERROR  Failed to get git hash spawnSync /bin/sh EPERM
+
+  at Object.spawnSync (node:internal/child_process:1191:20)
+  at spawnSync (node:child_process:929:24)
+  at execSync (node:child_process:1010:15)
+  at getGitHash (node_modules/.vite-temp/vite.config.ts.timestamp-1796976845572-76ec0552d072b8.mjs:58:10)
+  at node_modules/.vite-temp/vite.config.ts.timestamp-1796976845572-76ec0552d072b8.mjs:174:35
+  at loadConfigFromFile (node_modules/.pnpm/vite@8.0.16_@types+node@24.13.2_esbuild@0.28.1_jiti@2.7.0_terser@5.48.0_tsx@4.22.4_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:34841:62)
+  at async resolveConfig (node_modules/.pnpm/vite@8.0.16_@types+node@24.13.2_esbuild@0.28.1_jiti@2.7.0_terser@5.48.0_tsx@4.22.4_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:34465:22)
+  at async createBuilder (node_modules/.pnpm/vite@8.0.16_@types+node@24.13.2_esbuild@0.28.1_jiti@2.7.0_terser@5.48.0_tsx@4.22.4_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:33650:17)
+  at async CAC.<anonymous> (node_modules/.pnpm/vite@8.0.16_@types+node@24.13.2_esbuild@0.28.1_jiti@2.7.0_terser@5.48.0_tsx@4.22.4_yaml@2.9.0/node_modules/vite/dist/node/cli.js:766:19)
+
+
+ WARN  The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+
+vite v8.0.16 building client environment for production...
+[2Ktransforming...✓ 5453 modules transformed.
+
+ WARN 
+(!) outDir /tmp/urca-r3-qualified/fe is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+
+rendering chunks...
+computing gzip size...
+../../../../../../tmp/urca-r3-qualified/fe/index.html                                    2.03 kB │ gzip:   0.66 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/terminal-BrP-ENHg.css                  3.93 kB │ gzip:   1.01 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/index-BkS1mFYw.css                   153.28 kB │ gzip:  23.92 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/regex-BF0YOdNt.js                      0.07 kB │ gzip:   0.09 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/utils-lDBxy5y0.js                      0.09 kB │ gzip:   0.10 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/chevron-right-8AwY5-BU.js              0.12 kB │ gzip:   0.13 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/chevron-down-QRt6kzzF.js               0.12 kB │ gzip:   0.13 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/chevron-up-DcRKZ6YA.js                 0.12 kB │ gzip:   0.13 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/compose-refs-CVdpc7WS.js               0.12 kB │ gzip:   0.11 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/code-BJjIipLb.js                       0.15 kB │ gzip:   0.14 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/search-BWqrZRnR.js                     0.17 kB │ gzip:   0.16 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/circle-check-big-DdiNr9EC.js           0.19 kB │ gzip:   0.17 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/rotate-ccw-BLrzB89J.js                 0.19 kB │ gzip:   0.17 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/circle-x-c09Tb52R.js                   0.20 kB │ gzip:   0.17 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/platform-BNNmT-e3.js                   0.22 kB │ gzip:   0.16 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/trash-CrEUs7GE.js                      0.24 kB │ gzip:   0.18 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/circle-alert-D2W11zCu.js               0.24 kB │ gzip:   0.18 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/eye-Di17LRlD.js                        0.25 kB │ gzip:   0.19 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/pencil-BuBLENRL.js                     0.27 kB │ gzip:   0.22 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/list-todo-BMbqIVrC.js                  0.29 kB │ gzip:   0.21 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/wrench-DsNpp--W.js                     0.29 kB │ gzip:   0.23 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/pencil-line-ds4Tnj6R.js                0.31 kB │ gzip:   0.23 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/bot-DEUzJIW9.js                        0.32 kB │ gzip:   0.22 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/form-submit-button-C9I6jRZf.js         0.41 kB │ gzip:   0.31 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/list-filter-D3Agy6dU.js                0.41 kB │ gzip:   0.28 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/collapsible-BMfmaLru.js                0.42 kB │ gzip:   0.24 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/loading-state-BV4Bx_rk.js              0.43 kB │ gzip:   0.28 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/use-is-own-flow-Gzg_GjVc.js            0.48 kB │ gzip:   0.33 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/use-page-storage-keys-ChL9Dxwm.js      0.54 kB │ gzip:   0.35 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/scrollable-region-yroZicZD.js          0.71 kB │ gzip:   0.46 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/rolldown-runtime-z4PIMsjO.js           0.81 kB │ gzip:   0.47 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/card-DV3GzQya.js                       0.87 kB │ gzip:   0.38 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/error-state-Cf2eZF_Y.js                0.87 kB │ gzip:   0.50 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/switch-B2JHreSL.js                     0.93 kB │ gzip:   0.49 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/alert-DyjGfRkh.js                      1.02 kB │ gzip:   0.51 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/local-storage-Hk6kY9wo.js              1.17 kB │ gzip:   0.60 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/toggle-DRFSSpJB.js                     1.19 kB │ gzip:   0.60 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/popover-BBeq9-2H.js                    1.22 kB │ gzip:   0.56 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/table-ClQpattN.js                      1.23 kB │ gzip:   0.51 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/oauth-result-BUw8WzRW.js               1.36 kB │ gzip:   0.74 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/tooltip-CFsa0nkl.js                    1.40 kB │ gzip:   0.67 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/clipboard-D5KGej99.js                  1.57 kB │ gzip:   0.83 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/flow-status-icon-Bc7HZJ0w.js           1.57 kB │ gzip:   0.74 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/use-table-state-HsilqsCw.js            1.63 kB │ gzip:   0.80 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/new-flow-Bd3vPYuY.js                   1.87 kB │ gzip:   0.91 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/form-OcDHZKo8.js                       2.03 kB │ gzip:   0.89 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/inline-edit-CVlfBtKG.js                2.24 kB │ gzip:   1.05 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/app-header-IZQCbMzj.js                 2.26 kB │ gzip:   0.87 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/flow-report-B0XwfwnG.js                3.14 kB │ gzip:   1.26 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/select-CCYzwNYu.js                     3.28 kB │ gzip:   1.20 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/detail-split-layout-BSc5OE_r.js        3.30 kB │ gzip:   1.47 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/autocomplete-BhIZe_Zv.js               4.07 kB │ gzip:   1.75 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/password-change-form-BK5tpDB2.js       4.50 kB │ gzip:   1.78 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/resources-utils-BEPfr5xj.js            4.58 kB │ gzip:   2.06 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/dashboard-Ber6-FRk.js                  5.22 kB │ gzip:   1.78 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/dropdown-menu-DI3QkOrH.js              5.24 kB │ gzip:   1.81 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/templates-DCR8xPWD.js                  5.45 kB │ gzip:   2.11 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/markdown-editor-_NvXAxa5.js            5.63 kB │ gzip:   2.52 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/login-l8lCejRV.js                      5.91 kB │ gzip:   2.61 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/report-pdf-AOz9KRzd.js                 6.76 kB │ gzip:   2.41 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/input-group-D0l8IzTC.js                6.81 kB │ gzip:   2.66 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/settings-account-Dy5E1nI2.js           7.40 kB │ gzip:   2.28 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/report-CRIFgiGk.js                     8.26 kB │ gzip:   3.60 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/settings-providers-C07QvPMj.js         8.47 kB │ gzip:   3.05 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/detail-navigation-B3EWB9gh.js          9.87 kB │ gzip:   3.77 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/spinner-BjFsd99z.js                    9.98 kB │ gzip:   3.30 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/knowledges-iIKXUc-M.js                10.50 kB │ gzip:   3.80 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/flows-BDk6z-87.js                     11.10 kB │ gzip:   3.66 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/flow-form-BJPWn6WJ.js                 12.61 kB │ gzip:   4.18 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/command-Bf9tBLdC.js                   13.78 kB │ gzip:   5.19 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/settings-prompts-DjIj5DeD.js          15.19 kB │ gzip:   3.54 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/dashboard-DvJM9p1v.js                 17.11 kB │ gzip:   4.57 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/knowledge-CVySP9U2.js                 17.24 kB │ gzip:   5.66 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/format-Dw_ibuLZ.js                    19.29 kB │ gzip:   5.59 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/resources-CY9m3AiY.js                 20.35 kB │ gzip:   6.25 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/provider-icon-DdLswETh.js             22.16 kB │ gzip:   8.84 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/template-BbBHIpst.js                  23.71 kB │ gzip:   8.54 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/text-filter-Cqf1t_Ze.js               24.47 kB │ gzip:   7.45 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/utils-D1Mw6nC_.js                     28.45 kB │ gzip:   8.56 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/use-app-form-ZQbefQRW.js              33.42 kB │ gzip:  11.79 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/resizable-_jDi8puC.js                 33.69 kB │ gzip:  10.92 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/settings-provider-CQlCh4x1.js         34.49 kB │ gzip:  10.20 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/marked-D_hCP6yj.js                    41.47 kB │ gzip:  12.38 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/settings-api-tokens-DMpa9PQt.js       63.93 kB │ gzip:  19.40 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/workerBundle-CEpYC-9q.js              67.63 kB │ gzip:  23.26 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/data-table-6W3NPyEF.js                67.87 kB │ gzip:  18.36 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/schemas-kPiKDt3g.js                   70.61 kB │ gzip:  18.83 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/markdown-editor-DMHv0o91.js           75.18 kB │ gzip:  25.08 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/settings-prompt-DrKwRF0Z.js          137.05 kB │ gzip:  43.84 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/flow-DR2Mopgw.js                     139.36 kB │ gzip:  36.15 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/radix-ui-2k0Zo8Bj.js                 146.39 kB │ gzip:  42.77 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/react-vendor-BhvQ7JHC.js             190.64 kB │ gzip:  60.46 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/apollo-client-68siggCa.js            200.07 kB │ gzip:  58.97 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/markdown-Cmgar9gx.js                 339.45 kB │ gzip:  99.56 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/charts-CvwEOXhF.js                   360.31 kB │ gzip: 104.11 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/tiptap-CxQUFvuP.js                   473.00 kB │ gzip: 146.69 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/terminal-C3L5V7gb.js                 504.07 kB │ gzip: 130.71 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/index-DRAh3_qI.js                    672.10 kB │ gzip: 161.61 kB
+../../../../../../tmp/urca-r3-qualified/fe/assets/pdf-Cm7NdloK.js                    1,429.96 kB │ gzip: 477.40 kB
+
+
+ WARN  [33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugins. Here is a breakdown:
+  - vite-tsconfig-paths (92%)
+  - vite:terser (8%)
+See https://rolldown.rs/options/checks#plugintimings for more details.
+
+
+
+ WARN  [plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 1000 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+✓ built in 7.50s

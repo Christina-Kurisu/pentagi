@@ -1,0 +1,15 @@
+{
+  "status": "complete_for_selected_local_adoption_profile",
+  "milestones": 10,
+  "implementation_qualified": true,
+  "actual_native_adoption": true,
+  "inherited_commitments": 1753,
+  "protected_files": 43,
+  "runtime_files": 8387,
+  "race_packages": 19,
+  "adoption_tests": 23,
+  "source_faults": 33,
+  "receipt_faults": 10,
+  "fixture_cases": 22,
+  "scope": "saved evidence only; no provider, model, container or native observations"
+}

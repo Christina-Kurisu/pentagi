@@ -1,0 +1,5 @@
+--- FAIL: TestFixture_Handle_PreservesWireAndCounts (0.06s)
+    fixture_test.go:49: first evidence bytes: "\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00", <nil>
+FAIL
+FAIL	pentagi-urca-probe	0.066s
+FAIL

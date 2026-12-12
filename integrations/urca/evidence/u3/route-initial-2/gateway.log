@@ -1,0 +1,2 @@
+2026-12-10T15:19:18.485208Z	warn	http::jwt	ignoring unrecognized required claim	claim=iat supported=["exp", "nbf", "aud", "iss", "sub"]
+2026-12-10T15:19:18.485223Z	warn	http::jwt	ignoring unrecognized required claim	claim=jti supported=["exp", "nbf", "aud", "iss", "sub"]

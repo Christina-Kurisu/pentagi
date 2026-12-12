@@ -1,0 +1,6 @@
+--- FAIL: TestJSON_DecodeRequest_RequiresExactVocabularyAndCanonicalNumbers (0.00s)
+    --- FAIL: TestJSON_DecodeRequest_RequiresExactVocabularyAndCanonicalNumbers/bad_low_unicode (0.00s)
+        json_test.go:22: invalid vocabulary accepted: <nil>
+FAIL
+FAIL	pentagi/pkg/urca	0.011s
+FAIL

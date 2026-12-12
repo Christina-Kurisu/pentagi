@@ -1,0 +1,128 @@
+{
+  "passed": true,
+  "durable_counts": {
+    "artifact": 1,
+    "audit": 11,
+    "clock": 1,
+    "coordination_policy": 1,
+    "counter": 1,
+    "dispatch": 4,
+    "evidence": 4,
+    "execution_context": 1,
+    "grant": 1,
+    "group": 1,
+    "intent": 4,
+    "operation": 4,
+    "principal": 1,
+    "project": 1,
+    "provider_binding": 1,
+    "public_key": 1,
+    "research_session": 1,
+    "resource": 1,
+    "target": 1
+  },
+  "operations": [
+    {
+      "operation_ref": "4a4ff1db8519d75c0c45ba38741ba012",
+      "evidence_ref": "78b2a0ecc344454203be501a2b3e2433",
+      "origin": {
+        "issuer": "urn:urca:authority:installation-a",
+        "subject": "pentagi:u5lab:user:1"
+      },
+      "alias": "runtime_status_observe",
+      "outcomes": {
+        "completeness": "complete",
+        "delivery": "not_confirmed",
+        "execution": "completed",
+        "retention": "retained",
+        "semantic": "available"
+      },
+      "native_identity": {
+        "address_space_ref": "space-a",
+        "artifact_sha256": null,
+        "debugger_generation": null,
+        "process_generation": null,
+        "process_id": "8480",
+        "verification": "unverified",
+        "verification_basis_ref": null
+      }
+    },
+    {
+      "operation_ref": "5eefc7161fd3b0b9d56ff829e848c327",
+      "evidence_ref": "0dc4765927415cb31c5d9b30c876ff78",
+      "origin": {
+        "issuer": "urn:urca:authority:installation-a",
+        "subject": "pentagi:u5lab:user:1"
+      },
+      "alias": "runtime_status_observe",
+      "outcomes": {
+        "completeness": "complete",
+        "delivery": "not_confirmed",
+        "execution": "completed",
+        "retention": "retained",
+        "semantic": "available"
+      },
+      "native_identity": {
+        "address_space_ref": "space-a",
+        "artifact_sha256": null,
+        "debugger_generation": null,
+        "process_generation": null,
+        "process_id": "8480",
+        "verification": "unverified",
+        "verification_basis_ref": null
+      }
+    },
+    {
+      "operation_ref": "6317e052fab227efdef2728c2db29dca",
+      "evidence_ref": "e0deb952cbc3c2eb13af9815630e3de7",
+      "origin": {
+        "issuer": "urn:urca:authority:installation-a",
+        "subject": "pentagi:u5lab:user:1"
+      },
+      "alias": "runtime_modules_observe",
+      "outcomes": {
+        "completeness": "partial",
+        "delivery": "not_confirmed",
+        "execution": "completed",
+        "retention": "retained",
+        "semantic": "available"
+      },
+      "native_identity": {
+        "address_space_ref": "space-a",
+        "artifact_sha256": null,
+        "debugger_generation": null,
+        "process_generation": null,
+        "process_id": "8480",
+        "verification": "unverified",
+        "verification_basis_ref": null
+      }
+    },
+    {
+      "operation_ref": "930c13748975119ffb38fdf473c49524",
+      "evidence_ref": "379ef755132dea8819472e799491f8c2",
+      "origin": {
+        "issuer": "urn:urca:authority:installation-a",
+        "subject": "pentagi:u5lab:user:1"
+      },
+      "alias": "runtime_modules_observe",
+      "outcomes": {
+        "completeness": "partial",
+        "delivery": "not_confirmed",
+        "execution": "completed",
+        "retention": "retained",
+        "semantic": "available"
+      },
+      "native_identity": {
+        "address_space_ref": "space-a",
+        "artifact_sha256": null,
+        "debugger_generation": null,
+        "process_generation": null,
+        "process_id": "8480",
+        "verification": "unverified",
+        "verification_basis_ref": null
+      }
+    }
+  ],
+  "source": "actual selected U5 domain journal after real browser and fault checks",
+  "native_control_calls": 0
+}

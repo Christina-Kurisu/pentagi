@@ -1,0 +1,55 @@
+......FFF
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R045-separate-client-key]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-gu3k5o54/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'existing_operation', 'operation_ref': 'op[95 chars]ey']} != {'decision': 'new_intent_candidate', 'intent_slots_delt[150 chars]731'}
+- {'decision': 'existing_operation',
++ {'decision': 'new_intent_candidate',
++  'intent_sha256': '3f72225c81c52331eb8dd08d27a5ede8b3cfbeef90ac9c8177e24614eaedb731',
+-  'intent_slots_delta': 0,
+?                        ^
+
++  'intent_slots_delta': 1,
+?                        ^
+
+   'lookups': ['issuer_subject_project_key'],
+-  'operation_ref': 'operation-a',
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R052-all-64-reservations-full]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-gu3k5o54/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'intent_store_inconsistent', 'intent_slots_delta'[63 chars]ey']} != {'decision': 'intent_capacity_exhausted', 'intent_slots_delta'[63 chars]ey']}
+- {'decision': 'intent_store_inconsistent',
++ {'decision': 'intent_capacity_exhausted',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
+   'provider_calls': 0}
+
+======================================================================
+FAIL: test_reference_evaluate_scope_continuity_and_ordering (reference_test.ReferenceTest.test_reference_evaluate_scope_continuity_and_ordering) [R053-known-key-at-all-64-reservations]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/urca-u14-proof-gu3k5o54/integrations/urca/submission/reference_test.py", line 15, in test_reference_evaluate_scope_continuity_and_ordering
+    self.assertEqual(evaluate(value), case['expected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'intent_store_inconsistent', 'intent_slots[70 chars]ey']} != {'decision': 'existing_operation', 'intent_slots_delta'[95 chars]n-a'}
+- {'decision': 'intent_store_inconsistent',
++ {'decision': 'existing_operation',
+   'intent_slots_delta': 0,
+   'lookups': ['issuer_subject_project_key'],
++  'operation_ref': 'operation-a',
+   'provider_calls': 0}
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.155s
+
+FAILED (failures=3)

@@ -16,6 +16,7 @@ import (
 	"pentagi/pkg/mcp"
 	"pentagi/pkg/mcp/disclosure"
 	"pentagi/pkg/providers"
+	"pentagi/pkg/providers/localmodel"
 	"pentagi/pkg/tools"
 
 	"github.com/google/uuid"
@@ -23,7 +24,7 @@ import (
 
 var (
 	ErrMCPDenied   = errors.New("MCP flow access denied")
-	ErrMCPNotReady = errors.New("MCP mock runtime is not ready")
+	ErrMCPNotReady = errors.New("MCP qualification runtime is not ready")
 	ErrMCPBusy     = errors.New("MCP flow operation in progress")
 )
 
@@ -40,14 +41,15 @@ type MCPState struct {
 	mcp.OperatorState
 	Running   bool                 `json:"running"`
 	LogStates []MCPInvocationState `json:"log_states"`
+	Model     *MCPModelState       `json:"model,omitempty"`
 }
 type mcpOperation struct {
 	busy   bool
 	cancel context.CancelFunc
 }
 
-// MCPRuntime owns explicit flow-scoped mock work separately from normal agent
-// automation. No remote model or native debugger is selected by these controls.
+// MCPRuntime owns explicit flow-scoped qualification work separately from normal agent
+// automation. A real debugger requires the explicit mounted local lab profile.
 type MCPRuntime struct {
 	mu         sync.Mutex
 	deployment *mcp.Deployment
@@ -55,6 +57,9 @@ type MCPRuntime struct {
 	cfg        *config.Config
 	subs       subscriptions.SubscriptionsController
 	operations map[int64]*mcpOperation
+	planner    mcpRequestPlanner
+	modelInfo  mcpModelInfo
+	localModel *localmodel.Binding
 }
 
 func NewMCPRuntime(db database.Querier, cfg *config.Config, subs subscriptions.SubscriptionsController, deployment *mcp.Deployment) *MCPRuntime {
@@ -112,6 +117,13 @@ func (r *MCPRuntime) State(ctx context.Context, userID, flowID int64) (MCPState,
 		return MCPState{}, ErrMCPNotReady
 	}
 	result := MCPState{OperatorState: state, LogStates: []MCPInvocationState{}}
+	if r.modelInfo != nil {
+		model, err := r.modelInfo(ctx, userID, flowID)
+		if err != nil {
+			return MCPState{}, err
+		}
+		result.Model = &model
+	}
 	r.mu.Lock()
 	if operation := r.operations[flowID]; operation != nil {
 		result.Running = operation.busy
@@ -136,7 +148,7 @@ func (r *MCPRuntime) Prepare(ctx context.Context, userID, flowID int64, action M
 		return err
 	}
 	defer release()
-	if err := r.deployment.PrepareMock(ctx, owner, action.Generation, action.PolicyRevision); err != nil {
+	if err := r.deployment.PrepareQualification(ctx, owner, action.Generation, action.PolicyRevision); err != nil {
 		return ErrMCPNotReady
 	}
 	return nil
@@ -162,7 +174,7 @@ func (r *MCPRuntime) run(ctx context.Context, userID, flowID int64, action MCPAc
 	}
 	defer release()
 	state, err := r.deployment.OperatorState(owner)
-	if err != nil || state.Readiness != "mock_ready" || r.subs == nil {
+	if err != nil || (state.Readiness != "mock_ready" && state.Readiness != "rea_mock_ready" && state.Readiness != "rea_lab_ready") || r.subs == nil {
 		return ErrMCPNotReady
 	}
 	server, caller, err := r.deployment.OwnerRoute(owner)
@@ -173,9 +185,18 @@ func (r *MCPRuntime) run(ctx context.Context, userID, flowID int64, action MCPAc
 	if err != nil {
 		return ErrMCPNotReady
 	}
+	rea := mcp.IsREAQualificationProfile(state.Disclosure)
+	lab := state.Disclosure == mcp.REALabProfile
+	primary := "fixture_metadata"
+	if rea {
+		primary = "observe_debugger_status"
+		if investigate {
+			primary = "observe_debugger_modules"
+		}
+	}
 	name := ""
 	for _, tool := range inventory.Tools {
-		if tool.RawName == "fixture_metadata" {
+		if tool.RawName == primary {
 			name = tool.ModelName
 		}
 	}
@@ -191,11 +212,23 @@ func (r *MCPRuntime) run(ctx context.Context, userID, flowID int64, action MCPAc
 	if investigate {
 		intent, _ = json.Marshal([]any{owner, requestID.String(), "mock-investigation-v1"})
 	}
+	if rea {
+		workflowID := "rea-mock-observation-v1"
+		if lab {
+			workflowID = "rea-lab-observation-v1"
+		}
+		intent, _ = json.Marshal([]any{owner, requestID.String(), workflowID, primary})
+	}
 	digest := sha256.Sum256(intent)
 	callID := "call_mcp_" + hex.EncodeToString(digest[:])
 	var publicationErr error
 	var captured json.RawMessage
-	executor, err := factory.GetCustomExecutor(tools.CustomExecutorConfig{MCPPreview: &tools.MCPPreviewConfig{Deployment: r.deployment, Server: server, Caller: caller, MockExecution: true, ShareResults: true, OperatorResult: func(publication context.Context, raw json.RawMessage) error {
+	var reaCaptured []json.RawMessage
+	executor, err := factory.GetCustomExecutor(tools.CustomExecutorConfig{MCPPreview: &tools.MCPPreviewConfig{Deployment: r.deployment, Server: server, Caller: caller, MockExecution: !lab, LabExecution: lab, ShareResults: true, OperatorResult: func(publication context.Context, raw json.RawMessage) error {
+		if rea {
+			reaCaptured = append(reaCaptured, append(json.RawMessage(nil), raw...))
+			return publication.Err()
+		}
 		if investigate {
 			captured = append(json.RawMessage(nil), raw...)
 			return publication.Err()
@@ -218,7 +251,48 @@ func (r *MCPRuntime) run(ctx context.Context, userID, flowID int64, action MCPAc
 
 	var runErr error
 	incompleteReport := false
-	if investigate {
+	if rea {
+		runner := providers.RunREAMock
+		if lab {
+			runner = providers.RunREALab
+		}
+		report, err := runner(modelCtx, r.db, r.cfg, flowID, executor, callID, executor.(tools.MCPPreviewExecutor).MCPTools(), state.WorkspaceID, state.InstanceID, investigate)
+		runErr = err
+		matched := runErr == nil && report.MatchesObservations(reaCaptured)
+		if len(reaCaptured) != 0 {
+			incompleteReport = !matched
+		}
+		for i, raw := range reaCaptured {
+			var artifact map[string]json.RawMessage
+			if json.Unmarshal(raw, &artifact) != nil {
+				publicationErr = mcp.ErrResultUnavailable
+				break
+			}
+			var invocationID string
+			if json.Unmarshal(artifact["call_id"], &invocationID) != nil {
+				publicationErr = mcp.ErrResultUnavailable
+				break
+			}
+			if i == 0 && matched {
+				artifact["workflow_report"], err = json.Marshal(report)
+				if err != nil {
+					publicationErr = err
+					break
+				}
+				raw, err = json.Marshal(artifact)
+				if err != nil {
+					publicationErr = err
+					break
+				}
+			}
+			publication, cancel := context.WithTimeout(context.WithoutCancel(modelCtx), 2*time.Second)
+			publicationErr = r.deployment.StoreOperatorResult(publication, owner, invocationID, caller.InstanceGeneration, raw)
+			cancel()
+			if publicationErr != nil {
+				break
+			}
+		}
+	} else if investigate {
 		var metadata tools.MCPToolMetadata
 		for _, tool := range executor.(tools.MCPPreviewExecutor).MCPTools() {
 			if tool.ModelName == name {
@@ -395,7 +469,24 @@ func (r *MCPRuntime) Reconcile(ctx context.Context, userID, flowID int64, action
 
 type FlowControllerOption func(*flowController)
 
-func WithMCPDeployment(deployment *mcp.Deployment) FlowControllerOption {
-	return func(fc *flowController) { fc.mcp = NewMCPRuntime(fc.db, fc.cfg, fc.subs, deployment) }
+func WithMCPDeployment(deployment *mcp.Deployment, models ...*localmodel.Binding) FlowControllerOption {
+	return func(fc *flowController) {
+		fc.mcp = NewMCPRuntime(fc.db, fc.cfg, fc.subs, deployment)
+		if len(models) > 0 {
+			fc.mcp.localModel = models[0]
+		}
+		fc.mcp.modelInfo = fc.mcp.localModelState
+		fc.mcp.planner = func(ctx context.Context, userID, flowID int64, message string, approved []mcp.ApprovedTool, revision string) (providers.MCPPlan, error) {
+			state, err := fc.mcp.localModelState(ctx, userID, flowID)
+			if err != nil || state.Status != "ready" || state.BindingRevision != revision {
+				return providers.MCPPlan{}, ErrMCPNotReady
+			}
+			selected, err := fc.mcp.localModel.Provider(ctx, fc.mcp.localModel.Scope(), revision)
+			if err != nil {
+				return providers.MCPPlan{}, ErrMCPNotReady
+			}
+			return providers.PlanMCPRequest(ctx, selected, message, approved)
+		}
+	}
 }
 func (fc *flowController) MCPRuntime() *MCPRuntime { return fc.mcp }

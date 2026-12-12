@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:urca:contracts:0.1.0:runtime-modules:1",
+  "$defs": {
+    "Request": {
+      "$ref": "urn:urca:contracts:0.1.0:submission:1#/$defs/ModulesSubmission"
+    },
+    "Module": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "base_address": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/HexU64"
+        },
+        "size_bytes": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DecimalU64"
+        },
+        "address_space_ref": {
+          "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DomainRef"
+        }
+      },
+      "required": [
+        "name",
+        "base_address",
+        "size_bytes",
+        "address_space_ref"
+      ],
+      "additionalProperties": false
+    },
+    "Result": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:urca:contracts:0.1.0:context:1#/$defs/LiveContext"
+        },
+        "native_identity": {
+          "$ref": "urn:urca:contracts:0.1.0:context:1#/$defs/NativeIdentity"
+        },
+        "modules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Module"
+          },
+          "maxItems": 256
+        },
+        "coverage": {
+          "type": "object",
+          "properties": {
+            "scope": {
+              "const": "selected_process"
+            },
+            "completeness": {
+              "enum": [
+                "complete",
+                "partial",
+                "unknown"
+              ]
+            },
+            "omitted_count": {
+              "anyOf": [
+                {
+                  "$ref": "urn:urca:contracts:0.1.0:common:1#/$defs/DecimalU64"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "scope",
+            "completeness",
+            "omitted_count"
+          ],
+          "additionalProperties": false
+        },
+        "context_validity": {
+          "enum": [
+            "unchanged",
+            "changed",
+            "unknown"
+          ]
+        },
+        "source": {
+          "$ref": "urn:urca:contracts:0.1.0:provenance:1#/$defs/Source"
+        }
+      },
+      "required": [
+        "context",
+        "native_identity",
+        "modules",
+        "coverage",
+        "context_validity",
+        "source"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "not": {}
+}

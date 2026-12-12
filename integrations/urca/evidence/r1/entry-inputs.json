@@ -1,0 +1,12 @@
+{
+  "files": {
+    "URCA_CURRENT.md": "15863675326626cadb98992d3741da2a9bc4eb357ac841e9e1cdaad42a1082e8",
+    "URCA_REMOTE_PROVIDER_ARCHITECTURE.md": "ca1f77e1a63e5ffec0629859c432e945667da3e7f675a21e52d5ef894310fdda",
+    "URCA_REMOTE_PROVIDER_IMPLEMENTATION_PLAN.md": "1419078e21067a68976a86be668e18cc714d10df003add4c92699b3d3f33ef7e",
+    "URCA_REMOTE_PROVIDER_AUDIT.md": "0194cab79ba9f57a3504d011f4fe424df7ecc5664e60216bdc9074bd71ebcecb",
+    "URCA_REMOTE_PROVIDER_PLANNING_VALIDATION.json": "d45881d1849702aaa642598323f40c2ee4ba1fbf05ed22a3c221be6bb3353a09",
+    "URCA_U7_COMPLETION_VALIDATION.json": "ad339b2b9a155dbf2509ed63a62d30c83082006a32de3d4d3d6ae831908df744"
+  },
+  "scope": "R1 starts from the accepted R0 design and qualified U7; runtime changes additive",
+  "shutdown_authorization": "canceled"
+}

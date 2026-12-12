@@ -1,0 +1,17 @@
+{
+  "gateway": "b11210c085a4e7a64b7231081d32152ee320c0f1286d3b54fa36c777c2ec9e32",
+  "route": "38d1f979c5144743a127115eb7bf170166c389d7dff373fadefc3372043d9c55",
+  "client": "b8ad3d57865019c7eb7868020e14152a6de108cd87bb7d2ae2066c40699a7b36",
+  "public_jwks": "542d6e5db4c866882f0e81888008ee58e9df65dd4f4ad08e9914a6cfa94800a2",
+  "uid_in_namespace": 0,
+  "host_uid_mapping": "         0       1000          1\n",
+  "gateway_version": {
+    "version": "urca-probe-51882729b20d",
+    "git_revision": "51882729b20d7b99d4197551457bce75c2ba89dc",
+    "rust_version": "1.100.0",
+    "build_profile": "release",
+    "build_target": "x86_64-unknown-linux-gnu",
+    "crypto_backend": "aws-lc-rs",
+    "crypto_fips": false
+  }
+}
